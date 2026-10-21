@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://ksrbb8a0wftt" path="res://Scripts/Weapons/weapon_menu_item.gd" id="1_item"]
 [ext_resource type="Script" uid="uid://dnpc5gl2ef5x2" path="res://Scripts/UI/progress_border.gd" id="2_border"]
+[ext_resource type="Texture2D" uid="uid://c8eu41f1lxnmq" path="res://assets/Defenders/Tower/ShortGun/SG_base.png" id="2_l376f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_normal"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.2, 0.215, 0.13, 1)
 border_width_left = 3
 border_width_top = 3
@@ -18,6 +19,7 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+corner_detail = 10
 shadow_color = Color(0, 0, 0, 0.35)
 shadow_size = 3
 shadow_offset = Vector2(0, 2)
@@ -76,7 +78,8 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [node name="WeaponMenuItem" type="MarginContainer" unique_id=939295705]
-custom_minimum_size = Vector2(124, 0)
+custom_minimum_size = Vector2(110, 105)
+custom_maximum_size = Vector2(110, 105)
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
@@ -109,12 +112,16 @@ mouse_filter = 2
 [node name="WeaponIcon" type="TextureRect" parent="Card/VBoxContainer/PreviewHolder" unique_id=1457642238]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = -1
+anchor_left = -0.178
+anchor_right = 1.189
 anchor_bottom = 1.0
+offset_left = 1.816
+offset_right = -2.6080017
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("2_l376f")
 expand_mode = 1
 stretch_mode = 5
 
@@ -139,6 +146,7 @@ horizontal_alignment = 2
 
 [node name="WeaponName" type="Label" parent="Card/VBoxContainer" unique_id=1553993642]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.93, 0.82, 1)
 theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.059, 1)
@@ -165,7 +173,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.78, 0.58, 1)
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 text = "Level 1"
 horizontal_alignment = 1
 
@@ -175,3 +183,4 @@ layout_mode = 2
 mouse_filter = 2
 script = ExtResource("2_border")
 progress = 0.0
+progress_color = Color(0.7607843, 0.65882355, 0.41960785, 1)

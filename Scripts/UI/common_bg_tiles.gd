@@ -1,8 +1,32 @@
+@tool
 extends Node2D
 ## Shared menu background (CommonBGTiles.tscn). The designed tiles cover the
 ## 1920x1080 design area; on screens of another shape the `background` layer is
 ## extended with its own base tile over the whole visible area, so the ground
 ## continues edge to edge. The decoration layers (blocks, vehicles) stay as designed.
+## Each of the three layers can be shown or hidden per instance (Inspector → Layers);
+## the toggles also apply live in the editor.
+
+const LAYER_BACKGROUND := "background"
+const LAYER_BLOCKS := "blocks"
+const LAYER_VEHICLES := "vehicles"
+
+@export_group("Layers")
+## Shows the `background` layer (the ground tiles).
+@export var show_background := true:
+	set(value):
+		show_background = value
+		_apply_layer_visibility()
+## Shows the `blocks` layer.
+@export var show_blocks := true:
+	set(value):
+		show_blocks = value
+		_apply_layer_visibility()
+## Shows the `vehicles` layer.
+@export var show_vehicles := true:
+	set(value):
+		show_vehicles = value
+		_apply_layer_visibility()
 
 @onready var background: TileMapLayer = $background
 
@@ -12,6 +36,10 @@ var _alternative := 0
 
 
 func _ready() -> void:
+	_apply_layer_visibility()
+	# The edge fill is runtime only, so the editor never saves the extra cells.
+	if Engine.is_editor_hint():
+		return
 	var used := background.get_used_cells()
 	if used.is_empty() or background.tile_set == null:
 		return
@@ -21,6 +49,16 @@ func _ready() -> void:
 	_alternative = background.get_cell_alternative_tile(origin)
 	get_viewport().size_changed.connect(_fill.call_deferred)
 	_fill.call_deferred()
+
+
+## Applies the three toggles to their layers (once the scene's children exist).
+func _apply_layer_visibility() -> void:
+	if not is_node_ready():
+		return
+	for layer_visible: Array in [[LAYER_BACKGROUND, show_background], [LAYER_BLOCKS, show_blocks], [LAYER_VEHICLES, show_vehicles]]:
+		var layer := get_node_or_null(NodePath(layer_visible[0])) as CanvasItem
+		if layer:
+			layer.visible = layer_visible[1]
 
 
 ## Paints the base tile on every empty cell of the visible area (+1 tile margin).

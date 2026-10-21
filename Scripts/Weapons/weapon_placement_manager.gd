@@ -45,6 +45,9 @@ const KEY_SCENE_NAME := "SceneName"
 const KEY_ENABLED := "isEnabled"
 const KEY_SELECTED := "isSelected"
 const KEY_CREATION_TIME := "creationTime"
+## The card picture: Defenders[].imageName, a file in ICON_DIR.
+const KEY_IMAGE_NAME := "imageName"
+const ICON_DIR := "res://assets/Icons/"
 
 ## Every weapon's settings. The JSON's Defenders choose which of them are listed.
 @export var catalog: WeaponCatalog
@@ -104,6 +107,8 @@ var _items := {}
 var _menu_names := {}
 ## weapon_id -> creationTime from the JSON (seconds), or -1 when it is unusable.
 var _creation_times := {}
+## weapon_id -> card icon from the JSON imageName (absent when it can't be loaded).
+var _menu_icons := {}
 ## Owner of the defender budget (WarScene), found above the battlefield nodes.
 var _budget: Node
 ## Cost claimed for the weapon being placed (refunded if the pick is cancelled).
@@ -122,14 +127,16 @@ func _ready() -> void:
 		_rule_not_occupied,
 		_rule_not_blocked,
 	]
-	if not _resolve_scene_references():
+	var has_grid := _resolve_scene_references()
+	_connect_budget()
+	refresh_weapon_list()
+	if not has_grid:
+		# The menu still shows; only placing on the field is off.
 		set_process_input(false)
 		return
 	_viewport_chain = _build_viewport_chain()
 	_create_highlight()
 	_create_drag_layer()
-	_connect_budget()
-	refresh_weapon_list()
 	# Weapons already in the level join the "defender" group in their own _ready.
 	_register_existing_weapons.call_deferred()
 
@@ -149,6 +156,7 @@ func refresh_weapon_list() -> void:
 func _load_available_weapons() -> Array[WeaponData]:
 	_menu_names.clear()
 	_creation_times.clear()
+	_menu_icons.clear()
 	if catalog == null:
 		push_warning("WeaponPlacementManager: no catalog assigned.")
 		return []
@@ -161,6 +169,9 @@ func _load_available_weapons() -> Array[WeaponData]:
 			listed.append(data)
 			_menu_names[data.weapon_id] = entry[KEY_WEAPON_NAME]
 			_creation_times[data.weapon_id] = _creation_time_of(entry)
+			var icon := _icon_of(entry)
+			if icon:
+				_menu_icons[data.weapon_id] = icon
 			if not _remaining.has(data.weapon_id):
 				_remaining[data.weapon_id] = data.quantity
 	return listed
@@ -175,6 +186,22 @@ func _creation_time_of(entry: Dictionary) -> float:
 	push_warning("WeaponPlacementManager: Defenders entry \"%s\" (DefenderId %s) has no valid %s (%s); its card uses the fallback preparation time." \
 		% [entry.get(KEY_WEAPON_NAME, "?"), entry.get("DefenderId", "?"), KEY_CREATION_TIME, JSON.stringify(value)])
 	return -1.0
+
+
+## The entry's card icon: ICON_DIR + imageName. Null (with a warning) when the key is
+## missing or the file isn't there; the card then draws the defender's own sprites.
+func _icon_of(entry: Dictionary) -> Texture2D:
+	var image_name: Variant = entry.get(KEY_IMAGE_NAME)
+	if not image_name is String or (image_name as String).strip_edges() == "":
+		push_warning("WeaponPlacementManager: Defenders entry \"%s\" has no %s; its card shows the defender's sprites." \
+			% [entry.get(KEY_WEAPON_NAME, "?"), KEY_IMAGE_NAME])
+		return null
+	var path := ICON_DIR.path_join((image_name as String).strip_edges())
+	var texture: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	if texture == null:
+		push_warning("WeaponPlacementManager: Defenders entry \"%s\": %s \"%s\" not found at %s; its card shows the defender's sprites." \
+			% [entry.get(KEY_WEAPON_NAME, "?"), KEY_IMAGE_NAME, image_name, path])
+	return texture
 
 
 ## The catalog weapon for one JSON Defenders entry, or null when it isn't listed
@@ -213,6 +240,7 @@ func _create_weapon_list(weapons: Array[WeaponData]) -> void:
 		# Set up before entering the tree so preparation starts with this weapon's time.
 		item.setup(data, _remaining.get(data.weapon_id, -1), not data.is_available_at(current_level), _creation_times.get(data.weapon_id, -1.0))
 		item.weapon_name = _menu_names.get(data.weapon_id, "")
+		item.weapon_icon = _menu_icons.get(data.weapon_id)
 		item.health_cost = _creation_cost(data)
 		item.set_affordable(_can_afford(data))
 		item.weapon_selected.connect(_select_weapon)
@@ -394,21 +422,34 @@ func _screen_to_world(screen_position: Vector2) -> Variant:
 
 
 ## Fills Scene References left empty in the Inspector (they can get dropped when
-## game.tscn is re-saved) from the battlefield's usual layers under placement_parent:
-## Background (grid), WarGround (defenders), Path. Returns false when there is
-## still no grid, so the manager stays idle instead of failing.
+## game.tscn is re-saved or the battlefield is restructured) with the battlefield's
+## usual layers: Background (grid), WarGround (defenders), Path. Each is looked up by
+## name under placement_parent, then anywhere in the WarScene above it. Returns false
+## when there is still no grid, so placement stays off instead of failing.
 func _resolve_scene_references() -> bool:
-	if placement_parent:
-		if grid_layer == null:
-			grid_layer = placement_parent.get_node_or_null("Background") as TileMapLayer
-		if defender_parent == null:
-			defender_parent = placement_parent.get_node_or_null("WarGround")
-		if path_layer == null:
-			path_layer = placement_parent.get_node_or_null("Path") as TileMapLayer
+	if grid_layer == null:
+		grid_layer = _find_battlefield_node("Background") as TileMapLayer
+	if defender_parent == null:
+		defender_parent = _find_battlefield_node("WarGround")
+	if path_layer == null:
+		path_layer = _find_battlefield_node("Path") as TileMapLayer
 	if grid_layer == null:
 		push_error("WeaponPlacementManager: grid_layer is not set and no Background layer was found; placement is disabled.")
 		return false
 	return true
+
+
+func _find_battlefield_node(node_name: String) -> Node:
+	if placement_parent == null:
+		return null
+	var found := placement_parent.find_child(node_name, true, false)
+	if found:
+		return found
+	# The WarScene (owner of the defender budget) holding placement_parent.
+	var node: Node = placement_parent
+	while node and not node.has_method("try_claim_defender"):
+		node = node.get_parent()
+	return node.find_child(node_name, true, false) if node else null
 
 
 func _build_viewport_chain() -> Array[SubViewportContainer]:

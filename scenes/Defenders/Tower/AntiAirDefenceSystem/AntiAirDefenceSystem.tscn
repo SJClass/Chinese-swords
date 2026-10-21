@@ -180,7 +180,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
-size = Vector2(150, 150)
+size = Vector2(210.00002, 210.00003)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
@@ -199,7 +199,7 @@ border_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 
 [node name="AntiAirDefenceSystem" type="Area2D" unique_id=1600943149 node_paths=PackedStringArray("launcher_animation_player", "reload_animation_player", "health_bar")]
 rotation = -1.5707964
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.3, 0.3)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -212,7 +212,6 @@ missile_speed = 160.0
 missile_acceleration = 700.0
 missile_max_speed = 640.0
 missile_turn_speed = 170.0
-missile_damage = 60.0
 missile_launch_spread = 10.0
 missile_max_distance = 1100.0
 detection_range = 560.0
@@ -227,6 +226,7 @@ max_health = 320.0
 health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=1868172119]
+position = Vector2(16, 0)
 texture = ExtResource("2_21hjj")
 hframes = 2
 
@@ -269,6 +269,8 @@ libraries/ = SubResource("AnimationLibrary_ttu5o")
 libraries/ = SubResource("AnimationLibrary_ttu5o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1600943203]
+position = Vector2(15, -5.000005)
+scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_hurtbox")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1600943204]

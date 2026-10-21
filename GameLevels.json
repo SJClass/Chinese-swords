@@ -4425,8 +4425,8 @@
 				"• Best against: groups of soldiers on the road"
 			],
 			"creationTime": 2,
-			"isEnabled": true,
-			"isSelected": true
+			"isEnabled": false,
+			"isSelected": false
 		},
 		{
 			"DefenderId": 103,

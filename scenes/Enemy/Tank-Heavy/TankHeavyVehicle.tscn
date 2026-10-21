@@ -73,7 +73,7 @@ offsets = PackedFloat32Array(0, 0.12, 1)
 colors = PackedColorArray(0.85, 0.83, 0.78, 0, 0.7, 0.68, 0.64, 0.7, 0.5, 0.48, 0.45, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(99, 114)
+size = Vector2(65, 63)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -199,7 +199,7 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("4_flash")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=968340658]
-position = Vector2(-0.5, 1)
+position = Vector2(0.5, -3.5)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=747274140]

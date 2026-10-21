@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://drhqsq55dvo47"]
 
-[ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="fx_cannon_fire"]
-[ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="Script" uid="uid://85v06s7ljdcl" path="res://Scripts/Enemy/Tank-InfantryFightingVehicle/tank_infantry_fighting_vehicle.gd" id="1_i8tnc"]
 [ext_resource type="Texture2D" uid="uid://rpkyihcjuuh8" path="res://assets/Enemy/Tank-InfantryFightingVehicle/apc_body_sheet.png" id="1_suu4d"]
 [ext_resource type="Texture2D" uid="uid://csg41g4cgxapu" path="res://assets/Enemy/Tank-InfantryFightingVehicle/apc_turret.png" id="2_b34dh"]
+[ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="fx_cannon_fire"]
+[ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 
 [sub_resource type="Gradient" id="Gradient_soft"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -39,8 +39,8 @@ fill_from = Vector2(0.5, 0.65)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8nddg"]
-radius = 37.0
-height = 76.0
+radius = 31.0
+height = 68.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)

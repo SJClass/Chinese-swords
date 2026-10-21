@@ -72,7 +72,7 @@ resource_local_to_scene = true
 radius = 289.02768
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
-radius = 60.0
+radius = 42.499996
 
 [sub_resource type="Gradient" id="Gradient_soft"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -94,11 +94,12 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 [node name="HelicopterGunship" type="Node2D" unique_id=644162719 node_paths=PackedStringArray("health_bar")]
 z_index = 35
 rotation = -1.5707964
+scale = Vector2(0.8, 0.8)
 script = ExtResource("5_heli")
-bullet_damage = 3.0
-max_health = 280.0
 attack_flying_speed = 25.0
 firing_range = 380.0
+bullet_damage = 3.0
+max_health = 280.0
 health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=1334259043]

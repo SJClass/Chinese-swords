@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://flr3gcvfirs6"]
 
-[ext_resource type="Resource" path="res://audio/effects/sg_fire.tres" id="fx_sg_fire"]
-[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="fx_turret_destroyed"]
 [ext_resource type="Texture2D" uid="uid://c8eu41f1lxnmq" path="res://assets/Defenders/Tower/ShortGun/SG_base.png" id="1_03e32"]
 [ext_resource type="Script" uid="uid://dbvtkwppu0gwv" path="res://Scripts/Defenders/Tower/ShortGun/sg.gd" id="1_nuesv"]
 [ext_resource type="Texture2D" uid="uid://bnk4cojsyvn3y" path="res://assets/Defenders/Tower/ShortGun/SG_Gun.png" id="2_nuesv"]
+[ext_resource type="Resource" path="res://audio/effects/sg_fire.tres" id="fx_sg_fire"]
+[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="fx_turret_destroyed"]
 
 [sub_resource type="Gradient" id="Gradient_shell"]
 offsets = PackedFloat32Array(0, 0.75, 1)
@@ -75,19 +75,19 @@ bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
 bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 
-[node name="SGun" type="Area2D" unique_id=508651448 node_paths=PackedStringArray("firing_point", "fire_sound_player", "blast_particles", "spark_particles", "debris_particles", "smoke_particles", "blast_light", "muzzle_flash", "muzzle_light", "muzzle_smoke", "shell_ejector", "health_bar")]
-scale = Vector2(0.4, 0.4)
+[node name="SGun" type="Area2D" unique_id=508651448 node_paths=PackedStringArray("firing_point", "fire_sound_player", "health_bar", "blast_particles", "spark_particles", "debris_particles", "smoke_particles", "blast_light", "muzzle_flash", "muzzle_light", "muzzle_smoke", "shell_ejector")]
+scale = Vector2(0.37, 0.37)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_nuesv")
 detection_distance = 340.0
-fire_sound_effect = ExtResource("fx_sg_fire")
-destroyed_sound_effect = ExtResource("fx_turret_destroyed")
 fire_rate = 3.0
 bullet_damage = 6.0
 spread_degrees = 1.0
 firing_point = NodePath("SG/FiringPoint")
+fire_sound_effect = ExtResource("fx_sg_fire")
+destroyed_sound_effect = ExtResource("fx_turret_destroyed")
 fire_sound_player = NodePath("FireSound")
 recoil_amount = 4.0
 recoil_kick_degrees = 0.0
@@ -266,7 +266,8 @@ shape = SubResource("RectangleShape2D_8nddg")
 collision_layer = 0
 monitorable = false
 
-[node name="ArcShape" type="CollisionPolygon2D" parent="SensingZone"]
+[node name="ArcShape" type="CollisionPolygon2D" parent="SensingZone" unique_id=246173764]
+polygon = PackedVector2Array(-50, 16, -474.99988, 752.1217, -537.5398, 712.27936, -596.3693, 667.1379, -651.0406, 617.0409, -701.13763, 562.3696, -746.2791, 503.54013, -786.1216, 441.00006, -820.3616, 375.2256, -848.7387, 306.7172, -871.0369, 235.99626, -887.08655, 163.60106, -896.76544, 90.0825, -900, 16.000128, -896.7655, -58.082237, -887.0866, -131.6008, -871.037, -203.996, -848.7388, -274.71695, -820.3617, -343.22534, -786.1217, -408.99982, -746.27924, -471.53992, -701.1378, -530.36945, -651.04083, -585.0407, -596.3697, -635.13763, -537.54016, -680.27905, -475.00024, -720.1214)
 
 [node name="FireSound" type="AudioStreamPlayer2D" parent="." unique_id=856886687]
 max_polyphony = 6

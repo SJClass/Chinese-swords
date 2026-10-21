@@ -26,3 +26,21 @@ res://scenes/LandingPage.tscn
 res://scenes/CommonBackground/CommonBackground.tscn
 res://Scripts/UnitsList/units_list.gd
 res://Scripts/Weapons/weapon_placement_manager.gd
+res://scenes/UI/weapon_menu_item.tscn
+res://Scripts/Weapons/weapon_menu_item.gd
+res://scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn
+res://scenes/Defenders/Tower/AntiAirCraftGun/AntiAirCraftGun.tscn
+res://scenes/Defenders/Tower/AntiAirCraftMissile/AntiAirCraftMissile.tscn
+res://scenes/Defenders/Tower/AntiAirDefenceSystem/AntiAirDefenceSystem.tscn
+res://scenes/Defenders/Tower/DroneCatcher/DronCatcher.tscn
+res://scenes/Defenders/Tower/LaserGun/LaserGun.tscn
+res://scenes/Defenders/Tower/MG/MG.tscn
+res://scenes/Defenders/Tower/ShortGun/SGun.tscn
+res://scenes/Enemy/Drones/DroneWithGun.tscn
+res://scenes/Enemy/Drones/DroneWithRockets.tscn
+res://scenes/Enemy/Helicopter Gunship/HelicopterGunship.tscn
+res://scenes/Enemy/Helicopter Missile launcher/HelicopterMissileLauncher.tscn
+res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn
+res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn
+res://scenes/UI/CommonBGTiles.tscn
+res://Scripts/UI/common_bg_tiles.gd

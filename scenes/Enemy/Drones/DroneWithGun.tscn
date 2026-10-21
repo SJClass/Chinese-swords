@@ -92,7 +92,7 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 [node name="DroneWithGun" type="Node2D" unique_id=2107628211 node_paths=PackedStringArray("health_bar")]
 z_index = 35
 rotation = -1.5707964
-scale = Vector2(0.35, 0.35)
+scale = Vector2(0.21, 0.21)
 script = ExtResource("1_l76c8")
 firing_damage = 6.0
 max_health = 90.0
@@ -100,7 +100,7 @@ health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=1107628301]
 modulate = Color(0, 0, 0, 0.21300001)
-position = Vector2(127, 143)
+position = Vector2(75, 127)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("2_l76c8")
 hframes = 4

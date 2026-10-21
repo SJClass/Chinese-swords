@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bb8cfalf8v57t" path="res://Scripts/Defenders/MineAndTrap/TankTrap/tank_trap.gd" id="1_trap"]
 [ext_resource type="Texture2D" uid="uid://l1b44c3iwbrh" path="res://assets/Defenders/MineAndTraps/Tank Trap/fortified_tank_trap.png" id="2_trap"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_trap"]
-radius = 36.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrxyr"]
+size = Vector2(61, 57)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
 blend_mode = 1
@@ -55,7 +55,8 @@ collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D_Trap" unique_id=1128178403]
-shape = SubResource("CircleShape2D_trap")
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_yrxyr")
 
 [node name="Sparks" type="CPUParticles2D" parent="." unique_id=1128178404]
 material = SubResource("CanvasItemMaterial_additive")

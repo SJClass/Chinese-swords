@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ca07qc7nc47wl" path="res://assets/environment/tiles/Background/Background_with_stroke.png" id="1_c1qo8"]
 [ext_resource type="Texture2D" uid="uid://qyynm6tp0w77" path="res://assets/environment/tiles/Background/Ground_items.png" id="2_pwqfj"]
-[ext_resource type="Script" path="res://Scripts/UI/common_bg_tiles.gd" id="3_fill"]
+[ext_resource type="Script" uid="uid://datrfkd0uhrry" path="res://Scripts/UI/common_bg_tiles.gd" id="3_fill"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ndyid"]
 texture = ExtResource("1_c1qo8")
