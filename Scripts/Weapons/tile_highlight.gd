@@ -10,7 +10,7 @@ var _rect := Rect2()
 var _color := Color.GREEN
 
 
-## `rect` is in this node's parent space.
+## `rect` is in this node's own (local) space.
 func show_rect(rect: Rect2, color: Color) -> void:
 	_rect = rect
 	_color = color

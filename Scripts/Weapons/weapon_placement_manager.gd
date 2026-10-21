@@ -499,7 +499,9 @@ func _footprint_rect(data: WeaponData, tile: Vector2i) -> Rect2:
 
 func _highlight_tile(tile: Vector2i) -> void:
 	var color := valid_color if _validation.ok else invalid_color
-	_highlight.show_rect(_footprint_rect(_selected, tile), color)
+	# The footprint is global; the highlight draws in its own space (the battlefield
+	# need not sit at the origin, e.g. WarScene inside the game layout).
+	_highlight.show_rect(_highlight.get_global_transform().affine_inverse() * _footprint_rect(_selected, tile), color)
 
 
 func _clear_tile_highlight() -> void:

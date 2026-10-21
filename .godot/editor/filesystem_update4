@@ -47,3 +47,4 @@ res://Scripts/UI/common_bg_tiles.gd
 res://Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd
 res://Scripts/War/war_ground.gd
 res://Scripts/Weapons/weapon_visuals.gd
+res://Scripts/Weapons/tile_highlight.gd
