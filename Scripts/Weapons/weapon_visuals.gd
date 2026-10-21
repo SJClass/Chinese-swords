@@ -26,7 +26,7 @@ static func build_visual_copy(scene: PackedScene) -> Node2D:
 
 ## Bounding box of all sprites under `root`, in root's parent space (includes the
 ## root's scale/rotation, ignores its position).
-static func get_visual_bounds(root: Node2D) -> Rect2:
+static func get_visual_bounds(root: Node2D, visible_only := false) -> Rect2:
 	var bounds := Rect2()
 	var found := false
 	var stack: Array = [[root, Transform2D(root.rotation, root.scale, root.skew, Vector2.ZERO)]]
@@ -34,6 +34,8 @@ static func get_visual_bounds(root: Node2D) -> Rect2:
 		var entry: Array = stack.pop_back()
 		var node: Node2D = entry[0]
 		var xf: Transform2D = entry[1]
+		if visible_only and not node.visible:
+			continue
 		if node is Sprite2D and node.texture:
 			var rect: Rect2 = xf * node.get_rect()
 			bounds = rect if not found else bounds.merge(rect)

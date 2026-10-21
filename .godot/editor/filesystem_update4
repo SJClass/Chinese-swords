@@ -44,3 +44,6 @@ res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn
 res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn
 res://scenes/UI/CommonBGTiles.tscn
 res://Scripts/UI/common_bg_tiles.gd
+res://Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd
+res://Scripts/War/war_ground.gd
+res://Scripts/Weapons/weapon_visuals.gd

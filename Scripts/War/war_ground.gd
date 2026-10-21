@@ -8,7 +8,8 @@ extends TileMapLayer
 ##
 ## Every enemy type is a "spawn stream" with the same mechanism: its own timer,
 ## a fresh random wait between its min and max interval before each spawn, and a
-## count after which it stops. All types enter the same way: X = 0 (the left edge),
+## count after which it stops. All types enter the same way: from off-screen, just left
+## of the battlefield's left edge (fully hidden, then moving into view),
 ## a random Y (spawn_mode), facing spawn_facing_degrees.
 ##
 ## To add an enemy type: add its exports and one entry in _stream_config() and
@@ -62,6 +63,9 @@ const ENEMY_TYPES: Array[StringName] = [SOLDIER, SOLDIER_WITH_ROCKET, TANK_INFAN
 ## shove each other off the battlefield). Occupied spots are skipped; if every try is
 ## occupied the spawn waits for its next interval.
 @export_range(0.0, 256.0, 1.0, "suffix:px") var spawn_clearance := 72.0
+## New enemies are added left of the battlefield, fully off-screen, and move into view:
+## this many pixels are kept between their right-most visible pixel and the edge.
+@export_range(0.0, 256.0, 1.0, "suffix:px") var entry_margin := 16.0
 
 @export_category("Soldier With Rocket")
 ## Spawn rocket soldiers at all. Off = their timer never starts.
@@ -184,8 +188,8 @@ func get_pending_spawn_count() -> int:
 	return pending
 
 
-## Places one enemy of a wave at the shared entry (X = 0, random visible row, away
-## from other enemies). Returns null when the entry is crowded; try again shortly.
+## Places one enemy of a wave at the shared entry (left of the field's edge, off-screen, on a
+## random visible row, away from other enemies). Returns null when the entry is crowded; try again shortly.
 func spawn_wave_enemy(scene: PackedScene) -> Node2D:
 	if scene == null or not is_inside_tree():
 		return null
@@ -198,6 +202,8 @@ func spawn_wave_enemy(scene: PackedScene) -> Node2D:
 
 
 var _air_scenes := {}
+## Largest distance an enemy has been placed left of the battlefield (see _note_entry_depth).
+var _max_entry_offset := 0.0
 
 
 ## Whether the scene's root is an aircraft (checked once per scene).
@@ -209,7 +215,7 @@ func _is_air_scene(scene: PackedScene) -> bool:
 	return _air_scenes[scene.resource_path]
 
 
-## An aircraft enters WarSky at the battlefield's entry edge, at a random height,
+## An aircraft enters WarSky just outside the battlefield's entry edge (off-screen), at a random height,
 ## facing the same way as ground enemies. Reported like any other wave enemy.
 func _spawn_air_enemy(scene: PackedScene) -> Node2D:
 	var field := get_battlefield_rect()
@@ -217,7 +223,8 @@ func _spawn_air_enemy(scene: PackedScene) -> Node2D:
 	var enemy: Node2D = scene.instantiate()
 	enemy.rotation_degrees = spawn_facing_degrees
 	war_sky.add_child(enemy)
-	enemy.global_position = Vector2(field.position.x - 48.0, randf_range(field.position.y + margin, field.end.y - margin))
+	enemy.global_position = Vector2(_entry_edge_global_x() - _entry_offset(enemy), randf_range(field.position.y + margin, field.end.y - margin))
+	_note_entry_depth(enemy)
 	enemy_spawned.emit(enemy, true)
 	return enemy
 
@@ -339,7 +346,8 @@ func stop_heavy_tank_spawn() -> void:
 
 # --- Shared spawning -------------------------------------------------------
 
-## Entry point for every enemy type: X = 0 (left edge) and a random Y, using
+## Entry point for every enemy type: the spawn area's left edge (the enemy itself is
+## then moved off-screen to the left of it, see _spawn_enemy) and a random Y, using
 ## [member spawn_mode], away from other enemies. Returns null when there is no area
 ## to spawn in or every tried spot is occupied (the caller tries again later).
 func _get_enemy_spawn_position() -> Variant:
@@ -356,7 +364,7 @@ func _get_enemy_spawn_position() -> Variant:
 			_:
 				var row := randi_range(area.position.y, area.end.y - 1)
 				y = map_to_local(Vector2i(area.position.x, row)).y
-		var point := Vector2(0.0, y)
+		var point := Vector2(_entry_edge_x(area), y)
 		if _is_spawn_point_clear(point):
 			return point
 	return null
@@ -384,11 +392,49 @@ func get_battlefield_rect() -> Rect2:
 ## so already in the level's planned total); extra enemies added by hand are not.
 func _spawn_enemy(scene: PackedScene, local_position: Vector2, planned := false) -> Node2D:
 	var enemy: Node2D = scene.instantiate()
-	enemy.position = local_position
 	enemy.rotation_degrees = spawn_facing_degrees
+	# Fully left of the entry edge, so it drives into view instead of popping in.
+	enemy.position = local_position - Vector2(_entry_offset(enemy), 0.0)
 	add_child(enemy)
+	_note_entry_depth(enemy)
 	enemy_spawned.emit(enemy, planned)
 	return enemy
+
+
+## Local X of the entry edge: the left side of the spawn area's first column, or the
+## left edge of the visible screen when that is further left (the area beside the field
+## can be on screen, e.g. ground tiles around it).
+func _entry_edge_x(area: Rect2i) -> float:
+	var tile_w := float(tile_set.tile_size.x) if tile_set else 64.0
+	var field_left := area.position.x * tile_w
+	if not is_inside_tree():
+		return field_left
+	var viewport_to_local := global_transform.affine_inverse() * get_viewport().canvas_transform.affine_inverse()
+	var screen_left: float = (viewport_to_local * get_viewport().get_visible_rect()).position.x
+	return minf(field_left, screen_left)
+
+
+## Global X of the entry edge (see _entry_edge_x), for enemies placed in WarSky.
+func _entry_edge_global_x() -> float:
+	return to_global(Vector2(_entry_edge_x(_get_spawn_area()), 0.0)).x
+
+
+## How far left of the entry edge `enemy` (already rotated to its travel direction)
+## must start to be completely off-screen: its right-most visible pixel + entry_margin.
+func _entry_offset(enemy: Node2D) -> float:
+	var bounds := WeaponVisuals.get_visual_bounds(enemy, true)
+	return (maxf(bounds.end.x, 0.0) if bounds.has_area() else 48.0) + entry_margin
+
+
+## Remembers how far left of the battlefield a new enemy starts.
+func _note_entry_depth(enemy: Node2D) -> void:
+	_max_entry_offset = maxf(_max_entry_offset, get_battlefield_rect().position.x - enemy.global_position.x)
+
+
+## The furthest an enemy has started left of the battlefield (px); enemies there are
+## still entering, not lost.
+func get_entry_depth() -> float:
+	return _max_entry_offset
 
 
 func _get_spawn_area() -> Rect2i:

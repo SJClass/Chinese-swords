@@ -471,7 +471,9 @@ func _recover_lost_enemies(live: Array[Node]) -> void:
 	var field: Rect2 = war_ground.get_battlefield_rect()
 	if not field.has_area():
 		return
-	var tolerance := field.grow(OUT_OF_BOUNDS_TOLERANCE)
+	# Enemies start off-screen left of the field and drive in: that side allows for it.
+	var entry_depth: float = war_ground.get_entry_depth() if war_ground.has_method("get_entry_depth") else 0.0
+	var tolerance := field.grow_individual(OUT_OF_BOUNDS_TOLERANCE + entry_depth, OUT_OF_BOUNDS_TOLERANCE, OUT_OF_BOUNDS_TOLERANCE, OUT_OF_BOUNDS_TOLERANCE)
 	for enemy in live:
 		# Aircraft leave and re-enter the screen on purpose (they wrap around).
 		if enemy.get("is_air_unit") == true:

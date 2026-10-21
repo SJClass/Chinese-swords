@@ -132,6 +132,8 @@ var _fire_timer := 0.0
 var _next_gun := 0
 var _shadow_offset := Vector2.ZERO
 var _sprite_rest := Vector2.ZERO
+## How far beyond the screen edge the airframe goes before wrapping (its visual reach).
+var _offscreen_margin := 0.0
 var _was_in_firing_range := false
 var _hit_tween: Tween
 
@@ -148,6 +150,7 @@ func _ready() -> void:
 	speed = flying_speed
 	_time = randf() * weave_period
 	_sprite_rest = sprite.position
+	_offscreen_margin = _visual_reach()
 	if shadow:
 		_shadow_offset = shadow.position
 	_setup_areas()
@@ -263,8 +266,17 @@ func _stay_inside_bounds() -> float:
 	return push * side * deg_to_rad(max_heading_deviation)
 
 
+## Farthest visible pixel of the airframe from its origin, in any direction.
+func _visual_reach() -> float:
+	var bounds := WeaponVisuals.get_visual_bounds(self, true)
+	if not bounds.has_area():
+		return 0.0
+	return maxf(maxf(absf(bounds.position.x), absf(bounds.end.x)), maxf(absf(bounds.position.y), absf(bounds.end.y)))
+
+
+## Leaving one edge, it comes back in at the opposite one, from fully off-screen.
 func _wrap_around() -> void:
-	var rect := _sky_rect().grow(64.0)
+	var rect := _sky_rect().grow(maxf(64.0, _offscreen_margin + 16.0))
 	var forward := Vector2.from_angle(_course)
 	var pos := global_position
 	if forward.x > 0.1 and pos.x > rect.end.x:
