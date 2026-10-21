@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://audio/effects/heavy_impact.tres" id="fx_heavy_impact"]
+[ext_resource type="Script" path="res://Scripts/Defenders/Tower/MG/mg_bullet.gd" id="1_bullet"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_shell"]
+radius = 4.0
+
+[sub_resource type="Gradient" id="Gradient_shell_tracer"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.95, 0.75, 1, 1, 0.65, 0.2, 0.9, 0.9, 0.35, 0.05, 0)
+
+[node name="TankShell" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_bullet")
+impact_sound_effect = ExtResource("fx_heavy_impact")
+speed = 400.0
+lifetime = 2.0
+tracer_length = 24.0
+impact_effect_duration = 0.08
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_shell")
+
+[node name="Tracer" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, -24, 0)
+width = 5.0
+gradient = SubResource("Gradient_shell_tracer")
+begin_cap_mode = 2
+end_cap_mode = 2

@@ -1,0 +1,615 @@
+extends CharacterBody2D
+
+## Lifecycle of a soldier. Anything past ALIVE ignores damage, movement and targeting.
+enum State { ALIVE, DYING, DEATH_ANIMATION, CLEANUP, REMOVED }
+
+signal health_changed(current: float, maximum: float)
+signal damaged(amount: float, source: Node)
+## Emitted once, as soon as health reaches zero (before the death animation).
+signal died(player: Node2D)
+## Common enemy-death notification (every enemy type has it): emitted exactly once,
+## when health reaches zero and before the death animation/removal. The level
+## (WarScene) counts these to decide victory.
+signal enemy_destroyed(enemy: Node2D)
+signal target_acquired(target: Node2D)
+signal target_lost
+## Emitted for every rifle shot.
+signal fired(muzzle_position: Vector2, direction: Vector2)
+signal firing_stopped
+
+const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tscn")
+
+## Walking speed in pixels per second.
+@export var walk_speed := 40.0
+## When the soldier leaves the hosting scene's area, re-enter from the opposite side.
+@export var loop_across_screen := true
+## Side-to-side body sway (degrees) and how many sways per second, for a marching feel.
+@export var sway_degrees := 3.0
+@export var steps_per_second := 1.6
+## Small forward/back bob of the sprite along the walking direction (pixels).
+@export var bob_pixels := 1.5
+
+@export_group("Weapon")
+## Opponents inside this radius (world pixels) are engaged. Keep it smaller than the
+## turrets' detection reach (MG radius, SG forward distance) so they can open fire first.
+@export_range(16.0, 2000.0, 1.0, "suffix:px") var fire_range := 220.0:
+	set(value):
+		fire_range = value
+		_apply_fire_range()
+## Areas in this group are treated as opponents. MG turrets join "defender".
+@export var target_group: StringName = &"defender"
+## Shots per second. The firing animation is stretched to one cycle per shot.
+@export_range(0.1, 15.0, 0.1, "suffix:shots/s") var fire_rate := 2.0
+@export_range(0.0, 500.0, 0.5) var bullet_damage := 9.0
+@export_range(50.0, 3000.0, 10.0, "suffix:px/s") var projectile_speed := 700.0
+@export var projectile_scene: PackedScene = DEFAULT_PROJECTILE
+## Random bullet spread either side of the barrel.
+@export_range(0.0, 15.0, 0.1, "suffix:°") var spread_degrees := 3.0
+## Extra distance bullets may fly past fire_range, so they can reach the far side of
+## a target whose hit box only partly overlaps the range.
+@export_range(0.0, 500.0, 1.0, "suffix:px") var bullet_range_margin := 60.0
+## How fast the soldier swings the rifle toward the target.
+@export_range(10.0, 1080.0, 1.0, "suffix:°/s") var aim_speed_degrees := 360.0
+## Only fire once the rifle points within this angle of the target.
+@export_range(0.5, 45.0, 0.5, "suffix:°") var max_aim_error_degrees := 8.0
+## Halt while engaging a target, then keep marching once it's gone.
+@export var stop_to_fire := true
+@export var fire_animation: StringName = &"Firing"
+## Bullets and the muzzle flash come from here. Child of the sprite so it follows the rifle.
+@export var firing_point: Marker2D
+@export var muzzle_flash: Sprite2D
+@export_range(0.01, 0.2, 0.005, "suffix:s") var muzzle_flash_duration := 0.06
+## How far the body is pushed back along the rifle per shot, in pixels.
+@export_range(0.0, 10.0, 0.1, "suffix:px") var recoil_distance := 2.0
+@export_range(1.0, 60.0, 0.5) var recoil_recovery_speed := 14.0
+## Where bullets are added. Leave empty to use this soldier's parent.
+@export var projectile_container: Node
+
+@export_group("Health")
+@export_range(1.0, 1000.0, 1.0) var max_health := 100.0
+@export var health_bar: ProgressBar
+## Keep the health bar horizontal even though the soldier is rotated.
+@export var keep_health_bar_upright := true
+
+@export_group("Hit Reaction")
+@export var hit_flash_color := Color(1.0, 0.35, 0.3)
+@export_range(0.02, 0.5, 0.01, "suffix:s") var hit_reaction_duration := 0.12
+## How far the body is jolted away from the shot, in pixels.
+@export_range(0.0, 10.0, 0.5, "suffix:px") var hit_knockback := 2.5
+@export var hit_blood: CPUParticles2D
+
+@export_group("Audio")
+@export var enable_fire_audio := true
+## Played on every shot (the rocket soldier uses its launch sound here).
+@export var fire_sound_effect: SoundEffect
+@export_range(-30.0, 12.0, 0.5, "suffix:dB") var fire_volume_db := 0.0
+## Played once when the soldier dies.
+@export var death_sound_effect: SoundEffect
+
+@export_group("Death")
+@export var death_animation: StringName = &"Death"
+@export var death_blood: CPUParticles2D
+@export var blood_pool: Sprite2D
+@export_range(0.0, 3.0, 0.05, "suffix:s") var blood_pool_grow_time := 0.9
+## How long the body stays on the ground after the death animation, before fading.
+@export_range(0.0, 10.0, 0.1, "suffix:s") var corpse_linger_time := 1.5
+@export_range(0.0, 3.0, 0.05, "suffix:s") var corpse_fade_time := 0.6
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite_base_pos := sprite.position
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var fire_range_area: Area2D = $FireRangeArea
+
+var health := 0.0
+var state := State.ALIVE
+
+var _step_time := 0.0
+var _bounds := Rect2()
+var _hit_offset := Vector2.ZERO
+var _hit_tween: Tween
+var _death_tween: Tween
+## Guards enemy_destroyed so a soldier is only ever counted once.
+var death_processed := false
+
+## Current opponent while one is inside fire_range.
+var target: Node2D
+var _opponents_in_range: Array[Area2D] = []
+var _aim_rotation := 0.0
+var _fire_cooldown := 0.0
+var _is_firing := false
+var _recoil_offset := 0.0
+var _flash_tween: Tween
+var _warned_about_range := false
+
+
+func _ready() -> void:
+	# Lets turrets and other defenders recognise this body as a target.
+	add_to_group("player")
+	# Top-down movement. The default (grounded/platformer) mode treats "up" as the
+	# way out of an overlap, so two overlapping soldiers shoved each other upward,
+	# off the battlefield, for ever.
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	health = max_health
+	_update_health_bar()
+	_setup_weapon()
+	# Wait one frame so the hosting scene's tile layers are fully set up.
+	await get_tree().process_frame
+	_bounds = _compute_scene_bounds()
+
+
+func _physics_process(delta: float) -> void:
+	if state != State.ALIVE:
+		return
+	_update_weapon(delta)
+
+	var marching := not (stop_to_fire and target != null)
+	if marching:
+		_move_forward()
+	_keep_inside_battlefield()
+	_animate_body(delta, marching)
+
+
+## Collisions may push a soldier sideways; across its direction of travel it always
+## stays on the battlefield (along it, it wraps). Never ends up somewhere no
+## defender can reach.
+func _keep_inside_battlefield() -> void:
+	if not _bounds.has_area():
+		return
+	var forward := -global_transform.y.normalized()
+	var pos := global_position
+	if absf(forward.x) >= absf(forward.y):
+		pos.y = clampf(pos.y, _bounds.position.y, _bounds.end.y)
+	else:
+		pos.x = clampf(pos.x, _bounds.position.x, _bounds.end.x)
+	global_position = pos
+
+
+func _move_forward() -> void:
+	# The soldier sprite faces up (-Y), so forward is the node's local up axis.
+	# Rotate the Player node in the scene to choose which way it walks.
+	var forward := -global_transform.y.normalized()
+	velocity = forward * walk_speed
+	move_and_slide()
+
+	if loop_across_screen and _bounds.has_area():
+		_wrap_around_screen(forward)
+
+
+## Combines marching sway/bob, rifle aim, hit jolt and recoil into the sprite pose.
+func _animate_body(delta: float, marching: bool) -> void:
+	var sway := 0.0
+	var bob := 0.0
+	if marching:
+		_step_time += delta * steps_per_second * TAU
+		# Shoulders roll left/right once per step pair; body bobs once per step.
+		sway = deg_to_rad(sway_degrees) * sin(_step_time * 0.5)
+		bob = -bob_pixels * abs(sin(_step_time * 0.5))
+
+	sprite.rotation = _aim_rotation + sway
+	var recoil := Vector2(0.0, _recoil_offset).rotated(sprite.rotation)
+	sprite.position = sprite_base_pos + _hit_offset + recoil + Vector2(0, bob)
+
+
+func _wrap_around_screen(forward: Vector2) -> void:
+	var rect := _bounds
+	var pos := global_position
+
+	if forward.x > 0.0 and pos.x > rect.end.x:
+		pos.x = rect.position.x
+	elif forward.x < 0.0 and pos.x < rect.position.x:
+		pos.x = rect.end.x
+
+	if forward.y > 0.0 and pos.y > rect.end.y:
+		pos.y = rect.position.y
+	elif forward.y < 0.0 and pos.y < rect.position.y:
+		pos.y = rect.end.y
+
+	global_position = pos
+
+
+## Bounds of the scene hosting this player, in global coordinates: the union of
+## every TileMapLayer's painted area. Falls back to the viewport if there are none.
+func _compute_scene_bounds() -> Rect2:
+	# The battlefield says which part of it enemies may use (the on-screen rows).
+	if get_parent() and get_parent().has_method("get_battlefield_rect"):
+		var rect: Rect2 = get_parent().get_battlefield_rect()
+		if rect.has_area():
+			return rect
+	var host: Node = owner if owner else get_parent()
+	var bounds := Rect2()
+	var found := false
+
+	if host:
+		var layers := host.find_children("*", "TileMapLayer", true, false)
+		if host is TileMapLayer:
+			layers.append(host)
+		for layer in layers:
+			var used: Rect2i = layer.get_used_rect()
+			if used.size == Vector2i.ZERO or layer.tile_set == null:
+				continue
+			var tile_size := Vector2(layer.tile_set.tile_size)
+			var local_rect := Rect2(Vector2(used.position) * tile_size, Vector2(used.size) * tile_size)
+			var global_rect: Rect2 = layer.global_transform * local_rect
+			bounds = global_rect if not found else bounds.merge(global_rect)
+			found = true
+
+	if not found:
+		bounds = get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
+	return bounds
+
+
+# --- Weapon: detection ------------------------------------------------------
+
+func _setup_weapon() -> void:
+	_apply_fire_range()
+	fire_range_area.area_entered.connect(_on_opponent_entered)
+	fire_range_area.area_exited.connect(_on_opponent_exited)
+	if muzzle_flash:
+		muzzle_flash.hide()
+
+
+func _apply_fire_range() -> void:
+	var shape_node := get_node_or_null("FireRangeArea/CollisionShape2D") as CollisionShape2D
+	if shape_node == null:
+		return
+	var circle := shape_node.shape as CircleShape2D
+	if circle == null:
+		circle = CircleShape2D.new()
+		shape_node.shape = circle
+	circle.radius = fire_range
+
+
+func _on_opponent_entered(area: Area2D) -> void:
+	if area.is_in_group(target_group) and area not in _opponents_in_range:
+		_opponents_in_range.append(area)
+
+
+func _on_opponent_exited(area: Area2D) -> void:
+	_opponents_in_range.erase(area)
+
+
+## Keeps the current target while it's valid and in range; otherwise picks the closest.
+func _update_target() -> void:
+	if _is_valid_target(target) and target in _opponents_in_range:
+		return
+	var had_target := target != null
+	target = _find_target()
+	if target:
+		_check_range_against(target)
+		target_acquired.emit(target)
+	elif had_target:
+		target_lost.emit()
+
+
+## Closest valid opponent inside fire_range. Drops destroyed/freed entries.
+func _find_target() -> Node2D:
+	for i in range(_opponents_in_range.size() - 1, -1, -1):
+		if not _is_valid_target(_opponents_in_range[i]):
+			_opponents_in_range.remove_at(i)
+	var best: Node2D = null
+	var best_dist := INF
+	for opponent in _opponents_in_range:
+		var dist := global_position.distance_squared_to(opponent.global_position)
+		if dist < best_dist:
+			best_dist = dist
+			best = opponent
+	return best
+
+
+func _is_valid_target(node: Variant) -> bool:
+	return is_instance_valid(node) and node.is_in_group(target_group)
+
+
+## Design check: soldiers should be out-ranged by the defences they attack.
+func _check_range_against(opponent: Node2D) -> void:
+	if _warned_about_range or not opponent.has_method("get_detection_reach"):
+		return
+	var reach: float = opponent.get_detection_reach()
+	if fire_range >= reach:
+		_warned_about_range = true
+		push_warning("%s: fire_range (%.0f) should be smaller than %s's detection reach (%.0f)." \
+			% [name, fire_range, opponent.name, reach])
+
+
+# --- Weapon: aiming & firing ------------------------------------------------
+
+func _update_weapon(delta: float) -> void:
+	_update_target()
+	_aim_at_target(delta)
+	_update_firing(delta)
+	_recover_recoil(delta)
+
+
+## Swings the rifle toward the target, or back to the marching direction when idle.
+func _aim_at_target(delta: float) -> void:
+	var desired := _desired_aim_rotation() if target else 0.0
+	_aim_rotation = rotate_toward(_aim_rotation, desired, deg_to_rad(aim_speed_degrees) * delta)
+	_aim_rotation = wrapf(_aim_rotation, -PI, PI)
+
+
+## Sprite rotation (relative to this body) that points the rifle at the target.
+func _desired_aim_rotation() -> float:
+	var aim_point: Vector2 = target.get_aim_point_for(sprite.global_position) \
+		if target.has_method("get_aim_point_for") else target.global_position
+	var to_target := aim_point - sprite.global_position
+	# The rifle points up (-Y) in the sprite, hence +90°.
+	return to_target.angle() - global_rotation + PI * 0.5
+
+
+func _can_fire() -> bool:
+	return target != null \
+		and projectile_scene != null \
+		and firing_point != null \
+		and absf(angle_difference(_aim_rotation, _desired_aim_rotation())) <= deg_to_rad(max_aim_error_degrees)
+
+
+func _update_firing(delta: float) -> void:
+	if not _can_fire():
+		if _is_firing:
+			_stop_firing()
+		_fire_cooldown = maxf(_fire_cooldown - delta, 0.0)
+		return
+
+	_is_firing = true
+	_fire_cooldown -= delta
+	while _fire_cooldown <= 0.0:
+		_fire()
+		_fire_cooldown += 1.0 / fire_rate
+
+
+func _fire() -> void:
+	var direction := _spawn_projectile()
+	_play_fire_animation()
+	_play_muzzle_flash()
+	_apply_recoil()
+	_play_fire_sound()
+	fired.emit(firing_point.global_position, direction)
+
+
+func _play_fire_sound() -> void:
+	if enable_fire_audio:
+		BattleAudio.play(fire_sound_effect, self, firing_point.global_position, fire_volume_db)
+
+
+func _stop_firing() -> void:
+	_is_firing = false
+	_stop_fire_animation()
+	firing_stopped.emit()
+
+
+## Spawns one bullet at the rifle muzzle. Returns its direction.
+func _spawn_projectile() -> Vector2:
+	var angle := sprite.global_rotation - PI * 0.5 + deg_to_rad(randf_range(-spread_degrees, spread_degrees))
+	var bullet := projectile_scene.instantiate() as Node2D
+	if "damage" in bullet:
+		bullet.set("damage", bullet_damage)
+	if "speed" in bullet:
+		bullet.set("speed", projectile_speed)
+	if "shooter_group" in bullet:
+		bullet.set("shooter_group", &"player")
+	var container := projectile_container if projectile_container else get_parent()
+	container.add_child(bullet)
+	bullet.global_position = firing_point.global_position
+	bullet.global_rotation = angle
+	if bullet.has_method("set_range_limit"):
+		bullet.set_range_limit(global_position, fire_range + bullet_range_margin)
+	return Vector2.from_angle(angle)
+
+
+# --- Weapon: animation & effects -------------------------------------------
+
+## Restarts the rifle animation for each shot, stretched so one cycle = one shot.
+func _play_fire_animation() -> void:
+	if not animation_player.has_animation(fire_animation):
+		return
+	animation_tree.active = false
+	var length := animation_player.get_animation(fire_animation).length
+	animation_player.speed_scale = length * fire_rate
+	animation_player.play(fire_animation)
+	animation_player.seek(0.0, true)
+
+
+## Hands the sprite back to the walking animation.
+func _stop_fire_animation() -> void:
+	if animation_player.current_animation == fire_animation:
+		animation_player.stop()
+	animation_player.speed_scale = 1.0
+	if is_alive():
+		animation_tree.active = true
+
+
+func _play_muzzle_flash() -> void:
+	if muzzle_flash == null:
+		return
+	if _flash_tween:
+		_flash_tween.kill()
+	muzzle_flash.show()
+	muzzle_flash.modulate.a = 1.0
+	muzzle_flash.flip_h = randf() < 0.5
+	muzzle_flash.scale = Vector2.ONE * randf_range(0.8, 1.2)
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(muzzle_flash, "modulate:a", 0.0, muzzle_flash_duration)
+	_flash_tween.tween_callback(muzzle_flash.hide)
+
+
+func _apply_recoil() -> void:
+	_recoil_offset = recoil_distance
+
+
+func _recover_recoil(delta: float) -> void:
+	_recoil_offset = lerpf(_recoil_offset, 0.0, 1.0 - exp(-recoil_recovery_speed * delta))
+
+
+## Stops all weapon activity and forgets the target (used when dying).
+func _disable_weapon() -> void:
+	if _is_firing:
+		_stop_firing()
+	if _flash_tween:
+		_flash_tween.kill()
+	if muzzle_flash:
+		muzzle_flash.hide()
+	target = null
+	_opponents_in_range.clear()
+	fire_range_area.set_deferred("monitoring", false)
+
+
+# --- Health & damage -------------------------------------------------------
+
+func is_alive() -> bool:
+	return state == State.ALIVE
+
+
+## Entry point for every damage source (bullets, explosions, traps, melee...).
+## `source` is optional; when it's a Node2D the hit reaction points away from it.
+func take_damage(amount: float, source: Node = null) -> void:
+	if not is_alive() or amount <= 0.0:
+		return
+
+	health = maxf(health - amount, 0.0)
+	_update_health_bar()
+	damaged.emit(amount, source)
+
+	if health <= 0.0:
+		_die()
+	else:
+		_play_hit_reaction(source)
+
+
+func _update_health_bar() -> void:
+	health_changed.emit(health, max_health)
+	if health_bar == null:
+		return
+	health_bar.max_value = max_health
+	health_bar.value = health
+	if keep_health_bar_upright:
+		health_bar.pivot_offset = health_bar.size * 0.5
+		health_bar.rotation = -global_rotation
+
+
+func _play_hit_reaction(source: Node) -> void:
+	var away := _direction_from(source)
+
+	# Restart rather than stack: one flash/jolt tween per soldier at a time.
+	if _hit_tween:
+		_hit_tween.kill()
+	sprite.modulate = hit_flash_color
+	_hit_offset = away.rotated(-global_rotation) * hit_knockback
+	_hit_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_hit_tween.tween_property(sprite, "modulate", Color.WHITE, hit_reaction_duration)
+	_hit_tween.tween_property(self, "_hit_offset", Vector2.ZERO, hit_reaction_duration)
+
+	if hit_blood:
+		hit_blood.global_rotation = away.angle()
+		hit_blood.restart()
+
+
+## Unit vector pointing from the damage source to this soldier (random if unknown).
+func _direction_from(source: Node) -> Vector2:
+	if source is Node2D and source.global_position != global_position:
+		return (global_position - source.global_position).normalized()
+	return Vector2.from_angle(randf() * TAU)
+
+
+# --- Death -----------------------------------------------------------------
+
+func _die() -> void:
+	if state != State.ALIVE:
+		return
+	state = State.DYING
+	_disable_player()
+	died.emit(self)
+	_notify_enemy_destroyed()
+	BattleAudio.play(death_sound_effect, self, global_position)
+
+	state = State.DEATH_ANIMATION
+	var animation_time := _play_death_animation()
+	var effect_time := _play_death_effect()
+
+	# Everything after this is driven by one tween owned by this node, so nothing
+	# can fire after the soldier is freed.
+	_death_tween = create_tween()
+	_death_tween.tween_interval(maxf(animation_time, effect_time) + corpse_linger_time)
+	_death_tween.tween_property(self, "modulate:a", 0.0, corpse_fade_time)
+	_death_tween.tween_callback(_cleanup_player)
+	_death_tween.tween_callback(_remove_player)
+
+
+func _notify_enemy_destroyed() -> void:
+	if death_processed:
+		return
+	death_processed = true
+	enemy_destroyed.emit(self)
+
+
+## Takes the soldier out of play: no movement, no collisions, no longer a target.
+func _disable_player() -> void:
+	velocity = Vector2.ZERO
+	_disable_weapon()
+	remove_from_group("player")
+	# Deferred: damage usually arrives from a physics callback.
+	collision_shape.set_deferred("disabled", true)
+
+	if _hit_tween:
+		_hit_tween.kill()
+	sprite.modulate = Color.WHITE
+	sprite.rotation = 0.0
+	sprite.position = sprite_base_pos
+	_hit_offset = Vector2.ZERO
+	_recoil_offset = 0.0
+	_aim_rotation = 0.0
+
+	if health_bar:
+		health_bar.hide()
+
+
+## Returns how long the animation runs.
+func _play_death_animation() -> float:
+	animation_tree.active = false
+	animation_player.speed_scale = 1.0
+	if not animation_player.has_animation(death_animation):
+		return 0.0
+	animation_player.play(death_animation)
+	return animation_player.get_animation(death_animation).length
+
+
+## Returns how long the effect needs to finish.
+func _play_death_effect() -> float:
+	var duration := 0.0
+	if death_blood:
+		death_blood.restart()
+		duration = death_blood.lifetime
+	if blood_pool:
+		blood_pool.scale = Vector2.ZERO
+		blood_pool.show()
+		var target_scale := Vector2.ONE * randf_range(0.85, 1.15)
+		var grow := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		grow.tween_property(blood_pool, "scale", target_scale, blood_pool_grow_time)
+		duration = maxf(duration, blood_pool_grow_time)
+	return duration
+
+
+func _cleanup_player() -> void:
+	if state == State.CLEANUP or state == State.REMOVED:
+		return
+	state = State.CLEANUP
+	set_physics_process(false)
+	if _hit_tween:
+		_hit_tween.kill()
+	if _flash_tween:
+		_flash_tween.kill()
+	animation_player.stop()
+	for particles: CPUParticles2D in [hit_blood, death_blood]:
+		if particles:
+			particles.emitting = false
+	collision_shape.set_deferred("disabled", true)
+	if is_in_group("player"):
+		remove_from_group("player")
+
+
+func _remove_player() -> void:
+	if state == State.REMOVED:
+		return
+	state = State.REMOVED
+	queue_free()

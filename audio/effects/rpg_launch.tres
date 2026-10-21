@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_iems2"]
+[ext_resource type="AudioStream" path="res://audio/weapons/rocket/rpg_launch_1.wav" id="2_xiooc"]
+[ext_resource type="AudioStream" path="res://audio/weapons/rocket/rpg_launch_2.wav" id="3_i77pm"]
+
+[resource]
+script = ExtResource("1_iems2")
+streams = Array[AudioStream]([ExtResource("2_xiooc"), ExtResource("3_i77pm")])
+volume_db = -1.0
+pitch_min = 0.96
+pitch_max = 1.04
+max_instances = 4

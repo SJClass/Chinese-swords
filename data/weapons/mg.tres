@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ccoheei6wnen1"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_acstc"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_8p665"]
+[ext_resource type="PackedScene" uid="uid://dlvbhduv2liog" path="res://scenes/Defenders/Tower/MG/MG.tscn" id="3_kqdil"]
+
+[sub_resource type="Resource" id="Resource_vc1ev"]
+script = ExtResource("1_acstc")
+
+[resource]
+script = ExtResource("2_8p665")
+weapon_id = &"mg"
+weapon_name = "Machine Gun"
+weapon_scene = ExtResource("3_kqdil")
+placement_rules = SubResource("Resource_vc1ev")

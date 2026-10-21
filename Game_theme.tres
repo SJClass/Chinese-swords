@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://c5id3hbj5i4r1"]
+
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="1_ey5cr"]
+
+[resource]
+Label/fonts/font = ExtResource("1_ey5cr")

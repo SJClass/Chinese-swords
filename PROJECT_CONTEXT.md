@@ -1,0 +1,293 @@
+# FinalWar — Project Context / Handoff (checkpoint 2026-10-06)
+
+Godot **4.7.2** (GL Compatibility), project name `FinalWar_1`, root `/Users/arun/Documents/Projects/Godot/final-war-1`.
+2D top-down tower defense: enemies march left → right toward the HQ sector; the player drags defenders (MG, Sentry Gun, Rocket Launcher, Mine) onto a tile grid.
+**Not a git repository** (no history; backups of edited files were kept ad hoc in the Claude scratchpad only).
+Folder casing matters (Web is case-sensitive): scripts live in **`Scripts/`** (capital S), scenes in `scenes/`.
+
+---
+
+## 1. Project architecture (overview)
+
+```
+LandingPage.tscn (main scene)
+   ├─ New Game ──────────────► game.tscn (Game)
+   └─ LEVELS ──► GameLevels.tscn ──GO──► game.tscn
+game.tscn = UI shell: TopMenu / BottomMenu (weapon cards) / pause + result panels
+   └─ SubViewport → WarScene.tscn (level state, waves, victory/defeat)
+          └─ SubViewport → Background / Path / WarGround (TileMapLayers)
+                               └─ enemies + defenders + projectiles are children of WarGround
+Global: SceneManager (autoload, navigation only), WebQuality (autoload),
+        GameLevelData (class_name, static cache = level data + selected mission)
+Data:   res://GameLevels.json  (levels → sub-levels → waves → enemy units)
+        res://data/weapons/*.tres (WeaponData resources + WeaponCatalog)
+```
+
+Design rules already in force:
+- **SceneManager** does navigation + history + transition only (no gameplay state).
+- **GameLevelData** is the only code that reads JSON keys.
+- **WarScene** decides victory/defeat; enemies only *report* death (`enemy_destroyed`).
+- Enemies, defenders, projectiles are **direct children of WarGround**.
+
+## 2. Important scenes and hierarchy
+
+### `scenes/LandingPage.tscn` (main scene, uid `cakhphxa3vrtq`) — script `Scripts/landing_page.gd`
+TileMapLayers `background`, `blocks`, `vehicles`, `Warfield` (2 decorative RocketLauncher instances), `Panel/VBoxContainer`:
+`HBoxContainer/Label_NewGame` ("New Game"), `HBoxContainer2/Label2` ("UNITS & TOWERS", **not wired**), `HBoxContainer3/Label2` ("LEVELS").
+(Its TileSets had 625 out-of-texture tile declarations removed on 10-05 — fixed "create_tile" errors.)
+
+### `scenes/game.tscn` — root `Game` (Node2D, `Scripts/Game/game.gd`)
+```
+Game
+├─ SubViewportContainer (y 64..896) / SubViewport / WarScene (instance of scenes/WarScene.tscn)
+├─ TopMenu / SubViewport / CanvasLayer / PanelContainer …  wave labels + ProgressBar (design text
+│     static scene UI; game.gd only sets ProgressBar_Enemy / ProgressBar_DeathCount values)
+├─ BottomMenu / SubViewport / CanvasLayer / PanelContainer / MarginContainer / HBoxContainer_wepons (weapon cards)
+├─ WeaponPlacementManager (Node, Scripts/Weapons/weapon_placement_manager.gd)
+├─ Label_close ("X" — pause button, top-right)
+├─ Panel_result / VBoxContainer / RichTextLabel (+ HBoxContainer/HFlowContainer/Label_restart, Label_back)
+└─ Panel_Pause / VBoxContainer / HBoxContainer/Label_Resume, HBoxContainer2/Label_restart, HBoxContainer3/Label_back
+```
+Game exports: `war_scene`, `result_panel` (Panel_result), `result_label` (Panel_result/VBoxContainer/RichTextLabel).
+
+### `scenes/WarScene.tscn` — root `WarScene` (Node2D, `Scripts/War/war_scene.gd`)
+```
+WarScene  (exports war_ground, sector)
+└─ SubViewportContainer (1920x836) / SubViewport (audio_listener_enable_2d)
+     ├─ Background (TileMapLayer)  ← grid used for placement (grid_layer)
+     ├─ Path (TileMapLayer)        ← road tiles (path_layer)
+     └─ WarGround (TileMapLayer, Scripts/War/war_ground.gd)
+          └─ Area2D_sector (Area2D, Scripts/War/sector.gd, position (1820,0), layer 2, ProgressBar child)
+```
+At runtime WarScene also adds `EnemyStateValidationTimer`, `WaveDirector` (child of WarScene) and `DefenderDebugOverlay` (child of the battlefield SubViewport, toggled with **F3**).
+Old `WarGround` overrides `soldier_with_rocket_count = 10`, `tank_infantry_fighting_vehicle_count = 5` are now **unused** (legacy streams are off).
+
+### `scenes/GameLevels/GameLevels.tscn` — mission select, script `Scripts/game_levels.gd`
+`CommonBgTiles` (scenes/UI/CommonBGTiles.tscn), `Panel` (dark overlay) / `MarginContainer/VBoxContainer`:
+`HBoxContainer` (`Panel_Menu` "‹ MENU", title RichTextLabel, "SELECT MISSION"), `ScrollContainer_Stages/HBoxContainer2` (stage cards),
+`Panel` (amber top border) / `VBoxContainer` (`Label_Stage_1_Statge_name`, `Label_Stage_1_status`, `ScrollContainer_SubLevels/HBoxContainer`) and `Panel_Go_btn` ("GO").
+Design-time example cards/tiles are removed at runtime and rebuilt from JSON.
+- `scenes/GameLevels/ItemStageOrLevel.tscn` (Panel, `Scripts/GameLevels/item_stage_or_level.gd`): `TextureRect` gradient, `Panel_Inner_border`, `Label` ("STAGE 01"), `Sprite2D` (emblem, SG_base.png placeholder), `Label2` (name), `ProgressBar` (hidden, replaced by segments), `Label3` (footer).
+- `scenes/GameLevels/ItemSubLevel.tscn` (Panel, `Scripts/GameLevels/item_sub_level.gd`): `Panel_SubLevel_1` (gradient) / `VBoxContainer` / `Label` (status), `Label2` (number "1-1"), `Panel` / `Label3` (hidden track), `Label_Stars` (hidden; replaced by star icons).
+
+### `scenes/Game Admin Panel/GameAdminPanel.tscn` — `Scripts/Game Admin Panel/game_admin_panel.gd`
+Read-only view of the whole JSON (templates `VBoxContainer_Level` → `VBoxContainer_subLevel` → `PanelContainer_Wave` → unit row `HBoxContainer4`). **Not reachable from the menus** (run the scene directly).
+
+### Defenders / enemies / projectiles
+- `scenes/Defenders/Tower/MG/MG.tscn`, `.../ShortGun/SGun.tscn`, `.../Rocket Launcher/RocketLauncher.tscn`, `scenes/Defenders/MineAndTrap/Mine/Mine.tscn`
+- `scenes/Enemy/Soldier/Soldier.tscn`, `scenes/Enemy/SoldierWithRocket/SoldierWithRocket.tscn`, `scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn`, `scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn`
+- Projectiles: `scenes/Defenders/Tower/MG/mg_bullet.tscn`, `scenes/Enemy/Soldier/rifle_bullet.tscn`, `scenes/Enemy/Tank-InfantryFightingVehicle/tank_shell.tscn` (all `mg_bullet.gd`); `scenes/Defenders/Tower/Rocket Launcher/rocket.tscn`, `scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn` (both `rocket.gd`)
+- UI: `scenes/UI/weapon_menu_item.tscn`, `scenes/UI/CommonBGTiles.tscn`
+
+## 3. Important GDScript files
+
+| File | Responsibility |
+|---|---|
+| `Scripts/global_scene_manager.gd` | Autoload **SceneManager**: `change_scene()`, `go_back()`, `restart_current_scene()`, `can_go_back()`, `scene_history`, `is_transitioning`; fade overlay (CanvasLayer 128); `process_mode = ALWAYS`; unpauses tree on every scene change; fade-in waits for heavy first frames. Signal `scene_changed`. |
+| `Scripts/Data/game_level_data.gd` | `class_name GameLevelData` — JSON load/parse/validate/normalise; `get_shared()`; static `active_level_id/active_sub_level_id`; `select_first_sub_level()`, `resolve_active_sub_level()`, `get_active_sub_level()`; `ENEMY_SCENE_PATHS` map; progress helpers. |
+| `Scripts/War/war_scene.gd` | Level state: live-enemy scan (authority), `evaluate_game_end()`, `trigger_victory()/trigger_defeat()`, `GameResult {NONE,VICTORY,DEFEAT}`, owns `wave_director`, `load_selected_sublevel()`. Signals `enemy_count_changed`, `game_finished(won)`. |
+| `Scripts/War/wave_director.gd` | Wave runner (new 10-06): per-wave queue/timers/tracking, 60 s limit, `WaveState`. |
+| `Scripts/War/war_ground.gd` | Battlefield TileMapLayer: spawn positions (`_get_enemy_spawn_position`, `_visible_rows`, `spawn_clearance` 72 px), `spawn_wave_enemy(scene)`, `get_battlefield_rect()`, legacy random streams (`auto_start_streams = false`). Signal `enemy_spawned(enemy, planned)`. |
+| `Scripts/War/sector.gd` | HQ `Area2D_sector`: `sector_damage` / `sector_max_damage` (100), ProgressBar = damage %, group `defender`, `get_aim_point_for()`. Signals `sector_damaged`, `sector_destroyed`. |
+| `Scripts/Game/game.gd` (enemy bars) | Static `ProgressBar_Enemy` / `ProgressBar_DeathCount` in game.tscn; `update_enemy_progress_bars()` sets only `.value`: added / SubLevel `totalEneny` and dead / `totalEneny` (whole SubLevel, never reset between waves). Counts: `WaveDirector.total_enemy / added_enemy_count / dead_enemy_count`, signals `sublevel_started`, `enemy_added`, `enemy_died`. Wave labels are static scene text. |
+| `Scripts/Game/game.gd` | Shows `Panel_result` (BBCode `VICTORY_TEXT` / `DEFEAT_TEXT`, result sound), pause menu (`pause_game/resume_game/restart_game/navigate_back`), `level_config` (resolved mission, informational). |
+| `Scripts/game_levels.gd` | Mission select page: builds cards/tiles, progression states, selection, GO (`start_game()` → `GameLevelData.set_active_sub_level` → `SceneManager.change_scene(game)`), Panel_Menu back. |
+| `Scripts/GameLevels/item_stage_or_level.gd` | Stage card: `set_stage()`, `set_state(State {COMPLETED,CURRENT,LOCKED})`, `set_selected()`, segments, badge, connector, pointer, glow, `deny()`. |
+| `Scripts/GameLevels/item_sub_level.gd` | Tile: `set_sub_level()`, `set_state(State {CLEARED,NEXT,SEALED,BOSS,INVALID})`, stars, lock, glow, `get_sub_level_id()`. |
+| `Scripts/GameLevels/level_icon.gd` | Star/lock/check icon (loaded via `preload`, **no class_name**); uses art from `res://assets/ui/levels/` if present, else vector placeholder. |
+| `Scripts/landing_page.gd` | Menu labels → SceneManager; New Game calls `GameLevelData.select_first_sub_level()`. |
+| `Scripts/Defenders/Tower/turret.gd` | Shared defender base (MG/SG/RocketLauncher extend it by path). |
+| `Scripts/Defenders/Tower/MG/mg.gd`, `ShortGun/sg.gd`, `Rocket Launcher/rocket_launcher.gd` | Defender variants. |
+| `Scripts/Defenders/MineAndTrap/Mine/mine.gd` | Proximity mine. |
+| `Scripts/Defenders/Tower/AntiAirDefenceSystem/anti_air_defence_system.gd` | Heavy anti-air defender (extends `anti_air_craft_missile.gd`). Targets aircraft AND enemy missiles (`air_enemy_projectile` group, physics layer 5 "air_projectiles", set by `missile.gd mark_as_air_threat()` which HelicopterMissileLauncher calls; `missile.gd take_damage()` = shot down, no damage to its target). Priority: enemy missiles (closest to their target) then aircraft (closest), `prioritize_enemy_missiles`. Locks up to `max_locked_targets`, one per loaded slot, skipping targets that already have an interceptor in flight (unless `allow_multiple_missiles_per_target`); loaded slots `Sprite2D_missile_1..4` fire in order every `missile_launch_interval` (`InterceptorMissile.tscn` = inherited `AAMissile.tscn`, mask layers 3+5, art `sam_missile.png`). When all four are empty `Missile_Activation` plays on `AnimationPlayer_Reload` and its length is the reload (`get_reload_time()`); `Active_Launch` on `AnimationPlayer_Launcher` while engaged. In the weapon menu (`data/weapons/anti_air_defence_system.tres`). |
+| `Scripts/Defenders/Tower/AntiAirCraftMissile/anti_air_craft_missile.gd` | AA missile launcher (extends `anti_air_craft_gun.gd`: air-only detection, ranges, turning of `Sprite2D_LaunchPad`, health). States IDLE/AIMING/LAUNCHING/RELOADING: aimed within `aim_radius` + inside `attack_range` → `missile_launch_delay` (LaunchMissile on `AnimationPlayer_LaunchPad`) → `Sprite2D_missile_1` + `_2` fire in the same frame (`AAMissile.tscn` = inherited `Missile.tscn`, defender-owned, mask = air layer, flight art `scud_missile.png`, ±`missile_launch_spread`) → `missile_reload_time`. `max_targets` 2 splits the pair across two aircraft. In the weapon menu (`data/weapons/anti_aircraft_missile.tres`). Note: a child `_init` must call `super()` to run the AA gun `_init` (sets Air). |
+| `Scripts/Defenders/Tower/AntiAirCraftGun/anti_air_craft_gun.gd` | Anti-aircraft gun (extends `mg.gd`), placed on WarGround via the weapon menu (`data/weapons/anti_aircraft_gun.tres`). `target_domains = Air`; DetectionArea mask = layer 3 (aircraft hurtboxes, mapped to their aircraft); fires `mg_bullet.tscn` with mask = layer 3; fires only inside `attack_range`; shots alternate `Sprite2D_recoil` / `_recoil_2` (own FiringPoint + MuzzleFlash + slide-back tween). Inspector: detection_range, aiming_speed, damage, fire_rate, bullet_speed, attack_range, recoil_duration, recoil_delay, barrel_recoil_distance (drive MG's hidden properties). `Scripts/War/hurtbox.gd` passes hurtbox hits to the parent unit (HelicopterGunship Hurtbox); the helicopter exposes `velocity` for lead aiming. |
+| `Scripts/Enemy/Helicopter Missile launcher/helicopter_missile_launcher.gd` (+ `missile.gd`, `lock_reticle.gd`) | Air enemy extending `helicopter_gunship.gd` (flight/health/death/air layer reused; overrides targeting via the gunship hooks `_flight_focus()` / `_turn_rate()`). Salvo cycle SEARCHING → PREPARING → LAUNCHING → RELOADING: locks the closest defenders in `attack_range` + forward cone (up to `max_locked_targets`, one `LockReticle.tscn` each), fires `Sprite2D_missile_1..4` in order every `missile_launch_interval`, missile i → target i (`allow_multiple_missiles_per_target`), then `salvo_reload_time`. `Missile.tscn` (from `rpg_rocket.tscn`, `missile.gd` extends `rocket.gd`): outward launch angle, accelerates, curved homing (turn rate grows), detonates only on its own target, self-destructs when the target is gone; smoke trail + flame. JSON name `HelicopterMissileLauncher.tscn`; a test instance is placed under WarSky. |
+| `Scripts/Enemy/JetBomber/jet_bomber.gd` (+ `bomb.gd`, `Bomb.tscn`) | Air enemy extending `helicopter_gunship.gd` like JetFighter (constant `flying_speed` 170, straight, no steering). Small DetectionArea (`detection_range` 150) placed ahead under the flight path where bombs land; locks a defender (anti-air first, `target_priority`) within `bomb_attack_radius` of the bomber's landing track; drops `Sprite2D_Bomb_1..4` in order every `bomb_drop_interval` (or Simultaneous), then `bomb_reload_time`. `Bomb.tscn`: top-down fall (height from `bomb_release_height` with `bomb_fall_speed` + `bomb_gravity`, keeps `bomb_inherit_velocity` of the bomber speed, shrinks, shadow closes in), then the rocket explosion effects scaled to `bomb_blast_radius` and `take_damage(bomb_damage)` on every defender (layer 2, group defender) in the radius. JSON name `JetBomber.tscn`; a test instance is placed under WarSky. |
+| `Scripts/Enemy/Drones/drone_with_gun.gd` (`scenes/Enemy/Drones/DroneWithGun.tscn`) | Air enemy extending `helicopter_gunship.gd` (WarSky, `player` + `air_enemy`, air-layer Hurtbox, health/ProgressBar, explosion), fighting with Soldier rules (closest detected defender, `rifle_bullet.tscn`, ~2 shots/s, 9 dmg). Fixed gun: `Sprite2D_gun` is never rotated by code; the whole body turns at `drone_aiming_speed` and flies the way it faces; bullets leave `Sprite2D_gun/Muzzle` along the barrel, only within `firing_range` and `aiming_angle_tolerance`. Closer than `min_attack_distance` it breaks off and comes back for another pass. Hover bob (`hover_bob_pixels`, `hover_frequency`) + propeller frames (`Flying`). JSON name `DroneWithGun.tscn`; a test instance is under WarSky. |
+| `Scripts/Enemy/Drones/drone_with_rockets.gd` (`DroneWithRockets.tscn`) | Extends `drone_with_gun.gd` (same flight, body aiming, targeting, attack passes, health/death, WarSky); weapon = SoldierWithRocket's `rpg_rocket.tscn` (`rocket.gd`): speed 300, damage 30, lifetime 3 s, range `firing_range` + 400. Fixed pylons `Sprite2D_rocket_1/2` (never rotated) fire alternately every `rocket_fire_interval` (2 s), launched along the drone's nose with the pylon's look (`scud_missile.png` in flight), then home (`rocket_turn_speed`). Splash via `rocket.gd` `blast_radius`/`blast_damage` (`rocket_blast_radius` 60, `rocket_explosion_damage` 15). `rocket.gd` gained optional `thrust_acceleration`/`top_speed`/`blast_radius`/`blast_damage`, all off by default. JSON name `DroneWithRockets.tscn`; a test instance is under WarSky. |
+| `Scripts/Defenders/Tower/DroneCatcher/drone_catcher.gd` (`DronCatcher.tscn`) + `catcher_net.gd` (`CatcherNet.tscn`) | Ground defender extending `anti_air_craft_gun.gd` (air-layer detection, MG aiming/health/ProgressBar; MG values: 320 px detection/attack, 220°/s, 6°; `fire_rate` 0.8). Targets only the `catchable_drone` group (both drone scripts join it). Instead of bullets it fires a net from `Sprite2D_gun/NetLaunchPoint` at one drone (one net per drone, `claim_capture`); the net grows (`net_start_scale` → `net_flight_scale`), within `capture_radius` calls `begin_capture()` (drone `_neutralize()`: out of play, `enemy_destroyed` once), attaches to the drone, opens to `net_catch_scale`, pulls it down to its shadow over `descent_duration`, then a small `CaptureBlast.tscn` (the rocket impact's fireball/sparks/ring/flash, short smoke; `capture_blast_scale` 0.55) goes off where it lands and `finish_capture()` crumples the drone away in 0.2 s (drones shot down normally keep the gunship crash). `Active_gun` loops while there is a target. Catalog `drone_catcher.tres`; JSON Defenders 108 (disabled by default). Gunship `_die()` is split into `_neutralize()` + explosion (behaviour unchanged). |
+| `Scripts/Enemy/JetFighter/jet_fighter.gd` | Air enemy extending `helicopter_gunship.gd` (overrides `_find_body_sprite()` → `Sprite2D_jet`). Constant `flying_speed` (230), near-straight course, never steers to targets. Targets only anti-air defenders (`target_domains` has Air) and the sector (has `sector_destroyed`), between `min_attack_range` (140) and `max_attack_range` (480) inside the forward cone; `target_priority` AIR_DEFENCE_FIRST / SECTOR_FIRST / CLOSEST_FIRST. Fires `Missile.tscn` with `missile_flight.png` (sized like the wing missile) from `Sprite2D_Missile_1..4`, marked as air threats; `missile_fire_mode` Simultaneous / Sequential (`missile_launch_interval`; one missile per new target, extras only when nothing else is coming up); `missile_reload_time` (9 s) after all four. JSON name `JetFighter.tscn`; a test instance is placed under WarSky. |
+| `Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd` | Air enemy in WarScene/WarSky (groups `player` + `air_enemy`, hurtbox on physics layer 3 "air_enemies" which no current defender scans). Always flies (FLYING/AIMING/ATTACKING), forward-cone targets defenders + sector via DetectionArea (mask 2), slows to `attack_flying_speed`, guns 1→2→3 fire `rifle_bullet.tscn`, wraps at the screen edge. Wave name `HelicopterGunship.tscn` → `WarGround.spawn_wave_enemy` puts it in `war_sky`; WarScene counts WarSky enemies. `turret.gd` `target_domains` (Ground/Air, default Ground) for future air defence. A test instance is placed under WarSky in WarScene.tscn (blocks victory: nothing can shoot it down yet). |
+| `Scripts/Defenders/Tower/LaserGun/laser_gun.gd`, `laser_beam.gd` | LaserGun (extends `mg.gd`: same detection/target/aim) with a continuous beam (`Laser.tscn`) instead of bullets; states IDLE/AIMING/FIRING drive `Idle`/`ActiveBase` (AnimationPlayer) and `idle_gun`/`ActiveGun` (AnimationPlayer_Gun); damage_per_second in 0.1 s ticks. Inspector aiming: `aiming_speed` (°/s, default 180), `firing_angle_threshold` (5°), `target_switch_delay` (0.1 s) drive MG's `rotation_speed_degrees` / `max_aim_error_degrees` (hidden on LaserGun). In the weapon menu (`data/weapons/laser_gun.tres`). |
+| `Scripts/Enemy/Soldier/Soldier.gd`, `SoldierWithRocket/soldier_with_rocket.gd` (extends Soldier by path) | Infantry. |
+| `Scripts/Enemy/Tank-InfantryFightingVehicle/tank_infantry_fighting_vehicle.gd`, `Tank-Heavy/tank_heavy_vehicle.gd` (extends IFV by path) | Vehicles. |
+| `Scripts/Weapons/weapon_placement_manager.gd` | Drag & drop placement, tile highlight, validation rules, menu card lifecycle. The menu (HBoxContainer_wepons, `weapon_menu_item.tscn` cards) lists GameLevels.json `Defenders` entries with `isEnabled` and `isSelected` both true (real booleans), in JSON order, labelled with `WeaponName`; `SceneName` picks the catalog WeaponData whose `weapon_scene` file name matches (`GameManager.get_defenders()`). Each card's preparation time is the entry's `creationTime` (seconds, 0 = ready at once) passed to `WeaponMenuItem.setup()`; the card's `creation_time` is a runtime value (not exported), defender scenes and WeaponData have no ready-time setting. Missing/invalid `creationTime` → warning naming the defender, card keeps its 5 s fallback. |
+| `Scripts/Weapons/weapon_menu_item.gd`, `weapon_data.gd`, `weapon_catalog.gd`, `weapon_placement_rules.gd`, `weapon_visuals.gd`, `tile_highlight.gd`, `Scripts/UI/progress_border.gd` | Weapon menu system. |
+| `Scripts/Audio/battle_audio.gd`, `audio_pool.gd`, `sound_effect.gd` | `BattleAudio.play(effect, context, pos, vol)`; one pool of 32 AudioStreamPlayer2D per viewport. |
+| `Scripts/Game Admin Panel/game_admin_panel.gd` | JSON admin view. |
+| `Scripts/Debug/defender_debug_overlay.gd` | F3 overlay (defender ranges/targets/shots). |
+| `Scripts/Platform/web_quality.gd` | Autoload **WebQuality** (reduces particle amounts on web). |
+| `addons/finalwar_web_export/*` | Editor plugin: Web export textures → lossy WebP (≤4096, size_override), WAV → QOA. |
+
+## 4. Autoloads / global managers (`project.godot [autoload]`)
+- `WebQuality` → `res://Scripts/Platform/web_quality.gd`
+- `SceneManager` → `res://Scripts/global_scene_manager.gd`
+- `GameManager` → `res://Scripts/Managers/GameManager.gd` (level completion: `complete_level()`, `is_level_completed()`, `get_level_data()`, `reload_level_data()`, `save_level_data()`; signals `level_completion_changed`, `level_data_reloaded`). Editor runs: reads and writes `res://GameLevels.json` only (your edits always show; wins are written into it). Exported builds: loads res:// and overlays `IsCompleted = true` and Defenders `isEnabled = true` (by `DefenderId`) from `user://GameLevels.json` (res:// is read-only there). Result goes to `GameLevelData.set_shared()`. `complete_level()` also unlocks the sub-level's `UnlockDefenderId` (only that defender's `isEnabled` → true; null/missing = none; `isSelected` never touched) in the same save, signal `defender_unlocked`; `get_defenders()` returns the `Defenders` array.
+- Not an autoload but global: `GameLevelData` (`class_name`, static `_shared`, `active_level_id`, `active_sub_level_id` survive scene changes).
+- `BattleAudio` is a static-function class (class_name), not an autoload.
+
+## 5. GameLevels.json — structure and id handling
+File: **`res://GameLevels.json`** (project root, not `data/`). Included in exports via `include_filter="*.json"` in `export_presets.cfg`.
+```
+{ "Levels": [ { "LevelId": 1000, "LevelName": "BOOT CAMP",
+    "SubLevel": [ { "SublevelId": 1001, "IsCompleted": true, "Starts": 3, "totalEneny": 100,
+        "Waves": [ { "WaveName": "Early Wave", "numberOfEnemy": 40,
+            "Enemy": [ { "Name": "Soldier.tscn", "Count": 40 } ] }, … 4 waves … ] } ] } ] }
+```
+- Current content: 6 levels — 1000 BOOT CAMP (8 sub-levels 1001–1008), 2000 DUSTLINE, 3000 IRONWOOD, 4000 FROSTPASS, 5000 LAST STAND, 6000 BOSS (4 each); every sub-level has 4 waves (Early, Mid, Late, BOSS Wave).
+- Key names live only as constants `KEY_*` in `game_level_data.gd`. Legacy keys (`Wavs`, `WeponName`, `WeponCount`) were renamed in the file on 10-06 and are **not accepted** anymore.
+- Normalised data: level `{id, name, sub_levels, valid, extra, raw}`; sub-level `{id, level_id, total_enemies, is_completed, stars, waves, valid, extra, raw}`; wave `{name, number_of_enemies, units, extra, raw}`; unit `{scene, scene_path, count, extra, raw}`.
+- Validation: `errors` (file unusable), `validation_errors` (item marked `valid=false`, message names "Stage N (LevelId X), Sub Level M (SublevelId Y)…"), `warnings` (summarised in one debugger line).
+- **Known data issue**: every sub-level's waves sum to 130 enemies but `totalEneny` is 100 (116 warnings). Spawning follows the waves (130).
+- Selected mission: `GameLevelData.set_active_sub_level(level_id, sub_level_id)` (GameLevels GO); `select_first_sub_level()` (Landing New Game; also the fallback when nothing is selected); `resolve_active_sub_level()` → `{ok, level, sub_level}` / `{ok:false, error}`. Restart keeps the selection.
+
+## 6. WarScene architecture (`Scripts/War/war_scene.gd`)
+- `_ready()`: finds `war_ground`, `sector`; creates `EnemyStateValidationTimer` (0.3 s) and `WaveDirector`; `start_level()`; BattleAudio pool; F3 overlay.
+- `start_level()` → `load_selected_sublevel()` (configures director from `GameLevelData.resolve_active_sub_level()`; invalid → `victory_possible = false` + `push_error`) → `wave_director.begin.call_deferred()`.
+- State vars: `planned_enemy_count`, `pending_enemy_spawn_count` (from director), `active_enemy_count` (cached live scan), `remaining_enemy_count`, `total_enemy_count`, `game_result`, `game_winning`, `game_over`, `victory_possible`, `debug_enemy_count` (export).
+- Enemy tracking: `_watch_enemy()` connects `enemy_destroyed` (one-shot) and `tree_exited` (bound instance id); both call `wave_director.on_enemy_destroyed(id)` and `_queue_evaluation()`.
+- `get_live_enemies()` = recursive scan of WarGround for group `player` nodes that are alive (`is_alive()`), not queued for deletion — **the authority** for "enemies remaining".
+- `_recover_lost_enemies()`: live enemies far outside `war_ground.get_battlefield_rect()` are logged `[Enemy OUT OF BOUNDS]` and clamped back.
+- `print_enemy_debug_state()` for diagnostics.
+
+## 7. Tile-based battlefield
+- 64×64 tiles. Painted area 30×14 tiles (1920×896 px) but only **y 0..832** is visible (battlefield SubViewport 1920×836 inside game's 832-px area). Row 13 (y 832–896) is hidden.
+- `war_ground.gd::_visible_rows()` limits spawn rows to fully visible rows (0–12); `get_battlefield_rect()` = painted ∩ visible rows (enemies' wrap/clamp bounds).
+- Placement uses `Background` as `grid_layer`, `Path` as `path_layer` (road tiles refused unless `WeaponPlacementRules.allow_on_path`, true only for Mine), occupancy dictionary, physics blocker check (mask 3), "outside the visible battlefield" rule.
+- Collision layers: **1 = enemy bodies** (CharacterBody2D), **2 = defender hurtboxes / sector** (Area2D). Enemy projectiles mask 2, defender projectiles mask 1.
+
+## 8. Enemy spawning architecture
+- **Only source of enemies: WaveDirector** → `war_ground.spawn_wave_enemy(scene)` → `_get_enemy_spawn_position()` (X = 0, random visible row, ≥72 px from other enemies; returns null when crowded → retried) → `_spawn_enemy(scene, pos, planned=true)` (rotation `spawn_facing_degrees` 90 = facing right) → `enemy_spawned` signal.
+- Scene resolution: `GameLevelData.ENEMY_SCENE_PATHS` (`Soldier.tscn`, `SoldierWithRocket.tscn`, `TankInfantryFightingVehicle.tscn`, `TankHeavyVehicle.tscn`). Unknown names → validation error + `[Waves]` error, skipped.
+- Legacy random streams (`ENEMY_TYPES`, `_stream_config`, `start_enemy_spawn`, `heavy_tank_spawn_*` exports…) still exist in `war_ground.gd` but are off (`auto_start_streams = false`).
+- Enemy movement: walk along local −Y (`rotation` 90 → right); soldiers `MOTION_MODE_FLOATING` (set in code — grounded mode caused upward drift), wrap X at battlefield edge, clamp Y inside `_bounds` (`_keep_inside_battlefield()`); vehicles clamp too.
+
+## 9. Wave and level logic (`Scripts/War/wave_director.gd`)
+- `enum WaveState { NOT_STARTED, SPAWNING, WAITING_FOR_CLEAR, COMPLETED }`; exports `wave_duration` 60, `spawn_interval_min` 0.4, `spawn_interval_max` 1.6, `spawn_window` 0.75, `wave_gap` 2.0, `debug_waves`.
+- `configure(ground, mission)` → `wave_stats[i] = {name, expected, spawned, alive{id:true}, destroyed, dropped}`; `begin()` → `start_wave(0)`.
+- `start_wave(i)`: shuffled queue of exactly `Count` × each unit; wave Timer 60 s; spawn Timer (interval shortened so the queue fits in 75 % of the wave).
+- Next wave when **all spawned AND all of the wave dead** (`complete_wave("cleared")`) or **timeout** (`complete_wave("time limit")`, unspawned remainder dropped, living enemies stay). Exactly-once guard via `wave_state`. Gap 2 s, then next wave. After last wave → `complete_sublevel()` → `finished = true`, `all_waves_completed`.
+- `get_pending_count()` = current queue + expected of future waves; `get_total_count()`.
+- Timers are children → pause with the tree; restart recreates everything.
+- Logs: `[Waves] …` one line per wave start/end.
+
+## 10. Tower / weapon architecture
+- `Scripts/Defenders/Tower/turret.gd` (base, `@tool`): hooks `_bind_nodes`, `_configure_detection`, `_update_aim`, `_is_aimed`, `_find_target`, `_fire`, …; health/`take_damage`/`_destroy`; group `defender`; signals `fired`, `destroyed`, etc.; `_spawn_projectile` sets `damage`, `speed`, `shooter_group = "defender"`.
+- MG (`mg.gd`): circular detection 320, lead aim. SG (`sg.gd`): ±60° arc polygon. RocketLauncher (`rocket_launcher.gd`): 360°, min/max range, two alternating rockets.
+- Mine (`mine.gd`, Node2D, group `defender`, no hurtbox → enemies can't see it): activation radius 1 tile, blast 1.6 tiles, damage 120→15 falloff by distance to body edge, one-shot, explosion sheet animation, frees itself.
+- Weapon menu: `data/weapons/weapon_catalog.tres` → `mg.tres` (5 s default), `sg.tres` (8 s), `rocket_launcher.tres` (10 s), `mine.tres` (6 s, allow_on_path). `WeaponMenuItem` states LOCKED/PREPARING/READY/SELECTED/PLACING; preparation restarts only after a successful placement.
+- Placement adds the real defender as a **direct child of WarGround** (`defender_parent`).
+
+## 10b. Combat balance (10-09)
+- `Combat_Balance_Sheet.xlsx` (project root): Enemy/Defender Balance (final runtime values, measured effective DPS, threat/power index formulas), Combat Matchups (TTK formulas), Change Log (48 scene overrides + 7 `creationTime` values), Balance Guidelines, (DronCatcher ranked 2.2: fire_rate 0.4, 160 HP, 300 px, creationTime 4.5).
+- Mandatory ranks — enemies: Soldier 1, DroneWithGun 1.5, SoldierWithRocket 2, DroneWithRockets 2.5, IFV 3, HelicopterGunship 3, TankHeavy 4, HelicopterMissileLauncher 4.5, JetFighter 5, JetBomber 5.5; defenders: Mine 1, SGun 2, DronCatcher 2.2, AA gun 3, MG 4, Laser 4.5, RocketLauncher 5, AA missile 5.5, ADS 6.
+- All balance values are overrides on each unit scene's root (shared scripts unchanged) or `GameLevels.json` `creationTime` (ladder Mine 2 / SGun 4 / DronCatcher 4.5 / AA 5 / MG 6 / Laser 7 / RL 8 / AAM 9 / ADS 10 s).
+- Originals: `balance_baseline/` (`.gdignore`d): baseline/final runtime values, original scenes, simulation results, GameLevels.json before the change.
+- RocketLauncher's target search is throttled by the real clock (`Time.get_ticks_msec`): unthrottled headless simulations must set `target_search_interval = 0`.
+
+## 10c. Defender budget (10-09)
+- `WarScene.Total_destroyed_enemy_health` (runtime only; `start_level()` sets it to the sub-level's `StartingBudget` from GameLevels.json, else `default_starting_budget` 300): `_on_enemy_destroyed` adds the enemy's `max_health` once (captured drones too; enemies that just leave earn nothing). Methods `add_destroyed_enemy_health`, `can_afford_defender`, `try_claim_defender` (atomic check+deduct), `refund_defender`; signal `destroyed_enemy_health_changed`.
+- Defender creation cost = its scene's `max_health` x `WeaponPlacementManager.creation_health_multiplier` (2; eligibility, "Need N" and the claim all use `_creation_cost()`); base health (`WeaponData.get_health_cost()`; Mine: `max_health` 50 in mine.gd/Mine.tscn, used only as its cost — the mine still cannot be damaged).
+- Menu: `WeaponPlacementManager` finds WarScene above the battlefield nodes, re-checks every card on budget change (`WeaponMenuItem.set_affordable`). Card state `WAITING` = not started, "Need N"; starts preparing (JSON `creationTime`) when affordable; running preparations continue if the budget drops; READY needs affordability to be picked. Cost deducted on pick, refunded on cancel; kept on successful placement.
+- `GameLevels.json` SubLevel key `StartingBudget` (optional, number >= 0; all 36 sub-levels have 300; invalid → warning + default) → `GameLevelData` `sub.starting_budget` (-1 = not set).
+
+## 10d. TankTrap (10-11)
+- `scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn` + `Scripts/Defenders/MineAndTrap/TankTrap/tank_trap.gd`; catalog `data/weapons/tank_trap.tres` (allow_on_path); JSON DefenderId 109, creationTime 3, isEnabled false. Rank 1.5, max_health 600 → creation cost 1200.
+- Like the Mine: area on no physics layer (mask 1) — not targetable, not a tank obstacle. Affects only `affected_enemy_types` (IFV, heavy) by scene file name: slow via the tank's `set_speed_modifier(trap id, mult)` (tank script keeps a per-source dictionary; strongest applies; `movement_speed` never changed), damage per second applied every `damage_tick` through `take_damage(…, trap)`, trap drain `trap_health_drain_per_second` × type multiplier. Normal: x0.5, 8/s, drain x1.0 (25/s); heavy: x0.6, 12/s, drain x1.6 (40/s). Destroyed at 0: releases all tanks, wreck fades. Moves itself to the first child of its parent so it draws under vehicles.
+
+## 10e. Screen fit — any aspect ratio (10-15)
+- `project.godot` stays 1920x1080, `canvas_items` + aspect `expand`: other screen shapes get MORE canvas (iPhone ~2338x1080, iPad 1920x1440), so every screen is laid out to fill it.
+- `Scripts/UI/screen_fit.gd` (`ScreenFit`: `visible_rect`, `design_offset`, `safe_margins` from `DisplayServer.get_display_safe_area()`), `Scripts/UI/centered_content.gd` (Node2D kept centred on the 1920x1080 design area), `Scripts/UI/common_bg_tiles.gd` (CommonBGTiles paints its background tile over the whole visible area).
+- Menus (LandingPage, GameLevels, GameAdminPanel): background/decor under a centred `Content` Node2D; UI panels under a `UI` CanvasLayer with full-rect anchors (menu column = 1080 design band centred vertically; levels' sub-level row stretches, GO pinned right; side margins grow by the safe area).
+- game.tscn: all screen Controls under a `Screen` CanvasLayer — TopMenu top-wide (64), battlefield container between bars (offset_top 64, offset_bottom -184), BottomMenu bottom-wide, pause X pinned top-right (+ safe area, `game.gd`), Panel_result / Panel_Pause full-rect. Node paths now start with `Screen/`.
+- WarScene: the inner battlefield SubViewportContainer is kept at 1920x832 and centred in whatever space it gets (`war_scene.gd` `_fit_battlefield`, on `size_changed`); `GroundSurround` / `GroundSurroundPath` repeat the Background edge tiles and the rocky Path edge around it. Gameplay rects, spawns and placement are unchanged on every screen.
+
+## 11. Projectile and damage systems
+- `mg_bullet.gd`: `damage`, `speed`, `shooter_group`, `set_range_limit()`, `_consumed` hit-once guard, impact effect, `queue_free`.
+- `rocket.gd`: `launch()/launch_with_texture()`, `target_group`, `shooter_group`, optional `homing`, `_exploded` guard, trail + Impact node.
+- Damage entry point everywhere: `take_damage(amount, source)`. Vehicles validate `source.shooter_group`/group (`_is_valid_damage_source`, `accept_unowned_damage` false). Dead enemies ignore damage (`is_alive()`).
+- Enemy death: Soldier `_die()` / vehicle `_destroy_vehicle()` → leave group `player` → `enemy_destroyed` once (`death_processed`) → effects → `queue_free()`.
+
+## 12. Victory / defeat
+- **Victory** (`war_scene.evaluate_game_end` → `trigger_victory`): `wave_director.finished` AND `pending_enemy_spawn_count == 0` AND live scan empty. Re-checked on every spawn/death/removal + every 0.3 s.
+- **Defeat**: `Area2D_sector` `sector_damage ≥ sector_max_damage` → `sector_destroyed` → `trigger_defeat()`.
+- Result is write-once (`GameResult`); `_finish_game()` stops waves + spawning, emits `game_finished(won)` → `game.gd` shows `Panel_result` (Victory: "Victory / Sector Secured", Defeat: "DEFEAT / HQ OVERRUN") + sound. Defeat has priority; late deaths can't flip it.
+- **Not implemented**: winning does NOT mark the sub-level completed / unlock the next one (JSON is read-only, no save system).
+
+## 13. UI / navigation flow
+- LandingPage: New Game → (select first mission) → game; LEVELS → GameLevels; UNITS & TOWERS → nothing.
+- GameLevels: stage cards (COMPLETED/CURRENT/LOCKED from `IsCompleted`), tiles (CLEARED/NEXT/SEALED/BOSS/INVALID), auto-selects NEXT; Panel_Menu → `SceneManager.go_back()` (fallback LandingPage); GO → game.
+- game: `Label_close` (X) → pause (`get_tree().paused`, `Panel_Pause.process_mode = ALWAYS`) → Resume / Restart (`SceneManager.restart_current_scene()`) / Back (`go_back()`); result panel Restart / Back.
+- Clickable Labels: `mouse_filter = STOP`, `gui_input` handler; touch arrives as emulated mouse (`emulate_mouse_from_touch`), raw touch only when emulation is off.
+- All transitions: SceneManager fade (0.3 s out/in), repeated clicks ignored while `is_transitioning`.
+
+## 14. Current working features (verified by headless tests unless noted)
+- Full menu navigation with fade transitions, history, back, restart; pause menu freezes everything.
+- JSON loading/validation, admin panel, mission select page with progression states and selection.
+- JSON-driven waves: exact enemy types/counts per wave, 60 s limit, clear-advance, timeout-advance, per-wave tracking, victory after last wave, defeat priority, restart, pause, invalid-mission safety, Web pack load.
+- All defenders (MG/SG/RL/Mine) and enemies (Soldier/RPG soldier/IFV/Heavy tank) with health bars, death effects, audio.
+- Enemy-count stuck bug fixed (see §17).
+- Web export builds and runs (`../Builds/web/`).
+- TopMenu wave bar bound to WaveDirector (10-06, headless run of all 4 waves + rendered screenshot).
+
+## 15. Incomplete features
+- Progress: victory saves `IsCompleted = true` (GameManager → `user://GameLevels.json`, merged over res:// on load) and GameLevels unlocks the next mission. `Starts` (stars) are still never updated.
+- `level_config` in `game.gd` is informational only; sector/defenders/weapons are not configured per mission.
+- "UNITS & TOWERS" menu entry not implemented; Game Admin Panel not linked from menus.
+- Levels page art: emblems/lock/check/star art not provided — placeholders (`res://assets/ui/levels/` does not exist yet). Expected files: `stage_emblem_1..N`, `icon_lock`, `icon_check`, `star_filled`, `star_empty` (.svg/.png).
+- Stage subtitles, mission names, badge text from the mockup not in JSON (intentionally omitted).
+
+## 16. Current bugs / risks
+- Data: `totalEneny` (100) ≠ sum of waves (130); unit counts were 10 below `numberOfEnemy` in older entries — reported as warnings.
+- `export_presets.cfg` macOS preset: `codesign/codesign=3` (this value failed before; was set to 1 on 09-30) — macOS export may fail. Web export path is `../Builds/web/index.html` (lowercase).
+- Editor-made Web exports can ship stale scenes from `.godot/exported/<hash>/` cache (seen 09-30: defenders without scripts). Fix: delete `.godot/exported/` and **Project → Reload Current Project** before exporting; CLI export is reliable.
+- `class_name GameLevelData` depends on the editor's global class cache; if the editor says "Could not find type GameLevelData", reload the project.
+- WebGL console warnings "Framebuffer is incomplete: Attachment has zero size" — cause never found (cosmetic so far).
+- F3 `DefenderDebugOverlay` is still added in every build.
+- Legacy spawn-stream code/exports remain in `war_ground.gd` (off).
+
+## 17. Failed approaches (and why)
+- **Web defenders not firing** (09-30): not code — editor export cache held script-less defender scenes. Temporary FIRING-DEBUG logging was added then removed.
+- **Enemy count stuck at 2**: counter registry/reconciliation alone did not fix it. Real causes: (1) spawn row 13 hidden below the visible area, (2) overlapping spawns + soldiers in GROUNDED motion mode pushed each other upward off the map forever. Fixed with visible-row spawning, spawn clearance, FLOATING mode, Y-clamp, out-of-bounds recovery.
+- `class_name LevelIcon` → editor "Could not find type" → switched to `preload` constant.
+- Panels with `clip_children = 1` don't draw themselves (no glow) → item scripts set `CLIP_CHILDREN_AND_DRAW`.
+- Darkening tiles with `modulate` hid their labels → `self_modulate`.
+- Heavy-tank explosion whiteout (large PointLight2D) → lower energy/texture_scale.
+- Fade-in jumped on heavy scenes → wait for settled frames before fading in.
+- SceneManager tweens froze while paused → `process_mode = ALWAYS`.
+- Deferred lambdas on freed scenes → use method `call_deferred`.
+- Headless input: `Input.parse_input_event` doesn't reach the 64×64 headless window → use `Viewport.push_input` or emit `gui_input`.
+- Test scripts that fail to parse never quit → always create the quit timer before loading test code.
+
+## 18. Architectural decisions already made
+- Enemy group name is **`"player"`** (historical); defenders + sector `"defender"`; vehicles also `"vehicle"`.
+- `shooter_group` on projectiles decides friend/foe; `take_damage(amount, source)` everywhere.
+- Subclasses extend by **path** (`extends "res://Scripts/…"`), not class_name (avoids editor cache problems).
+- Signals connected by string / bound callables; Tween/Timer-child lifecycles so nothing fires after free.
+- GameLevels.json is the single source of truth; only `GameLevelData` touches keys.
+- Live WarGround scan is the authority for victory; integer counters are caches.
+- Exports via CLI: `/Applications/Godot.app/Contents/MacOS/Godot --path . --headless --export-debug "Web" ../Builds/web/index.html`.
+- UI: reuse designed nodes as templates; restyle in code rather than editing scenes the user is designing.
+
+## 19. Files most recently modified (10-06)
+`Scripts/Game/game.gd` (enemy progress bars; wave_progress_bar.gd removed), `Scripts/War/wave_director.gd` (new), `Scripts/War/war_scene.gd`, `Scripts/War/war_ground.gd`, `Scripts/Data/game_level_data.gd`, `Scripts/landing_page.gd`, `Scripts/game_levels.gd`, `Scripts/GameLevels/item_sub_level.gd`, `Scripts/Game/game.gd`, `Scripts/Game Admin Panel/game_admin_panel.gd`, `GameLevels.json` (legacy keys renamed), `scenes/game.tscn` (user: pause UI, "X"), `scenes/GameLevels/*.tscn` (user styling), `data/weapons/*.tres`.
+
+## 20. How to test (pattern used so far)
+- Headless: write a test driver `zz_*.gd` into the project root (it must be `res://`), plus a runner `extends SceneTree` that **first** does `create_timer(N).timeout.connect(quit)`, then `change_scene_to_file(main_scene)` and adds the driver; run
+  `Godot --path . --headless --fixed-fps 60 --script <runner.gd> -- <mode>`; delete `zz_*` afterwards.
+- Rendered screenshots: same but without `--headless`, `--resolution 1600x900`, `get_viewport().get_texture().get_image().save_png()`.
+- Exported pack: `Godot --headless --main-pack ../Builds/web/index.pck --script <check.gd>`.
+- Browser: `python3 -m http.server 8060` in `../Builds/web`, open `http://127.0.0.1:8060/index.html`.
+
+---
+
+## NEXT SESSION
+1. **Reload & sanity check**: in the editor run Project → Reload Current Project; run the game (F5): New Game → watch `[Waves]` lines in Output; LEVELS → pick a mission → GO.
+2. ~~Bind the TopMenu wave bar~~ — DONE 10-06: static scene bars, values set in `game.gd` `update_enemy_progress_bars()`. Optional: show the wave countdown (`wave_director._wave_timer.time_left`).
+3. ~~Progress persistence (IsCompleted)~~ — DONE 10-06 (GameManager autoload; WarScene `record_level_completion()` on victory). Still open: stars (`Starts`), e.g. from remaining sector health, saved the same way.
+4. **Fix JSON totals**: decide whether `totalEneny` or the wave sums are authoritative; update `GameLevels.json` or make `totalEneny` derived (then remove the warning).
+5. **Optional per-mission config**: add JSON fields (e.g. sector health, allowed weapons) → read in `GameLevelData` (new `KEY_*` + validation) → apply in `war_scene.load_selected_sublevel()`.
+6. Clean-ups once stable: remove legacy streams + unused overrides in `war_ground.gd` / `WarScene.tscn`; make F3 overlay debug-build only (`OS.is_debug_build()`); set macOS `codesign=1`.
+7. Provide artwork into `res://assets/ui/levels/` (names in §15) — picked up automatically.
+8. Re-export Web via CLI and test in browser (section 20).

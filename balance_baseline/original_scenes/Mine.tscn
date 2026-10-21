@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dn3qa3d1l4j1v"]
+
+[ext_resource type="Script" uid="uid://dcxxcr0a2xe3r" path="res://Scripts/Defenders/MineAndTrap/Mine/mine.gd" id="1_efugd"]
+[ext_resource type="Texture2D" uid="uid://cw6grkg43y1bp" path="res://assets/Defenders/MineAndTraps/Mine/mine_armed_sheet.png" id="2_11i85"]
+[ext_resource type="Texture2D" uid="uid://cgh252jygc6ua" path="res://assets/Defenders/MineAndTraps/explosion_sheet.png" id="3_vk3m1"]
+
+[sub_resource type="Animation" id="Animation_4ibbn"]
+resource_name = "Explosion"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_p16au"]
+resource_name = "Idle"
+length = 1.5999999999999999
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_pb0g4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_activation"]
+radius = 64.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blast"]
+radius = 102.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yicsu"]
+_data = {
+&"Explosion": SubResource("Animation_4ibbn"),
+&"Idle": SubResource("Animation_p16au"),
+&"RESET": SubResource("Animation_pb0g4")
+}
+
+[node name="Mine" type="Node2D" unique_id=1233463472]
+script = ExtResource("1_efugd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=95767497]
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("2_11i85")
+hframes = 8
+vframes = 4
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=966158919]
+visible = false
+z_index = 20
+texture = ExtResource("3_vk3m1")
+hframes = 8
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=549873455]
+libraries/ = SubResource("AnimationLibrary_yicsu")
+
+[node name="Area2D_Activation" type="Area2D" parent="." unique_id=1734600001]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D_Activation" unique_id=1734600002]
+shape = SubResource("CircleShape2D_activation")
+
+[node name="Area2D_Blast" type="Area2D" parent="." unique_id=1734600003]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D_Blast" unique_id=1734600004]
+shape = SubResource("CircleShape2D_blast")

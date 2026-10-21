@@ -1,0 +1,421 @@
+extends TileMapLayer
+## The battlefield ground. Spawns enemies as children of this node.
+##
+## Enemies of a mission come from WarScene's wave director (GameLevels.json), which
+## places each one with spawn_wave_enemy(): same entry rule, rows and spacing as
+## below. The random "spawn streams" further down are the old way of filling a
+## level; they only run when auto_start_streams is on (testing/sandbox).
+##
+## Every enemy type is a "spawn stream" with the same mechanism: its own timer,
+## a fresh random wait between its min and max interval before each spawn, and a
+## count after which it stops. All types enter the same way: X = 0 (the left edge),
+## a random Y (spawn_mode), facing spawn_facing_degrees.
+##
+## To add an enemy type: add its exports and one entry in _stream_config() and
+## ENEMY_TYPES; the timers, counting, positioning and cleanup are shared.
+##
+## A stream may also give a "rate" (0..1, default 1): the chance that each scheduled
+## spawn attempt really spawns. A skipped attempt doesn't count, so exactly `count`
+## enemies still arrive in the end, just more spread out.
+
+## How the random Y position is picked. X is always 0 (the left edge).
+## TILE: snaps to the center of a random tile row.
+## METRIC: any random pixel height inside the ground area.
+enum SpawnMode { TILE, METRIC }
+
+## Every enemy this ground adds. `planned` = counted in get_total_planned_enemy_count().
+signal enemy_spawned(enemy: Node2D, planned: bool)
+
+const PLAYER_SCENE := preload("res://scenes/Enemy/Soldier/Soldier.tscn")
+const SOLDIER_WITH_ROCKET_SCENE := preload("res://scenes/Enemy/SoldierWithRocket/SoldierWithRocket.tscn")
+const TANK_INFANTRY_FIGHTING_VEHICLE_SCENE := preload("res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn")
+const TANK_HEAVY_VEHICLE_SCENE := preload("res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn")
+
+## Spawn stream ids, in start order.
+const SOLDIER := &"soldier"
+const SOLDIER_WITH_ROCKET := &"soldier_with_rocket"
+const TANK_INFANTRY_FIGHTING_VEHICLE := &"tank_infantry_fighting_vehicle"
+const TANK_HEAVY_VEHICLE := &"tank_heavy_vehicle"
+const ENEMY_TYPES: Array[StringName] = [SOLDIER, SOLDIER_WITH_ROCKET, TANK_INFANTRY_FIGHTING_VEHICLE, TANK_HEAVY_VEHICLE]
+
+## Start the old random spawn streams on load. Off: enemies come from the waves of
+## the selected mission (GameLevels.json) only.
+@export var auto_start_streams := false
+@export var spawn_mode := SpawnMode.TILE
+## Number of soldiers to spawn over time after the scene starts. 0 = keep spawning forever.
+@export var initial_random_players := 20
+## Random wait between spawns, in seconds.
+@export var min_spawn_interval := 0.5
+@export var max_spawn_interval := 2.5
+## Direction new enemies face, in degrees (0 = up, 90 = right, 180 = down, 270 = left).
+@export var spawn_facing_degrees := 90.0
+## Aircraft (scenes whose root has is_air_unit = true, e.g. HelicopterGunship) are
+## placed here instead of on the ground: WarScene's WarSky layer.
+@export var war_sky: Node2D
+## Area (in tile cells) enemies may spawn in. Leave empty to use the painted rows that
+## are fully visible on screen (enemies march along their row, so a hidden row would
+## hide them, unreachable, for the whole level).
+@export var spawn_area_cells := Rect2i()
+## Keep METRIC spawns at least this many pixels away from the top and bottom edges.
+@export var spawn_margin := 32.0
+## A new enemy never appears closer than this to another enemy (overlapping bodies
+## shove each other off the battlefield). Occupied spots are skipped; if every try is
+## occupied the spawn waits for its next interval.
+@export_range(0.0, 256.0, 1.0, "suffix:px") var spawn_clearance := 72.0
+
+@export_category("Soldier With Rocket")
+## Spawn rocket soldiers at all. Off = their timer never starts.
+@export var soldier_with_rocket_spawn_enabled := true
+@export var soldier_with_rocket_scene: PackedScene = SOLDIER_WITH_ROCKET_SCENE
+## Exactly this many rocket soldiers are spawned for the level/wave.
+@export_range(0, 1000, 1) var soldier_with_rocket_count := 50
+## Same mechanism as the soldiers: a new random wait between these values is drawn
+## before every rocket soldier. Defaults match the soldier interval.
+@export_range(0.0, 120.0, 0.1, "suffix:s") var soldier_with_rocket_spawn_interval_min := 0.5
+@export_range(0.0, 120.0, 0.1, "suffix:s") var soldier_with_rocket_spawn_interval_max := 2.5
+
+@export_category("Tank Infantry Fighting Vehicle")
+## Spawn vehicles at all. Off = the timer never starts.
+@export var tank_spawn_enabled := true
+@export var tank_infantry_fighting_vehicle_scene: PackedScene = TANK_INFANTRY_FIGHTING_VEHICLE_SCENE
+## Exactly this many vehicles are spawned for the level/wave.
+@export_range(0, 500, 1) var tank_infantry_fighting_vehicle_count := 50
+## A new random wait between these values is drawn before every vehicle.
+@export_range(0.0, 120.0, 0.1, "suffix:s") var tank_spawn_interval_min := 2.0
+@export_range(0.0, 120.0, 0.1, "suffix:s") var tank_spawn_interval_max := 5.0
+
+@export_category("Heavy Tank Spawning")
+## Spawn heavy tanks at all. Off = the timer never starts.
+@export var heavy_tank_spawn_enabled := true
+@export var tank_heavy_vehicle_scene: PackedScene = TANK_HEAVY_VEHICLE_SCENE
+## Exactly this many heavy tanks are spawned for the level/wave (never more).
+@export_range(0, 500, 1) var heavy_tank_spawn_count := 1
+## Chance (0..1) that each scheduled attempt spawns a heavy tank; a missed attempt
+## just waits for the next random interval. 1 = every attempt spawns.
+@export_range(0.0, 1.0, 0.01) var heavy_tank_spawn_rate := 1.0
+## A new random wait between these values is drawn before every attempt.
+@export_range(0.0, 300.0, 0.1, "suffix:s") var heavy_tank_spawn_min_interval := 2.0
+@export_range(0.0, 300.0, 0.1, "suffix:s") var heavy_tank_spawn_max_interval := 6.0
+
+## Per stream: {"timer": Timer, "spawned": int}.
+var _streams := {}
+
+
+func _ready() -> void:
+	for type in ENEMY_TYPES:
+		# Each stream owns a Timer child: freed with this node, so a pending spawn can
+		# never fire into a scene that has been left or reloaded.
+		var timer := Timer.new()
+		timer.one_shot = true
+		timer.timeout.connect(_on_stream_timeout.bind(type))
+		add_child(timer)
+		_streams[type] = {"timer": timer, "spawned": 0}
+		if auto_start_streams and _stream_config(type).enabled:
+			start_enemy_spawn(type)
+
+
+## Settings of one enemy type, read fresh each time so Inspector/runtime changes apply.
+## count: how many to spawn; unlimited_when_zero: count 0 means "forever" (soldiers).
+func _stream_config(type: StringName) -> Dictionary:
+	match type:
+		SOLDIER:
+			return {"scene": PLAYER_SCENE, "enabled": true, "count": initial_random_players,
+				"unlimited_when_zero": true, "min": min_spawn_interval, "max": max_spawn_interval}
+		SOLDIER_WITH_ROCKET:
+			return {"scene": soldier_with_rocket_scene, "enabled": soldier_with_rocket_spawn_enabled,
+				"count": soldier_with_rocket_count, "unlimited_when_zero": false,
+				"min": soldier_with_rocket_spawn_interval_min, "max": soldier_with_rocket_spawn_interval_max}
+		TANK_INFANTRY_FIGHTING_VEHICLE:
+			return {"scene": tank_infantry_fighting_vehicle_scene, "enabled": tank_spawn_enabled,
+				"count": tank_infantry_fighting_vehicle_count, "unlimited_when_zero": false,
+				"min": tank_spawn_interval_min, "max": tank_spawn_interval_max}
+		TANK_HEAVY_VEHICLE:
+			return {"scene": tank_heavy_vehicle_scene, "enabled": heavy_tank_spawn_enabled,
+				"count": heavy_tank_spawn_count, "unlimited_when_zero": false,
+				"min": heavy_tank_spawn_min_interval, "max": heavy_tank_spawn_max_interval,
+				"rate": heavy_tank_spawn_rate}
+	return {"scene": null, "enabled": false, "count": 0, "unlimited_when_zero": false, "min": 0.0, "max": 0.0}
+
+
+# --- Spawn streams (shared by every enemy type) ----------------------------
+
+## (Re)starts a type's spawning from zero, e.g. for a new level/wave.
+func start_enemy_spawn(type: StringName) -> void:
+	var stream: Dictionary = _streams[type]
+	stream.timer.stop()
+	stream.spawned = 0
+	_schedule_next(type)
+
+
+## Stops a type's pending spawn (e.g. when a wave/level is reset).
+func stop_enemy_spawn(type: StringName) -> void:
+	_streams[type].timer.stop()
+
+
+func stop_all_spawning() -> void:
+	for type in ENEMY_TYPES:
+		stop_enemy_spawn(type)
+
+
+func get_spawned_count(type: StringName) -> int:
+	return _streams[type].spawned
+
+
+## How many enemies of `type` this level will spawn: its count if the stream is
+## enabled, 0 if disabled, -1 if it spawns forever (no fixed total).
+func get_planned_count(type: StringName) -> int:
+	var config := _stream_config(type)
+	if not config.enabled:
+		return 0
+	if config.unlimited_when_zero and config.count <= 0:
+		return -1
+	return config.count
+
+
+## Enemies of every type still to be spawned (planned minus already spawned), or -1
+## if a type spawns forever.
+func get_pending_spawn_count() -> int:
+	var pending := 0
+	for type in ENEMY_TYPES:
+		var planned := get_planned_count(type)
+		if planned < 0:
+			return -1
+		pending += maxi(planned - get_spawned_count(type), 0)
+	return pending
+
+
+## Places one enemy of a wave at the shared entry (X = 0, random visible row, away
+## from other enemies). Returns null when the entry is crowded; try again shortly.
+func spawn_wave_enemy(scene: PackedScene) -> Node2D:
+	if scene == null or not is_inside_tree():
+		return null
+	if war_sky and _is_air_scene(scene):
+		return _spawn_air_enemy(scene)
+	var spawn_position: Variant = _get_enemy_spawn_position()
+	if spawn_position == null:
+		return null
+	return _spawn_enemy(scene, spawn_position, true)
+
+
+var _air_scenes := {}
+
+
+## Whether the scene's root is an aircraft (checked once per scene).
+func _is_air_scene(scene: PackedScene) -> bool:
+	if not _air_scenes.has(scene.resource_path):
+		var probe := scene.instantiate()
+		_air_scenes[scene.resource_path] = probe.get("is_air_unit") == true
+		probe.free()
+	return _air_scenes[scene.resource_path]
+
+
+## An aircraft enters WarSky at the battlefield's entry edge, at a random height,
+## facing the same way as ground enemies. Reported like any other wave enemy.
+func _spawn_air_enemy(scene: PackedScene) -> Node2D:
+	var field := get_battlefield_rect()
+	var margin := minf(96.0, field.size.y * 0.25)
+	var enemy: Node2D = scene.instantiate()
+	enemy.rotation_degrees = spawn_facing_degrees
+	war_sky.add_child(enemy)
+	enemy.global_position = Vector2(field.position.x - 48.0, randf_range(field.position.y + margin, field.end.y - margin))
+	enemy_spawned.emit(enemy, true)
+	return enemy
+
+
+## Sum of every enemy type's planned count, or -1 if any type spawns forever.
+func get_total_planned_enemy_count() -> int:
+	var total := 0
+	for type in ENEMY_TYPES:
+		var planned := get_planned_count(type)
+		if planned < 0:
+			return -1
+		total += planned
+	return total
+
+
+func _is_stream_done(type: StringName) -> bool:
+	var config := _stream_config(type)
+	if config.unlimited_when_zero and config.count <= 0:
+		return false
+	return _streams[type].spawned >= config.count
+
+
+## Draws a fresh random interval before the next spawn, until the count is reached.
+func _schedule_next(type: StringName) -> void:
+	if _is_stream_done(type):
+		return
+	var config := _stream_config(type)
+	var interval := randf_range(config["min"], maxf(config["min"], config["max"]))
+	_streams[type].timer.start(maxf(interval, 0.001))
+
+
+func _on_stream_timeout(type: StringName) -> void:
+	if randf() < float(_stream_config(type).get("rate", 1.0)):
+		_spawn_random(type)
+	_schedule_next(type)
+
+
+## One enemy of `type` at the shared entry position. Checks the ground is still in
+## the tree and the count isn't reached.
+func _spawn_random(type: StringName) -> Node2D:
+	var config := _stream_config(type)
+	if not is_inside_tree() or config.scene == null or _is_stream_done(type):
+		return null
+	var spawn_position: Variant = _get_enemy_spawn_position()
+	if spawn_position == null:
+		return null
+	# Counted as spawned before it is announced, so listeners never see it as both
+	# active and still pending.
+	_streams[type].spawned += 1
+	return _spawn_enemy(config.scene, spawn_position, true)
+
+
+# --- Soldiers --------------------------------------------------------------
+
+## Adds a soldier at x = 0 and a random Y on this tile map, using [member spawn_mode].
+func add_player_randomly() -> Node2D:
+	var spawn_position: Variant = _get_enemy_spawn_position()
+	if spawn_position == null:
+		return null
+	return add_player_at_position(spawn_position)
+
+
+## Adds a soldier centered on the given tile cell (tile map coordinates).
+func add_player_at_cell(cell: Vector2i) -> Node2D:
+	return add_player_at_position(map_to_local(cell))
+
+
+## Adds a soldier at the given pixel position, local to this tile map (metric coordinates).
+func add_player_at_position(local_position: Vector2) -> Node2D:
+	return _spawn_enemy(PLAYER_SCENE, local_position)
+
+
+# --- Soldiers With Rocket --------------------------------------------------
+
+## (Re)starts the rocket-soldier wave: `count` of them (-1 = soldier_with_rocket_count).
+func start_soldier_with_rocket_spawn(count := -1) -> void:
+	if count >= 0:
+		soldier_with_rocket_count = count
+	start_enemy_spawn(SOLDIER_WITH_ROCKET)
+
+
+func stop_soldier_with_rocket_spawn() -> void:
+	stop_enemy_spawn(SOLDIER_WITH_ROCKET)
+
+
+## Adds a rocket soldier at the shared entry position.
+func _spawn_soldier_with_rocket() -> Node2D:
+	return _spawn_random(SOLDIER_WITH_ROCKET)
+
+
+# --- Tank Infantry Fighting Vehicles ---------------------------------------
+
+## (Re)starts the vehicle wave: `count` vehicles (-1 = tank_infantry_fighting_vehicle_count),
+## each after its own random wait. Call again with a new count for another level/wave.
+func start_tank_infantry_fighting_vehicle_spawn(count := -1) -> void:
+	if count >= 0:
+		tank_infantry_fighting_vehicle_count = count
+	start_enemy_spawn(TANK_INFANTRY_FIGHTING_VEHICLE)
+
+
+## Stops any pending vehicle spawn (e.g. when a wave/level is reset).
+func stop_tank_infantry_fighting_vehicle_spawn() -> void:
+	stop_enemy_spawn(TANK_INFANTRY_FIGHTING_VEHICLE)
+
+
+# --- Heavy Tanks -------------------------------------------------------------
+
+## (Re)starts the heavy-tank wave: `count` tanks (-1 = heavy_tank_spawn_count), each
+## after its own random wait. Restarting replaces the pending timer, never adds one.
+func start_heavy_tank_spawn(count := -1) -> void:
+	if count >= 0:
+		heavy_tank_spawn_count = count
+	start_enemy_spawn(TANK_HEAVY_VEHICLE)
+
+
+func stop_heavy_tank_spawn() -> void:
+	stop_enemy_spawn(TANK_HEAVY_VEHICLE)
+
+
+# --- Shared spawning -------------------------------------------------------
+
+## Entry point for every enemy type: X = 0 (left edge) and a random Y, using
+## [member spawn_mode], away from other enemies. Returns null when there is no area
+## to spawn in or every tried spot is occupied (the caller tries again later).
+func _get_enemy_spawn_position() -> Variant:
+	var area := _get_spawn_area()
+	if area.size.x <= 0 or area.size.y <= 0:
+		push_warning("WarGround: no spawn area; paint tiles or set spawn_area_cells.")
+		return null
+
+	for attempt in 8:
+		var y: float
+		match spawn_mode:
+			SpawnMode.METRIC:
+				y = _random_y_in(area)
+			_:
+				var row := randi_range(area.position.y, area.end.y - 1)
+				y = map_to_local(Vector2i(area.position.x, row)).y
+		var point := Vector2(0.0, y)
+		if _is_spawn_point_clear(point):
+			return point
+	return null
+
+
+func _is_spawn_point_clear(local_point: Vector2) -> bool:
+	for child in get_children():
+		if child is Node2D and child.is_in_group(&"player") and not child.is_queued_for_deletion() \
+				and child.position.distance_to(local_point) < spawn_clearance:
+			return false
+	return true
+
+
+## The battlefield enemies may occupy, in global coordinates: the painted area
+## trimmed to the rows that are on screen. Enemies wrap along their direction of
+## travel and are kept inside it across it.
+func get_battlefield_rect() -> Rect2:
+	var cells := _visible_rows(get_used_rect())
+	var tile_size := Vector2(tile_set.tile_size) if tile_set else Vector2(64, 64)
+	return global_transform * Rect2(Vector2(cells.position) * tile_size, Vector2(cells.size) * tile_size)
+
+
+## Instances `scene` as a child of this ground at `local_position`, facing the
+## battlefield's travel direction. `planned` = part of a spawn stream's count (and
+## so already in the level's planned total); extra enemies added by hand are not.
+func _spawn_enemy(scene: PackedScene, local_position: Vector2, planned := false) -> Node2D:
+	var enemy: Node2D = scene.instantiate()
+	enemy.position = local_position
+	enemy.rotation_degrees = spawn_facing_degrees
+	add_child(enemy)
+	enemy_spawned.emit(enemy, planned)
+	return enemy
+
+
+func _get_spawn_area() -> Rect2i:
+	if spawn_area_cells.has_area():
+		return spawn_area_cells
+	return _visible_rows(get_used_rect())
+
+
+## `area` trimmed to the rows that lie completely inside this ground's viewport.
+## The painted battlefield can be taller than what the screen shows (here: 14 rows
+## painted, 13 visible), and enemies keep to their spawn row.
+func _visible_rows(area: Rect2i) -> Rect2i:
+	if not is_inside_tree() or tile_set == null:
+		return area
+	var viewport_to_local := global_transform.affine_inverse() * get_viewport().canvas_transform.affine_inverse()
+	var visible_area: Rect2 = viewport_to_local * get_viewport().get_visible_rect()
+	var tile_h := float(tile_set.tile_size.y)
+	var first := maxi(area.position.y, ceili(visible_area.position.y / tile_h - 0.001))
+	var last := mini(area.end.y, floori(visible_area.end.y / tile_h + 0.001))  # exclusive
+	if last <= first:
+		return area  # nothing fully visible: don't block spawning
+	return Rect2i(area.position.x, first, area.size.x, last - first)
+
+
+func _random_y_in(area: Rect2i) -> float:
+	var tile_h := float(tile_set.tile_size.y)
+	var top := area.position.y * tile_h
+	var bottom := area.end.y * tile_h
+	var margin := minf(spawn_margin, (bottom - top) * 0.5)
+	return randf_range(top + margin, bottom - margin)

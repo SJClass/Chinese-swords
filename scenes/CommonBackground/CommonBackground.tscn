@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cxvbqtpkoih2w"]
+
+[ext_resource type="PackedScene" uid="uid://c1fubcm2xhugc" path="res://scenes/UI/CommonBGTiles.tscn" id="1_itp5n"]
+[ext_resource type="PackedScene" uid="uid://bqwecs4vkgcm7" path="res://scenes/Defenders/Tower/Rocket Launcher/RocketLauncher.tscn" id="2_rrsoq"]
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG/mg_bullet.tscn" id="3_a5q6v"]
+[ext_resource type="Script" uid="uid://ddpcfovgsan4w" path="res://Scripts/UI/centered_content.gd" id="4_center"]
+
+[sub_resource type="TileSet" id="TileSet_7um63"]
+tile_size = Vector2i(64, 64)
+
+[node name="CommonBackground" type="Node2D" unique_id=2088269169]
+script = ExtResource("4_center")
+
+[node name="CommonBgTiles" parent="." unique_id=628563930 instance=ExtResource("1_itp5n")]
+
+[node name="Warfield" type="TileMapLayer" parent="." unique_id=1460852276]
+tile_set = SubResource("TileSet_7um63")
+
+[node name="RocketLauncher2" parent="Warfield" unique_id=1394150430 instance=ExtResource("2_rrsoq")]
+position = Vector2(564, 1008)
+target_domains = 1
+fire_rate = 8.0
+bullet_scene = ExtResource("3_a5q6v")
+bullet_damage = 10.0
+fire_animation = &""
+enable_fire_audio = true
+fire_volume_db = 0.0
+fire_sound_pitch_variation = 0.08
+hit_flash_color = Color(1, 0.6, 0.5, 1)
+hit_flash_duration = 0.1
+destroyed_tint = Color(0.4, 0.36, 0.32, 1)
+remove_bullets_on_destroy = true
+muzzle_flash_duration = 0.05
+muzzle_light_energy = 1.2
+
+[node name="RocketLauncher" parent="Warfield" unique_id=2078390494 instance=ExtResource("2_rrsoq")]
+position = Vector2(1488, 309)
+target_domains = 1
+fire_rate = 8.0
+bullet_scene = ExtResource("3_a5q6v")
+bullet_damage = 10.0
+fire_animation = &""
+enable_fire_audio = true
+fire_volume_db = 0.0
+fire_sound_pitch_variation = 0.08
+hit_flash_color = Color(1, 0.6, 0.5, 1)
+hit_flash_duration = 0.1
+destroyed_tint = Color(0.4, 0.36, 0.32, 1)
+remove_bullets_on_destroy = true
+muzzle_flash_duration = 0.05
+muzzle_light_energy = 1.2

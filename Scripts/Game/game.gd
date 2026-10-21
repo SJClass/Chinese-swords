@@ -1,0 +1,301 @@
+extends Node2D
+## Top-level game screen. Shows the end-of-level result (Panel_result) once the
+## battlefield (WarScene) reports that the game is finished: the victory message when
+## WarScene.game_winning is true, the defeat message otherwise. The message is BBCode
+## in a RichTextLabel, whose effects (shake, wave, pulse) provide the animation.
+## The panel's Restart and Back labels navigate through the global SceneManager.
+##
+## Pause menu: Label_close (its frame panel is the button) pauses the SceneTree (every gameplay node inherits the
+## pause: movement, firing, projectiles, timers, spawning, effects) and shows
+## Panel_Pause, which alone keeps processing so its Resume / Restart / Back labels
+## stay usable. Restart and Back go through the SceneManager, which starts the next
+## scene unpaused.
+
+const VICTORY_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected=1][b]Victory[/b][/wave][/shake]\n[pulse][font_size=62]Sector Secured"
+const DEFEAT_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected=1][b]DEFEAT[/b][/wave][/shake]\n[pulse][font_size=62]HQ OVERRUN"
+
+@export var war_scene: Node
+@export var result_panel: Control
+@export var result_label: RichTextLabel
+
+## Result stings (not positional).
+@export var victory_sound: AudioStream = preload("res://audio/ui/victory.wav")
+@export var defeat_sound: AudioStream = preload("res://audio/ui/defeat.wav")
+@export_range(-30.0, 12.0, 0.5, "suffix:dB") var result_volume_db := -2.0
+
+var game_winning := false
+var result_shown := false
+## Configuration of the mission chosen on the levels page (GameLevelData's normalised
+## sub-level, complete JSON included); empty when the game was started another way
+## (e.g. New Game). Not used by the battlefield yet.
+var level_config: Dictionary = {}
+## Set once Restart or Back is chosen from the pause menu; further taps are ignored.
+var pause_action_in_progress := false
+
+@onready var label_restart: Label = $Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer/Label_restart
+@onready var label_back: Label = $Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer/Label_back
+@onready var label_close: Label = find_child("Label_close", true, false)
+## The pause button: Label_close's frame panel when it has one (the "X" sits inside
+## it), otherwise the label itself. It is what reacts to taps and hides while paused.
+@onready var close_button: Control = _close_button_for(label_close)
+@onready var panel_pause: Control = get_node_or_null("Screen/Panel_Pause")
+## TopMenu progress bars (defined and styled in game.tscn; only their value is set here):
+##   ProgressBar_Enemy       enemies added so far / the SubLevel's total
+##   ProgressBar_DeathCount  enemies destroyed so far / the SubLevel's total
+@onready var progress_bar_enemy: ProgressBar = find_child("ProgressBar_Enemy", true, false)
+@onready var progress_bar_death_count: ProgressBar = find_child("ProgressBar_DeathCount", true, false)
+## The wave labels laid over the bars (the HBoxContainer next to them, one Label per
+## wave). Each is named after a wave of the mission and as wide as that wave's share
+## of the bar, so a wave's segment fills while that wave is being sent.
+## BottomMenu's "Defence Budget" value: WarScene.Total_destroyed_enemy_health, kept
+## up to date (found by name, so it may sit in either side container).
+@onready var label_budget_value: Label = find_child("Label_budget_value", true, false) as Label
+@onready var wave_segments: HBoxContainer = progress_bar_enemy.get_parent().get_node_or_null("HBoxContainer") as HBoxContainer \
+	if progress_bar_enemy else null
+
+
+func _ready() -> void:
+	_keep_pause_button_in_safe_area()
+	level_config = GameLevelData.get_active_sub_level()
+	if not level_config.is_empty():
+		print_verbose("Game: mission %s (stage %s), %d waves, %d enemies" % [level_config.id, level_config.level_id, level_config.waves.size(), level_config.total_enemies])
+	result_panel.visible = false
+	_make_clickable(label_restart, _on_restart_pressed)
+	_make_clickable(label_back, _on_back_pressed)
+	_setup_pause_menu()
+	if war_scene and war_scene.has_signal("game_finished"):
+		war_scene.connect("game_finished", _on_game_finished)
+	_connect_enemy_progress()
+	_connect_budget_label()
+
+
+# --- Defender budget ------------------------------------------------------------
+
+## Shows WarScene's Total_destroyed_enemy_health now and on every change (enemy
+## destroyed, defender claimed or refunded, new sublevel).
+func _connect_budget_label() -> void:
+	if label_budget_value == null or war_scene == null or not war_scene.has_signal("destroyed_enemy_health_changed"):
+		push_warning("Game: Label_budget_value or the WarScene budget is missing; the defence budget is not shown.")
+		return
+	war_scene.destroyed_enemy_health_changed.connect(_show_budget)
+	_show_budget(war_scene.Total_destroyed_enemy_health)
+
+
+func _show_budget(total: float) -> void:
+	label_budget_value.text = "%03d" % roundi(total)
+
+
+# --- Enemy progress bars --------------------------------------------------------
+
+## The WaveDirector (WarScene is ready first) counts for the whole SubLevel:
+## total_enemy (GameLevels.json totalEneny), added_enemy_count, dead_enemy_count.
+func _connect_enemy_progress() -> void:
+	var director: Node = war_scene.get("wave_director") if war_scene else null
+	if director == null or progress_bar_enemy == null or progress_bar_death_count == null:
+		push_warning("Game: WaveDirector, ProgressBar_Enemy or ProgressBar_DeathCount is missing; the enemy progress bars are not updated.")
+		return
+	director.sublevel_started.connect(update_enemy_progress_bars.unbind(1))
+	director.enemy_added.connect(update_enemy_progress_bars.unbind(1))
+	director.enemy_died.connect(update_enemy_progress_bars.unbind(1))
+	update_enemy_progress_bars()
+	_layout_wave_segments(director.total_enemy)
+
+
+## Sizes and names the wave labels from the mission's waves (GameLevels.json): label i
+## shows wave i's name over the part of the bar its enemies fill (its enemy count /
+## the SubLevel's total, the bars' denominator). Labels without a wave are hidden.
+func _layout_wave_segments(total_enemy: int) -> void:
+	if wave_segments == null or level_config.is_empty():
+		return
+	var waves: Array = level_config.get("waves", [])
+	var counts: Array[int] = []
+	var wave_sum := 0
+	for wave in waves:
+		var count := 0
+		for unit in wave.get("units", []):
+			count += int(unit.count)
+		if count == 0:
+			count = int(wave.get("number_of_enemies", 0))
+		counts.append(count)
+		wave_sum += count
+	var denominator := maxi(maxi(total_enemy, wave_sum), 1)
+	var bar_width: float = wave_segments.get_parent().size.x
+	var labels := wave_segments.get_children().filter(func(child): return child is Label)
+	if labels.size() < waves.size():
+		push_warning("Game: the mission has %d waves but the progress bar has %d wave labels." % [waves.size(), labels.size()])
+	for i in labels.size():
+		var label: Label = labels[i]
+		label.visible = i < waves.size()
+		if not label.visible:
+			continue
+		var width := floorf(bar_width * counts[i] / denominator)
+		label.text = "  " + str(waves[i].name)
+		label.clip_text = true
+		label.custom_minimum_size.x = width
+		label.custom_maximum_size.x = width
+
+
+## Both bars use the SubLevel's total enemy count as the denominator.
+func update_enemy_progress_bars() -> void:
+	var director: Node = war_scene.wave_director
+	var total_enemy: int = director.total_enemy
+	if total_enemy <= 0:
+		progress_bar_enemy.value = 0.0
+		progress_bar_death_count.value = 0.0
+		return
+	progress_bar_enemy.value = clampf(float(director.added_enemy_count) / float(total_enemy) * 100.0, 0.0, 100.0)
+	progress_bar_death_count.value = clampf(float(director.dead_enemy_count) / float(total_enemy) * 100.0, 0.0, 100.0)
+
+
+func _on_game_finished(won: bool) -> void:
+	game_winning = won
+	show_game_result()
+
+
+func show_game_result() -> void:
+	if result_shown:
+		return
+	result_shown = true
+	result_label.bbcode_enabled = true
+	result_label.text = VICTORY_TEXT if game_winning else DEFEAT_TEXT
+	result_panel.visible = true
+	_play_result_sound()
+
+
+# --- Pause menu --------------------------------------------------------------
+
+func _setup_pause_menu() -> void:
+	if label_close == null or panel_pause == null:
+		push_warning("Game: Label_close or Panel_Pause is missing; the pause menu is unavailable.")
+		return
+	_hide_pause_panel()
+	# Only the pause menu keeps running while the tree is paused.
+	panel_pause.process_mode = Node.PROCESS_MODE_ALWAYS
+	# The whole frame is the button; the X inside lets taps through to it.
+	label_close.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_make_clickable(close_button, _on_close_pressed)
+	_make_clickable(panel_pause.find_child("Label_Resume", true, false), resume_game)
+	_make_clickable(panel_pause.find_child("Label_restart", true, false), restart_game)
+	_make_clickable(panel_pause.find_child("Label_back", true, false), navigate_back)
+
+
+func _on_close_pressed() -> void:
+	pause_game()
+
+
+## Freezes the game exactly where it is and opens the pause menu.
+func pause_game() -> void:
+	if get_tree().paused or result_shown or SceneManager.is_transitioning:
+		return
+	get_tree().paused = true
+	_show_pause_panel()
+
+
+## Closes the pause menu and carries on from the frozen state.
+func resume_game() -> void:
+	if not get_tree().paused or pause_action_in_progress:
+		return
+	_hide_pause_panel()
+	get_tree().paused = false
+
+
+## A completely fresh game.tscn. The game stays frozen during the fade; the
+## SceneManager unpauses once the new copy is in place.
+func restart_game() -> void:
+	if pause_action_in_progress:
+		return
+	pause_action_in_progress = true
+	SceneManager.restart_current_scene()
+
+
+## Back to the scene that opened the game (from the SceneManager's history).
+func navigate_back() -> void:
+	if pause_action_in_progress:
+		return
+	if not SceneManager.can_go_back():
+		push_warning("Game: no previous scene to go back to.")
+		return
+	pause_action_in_progress = true
+	SceneManager.go_back()
+
+
+func _show_pause_panel() -> void:
+	panel_pause.show()
+	close_button.hide()
+
+
+func _hide_pause_panel() -> void:
+	panel_pause.hide()
+	close_button.show()
+
+
+# --- Result panel --------------------------------------------------------------
+
+func _on_restart_pressed() -> void:
+	SceneManager.restart_current_scene()
+
+
+func _on_back_pressed() -> void:
+	if SceneManager.can_go_back():
+		SceneManager.go_back()
+
+
+# --- Screen safe area ---------------------------------------------------------
+
+## The pause button sits in the top-right corner; on phones with a notch or rounded
+## corners it moves in by the device's safe-area inset (zero on desktop and Web).
+var _pause_button_offsets := Vector4.ZERO
+
+
+func _keep_pause_button_in_safe_area() -> void:
+	if close_button == null:
+		return
+	_pause_button_offsets = Vector4(close_button.offset_left, close_button.offset_top, close_button.offset_right, close_button.offset_bottom)
+	get_viewport().size_changed.connect(_apply_safe_area)
+	_apply_safe_area()
+
+
+func _apply_safe_area() -> void:
+	var inset := ScreenFit.safe_margins(self)
+	close_button.offset_left = _pause_button_offsets.x - inset.z
+	close_button.offset_right = _pause_button_offsets.z - inset.z
+	close_button.offset_top = _pause_button_offsets.y + inset.y
+	close_button.offset_bottom = _pause_button_offsets.w + inset.y
+
+
+static func _close_button_for(label: Label) -> Control:
+	if label == null:
+		return null
+	var frame := label.get_parent() as Control
+	return frame if frame and frame.get_child_count() == 1 else label
+
+
+## Labels ignore the mouse by default: let this one react to a click or tap.
+## Repeated clicks are ignored by SceneManager while a transition is running.
+func _make_clickable(label: Control, on_pressed: Callable) -> void:
+	if label == null:
+		push_warning("Game: a menu label is missing; check the scene.")
+		return
+	label.mouse_filter = Control.MOUSE_FILTER_STOP
+	label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	label.gui_input.connect(func(event: InputEvent) -> void:
+		# Touch arrives as an emulated left click (input_devices/pointing/emulate_mouse_from_touch);
+		# raw touch is used only when that emulation is off, so a tap triggers once.
+		var mouse_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
+		var touch: bool = event is InputEventScreenTouch and event.pressed \
+				and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
+		if mouse_click or touch:
+			label.accept_event()
+			on_pressed.call())
+
+
+func _play_result_sound() -> void:
+	var sound := victory_sound if game_winning else defeat_sound
+	if sound == null:
+		return
+	var player := AudioStreamPlayer.new()
+	player.stream = sound
+	player.volume_db = result_volume_db
+	player.finished.connect(player.queue_free)
+	add_child(player)
+	player.play()

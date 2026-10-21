@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cqp2jy1tw651e"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://dn3qa3d1l4j1v" path="res://scenes/Defenders/MineAndTrap/Mine/Mine.tscn" id="3_mine"]
+
+[sub_resource type="Resource" id="Resource_mine_rules"]
+script = ExtResource("1_rules")
+allow_on_path = true
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"mine"
+weapon_name = "Mine"
+weapon_scene = ExtResource("3_mine")
+placement_rules = SubResource("Resource_mine_rules")

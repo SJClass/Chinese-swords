@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://bsgrww8cv75rj"]
+
+[ext_resource type="Script" uid="uid://bb8cfalf8v57t" path="res://Scripts/Defenders/MineAndTrap/TankTrap/tank_trap.gd" id="1_trap"]
+[ext_resource type="Texture2D" uid="uid://l1b44c3iwbrh" path="res://assets/Defenders/MineAndTraps/Tank Trap/fortified_tank_trap.png" id="2_trap"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trap"]
+radius = 36.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_burn"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 1)
+colors = PackedColorArray(1, 0.85, 0.35, 0.95, 1, 0.45, 0.1, 0.85, 0.35, 0.3, 0.27, 0.6, 0.3, 0.28, 0.26, 0)
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.3, 0.27, 0.24, 0, 0.3, 0.28, 0.25, 0.7, 0.45, 0.43, 0.4, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.10980392, 0.09019608, 0.039215688, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[node name="TankTrap" type="Node2D" unique_id=1128178324 node_paths=PackedStringArray("health_bar")]
+script = ExtResource("1_trap")
+max_health = 50.0
+health_bar = NodePath("ProgressBar")
+trap_health_drain_per_second = 2.0
+normal_tank_speed_multiplier = 0.3
+normal_tank_damage_per_second = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1128178401]
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("2_trap")
+
+[node name="Area2D_Trap" type="Area2D" parent="." unique_id=1128178402]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D_Trap" unique_id=1128178403]
+shape = SubResource("CircleShape2D_trap")
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1128178404]
+material = SubResource("CanvasItemMaterial_additive")
+emitting = false
+amount = 16
+lifetime = 0.4
+emission_shape = 1
+emission_sphere_radius = 22.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+damping_min = 60.0
+damping_max = 90.0
+scale_amount_min = 1.5
+scale_amount_max = 2.5
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="BurnEffect" type="CPUParticles2D" parent="." unique_id=1128178405]
+visible = false
+emitting = false
+amount = 24
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 0.9
+emission_shape = 1
+emission_sphere_radius = 14.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 25.0
+damping_min = 10.0
+damping_max = 20.0
+scale_amount_min = 0.6
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_burn")
+
+[node name="WreckSmoke" type="CPUParticles2D" parent="." unique_id=1128178406]
+emitting = false
+amount = 20
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.6
+emission_shape = 1
+emission_sphere_radius = 18.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 40.0
+damping_min = 10.0
+damping_max = 20.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1128178407]
+offset_left = -28.0
+offset_top = 38.0
+offset_right = 28.0
+offset_bottom = 44.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+value = 100.0
+show_percentage = false

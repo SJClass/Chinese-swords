@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://audio/effects/bullet_impact.tres" id="fx_bullet_impact"]
+[ext_resource type="Script" path="res://Scripts/Defenders/Tower/MG/mg_bullet.gd" id="1_bullet"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
+radius = 3.0
+
+[sub_resource type="Gradient" id="Gradient_tracer"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 0.95, 0.7, 1, 1, 0.6, 0.15, 0)
+
+[node name="MgBullet" type="Area2D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_bullet")
+impact_sound_effect = ExtResource("fx_bullet_impact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bullet")
+
+[node name="Tracer" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, -26, 0)
+width = 3.0
+gradient = SubResource("Gradient_tracer")
+begin_cap_mode = 2

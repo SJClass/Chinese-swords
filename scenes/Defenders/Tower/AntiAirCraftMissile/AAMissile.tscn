@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy/Helicopter Missile launcher/Missile.tscn" id="1_missile"]
+
+[node name="AAMissile" instance=ExtResource("1_missile")]
+collision_mask = 4
+shooter_group = &"defender"
+target_group = &"air_enemy"
+proximity_radius = 26.0
+guidance_delay = 0.25

@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://cx2u0sdp0a4jb"]
+
+[ext_resource type="Script" uid="uid://6i70gklsojhc" path="res://Scripts/Defenders/Tower/AntiAirCraftMissile/anti_air_craft_missile.gd" id="1_hektr"]
+[ext_resource type="Texture2D" uid="uid://lxelvjwrnyl0" path="res://assets/Defenders/Tower/AntiAirCraftMissile/scud_base_sheet.png" id="2_hj58a"]
+[ext_resource type="Texture2D" uid="uid://dxft6rxbg2nlh" path="res://assets/Defenders/Tower/AntiAirCraftMissile/scud_launcher_sheet.png" id="3_25mqf"]
+[ext_resource type="Texture2D" uid="uid://bq6jcs8riqub6" path="res://assets/Defenders/Tower/AntiAirCraftMissile/scud_loaded.png" id="4_ly7da"]
+[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.10980392, 0.09019608, 0.039215688, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="Animation" id="Animation_hektr"]
+resource_name = "LaunchMissile"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base/Sprite2D_LaunchPad:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_hj58a"]
+resource_name = "LauncherActive"
+length = 0.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_25mqf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_base/Sprite2D_LaunchPad:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ly7da"]
+_data = {
+&"LaunchMissile": SubResource("Animation_hektr"),
+&"LauncherActive": SubResource("Animation_hj58a"),
+&"RESET": SubResource("Animation_25mqf")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(150, 150)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 1486.4865
+
+[node name="AntiAirCraftMissile" type="Area2D" unique_id=1733973030 node_paths=PackedStringArray("launch_pad_animation_player", "health_bar")]
+rotation = -1.5707964
+scale = Vector2(0.37, 0.37)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_hektr")
+max_targets = 2
+launch_pad_animation_player = NodePath("AnimationPlayer_LaunchPad")
+detection_range = 550.0
+aiming_speed = 500.0
+attack_range = 490.0
+target_domains = 2
+barrel_direction_degrees = -90.0
+destroyed_sound_effect = ExtResource("5_destroyed")
+recoil_amount = 3.0
+recoil_kick_degrees = 0.0
+health_bar = NodePath("ProgressBar")
+
+[node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=396180589]
+texture = ExtResource("2_hj58a")
+hframes = 2
+
+[node name="Sprite2D_LaunchPad" type="Sprite2D" parent="Sprite2D_base" unique_id=1003376646]
+texture = ExtResource("3_25mqf")
+hframes = 4
+
+[node name="Sprite2D_missile_1" type="Sprite2D" parent="Sprite2D_base/Sprite2D_LaunchPad" unique_id=278363717]
+position = Vector2(-37, -35)
+scale = Vector2(0.8, 1.1)
+texture = ExtResource("4_ly7da")
+
+[node name="Sprite2D_missile_2" type="Sprite2D" parent="Sprite2D_base/Sprite2D_LaunchPad" unique_id=2119739411]
+position = Vector2(36.999996, -34.999996)
+scale = Vector2(0.8, 1.1)
+texture = ExtResource("4_ly7da")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=385054258]
+offset_left = -70.0
+offset_top = 152.0
+offset_right = 70.0
+offset_bottom = 172.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=131845261]
+libraries/ = SubResource("AnimationLibrary_ly7da")
+autoplay = &"LauncherActive"
+
+[node name="AnimationPlayer_LaunchPad" type="AnimationPlayer" parent="." unique_id=131845271]
+libraries/ = SubResource("AnimationLibrary_ly7da")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1733973101]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1733973102]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1733973103]
+shape = SubResource("CircleShape2D_detect")

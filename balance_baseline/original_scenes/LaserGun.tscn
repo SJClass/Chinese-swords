@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://dcuxydgt1t4tn"]
+
+[ext_resource type="Texture2D" uid="uid://c2ebk1bwinjdd" path="res://assets/Defenders/Tower/LaserGun/laser_base_sheet.png" id="1_ixxsw"]
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG/mg_bullet.tscn" id="2_6j4y1"]
+[ext_resource type="Texture2D" uid="uid://tltdj8k7ltql" path="res://assets/Defenders/Tower/LaserGun/laser_gun_sheet.png" id="2_n5les"]
+[ext_resource type="Script" uid="uid://4eaeqtvtvdjv" path="res://Scripts/Defenders/Tower/LaserGun/laser_gun.gd" id="3_script"]
+[ext_resource type="PackedScene" uid="uid://bohegwq0v4dld" path="res://scenes/Defenders/Tower/LaserGun/Laser.tscn" id="4_laser"]
+[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
+
+[sub_resource type="Animation" id="Animation_q2tmc"]
+resource_name = "ActiveBase"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_vmjnl"]
+resource_name = "ActiveGun"
+length = 1.0000100149013105
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Base/Sprite2D_Gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_6j4y1"]
+resource_name = "Idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_hstgd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_Base/Sprite2D_Gun:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_pgn0t"]
+resource_name = "idle_gun"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Base/Sprite2D_Gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d63kd"]
+_data = {
+&"ActiveBase": SubResource("Animation_q2tmc"),
+&"ActiveGun": SubResource("Animation_vmjnl"),
+&"Idle": SubResource("Animation_6j4y1"),
+&"RESET": SubResource("Animation_hstgd"),
+&"idle_gun": SubResource("Animation_pgn0t")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(129, 123.25)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 640.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.10980392, 0.09019608, 0.039215688, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[node name="LaserGun" type="Area2D" unique_id=2059752420 node_paths=PackedStringArray("laser_beam", "base_animation_player", "gun_animation_player", "firing_point", "health_bar")]
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_script")
+laser_beam = NodePath("Laser")
+base_animation_player = NodePath("AnimationPlayer")
+gun_animation_player = NodePath("AnimationPlayer_Gun")
+target_domains = null
+barrel_direction_degrees = -90.0
+fire_rate = null
+bullet_scene = null
+bullet_damage = ExtResource("2_6j4y1")
+projectile_speed = 10.0
+spread_degrees = 0.0
+effective_range = 2.5
+firing_point = NodePath("Sprite2D_Base/Sprite2D_Gun/FiringPoint")
+fire_animation = null
+enable_fire_audio = null
+fire_sound_effect = true
+fire_volume_db = null
+destroyed_sound_effect = ExtResource("5_destroyed")
+fire_sound_pitch_variation = null
+recoil_amount = 0.0
+recoil_kick_degrees = 0.0
+recoil_recovery_speed = 1.5
+max_health = null
+health_bar = NodePath("ProgressBar")
+hit_flash_color = null
+hit_flash_duration = Color(1, 0.6, 0.5, 1)
+blast_light_energy = null
+destroyed_tint = 2.5
+destruction_duration = Color(0.4, 0.36, 0.32, 1)
+wreck_fade_time = 1.6
+remove_bullets_on_destroy = 0.4
+muzzle_flash_duration = null
+muzzle_light_energy = null
+
+[node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=226037524]
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_ixxsw")
+hframes = 3
+
+[node name="Sprite2D_Gun" type="Sprite2D" parent="Sprite2D_Base" unique_id=233447010]
+texture = ExtResource("2_n5les")
+hframes = 5
+vframes = 2
+
+[node name="FiringPoint" type="Marker2D" parent="Sprite2D_Base/Sprite2D_Gun" unique_id=1133760401]
+position = Vector2(0, -104)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1133760397]
+libraries/ = SubResource("AnimationLibrary_d63kd")
+
+[node name="AnimationPlayer_Gun" type="AnimationPlayer" parent="." unique_id=1133760402]
+libraries/ = SubResource("AnimationLibrary_d63kd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1133760403]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1133760404]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1133760405]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1133760406]
+offset_left = -56.0
+offset_top = 124.0
+offset_right = 56.0
+offset_bottom = 147.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="Laser" parent="." unique_id=1133760407 instance=ExtResource("4_laser")]

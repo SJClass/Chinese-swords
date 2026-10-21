@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_p2pjh"]
+[ext_resource type="AudioStream" path="res://audio/impacts/heavy_impact_1.wav" id="2_axp1d"]
+[ext_resource type="AudioStream" path="res://audio/impacts/heavy_impact_2.wav" id="3_hr2eh"]
+
+[resource]
+script = ExtResource("1_p2pjh")
+streams = Array[AudioStream]([ExtResource("2_axp1d"), ExtResource("3_hr2eh")])
+volume_db = -3.0
+pitch_min = 0.94
+pitch_max = 1.04
+max_instances = 4

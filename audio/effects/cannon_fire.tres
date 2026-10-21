@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_2v1yl"]
+[ext_resource type="AudioStream" path="res://audio/weapons/cannon/cannon_shot_1.wav" id="2_2x6ww"]
+[ext_resource type="AudioStream" path="res://audio/weapons/cannon/cannon_shot_2.wav" id="3_m2icy"]
+[ext_resource type="AudioStream" path="res://audio/weapons/cannon/cannon_shot_3.wav" id="4_33rrv"]
+
+[resource]
+script = ExtResource("1_2v1yl")
+streams = Array[AudioStream]([ExtResource("2_2x6ww"), ExtResource("3_m2icy"), ExtResource("4_33rrv")])
+pitch_min = 0.93
+pitch_max = 1.02
+max_instances = 4

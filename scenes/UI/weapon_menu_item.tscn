@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://bagh7f6klxri"]
+
+[ext_resource type="Script" uid="uid://ksrbb8a0wftt" path="res://Scripts/Weapons/weapon_menu_item.gd" id="1_item"]
+[ext_resource type="Script" uid="uid://dnpc5gl2ef5x2" path="res://Scripts/UI/progress_border.gd" id="2_border"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_normal"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.215, 0.13, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.09, 0.098, 0.059, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.27, 0.29, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.09, 0.098, 0.059, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_selected"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.31, 0.32, 0.17, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.09, 0.098, 0.059, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.98, 0.8, 0.3, 0.35)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_locked"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15, 0.155, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.09, 0.098, 0.059, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="WeaponMenuItem" type="MarginContainer" unique_id=939295705]
+custom_minimum_size = Vector2(124, 0)
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("1_item")
+style_normal = SubResource("StyleBox_normal")
+style_hover = SubResource("StyleBox_hover")
+style_selected = SubResource("StyleBox_selected")
+style_locked = SubResource("StyleBox_locked")
+
+[node name="Card" type="PanelContainer" parent="." unique_id=1290590536]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_normal")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Card" unique_id=1187889723]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="PreviewHolder" type="Control" parent="Card/VBoxContainer" unique_id=1822780678]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="Card/VBoxContainer/PreviewHolder" unique_id=1457642238]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="Card/VBoxContainer/PreviewHolder" unique_id=1892304363]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 15.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.98, 0.8, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.059, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "x0"
+horizontal_alignment = 2
+
+[node name="WeaponName" type="Label" parent="Card/VBoxContainer" unique_id=1553993642]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.059, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "Weapon"
+horizontal_alignment = 1
+
+[node name="StatusRow" type="HBoxContainer" parent="Card/VBoxContainer" unique_id=588873888]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="LockIcon" type="Control" parent="Card/VBoxContainer/StatusRow" unique_id=2057222528]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="Card/VBoxContainer/StatusRow" unique_id=73602487]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.78, 0.58, 1)
+theme_override_font_sizes/font_size = 12
+text = "Level 1"
+horizontal_alignment = 1
+
+[node name="ProgressBorder" type="Control" parent="." unique_id=1267206937]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_border")
+progress = 0.0

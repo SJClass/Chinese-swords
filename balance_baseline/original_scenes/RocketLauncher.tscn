@@ -1,0 +1,307 @@
+[gd_scene format=3 uid="uid://bqwecs4vkgcm7"]
+
+[ext_resource type="Texture2D" uid="uid://dqf2aq4w0rab5" path="res://assets/Defenders/Tower/Rocket Launcher/rocket_launcher_base.png" id="1_3cubm"]
+[ext_resource type="Script" uid="uid://bjyo7w2npt3qn" path="res://Scripts/Defenders/Tower/Rocket Launcher/rocket_launcher.gd" id="1_r8mg0"]
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG/mg_bullet.tscn" id="2_oy54s"]
+[ext_resource type="Texture2D" uid="uid://cdhfm8ty3ygmf" path="res://assets/Defenders/Tower/Rocket Launcher/rocket_launcher_arm_empty.png" id="2_r8mg0"]
+[ext_resource type="Texture2D" uid="uid://d2nfw21f8euqn" path="res://assets/Defenders/Tower/Rocket Launcher/rocket.png" id="3_pjksh"]
+[ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_launcher_launch"]
+[ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
+size = Vector2(135, 133)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 1200.0
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_launch_smoke"]
+_data = [Vector2(0, 0.4), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_launch_smoke"]
+offsets = PackedFloat32Array(0, 0.1, 1)
+colors = PackedColorArray(1, 0.85, 0.5, 0.9, 0.75, 0.72, 0.68, 0.7, 0.6, 0.58, 0.55, 0)
+
+[sub_resource type="Gradient" id="Gradient_shockwave"]
+offsets = PackedFloat32Array(0, 0.72, 0.86, 1)
+colors = PackedColorArray(1, 0.9, 0.7, 0, 1, 0.9, 0.7, 0, 1, 0.85, 0.6, 0.9, 1, 0.8, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shockwave"]
+gradient = SubResource("Gradient_shockwave")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_blast_smoke_scale"]
+_data = [Vector2(0, 0.5), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_blast_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.3, 0.27, 0.24, 0, 0.28, 0.26, 0.23, 0.75, 0.45, 0.43, 0.4, 0)
+
+[sub_resource type="Gradient" id="Gradient_debris"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.55, 0.45, 0.28, 1, 0.42, 0.34, 0.2, 1, 0.42, 0.34, 0.2, 0)
+
+[sub_resource type="Curve" id="Curve_blast_scale"]
+_data = [Vector2(0, 0.6), 0.0, 2.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_blast"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.8, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85, 0.45, 0.15, 0.05, 0.4, 0.2, 0.08, 0.04, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
+
+[sub_resource type="Curve" id="Curve_fire_scale"]
+_data = [Vector2(0, 0.6), 0.0, 0.8, 0, 0, Vector2(1, 1.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.75, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.62, 0.15, 1, 0.85, 0.3, 0.05, 0.9, 0.3, 0.25, 0.22, 0.6, 0.2, 0.18, 0.17, 0)
+
+[node name="RocketLauncher" type="Area2D" unique_id=1394150430 node_paths=PackedStringArray("rocket_one", "rocket_two", "launch_smoke", "fire_particles", "shockwave", "health_bar", "blast_particles", "spark_particles", "debris_particles", "smoke_particles", "blast_light")]
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_r8mg0")
+minimum_firing_range = 200.0
+maximum_firing_range = 600.0
+rocket_one = NodePath("Sprite2D_Launcher/Sprite2D_Rocket_One")
+rocket_two = NodePath("Sprite2D_Launcher/Sprite2D_Rocket_two")
+launch_smoke = NodePath("LaunchSmoke")
+fire_particles = NodePath("Destruction/Fire")
+shockwave = NodePath("Destruction/Shockwave")
+target_domains = null
+barrel_direction_degrees = -90.0
+fire_rate = null
+bullet_scene = 8.0
+bullet_damage = ExtResource("2_oy54s")
+projectile_speed = 10.0
+spread_degrees = 0.0
+effective_range = 2.5
+fire_animation = null
+enable_fire_audio = null
+fire_sound_effect = ExtResource("fx_launcher_launch")
+fire_volume_db = null
+destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
+fire_sound_pitch_variation = null
+recoil_amount = 3.0
+recoil_kick_degrees = 0.0
+recoil_recovery_speed = 10.0
+max_health = 100.0
+health_bar = NodePath("ProgressBar")
+hit_flash_color = null
+hit_flash_duration = Color(1, 0.6, 0.5, 1)
+blast_particles = NodePath("Destruction/Blast")
+spark_particles = NodePath("Destruction/Sparks")
+debris_particles = NodePath("Destruction/Debris")
+smoke_particles = NodePath("Destruction/Smoke")
+blast_light = NodePath("Destruction/BlastLight")
+blast_light_energy = 2.0
+destroyed_tint = 2.5
+destruction_duration = 2.2
+wreck_fade_time = 0.6
+remove_bullets_on_destroy = 0.4
+muzzle_flash_duration = null
+muzzle_light_energy = null
+
+[node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=350207614]
+texture = ExtResource("1_3cubm")
+
+[node name="Sprite2D_Launcher" type="Sprite2D" parent="." unique_id=260754316]
+texture = ExtResource("2_r8mg0")
+
+[node name="Sprite2D_Rocket_One" type="Sprite2D" parent="Sprite2D_Launcher" unique_id=1894533940]
+position = Vector2(-25, -74)
+texture = ExtResource("3_pjksh")
+
+[node name="Sprite2D_Rocket_two" type="Sprite2D" parent="Sprite2D_Launcher" unique_id=1284883373]
+position = Vector2(25, -74)
+texture = ExtResource("3_pjksh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524888870]
+position = Vector2(-1.5, 3.5)
+shape = SubResource("RectangleShape2D_8nddg")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1991523886]
+offset_left = -120.0
+offset_top = -40.0
+offset_right = -106.0
+offset_bottom = 40.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=553924515]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=4050543]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="LaunchSmoke" type="CPUParticles2D" parent="." unique_id=60531500]
+emitting = false
+amount = 14
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, 1)
+spread = 30.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 110.0
+damping_min = 90.0
+damping_max = 140.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.7
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_launch_smoke")
+color_ramp = SubResource("Gradient_launch_smoke")
+
+[node name="Destruction" type="Node2D" parent="." unique_id=736203524]
+scale = Vector2(2, 2)
+
+[node name="Shockwave" type="Sprite2D" parent="Destruction" unique_id=1715373189]
+visible = false
+texture = SubResource("GradientTexture2D_shockwave")
+
+[node name="Smoke" type="CPUParticles2D" parent="Destruction" unique_id=989519824]
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 1.8
+one_shot = true
+explosiveness = 0.6
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 110.0
+damping_min = 40.0
+damping_max = 60.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 1.2
+scale_amount_max = 2.2
+scale_amount_curve = SubResource("Curve_blast_smoke_scale")
+color_ramp = SubResource("Gradient_blast_smoke")
+
+[node name="Debris" type="CPUParticles2D" parent="Destruction" unique_id=808818919]
+emitting = false
+amount = 14
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 420.0
+angular_velocity_min = -540.0
+angular_velocity_max = 540.0
+damping_min = 450.0
+damping_max = 600.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 7.0
+scale_amount_max = 14.0
+color_ramp = SubResource("Gradient_debris")
+
+[node name="Blast" type="CPUParticles2D" parent="Destruction" unique_id=1227136419]
+emitting = false
+amount = 28
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 240.0
+damping_min = 350.0
+damping_max = 450.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_blast_scale")
+color_ramp = SubResource("Gradient_blast")
+
+[node name="Sparks" type="CPUParticles2D" parent="Destruction" unique_id=1873146075]
+material = SubResource("CanvasItemMaterial_additive")
+emitting = false
+amount = 24
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 350.0
+initial_velocity_max = 700.0
+damping_min = 600.0
+damping_max = 900.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="BlastLight" type="PointLight2D" parent="Destruction" unique_id=1078731560]
+color = Color(1, 0.62, 0.25, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_soft")
+texture_scale = 10.0
+
+[node name="Fire" type="CPUParticles2D" parent="Destruction" unique_id=330273499]
+emitting = false
+amount = 40
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.35
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 30.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+damping_min = 10.0
+damping_max = 20.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_fire_scale")
+color_ramp = SubResource("Gradient_fire")

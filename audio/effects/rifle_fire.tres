@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_d2bdq"]
+[ext_resource type="AudioStream" path="res://audio/weapons/rifle/rifle_shot_1.wav" id="2_rwovr"]
+[ext_resource type="AudioStream" path="res://audio/weapons/rifle/rifle_shot_2.wav" id="3_4qcc4"]
+[ext_resource type="AudioStream" path="res://audio/weapons/rifle/rifle_shot_3.wav" id="4_pq7m1"]
+
+[resource]
+script = ExtResource("1_d2bdq")
+streams = Array[AudioStream]([ExtResource("2_rwovr"), ExtResource("3_4qcc4"), ExtResource("4_pq7m1")])
+volume_db = -7.0
+pitch_min = 0.95
+pitch_max = 1.06
+max_instances = 5

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_bjstv"]
+[ext_resource type="AudioStream" path="res://audio/explosions/vehicle_explosion_1.wav" id="2_yfqvn"]
+[ext_resource type="AudioStream" path="res://audio/explosions/vehicle_explosion_2.wav" id="3_04vsp"]
+
+[resource]
+script = ExtResource("1_bjstv")
+streams = Array[AudioStream]([ExtResource("2_yfqvn"), ExtResource("3_04vsp")])
+volume_db = 1.0
+pitch_min = 0.92
+pitch_max = 1.02
+max_instances = 3

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ct5oslb4a2m8g"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://b4e8vupxjo3c6" path="res://scenes/Defenders/Tower/AntiAirDefenceSystem/AntiAirDefenceSystem.tscn" id="3_ads"]
+
+[sub_resource type="Resource" id="Resource_ads_rules"]
+script = ExtResource("1_rules")
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"anti_air_defence_system"
+weapon_name = "Anti-Air Defence System"
+weapon_scene = ExtResource("3_ads")
+placement_rules = SubResource("Resource_ads_rules")

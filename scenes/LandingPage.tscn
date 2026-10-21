@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://cakhphxa3vrtq"]
+
+[ext_resource type="Script" uid="uid://dxjfc652s0a5f" path="res://Scripts/landing_page.gd" id="1_weg3d"]
+[ext_resource type="PackedScene" uid="uid://cxvbqtpkoih2w" path="res://scenes/CommonBackground/CommonBackground.tscn" id="2_jxqt3"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="4_2mykv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8nddg"]
+font = ExtResource("4_2mykv")
+font_size = 50
+shadow_size = 4
+shadow_color = Color(0, 0, 0.05882353, 0.8)
+
+[node name="LandingPage" type="Node2D" unique_id=1132388944]
+script = ExtResource("1_weg3d")
+
+[node name="CommonBackground" parent="." unique_id=2088269169 instance=ExtResource("2_jxqt3")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1132388991]
+
+[node name="Panel" type="Panel" parent="UI" unique_id=1126130674]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel" unique_id=369565247]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -540.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=1949067452]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="UI/Panel/VBoxContainer/Panel" unique_id=1155864481]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0.03529412, 0.050980393, 1)
+theme_override_fonts/normal_font = ExtResource("4_2mykv")
+theme_override_fonts/bold_font = ExtResource("4_2mykv")
+theme_override_font_sizes/normal_font_size = 60
+theme_override_font_sizes/bold_font_size = 60
+bbcode_enabled = true
+text = "[font_size=120][shake rate=20.0 level=5][b]WAR FIELD[/b][/shake]
+[pulse][font_size=40]SECTOR DEFENSE
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/Panel/VBoxContainer/Panel" unique_id=1388052009]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_2mykv")
+theme_override_fonts/bold_font = ExtResource("4_2mykv")
+theme_override_font_sizes/normal_font_size = 60
+theme_override_font_sizes/bold_font_size = 60
+bbcode_enabled = true
+text = "[font_size=120][shake rate=20.0 level=5][b]WAR [color=orange]FIELD[/color][/b][/shake]
+[pulse][font_size=40]SECTOR DEFENSE
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/VBoxContainer" unique_id=251886811]
+custom_minimum_size = Vector2(0, 100)
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+alignment = 1
+
+[node name="Label_NewGame" type="Label" parent="UI/Panel/VBoxContainer/HBoxContainer" unique_id=835965167]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "New Game
+"
+label_settings = SubResource("LabelSettings_8nddg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/Panel/VBoxContainer" unique_id=1462762951]
+custom_minimum_size = Vector2(0, 100)
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+alignment = 1
+
+[node name="Label2_Unit&Towers" type="Label" parent="UI/Panel/VBoxContainer/HBoxContainer2" unique_id=380815482]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "UNITS & TOWERS
+"
+label_settings = SubResource("LabelSettings_8nddg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="UI/Panel/VBoxContainer" unique_id=133150892]
+custom_minimum_size = Vector2(0, 100)
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="UI/Panel/VBoxContainer/HBoxContainer3" unique_id=1875968923]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "LEVELS
+"
+label_settings = SubResource("LabelSettings_8nddg")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponCatalog" format=3 uid="uid://dwqsytsi86ke"]
+
+[ext_resource type="Script" uid="uid://btixvbemvg8s3" path="res://Scripts/Weapons/weapon_catalog.gd" id="1_vb5tc"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_6hbgv"]
+[ext_resource type="Resource" uid="uid://ccoheei6wnen1" path="res://data/weapons/mg.tres" id="3_stsgd"]
+[ext_resource type="Resource" uid="uid://gkjiv3carfaf" path="res://data/weapons/sg.tres" id="4_topkj"]
+[ext_resource type="Resource" uid="uid://ogsgk2m044eh" path="res://data/weapons/rocket_launcher.tres" id="5_6hbgv"]
+[ext_resource type="Resource" uid="uid://cqp2jy1tw651e" path="res://data/weapons/mine.tres" id="6_mine"]
+[ext_resource type="Resource" uid="uid://bwyxurxt1wpkc" path="res://data/weapons/laser_gun.tres" id="7_laser"]
+[ext_resource type="Resource" uid="uid://doata4u23luld" path="res://data/weapons/anti_aircraft_gun.tres" id="8_aa"]
+[ext_resource type="Resource" uid="uid://7fr8gcybjv7l" path="res://data/weapons/anti_aircraft_missile.tres" id="9_sam"]
+[ext_resource type="Resource" uid="uid://ct5oslb4a2m8g" path="res://data/weapons/anti_air_defence_system.tres" id="10_ads"]
+[ext_resource type="Resource" uid="uid://08uxdr6cnffx" path="res://data/weapons/drone_catcher.tres" id="11_catcher"]
+[ext_resource type="Resource" path="res://data/weapons/tank_trap.tres" id="12_trap"]
+
+[resource]
+script = ExtResource("1_vb5tc")
+weapons = Array[ExtResource("2_6hbgv")]([ExtResource("3_stsgd"), ExtResource("4_topkj"), ExtResource("5_6hbgv"), ExtResource("6_mine"), ExtResource("7_laser"), ExtResource("8_aa"), ExtResource("9_sam"), ExtResource("10_ads"), ExtResource("11_catcher"), ExtResource("12_trap")])

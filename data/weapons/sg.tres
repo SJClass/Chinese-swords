@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://gkjiv3carfaf"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_fx6fu"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_35368"]
+[ext_resource type="PackedScene" uid="uid://flr3gcvfirs6" path="res://scenes/Defenders/Tower/ShortGun/SGun.tscn" id="3_lm8kt"]
+
+[sub_resource type="Resource" id="Resource_wwg5u"]
+script = ExtResource("1_fx6fu")
+
+[resource]
+script = ExtResource("2_35368")
+weapon_id = &"sg"
+weapon_name = "Sentry Gun"
+weapon_scene = ExtResource("3_lm8kt")
+placement_rules = SubResource("Resource_wwg5u")

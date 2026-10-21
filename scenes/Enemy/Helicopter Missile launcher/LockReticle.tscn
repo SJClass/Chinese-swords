@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemy/Helicopter Missile launcher/lock_reticle.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Helicopter Missile launcher/Missile_lock_reticle.png" id="2_tex"]
+
+[node name="LockReticle" type="Node2D"]
+z_as_relative = false
+z_index = 50
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")

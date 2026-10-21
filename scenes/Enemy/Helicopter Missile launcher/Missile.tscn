@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://audio/effects/rocket_explosion.tres" id="fx_rocket_explosion"]
+[ext_resource type="Resource" path="res://audio/effects/rocket_flight.tres" id="fx_rocket_flight"]
+[ext_resource type="Script" path="res://Scripts/Enemy/Helicopter Missile launcher/missile.gd" id="1_rocket"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rpg"]
+radius = 5.0
+height = 30.0
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_trail"]
+offsets = PackedFloat32Array(0, 0.1, 0.35, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 1, 1, 0.55, 0.15, 0.8, 0.7, 0.68, 0.64, 0.55, 0.55, 0.53, 0.5, 0)
+
+[sub_resource type="Curve" id="Curve_trail_scale"]
+_data = [Vector2(0, 0.3), 0.0, 1.2, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fireball"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.8, 1)
+colors = PackedColorArray(1, 1, 0.8, 1, 1, 0.78, 0.3, 1, 0.95, 0.42, 0.1, 0.9, 0.4, 0.2, 0.08, 0.5, 0.2, 0.15, 0.12, 0)
+
+[sub_resource type="Curve" id="Curve_fireball"]
+_data = [Vector2(0, 0.5), 0.0, 2.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.75), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.3, 0.27, 0.24, 0, 0.3, 0.28, 0.25, 0.7, 0.45, 0.43, 0.4, 0)
+
+[sub_resource type="Curve" id="Curve_smoke"]
+_data = [Vector2(0, 0.5), 0.0, 1.0, 0, 0, Vector2(1, 1.3), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ring"]
+offsets = PackedFloat32Array(0, 0.72, 0.86, 1)
+colors = PackedColorArray(1, 0.9, 0.7, 0, 1, 0.9, 0.7, 0, 1, 0.85, 0.6, 0.9, 1, 0.8, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ring"]
+gradient = SubResource("Gradient_ring")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_flame"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.6, 0.15, 0.9, 0.9, 0.25, 0.05, 0)
+
+[node name="Missile" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_rocket")
+explosion_sound_effect = ExtResource("fx_rocket_explosion")
+flight_sound_effect = ExtResource("fx_rocket_flight")
+damage = 40.0
+shooter_group = &"player"
+target_group = &"defender"
+lifetime = 4.0
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+show_behind_parent = true
+amount = 50
+lifetime = 0.7
+local_coords = false
+texture = SubResource("GradientTexture2D_soft")
+direction = Vector2(0, 1)
+spread = 14.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 50.0
+damping_min = 20.0
+damping_max = 30.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.3
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_trail_scale")
+color_ramp = SubResource("Gradient_trail")
+
+[node name="Flame" type="CPUParticles2D" parent="Trail"]
+material = SubResource("CanvasItemMaterial_additive")
+emitting = false
+amount = 28
+lifetime = 0.18
+local_coords = false
+texture = SubResource("GradientTexture2D_soft")
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 110.0
+scale_amount_min = 0.12
+scale_amount_max = 0.22
+color_ramp = SubResource("Gradient_flame")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_rpg")
+
+[node name="Explosion" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 30
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+texture = SubResource("GradientTexture2D_soft")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 170.0
+damping_min = 200.0
+damping_max = 280.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_fireball")
+color_ramp = SubResource("Gradient_fireball")
+
+[node name="Impact" type="Node2D" parent="."]
+
+[node name="Shockwave" type="Sprite2D" parent="Impact"]
+visible = false
+texture = SubResource("GradientTexture2D_ring")
+
+[node name="Sparks" type="CPUParticles2D" parent="Impact"]
+material = SubResource("CanvasItemMaterial_additive")
+emitting = false
+amount = 24
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 180.0
+initial_velocity_max = 380.0
+damping_min = 400.0
+damping_max = 600.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="Smoke" type="CPUParticles2D" parent="Impact"]
+emitting = false
+amount = 18
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.7
+local_coords = false
+texture = SubResource("GradientTexture2D_soft")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 50.0
+damping_min = 20.0
+damping_max = 35.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 1.2
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_smoke")
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="Flash" type="PointLight2D" parent="Impact"]
+color = Color(1, 0.65, 0.3, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_soft")
+texture_scale = 8.0

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://ccc5dnrdjyhrs"]
+
+[ext_resource type="Script" uid="uid://8p281n08gyni" path="res://Scripts/GameLevels/item_sub_level.gd" id="script_item"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abwdy"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0.61300004)
+border_width_left = 10
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+corner_detail = 1
+
+[sub_resource type="Gradient" id="Gradient_mjaab"]
+colors = PackedColorArray(0, 0, 0, 1, 0.90982777, 0.6037999, 0.03876, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qo26i"]
+gradient = SubResource("Gradient_mjaab")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0.0021367522)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8nddg"]
+texture = SubResource("GradientTexture2D_qo26i")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqmob"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0.015000001)
+
+[node name="ItemSubLevel" type="Panel" unique_id=1850726109]
+clip_children = 1
+custom_minimum_size = Vector2(200, 220)
+custom_maximum_size = Vector2(200, 220)
+offset_right = 220.0
+offset_bottom = 220.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_abwdy")
+script = ExtResource("script_item")
+
+[node name="Panel_SubLevel_1" type="Panel" parent="." unique_id=1473279101]
+custom_minimum_size = Vector2(200, 220)
+custom_maximum_size = Vector2(200, 220)
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 220.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8nddg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel_SubLevel_1" unique_id=418437952]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 121.0
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel_SubLevel_1/VBoxContainer" unique_id=1640540989]
+custom_minimum_size = Vector2(200, 60)
+custom_maximum_size = Vector2(200, 80)
+layout_mode = 2
+text = "Cleared"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Panel_SubLevel_1/VBoxContainer" unique_id=1704947780]
+custom_minimum_size = Vector2(0, 100)
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "3-3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Panel_SubLevel_1/VBoxContainer" unique_id=1780722371]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qqmob")
+
+[node name="Label3" type="Label" parent="Panel_SubLevel_1/VBoxContainer/Panel" unique_id=1003725348]
+visible = false
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.46300003)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.102000006)
+theme_override_font_sizes/font_size = 30
+text = "***"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_Stars" type="Label" parent="Panel_SubLevel_1/VBoxContainer/Panel" unique_id=1736402811]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+theme_override_font_sizes/font_size = 30
+text = "***"
+horizontal_alignment = 1
+vertical_alignment = 1

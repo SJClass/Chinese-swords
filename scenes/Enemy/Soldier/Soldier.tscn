@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://cnqryo28mnsay"]
+
+[ext_resource type="Resource" path="res://audio/effects/rifle_fire.tres" id="fx_rifle_fire"]
+[ext_resource type="Resource" path="res://audio/effects/soldier_death.tres" id="fx_soldier_death"]
+[ext_resource type="Script" uid="uid://y2evvmaq014s" path="res://Scripts/Enemy/Soldier/Soldier.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://7pihianjtog2" path="res://assets/Enemy/Soldier/Soldier_walk_firing_die_sheet.png" id="2_cvl71"]
+
+[sub_resource type="Gradient" id="Gradient_blood_pool"]
+offsets = PackedFloat32Array(0, 0.6, 0.85, 1)
+colors = PackedColorArray(0.42, 0.04, 0.04, 0.9, 0.38, 0.03, 0.03, 0.85, 0.3, 0.02, 0.02, 0.5, 0.3, 0.02, 0.02, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_blood_pool"]
+gradient = SubResource("Gradient_blood_pool")
+width = 72
+height = 56
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rifle_flash"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_rifle_flash"]
+offsets = PackedFloat32Array(0, 0.3, 0.65, 1)
+colors = PackedColorArray(1, 1, 0.9, 1, 1, 0.88, 0.45, 1, 1, 0.55, 0.1, 0.55, 1, 0.35, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rifle_flash"]
+gradient = SubResource("Gradient_rifle_flash")
+width = 26
+height = 56
+fill = 1
+fill_from = Vector2(0.5, 0.65)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8nddg"]
+radius = 24.0
+height = 56.0
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+resource_name = "Death"
+length = 2.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.013301902, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]
+}
+
+[sub_resource type="Animation" id="Animation_g2els"]
+resource_name = "Firing"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+}
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "run"
+length = 2.4000000000000004
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.5999999, 1.6999999, 1.8, 1.8999999, 1.9999999, 2.1000001, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qlg0r"]
+_data = {
+&"Death": SubResource("Animation_qlg0r"),
+&"Firing": SubResource("Animation_g2els"),
+&"RESET": SubResource("Animation_qhqgy"),
+&"run": SubResource("Animation_dqkch")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tuyoq"]
+animation = &"Firing"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fjrip"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_smehm"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ur7pv"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y4r1p"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8nddg"]
+states/Firing/node = SubResource("AnimationNodeAnimation_tuyoq")
+states/Firing/position = Vector2(657.93024, 167.04501)
+states/run/node = SubResource("AnimationNodeAnimation_fjrip")
+states/run/position = Vector2(449.93024, 97.77251)
+transitions = ["Start", "run", SubResource("AnimationNodeStateMachineTransition_smehm"), "run", "Firing", SubResource("AnimationNodeStateMachineTransition_ur7pv"), "Firing", "run", SubResource("AnimationNodeStateMachineTransition_y4r1p")]
+graph_offset = Vector2(123.930244, 7.545006)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="Gradient" id="Gradient_soft_dot"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft_dot"]
+gradient = SubResource("Gradient_soft_dot")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_blood_drop"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.55, 0.06, 0.05, 1, 0.45, 0.04, 0.04, 1, 0.4, 0.03, 0.03, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fire_range"]
+resource_local_to_scene = true
+radius = 251.00797
+
+[node name="Player" type="CharacterBody2D" unique_id=1891651089 node_paths=PackedStringArray("firing_point", "muzzle_flash", "health_bar", "hit_blood", "death_blood", "blood_pool")]
+script = ExtResource("1_g2els")
+fire_sound_effect = ExtResource("fx_rifle_fire")
+death_sound_effect = ExtResource("fx_soldier_death")
+fire_range = 225.0
+bullet_damage = 4.0
+firing_point = NodePath("Sprite2D/FiringPoint")
+muzzle_flash = NodePath("Sprite2D/FiringPoint/MuzzleFlash")
+health_bar = NodePath("ProgressBar")
+hit_blood = NodePath("HitBlood")
+death_blood = NodePath("DeathBlood")
+blood_pool = NodePath("BloodPool")
+blood_pool_grow_time = 0.4
+corpse_linger_time = 0.6
+corpse_fade_time = 0.15
+
+[node name="BloodPool" type="Sprite2D" parent="." unique_id=1240929983]
+visible = false
+position = Vector2(-4, 0)
+scale = Vector2(1e-05, 1e-05)
+texture = SubResource("GradientTexture2D_blood_pool")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2006262932]
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_cvl71")
+hframes = 8
+vframes = 8
+
+[node name="FiringPoint" type="Marker2D" parent="Sprite2D" unique_id=201199342]
+position = Vector2(10, -104)
+
+[node name="MuzzleFlash" type="Sprite2D" parent="Sprite2D/FiringPoint" unique_id=439245837]
+visible = false
+material = SubResource("CanvasItemMaterial_rifle_flash")
+position = Vector2(0, -20)
+texture = SubResource("GradientTexture2D_rifle_flash")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=422206765]
+shape = SubResource("CapsuleShape2D_8nddg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=549016408]
+libraries/ = SubResource("AnimationLibrary_qlg0r")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=787479030]
+tree_root = SubResource("AnimationNodeStateMachine_8nddg")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=162323546]
+offset_left = -35.0
+offset_top = -15.0
+offset_right = -5.0
+offset_bottom = -5.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 20.0
+show_percentage = false
+
+[node name="HitBlood" type="CPUParticles2D" parent="." unique_id=34349059]
+emitting = false
+amount = 6
+texture = SubResource("GradientTexture2D_soft_dot")
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+damping_min = 180.0
+damping_max = 240.0
+scale_amount_min = 0.2
+scale_amount_max = 0.35
+color_ramp = SubResource("Gradient_blood_drop")
+
+[node name="DeathBlood" type="CPUParticles2D" parent="." unique_id=728051901]
+emitting = false
+amount = 18
+texture = SubResource("GradientTexture2D_soft_dot")
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.85
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 70.0
+damping_min = 80.0
+damping_max = 120.0
+scale_amount_min = 0.25
+scale_amount_max = 0.5
+color_ramp = SubResource("Gradient_blood_drop")
+
+[node name="FireRangeArea" type="Area2D" parent="." unique_id=112663446]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FireRangeArea" unique_id=388360367]
+shape = SubResource("CircleShape2D_fire_range")

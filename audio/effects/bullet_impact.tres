@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_ilm2g"]
+[ext_resource type="AudioStream" path="res://audio/impacts/bullet_impact_1.wav" id="2_417ql"]
+[ext_resource type="AudioStream" path="res://audio/impacts/bullet_impact_2.wav" id="3_5eg06"]
+[ext_resource type="AudioStream" path="res://audio/impacts/bullet_impact_3.wav" id="4_ybkbb"]
+
+[resource]
+script = ExtResource("1_ilm2g")
+streams = Array[AudioStream]([ExtResource("2_417ql"), ExtResource("3_5eg06"), ExtResource("4_ybkbb")])
+volume_db = -12.0
+volume_jitter_db = 2.0
+pitch_min = 0.9
+pitch_max = 1.15

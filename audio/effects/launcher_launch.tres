@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_cs2rj"]
+[ext_resource type="AudioStream" path="res://audio/weapons/rocket/launcher_launch_1.wav" id="2_673sc"]
+[ext_resource type="AudioStream" path="res://audio/weapons/rocket/launcher_launch_2.wav" id="3_kkajh"]
+
+[resource]
+script = ExtResource("1_cs2rj")
+streams = Array[AudioStream]([ExtResource("2_673sc"), ExtResource("3_kkajh")])
+volume_db = 1.0
+pitch_min = 0.95
+pitch_max = 1.02
+max_instances = 4

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b7qbqhd31khw"]
+
+[ext_resource type="Texture2D" uid="uid://c8eu41f1lxnmq" path="res://assets/Defenders/Tower/ShortGun/SG_base.png" id="1_ax050"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_6a5sa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8v5g"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+
+[node name="UnitListItems" type="HBoxContainer" unique_id=545892348]
+alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=807114198]
+custom_minimum_size = Vector2(1500, 800)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k8v5g")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel" unique_id=1451349291]
+position = Vector2(717, 164)
+texture = ExtResource("1_ax050")
+
+[node name="Label_description" type="Label" parent="Panel" unique_id=2009963204]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 301.0
+offset_right = 1422.0
+offset_bottom = 702.0
+theme_override_fonts/font = ExtResource("2_6a5sa")
+theme_override_font_sizes/font_size = 27
+text = "A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.
+
+• Health: 150
+• Attacks: ground enemies inside its arc
+• Damage: 6 per bullet, 3 shots per second (about 18 damage per second)
+• Range: 5.3 tiles (340 px) in a 120-degree arc
+• Cost: 300 budget; ready time 4 seconds
+• Best against: soldiers; too weak alone against vehicles
+"
+autowrap_mode = 2

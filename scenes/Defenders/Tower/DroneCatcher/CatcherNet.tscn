@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Defenders/Tower/DroneCatcher/catcher_net.gd" id="1_net"]
+[ext_resource type="Texture2D" uid="uid://b6n6lgudcssbx" path="res://assets/Defenders/Tower/DroneCatcher/catcher_net_open.png" id="2_net"]
+
+[node name="CatcherNet" type="Node2D"]
+z_index = 37
+z_as_relative = false
+script = ExtResource("1_net")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_net")

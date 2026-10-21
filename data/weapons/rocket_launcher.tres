@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ogsgk2m044eh"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_0hvvt"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_ne4pe"]
+[ext_resource type="PackedScene" uid="uid://bqwecs4vkgcm7" path="res://scenes/Defenders/Tower/Rocket Launcher/RocketLauncher.tscn" id="3_c0eag"]
+
+[sub_resource type="Resource" id="Resource_ypmwt"]
+script = ExtResource("1_0hvvt")
+
+[resource]
+script = ExtResource("2_ne4pe")
+weapon_id = &"rocket_launcher"
+weapon_name = "Rocket Launcher"
+weapon_scene = ExtResource("3_c0eag")
+placement_rules = SubResource("Resource_ypmwt")

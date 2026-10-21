@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_uspow"]
+[ext_resource type="AudioStream" path="res://audio/impacts/soldier_death_1.wav" id="2_1gt3d"]
+[ext_resource type="AudioStream" path="res://audio/impacts/soldier_death_2.wav" id="3_5r0y4"]
+
+[resource]
+script = ExtResource("1_uspow")
+streams = Array[AudioStream]([ExtResource("2_1gt3d"), ExtResource("3_5r0y4")])
+volume_db = -6.0
+pitch_min = 0.92
+pitch_max = 1.08
+max_instances = 4

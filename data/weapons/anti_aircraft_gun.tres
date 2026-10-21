@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://doata4u23luld"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://cnsffb18tqf8s" path="res://scenes/Defenders/Tower/AntiAirCraftGun/AntiAirCraftGun.tscn" id="3_aa"]
+
+[sub_resource type="Resource" id="Resource_aa_rules"]
+script = ExtResource("1_rules")
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"anti_aircraft_gun"
+weapon_name = "Anti-Aircraft Gun"
+weapon_scene = ExtResource("3_aa")
+placement_rules = SubResource("Resource_aa_rules")

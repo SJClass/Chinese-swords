@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bohegwq0v4dld"]
+
+[ext_resource type="Script" path="res://Scripts/Defenders/Tower/LaserGun/laser_beam.gd" id="1_beam"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_across"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_across"]
+gradient = SubResource("Gradient_across")
+width = 8
+height = 64
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+colors = PackedColorArray(1, 0.95, 0.9, 1, 1, 0.3, 0.3, 0)
+
+[node name="Laser" type="Node2D" unique_id=1524835307]
+z_as_relative = false
+z_index = 30
+script = ExtResource("1_beam")
+
+[node name="Glow" type="Line2D" parent="." unique_id=1524835311]
+width = 11.0
+default_color = Color(1, 0.12, 0.18, 0.8)
+texture = SubResource("GradientTexture2D_across")
+texture_mode = 2
+
+[node name="Core" type="Line2D" parent="." unique_id=1524835312]
+material = SubResource("CanvasItemMaterial_additive")
+width = 3.5
+default_color = Color(1, 0.9, 0.92, 1)
+texture = SubResource("GradientTexture2D_across")
+texture_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="MuzzleGlow" type="Sprite2D" parent="." unique_id=1524835313]
+material = SubResource("CanvasItemMaterial_additive")
+scale = Vector2(0.5, 0.5)
+texture = SubResource("GradientTexture2D_soft")
+
+[node name="ImpactGlow" type="Sprite2D" parent="." unique_id=1524835314]
+material = SubResource("CanvasItemMaterial_additive")
+scale = Vector2(0.7, 0.7)
+texture = SubResource("GradientTexture2D_soft")
+
+[node name="ImpactSparks" type="CPUParticles2D" parent="." unique_id=1524835315]
+material = SubResource("CanvasItemMaterial_additive")
+emitting = false
+amount = 14
+lifetime = 0.25
+spread = 55.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 70.0
+initial_velocity_max = 160.0
+damping_min = 200.0
+damping_max = 300.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="ImpactLight" type="PointLight2D" parent="." unique_id=1524835316]
+color = Color(1, 0.22, 0.28, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_soft")
+texture_scale = 1.0

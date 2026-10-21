@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://komqvg2w1nfx"]
+
+[ext_resource type="Script" uid="uid://bikb4v147230p" path="res://Scripts/game_levels.gd" id="1_0vmm6"]
+[ext_resource type="PackedScene" uid="uid://c1fubcm2xhugc" path="res://scenes/UI/CommonBGTiles.tscn" id="2_7mi0k"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="3_7ykyj"]
+[ext_resource type="PackedScene" uid="uid://dqmvfjs41vdjt" path="res://scenes/GameLevels/ItemStageOrLevel.tscn" id="4_3erfe"]
+[ext_resource type="PackedScene" uid="uid://ccc5dnrdjyhrs" path="res://scenes/GameLevels/ItemSubLevel.tscn" id="5_0vmm6"]
+[ext_resource type="Script" path="res://Scripts/UI/centered_content.gd" id="6_center"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.03137255, 0.015686275, 0, 0.5529412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jpaqy"]
+bg_color = Color(0, 0, 0, 0.81960785)
+border_width_top = 5
+border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(1.9400289, 1.8103194, 1.7928524, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yxu1i"]
+bg_color = Color(0.43056422, 0.5029483, 0.26007688, 1)
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1lk4"]
+bg_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abwdy"]
+bg_color = Color(0.06666667, 0.06666667, 0.050980393, 1)
+corner_radius_top_right = 110
+corner_radius_bottom_right = 110
+corner_detail = 1
+
+[node name="GameLevels" type="Node2D" unique_id=258417459]
+script = ExtResource("1_0vmm6")
+
+[node name="Content" type="Node2D" parent="." unique_id=258417490]
+script = ExtResource("6_center")
+
+[node name="CommonBgTiles" parent="Content" unique_id=628563930 instance=ExtResource("2_7mi0k")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=258417491]
+
+[node name="Panel" type="Panel" parent="UI" unique_id=632569676]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel" unique_id=1854836963]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -540.0
+offset_bottom = -440.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer" unique_id=1971475452]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1156634168]
+layout_mode = 2
+
+[node name="Panel_Menu" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=568497107]
+custom_minimum_size = Vector2(200, 60)
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer/Panel_Menu" unique_id=822024370]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 21.0
+theme_override_font_sizes/font_size = 30
+text = "     ‹ MENU"
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1148875710]
+custom_minimum_size = Vector2(500, 60)
+custom_maximum_size = Vector2(500, 60)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_7ykyj")
+theme_override_fonts/bold_font = ExtResource("3_7ykyj")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "[font_size=60][b]WAR [color=orange]FIELD[/color][/b]
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=873734319]
+custom_minimum_size = Vector2(500, 60)
+custom_maximum_size = Vector2(500, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SELECT MISSION"
+vertical_alignment = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1013606206]
+layout_mode = 2
+alignment = 2
+
+[node name="ScrollContainer_Stages" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1201794641]
+custom_minimum_size = Vector2(0, 424)
+custom_maximum_size = Vector2(-1, 450)
+clip_contents = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer_Stages" unique_id=2082071534]
+custom_minimum_size = Vector2(0, 420)
+custom_maximum_size = Vector2(-1, 420)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+
+[node name="ItemStageOrLevel2" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer_Stages/HBoxContainer2" unique_id=1017937549 instance=ExtResource("4_3erfe")]
+layout_mode = 2
+
+[node name="ItemStageOrLevel3" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer_Stages/HBoxContainer2" unique_id=2033859967 instance=ExtResource("4_3erfe")]
+layout_mode = 2
+
+[node name="ItemStageOrLevel" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer_Stages/HBoxContainer2" unique_id=1526718333 instance=ExtResource("4_3erfe")]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1216203477]
+custom_minimum_size = Vector2(0, 377)
+custom_maximum_size = Vector2(-1, 370)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jpaqy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Panel" unique_id=266736540]
+custom_minimum_size = Vector2(0, -1)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 19.0
+offset_top = 16.0
+offset_right = -544.0
+offset_bottom = 334.0
+grow_horizontal = 2
+
+[node name="Label_Stage_1_Statge_name" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/VBoxContainer" unique_id=1818089567]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "STAGE 03 · IRONWOOD"
+
+[node name="Label_Stage_1_status" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/VBoxContainer" unique_id=1321575116]
+layout_mode = 2
+text = "2 / 5 CLEARED · CLEAR ALL 5 FOR THE IRON BARK BADGE"
+
+[node name="ScrollContainer_SubLevels" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/VBoxContainer" unique_id=1699748637]
+custom_minimum_size = Vector2(0, 250)
+custom_maximum_size = Vector2(-1, 250)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/VBoxContainer/ScrollContainer_SubLevels" unique_id=160231023]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="ItemSubLevel4" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/VBoxContainer/ScrollContainer_SubLevels/HBoxContainer" unique_id=1850726109 instance=ExtResource("5_0vmm6")]
+layout_mode = 2
+
+[node name="ItemSubLevel3" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/VBoxContainer/ScrollContainer_SubLevels/HBoxContainer" unique_id=549800053 instance=ExtResource("5_0vmm6")]
+layout_mode = 2
+
+[node name="ItemSubLevel2" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/VBoxContainer/ScrollContainer_SubLevels/HBoxContainer" unique_id=2131903623 instance=ExtResource("5_0vmm6")]
+layout_mode = 2
+
+[node name="ItemSubLevel" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/VBoxContainer/ScrollContainer_SubLevels/HBoxContainer" unique_id=374964901 instance=ExtResource("5_0vmm6")]
+layout_mode = 2
+
+[node name="Panel_Go_btn" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/Panel" unique_id=2146944800]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -500.0
+offset_top = 85.0
+offset_right = -69.0
+offset_bottom = 285.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qo26i")
+
+[node name="Panel3" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/Panel_Go_btn" unique_id=1028792618]
+layout_mode = 0
+offset_left = 221.0
+offset_right = 421.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yxu1i")
+
+[node name="Panel2" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/Panel_Go_btn" unique_id=226749349]
+layout_mode = 0
+offset_left = 171.0
+offset_right = 371.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1lk4")
+
+[node name="Panel" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/Panel_Go_btn" unique_id=140880050]
+layout_mode = 0
+offset_left = 173.0
+offset_top = -9.0
+offset_right = 313.0
+offset_bottom = 211.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_abwdy")
+
+[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Panel/Panel_Go_btn" unique_id=2273070]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 45.0
+offset_right = 121.0
+offset_bottom = 146.0
+theme_override_font_sizes/font_size = 80
+text = "GO"

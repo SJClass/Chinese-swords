@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/AntiAirCraftMissile/AAMissile.tscn" id="1_aa_missile"]
+
+[node name="InterceptorMissile" instance=ExtResource("1_aa_missile")]
+collision_mask = 20
+proximity_radius = 24.0
+guidance_delay = 0.15

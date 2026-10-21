@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cbo6bhb5ivrs6"]
+
+[ext_resource type="Texture2D" uid="uid://tka31nug2p7g" path="res://assets/Defenders/Tower/DroneCatcher/catcher_base.png" id="1_khaub"]
+[ext_resource type="Texture2D" uid="uid://cem5fhcymcyqy" path="res://assets/Defenders/Tower/DroneCatcher/catcher_turret_sheet.png" id="2_0rhb2"]
+[ext_resource type="Script" uid="uid://cm4oja0h7k7c1" path="res://Scripts/Defenders/Tower/DroneCatcher/drone_catcher.gd" id="3_catcher"]
+[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="4_destroyed"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="Animation" id="Animation_khaub"]
+resource_name = "Active_gun"
+length = 1.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base/Sprite2D_gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_0rhb2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base/Sprite2D_gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7bitd"]
+_data = {
+&"Active_gun": SubResource("Animation_khaub"),
+&"RESET": SubResource("Animation_0rhb2")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(300, 300)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 1066.6666
+
+[node name="DronCatcher" type="Area2D" unique_id=1925582080 node_paths=PackedStringArray("health_bar")]
+rotation = -1.5707964
+scale = Vector2(0.3, 0.3)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_catcher")
+net_speed = 350.0
+detection_range = 320.0
+attack_range = 320.0
+target_domains = 2
+barrel_direction_degrees = -90.0
+fire_rate = 0.8
+destroyed_sound_effect = ExtResource("4_destroyed")
+recoil_amount = 3.0
+recoil_kick_degrees = 0.0
+health_bar = NodePath("ProgressBar")
+destruction_duration = 1.0
+wreck_fade_time = 0.3
+
+[node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=958568106]
+texture = ExtResource("1_khaub")
+
+[node name="Sprite2D_gun" type="Sprite2D" parent="Sprite2D_base" unique_id=1804329983]
+position = Vector2(10, -10)
+texture = ExtResource("2_0rhb2")
+offset = Vector2(-3, -57)
+hframes = 4
+vframes = 3
+
+[node name="NetLaunchPoint" type="Marker2D" parent="Sprite2D_base/Sprite2D_gun" unique_id=1925582101]
+position = Vector2(-3, -150)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=235597263]
+offset_left = -203.0
+offset_top = -69.0
+offset_right = -186.0
+offset_bottom = 70.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 2
+show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1606996764]
+libraries/ = SubResource("AnimationLibrary_7bitd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1925582102]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1925582103]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1925582104]
+shape = SubResource("CircleShape2D_detect")

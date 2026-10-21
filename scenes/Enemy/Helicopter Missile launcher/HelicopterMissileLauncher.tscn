@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://b4hpc5c08c1gm"]
+
+[ext_resource type="Texture2D" uid="uid://c5xaqtyxv4frs" path="res://assets/Enemy/Helicopter Missile launcher/missile_pylon.png" id="1_g2x6r"]
+[ext_resource type="Script" uid="uid://c0wgprvcinn3l" path="res://Scripts/Enemy/Helicopter Missile launcher/helicopter_missile_launcher.gd" id="1_hpn00"]
+[ext_resource type="Texture2D" uid="uid://bjexcwm3qpemv" path="res://assets/Enemy/Helicopter Missile launcher/strike_heli_sheet.png" id="2_chws7"]
+[ext_resource type="Texture2D" uid="uid://bbafhqr7s2kyw" path="res://assets/Enemy/Helicopter Gunship/gunship_shadow.png" id="3_chws7"]
+[ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="Animation" id="Animation_flying"]
+resource_name = "Flying"
+length = 0.2
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_heli"]
+_data = {
+&"Flying": SubResource("Animation_flying")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 450.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 70.0
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_blast_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.3, 0.27, 0.24, 0, 0.28, 0.26, 0.23, 0.75, 0.45, 0.43, 0.4, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_blast"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.8, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85, 0.45, 0.15, 0.05, 0.4, 0.2, 0.08, 0.04, 0)
+
+[node name="HelicopterMissileLauncher" type="Node2D" unique_id=1156914717 node_paths=PackedStringArray("health_bar")]
+z_index = 35
+rotation = -1.5707964
+scale = Vector2(0.65, 0.65)
+script = ExtResource("1_hpn00")
+max_health = 480.0
+attack_range = 550.0
+missile_damage = 60.0
+attack_flying_speed = 110.0
+turn_speed = 10.0
+detection_range = 600.0
+firing_range = 650.0
+forward_detection_angle = 90.0
+health_bar = NodePath("ProgressBar")
+
+[node name="Sprite2D_missile_1" type="Sprite2D" parent="." unique_id=1102013826]
+position = Vector2(-52.5, -1.5)
+scale = Vector2(1, 1.4)
+texture = ExtResource("1_g2x6r")
+
+[node name="Sprite2D_missile_2" type="Sprite2D" parent="." unique_id=677081222]
+position = Vector2(52.5, -1.5)
+scale = Vector2(1, 1.4)
+texture = ExtResource("1_g2x6r")
+
+[node name="Sprite2D_missile_3" type="Sprite2D" parent="." unique_id=1765171200]
+position = Vector2(-108, 2)
+scale = Vector2(1, 1.4)
+texture = ExtResource("1_g2x6r")
+
+[node name="Sprite2D_missile_4" type="Sprite2D" parent="." unique_id=1770755543]
+position = Vector2(110, 1)
+scale = Vector2(1, 1.4)
+texture = ExtResource("1_g2x6r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=279468579]
+texture = ExtResource("2_chws7")
+hframes = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1430975683]
+position = Vector2(98, 130)
+scale = Vector2(0.734375, 0.734375)
+texture = ExtResource("3_chws7")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1000432081]
+offset_left = -172.0
+offset_top = -47.0
+offset_right = -156.0
+offset_bottom = 47.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1156914801]
+libraries/ = SubResource("AnimationLibrary_heli")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1156914802]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1156914803]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1156914804]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1156914805]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="Explosion" type="Node2D" parent="." unique_id=1156914806]
+visible = false
+
+[node name="Smoke" type="CPUParticles2D" parent="Explosion" unique_id=1156914807]
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.6
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 110.0
+damping_min = 40.0
+damping_max = 60.0
+scale_amount_min = 1.2
+scale_amount_max = 2.4
+color_ramp = SubResource("Gradient_blast_smoke")
+
+[node name="Blast" type="CPUParticles2D" parent="Explosion" unique_id=1156914808]
+material = SubResource("CanvasItemMaterial_additive")
+emitting = false
+amount = 32
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 260.0
+damping_min = 300.0
+damping_max = 400.0
+scale_amount_max = 2.2
+color_ramp = SubResource("Gradient_blast")

@@ -1,0 +1,164 @@
+{
+	"defender:AntiAirCraftGun": {
+		"damage": 702.0,
+		"dps": 23.4,
+		"dps_after_first_hit": 24.041095890411,
+		"first_hit_s": 0.800000000000001,
+		"shots": 119,
+		"targets": 1
+	},
+	"defender:AntiAirCraftMissile": {
+		"damage": 980.0,
+		"dps": 32.6666666666667,
+		"dps_after_first_hit": 34.1067285382831,
+		"first_hit_s": 1.26666666666667,
+		"shots": 14,
+		"targets": 1
+	},
+	"defender:AntiAirDefenceSystem": {
+		"damage": 1440.0,
+		"dps": 48.0,
+		"dps_after_first_hit": 49.8269896193772,
+		"first_hit_s": 1.1,
+		"shots": 24,
+		"targets": 1
+	},
+	"defender:AntiAirDefenceSystem_x4": {
+		"damage": 1740.0,
+		"dps": 58.0,
+		"dps_after_first_hit": 60.1036269430052,
+		"first_hit_s": 1.05,
+		"shots": 31,
+		"targets": 4
+	},
+	"defender:DronCatcher": {
+		"captures": 3,
+		"capture_times_s": [
+			0.93,
+			3.32,
+			5.72
+		]
+	},
+	"defender:LaserGun": {
+		"damage": 882.0,
+		"dps": 29.4,
+		"dps_after_first_hit": 30.1023890784983,
+		"first_hit_s": 0.700000000000001,
+		"shots": 0,
+		"targets": 1
+	},
+	"defender:MG": {
+		"damage": 735.0,
+		"dps": 24.5,
+		"dps_after_first_hit": 25.156873930405,
+		"first_hit_s": 0.783333333333334,
+		"shots": 149,
+		"targets": 1
+	},
+	"defender:Mine": {
+		"damage": 115.232080221176,
+		"per_target": 115.232080221176,
+		"targets": 1
+	},
+	"defender:Mine_x3": {
+		"damage": 178.542943298817,
+		"per_target": 59.5143144329389,
+		"targets": 3
+	},
+	"defender:RocketLauncher": {
+		"damage": 1125.0,
+		"dps": 37.5,
+		"dps_after_first_hit": 38.8824884792627,
+		"first_hit_s": 1.06666666666667,
+		"shots": 15,
+		"targets": 1
+	},
+	"defender:SGun": {
+		"damage": 540.0,
+		"dps": 18.0,
+		"dps_after_first_hit": 18.1410974244121,
+		"first_hit_s": 0.233333333333333,
+		"shots": 90,
+		"targets": 1
+	},
+	"enemy:DroneWithGun": {
+		"damage": 168.0,
+		"dps": 5.6,
+		"dps_after_first_hit": 6.69322709163346,
+		"first_hit_s": 4.89999999999999,
+		"hits": 28,
+		"targets": 1
+	},
+	"enemy:DroneWithRockets": {
+		"damage": 315.0,
+		"dps": 10.5,
+		"dps_after_first_hit": 12.8135593220339,
+		"first_hit_s": 5.41666666666665,
+		"hits": 9,
+		"targets": 1
+	},
+	"enemy:HelicopterGunship": {
+		"damage": 270.0,
+		"dps": 9.0,
+		"dps_after_first_hit": 10.0247524752475,
+		"first_hit_s": 3.06666666666666,
+		"hits": 90,
+		"targets": 1
+	},
+	"enemy:HelicopterMissileLauncher": {
+		"damage": 780.0,
+		"dps": 13.0,
+		"dps_after_first_hit": 13.3828996282528,
+		"first_hit_s": 1.71666666666667,
+		"hits": 13,
+		"targets": 4
+	},
+	"enemy:JetBomber": {
+		"damage": 950.0,
+		"dps": 31.6666666666667,
+		"dps_after_first_hit": 36.2595419847328,
+		"first_hit_s": 3.79999999999999,
+		"hits": 19,
+		"targets": 3
+	},
+	"enemy:JetFighter": {
+		"damage": 1400.0,
+		"dps": 23.3333333333333,
+		"dps_after_first_hit": 23.7489397794741,
+		"first_hit_s": 1.05,
+		"hits": 28,
+		"targets": 4
+	},
+	"enemy:Soldier": {
+		"damage": 180.0,
+		"dps": 6.0,
+		"dps_after_first_hit": 8.04769001490312,
+		"first_hit_s": 7.63333333333331,
+		"hits": 45,
+		"targets": 1
+	},
+	"enemy:SoldierWithRocket": {
+		"damage": 245.0,
+		"dps": 8.16666666666667,
+		"dps_after_first_hit": 10.6753812636165,
+		"first_hit_s": 7.04999999999998,
+		"hits": 7,
+		"targets": 1
+	},
+	"enemy:TankHeavyVehicle": {
+		"damage": 350.0,
+		"dps": 11.6666666666667,
+		"dps_after_first_hit": 17.3124484748558,
+		"first_hit_s": 9.7833333333334,
+		"hits": 5,
+		"targets": 1
+	},
+	"enemy:TankInfantryFightingVehicle": {
+		"damage": 376.0,
+		"dps": 12.5333333333333,
+		"dps_after_first_hit": 16.3005780346821,
+		"first_hit_s": 6.93333333333331,
+		"hits": 47,
+		"targets": 1
+	}
+}

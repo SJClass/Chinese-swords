@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dqmvfjs41vdjt"]
+
+[ext_resource type="Texture2D" uid="uid://c8eu41f1lxnmq" path="res://assets/Defenders/Tower/ShortGun/SG_base.png" id="1_m4eoj"]
+[ext_resource type="Script" uid="uid://dht1clqts54ju" path="res://Scripts/GameLevels/item_stage_or_level.gd" id="script_item"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4eoj"]
+bg_color = Color(0.11207495, 0.09320182, 0.03876, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 1
+anti_aliasing_size = 0.01
+
+[sub_resource type="Gradient" id="Gradient_qqmob"]
+colors = PackedColorArray(0, 0, 0, 1, 0.43056422, 0.5029483, 0.26007688, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8nddg"]
+gradient = SubResource("Gradient_qqmob")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.90982777, 0.6843325, 0.03876, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bks0d"]
+bg_color = Color(0.6, 0.6, 0.6, 0.4627451)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abwdy"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[node name="ItemStageOrLevel" type="Panel" unique_id=1017937549]
+clip_children = 1
+custom_minimum_size = Vector2(300, 400)
+custom_maximum_size = Vector2(300, 400)
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4eoj")
+script = ExtResource("script_item")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=326146253]
+layout_mode = 0
+offset_right = 301.0
+offset_bottom = 399.0
+texture = SubResource("GradientTexture2D_8nddg")
+
+[node name="Panel_Inner_border" type="Panel" parent="." unique_id=2133041186]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 292.0
+offset_bottom = 394.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+
+[node name="Label" type="Label" parent="." unique_id=1927823079]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 22.0
+offset_right = 276.0
+offset_bottom = 43.0
+text = "STAGE 01"
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=377005511]
+position = Vector2(152, 137.00002)
+scale = Vector2(0.59486026, 0.59486043)
+texture = ExtResource("1_m4eoj")
+
+[node name="Label2" type="Label" parent="." unique_id=1904385007]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 235.0
+offset_right = 278.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.41960785)
+theme_override_styles/focus = SubResource("StyleBoxFlat_bks0d")
+text = "TANK BATTELE
+"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1039914903]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 293.0
+offset_right = 256.0
+offset_bottom = 302.0
+theme_override_styles/background = SubResource("StyleBoxFlat_qo26i")
+theme_override_styles/fill = SubResource("StyleBoxFlat_abwdy")
+show_percentage = false
+
+[node name="Label3" type="Label" parent="." unique_id=104577246]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 336.0
+offset_right = 266.0
+offset_bottom = 357.0
+theme_override_colors/font_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+text = "* 14/15"
+horizontal_alignment = 1
+vertical_alignment = 1

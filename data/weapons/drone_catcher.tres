@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://08uxdr6cnffx"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://cbo6bhb5ivrs6" path="res://scenes/Defenders/Tower/DroneCatcher/DronCatcher.tscn" id="3_catcher"]
+
+[sub_resource type="Resource" id="Resource_rules"]
+script = ExtResource("1_rules")
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"drone_catcher"
+weapon_name = "Drone Catcher"
+weapon_scene = ExtResource("3_catcher")
+placement_rules = SubResource("Resource_rules")
