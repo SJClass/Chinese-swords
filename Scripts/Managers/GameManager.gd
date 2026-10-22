@@ -43,6 +43,7 @@ signal defender_unlocked(defender_id: int)
 const SOURCE_PATH := GameLevelData.DEFAULT_PATH
 const SAVE_PATH := "user://GameLevels.json"
 const KEY_DEFENDERS := "Defenders"
+const KEY_ENEMIES := "enemies"
 const KEY_DEFENDER_ID := "DefenderId"
 const KEY_DEFENDER_ENABLED := "isEnabled"
 const KEY_UNLOCK_DEFENDER_ID := "UnlockDefenderId"
@@ -91,6 +92,16 @@ func get_defenders() -> Array:
 	if defenders is Array:
 		return defenders
 	push_warning("GameManager: %s has no \"%s\" array; no defenders are listed." % [SOURCE_PATH, KEY_DEFENDERS])
+	return []
+
+
+## The JSON "enemies" array (shown in the Units & Towers list); empty with a warning
+## when it is missing.
+func get_enemies() -> Array:
+	var enemies: Variant = document.get(KEY_ENEMIES)
+	if enemies is Array:
+		return enemies
+	push_warning("GameManager: %s has no \"%s\" array; no enemies are listed." % [SOURCE_PATH, KEY_ENEMIES])
 	return []
 
 

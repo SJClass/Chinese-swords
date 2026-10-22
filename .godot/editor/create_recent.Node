@@ -1,11 +1,11 @@
-TextureRect
-MarginContainer
-VBoxContainer
-ScrollContainer
-Panel
-HBoxContainer
 Label
+Panel
+VBoxContainer
 Sprite2D
+HBoxContainer
+MarginContainer
+TextureRect
+ScrollContainer
 VScrollBar
 RichTextLabel
 ProgressBar

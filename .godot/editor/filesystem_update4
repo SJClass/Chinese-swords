@@ -48,3 +48,6 @@ res://Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd
 res://Scripts/War/war_ground.gd
 res://Scripts/Weapons/weapon_visuals.gd
 res://Scripts/Weapons/tile_highlight.gd
+res://Scripts/Teaser/teaser.gd
+res://Scripts/Managers/GameManager.gd
+res://Scripts/UnitsList/unit_list_item.gd

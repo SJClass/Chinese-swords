@@ -10,6 +10,12 @@ extends Node2D
 ## Panel_Pause, which alone keeps processing so its Resume / Restart / Back labels
 ## stay usable. Restart and Back go through the SceneManager, which starts the next
 ## scene unpaused.
+##
+## Unlocks: on victory GameManager.complete_level() saves the mission's
+## UnlockDefenderId defender as isEnabled = true and emits defender_unlocked (only when
+## it was not unlocked before). Panel_unlock then shows that defender over the result
+## (Sprite2D_defenderImage = res://assets/Icons/<imageName>, Label2_defenderName =
+## WeaponName) until the next key press, click or tap.
 
 const VICTORY_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected=1][b]Victory[/b][/wave][/shake]\n[pulse][font_size=62]Sector Secured"
 const DEFEAT_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected=1][b]DEFEAT[/b][/wave][/shake]\n[pulse][font_size=62]HQ OVERRUN"
@@ -22,6 +28,11 @@ const DEFEAT_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected
 @export var victory_sound: AudioStream = preload("res://audio/ui/victory.wav")
 @export var defeat_sound: AudioStream = preload("res://audio/ui/defeat.wav")
 @export_range(-30.0, 12.0, 0.5, "suffix:dB") var result_volume_db := -2.0
+## Input is ignored this long after Panel_unlock appears, so a tap already on its way
+## doesn't dismiss it unseen.
+@export_range(0.0, 3.0, 0.05, "suffix:s") var unlock_dismiss_delay := 0.5
+
+const ICON_DIR := "res://assets/Icons/"
 
 var game_winning := false
 var result_shown := false
@@ -31,6 +42,11 @@ var result_shown := false
 var level_config: Dictionary = {}
 ## Set once Restart or Back is chosen from the pause menu; further taps are ignored.
 var pause_action_in_progress := false
+## The Defenders entry this victory unlocked ({} when none).
+var unlocked_defender: Dictionary = {}
+## Box the defender icon is fitted into: the scene's placeholder image size.
+var _unlock_icon_box := Vector2.ZERO
+var _unlock_shown_at := 0
 
 @onready var label_restart: Label = $Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer/Label_restart
 @onready var label_back: Label = $Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer/Label_back
@@ -50,6 +66,10 @@ var pause_action_in_progress := false
 ## BottomMenu's "Defence Budget" value: WarScene.Total_destroyed_enemy_health, kept
 ## up to date (found by name, so it may sit in either side container).
 @onready var label_budget_value: Label = find_child("Label_budget_value", true, false) as Label
+## Victory unlock card (hidden until a defender is unlocked).
+@onready var panel_unlock: Control = get_node_or_null("Screen/Panel_unlock")
+@onready var unlock_image: Sprite2D = panel_unlock.find_child("Sprite2D_defenderImage", true, false) as Sprite2D if panel_unlock else null
+@onready var unlock_name: Label = panel_unlock.find_child("Label2_defenderName", true, false) as Label if panel_unlock else null
 @onready var wave_segments: HBoxContainer = progress_bar_enemy.get_parent().get_node_or_null("HBoxContainer") as HBoxContainer \
 	if progress_bar_enemy else null
 
@@ -67,6 +87,7 @@ func _ready() -> void:
 		war_scene.connect("game_finished", _on_game_finished)
 	_connect_enemy_progress()
 	_connect_budget_label()
+	_setup_unlock_panel()
 
 
 # --- Defender budget ------------------------------------------------------------
@@ -160,6 +181,63 @@ func show_game_result() -> void:
 	result_label.text = VICTORY_TEXT if game_winning else DEFEAT_TEXT
 	result_panel.visible = true
 	_play_result_sound()
+	if game_winning and not unlocked_defender.is_empty():
+		_show_unlock_panel(unlocked_defender)
+
+
+# --- Defender unlock -----------------------------------------------------------
+
+func _setup_unlock_panel() -> void:
+	if panel_unlock == null:
+		push_warning("Game: Panel_unlock is missing; unlocked defenders are saved but not shown.")
+		return
+	panel_unlock.visible = false
+	if unlock_image and unlock_image.texture:
+		_unlock_icon_box = unlock_image.texture.get_size() * unlock_image.scale.abs()
+	GameManager.defender_unlocked.connect(_on_defender_unlocked)
+
+
+## GameManager saved a defender as unlocked (during this victory, before the result).
+func _on_defender_unlocked(defender_id: int) -> void:
+	for entry in GameManager.get_defenders():
+		if entry is Dictionary and entry.get(GameManager.KEY_DEFENDER_ID) == defender_id:
+			unlocked_defender = entry
+			return
+
+
+func _show_unlock_panel(entry: Dictionary) -> void:
+	if panel_unlock == null:
+		return
+	if unlock_name:
+		unlock_name.text = str(entry.get("WeaponName", ""))
+	if unlock_image:
+		var image_name: Variant = entry.get("imageName")
+		var path := ICON_DIR.path_join(image_name) if image_name is String and image_name != "" else ""
+		var texture: Texture2D = load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+		if texture:
+			unlock_image.texture = texture
+			if _unlock_icon_box != Vector2.ZERO:
+				var size := texture.get_size()
+				unlock_image.scale = Vector2.ONE * minf(_unlock_icon_box.x / size.x, _unlock_icon_box.y / size.y)
+		else:
+			push_warning("Game: no icon for unlocked defender \"%s\" (imageName = %s)." % [entry.get("WeaponName", "?"), image_name])
+		unlock_image.visible = texture != null
+	panel_unlock.visible = true
+	_unlock_shown_at = Time.get_ticks_msec()
+
+
+## "Press any key": the first key press, click or tap closes the unlock card (and goes
+## no further), showing the result panel beneath it.
+func _input(event: InputEvent) -> void:
+	if panel_unlock == null or not panel_unlock.visible:
+		return
+	var pressed: bool = (event is InputEventKey and event.pressed and not event.echo) \
+		or ((event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed)
+	if not pressed:
+		return
+	get_viewport().set_input_as_handled()
+	if Time.get_ticks_msec() - _unlock_shown_at >= int(unlock_dismiss_delay * 1000.0):
+		panel_unlock.visible = false
 
 
 # --- Pause menu --------------------------------------------------------------

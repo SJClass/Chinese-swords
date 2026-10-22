@@ -4,17 +4,38 @@ extends Node2D
 ## there is no history), with the usual fade. The background (CommonBackground)
 ## centres itself; the list layout is stretched over the whole visible screen, kept
 ## clear of the notch, on any screen shape.
+## The list (VBoxContainer_list) is built from GameLevels.json: every "enemies" entry,
+## then every "Defenders" entry, in file order, one UnitListItems card each.
 
 const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
+const ITEM_SCENE := preload("res://scenes/UnitsList/UnitListItems.tscn")
 
 @onready var panel_menu: Control = find_child("Panel_Menu", true, false)
 @onready var layout: Control = $VBoxContainer
+@onready var list_box: Container = find_child("VBoxContainer_list", true, false)
 
 
 func _ready() -> void:
 	_setup_menu_button()
+	_fill_list()
 	get_viewport().size_changed.connect(_fit_layout)
 	_fit_layout()
+
+
+## One card per JSON entry: enemies first, then defenders.
+func _fill_list() -> void:
+	if list_box == null:
+		push_warning("UnitsList: no VBoxContainer_list node found; the units list stays empty.")
+		return
+	for child in list_box.get_children():
+		list_box.remove_child(child)
+		child.queue_free()
+	for entry in GameManager.get_enemies() + GameManager.get_defenders():
+		if not entry is Dictionary:
+			continue
+		var item := ITEM_SCENE.instantiate()
+		item.setup(entry)
+		list_box.add_child(item)
 
 
 ## The layout covers the visible area (wider on iPhones, taller on iPads), kept clear

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="FinalWar_1"
-run/main_scene="uid://cakhphxa3vrtq"
+run/main_scene="res://scenes/Splash/Splash.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

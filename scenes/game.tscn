@@ -96,11 +96,6 @@ fill_to = Vector2(0, 1)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ikcf0"]
 texture = SubResource("GradientTexture2D_ikxcy")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1lk4"]
-bg_color = Color(0.29748532, 0.3133042, 0.1897483, 0.9760001)
-border_width_bottom = 5
-border_color = Color(0.09019608, 0.09803922, 0.05882353, 1)
-
 [sub_resource type="RichTextEffect" id="RichTextEffect_p57ef"]
 script = ExtResource("7_u5sy4")
 metadata/_custom_type_script = "uid://b1rw4oftxss17"
@@ -112,6 +107,30 @@ font_size = 50
 [sub_resource type="LabelSettings" id="LabelSettings_8nddg"]
 font = ExtResource("6_p57ef")
 font_size = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+corner_radius_top_left = 250
+corner_radius_top_right = 250
+corner_radius_bottom_right = 250
+corner_radius_bottom_left = 250
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7d38m"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+border_width_left = 20
+border_width_top = 2
+border_width_right = 20
+border_width_bottom = 2
+border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+corner_radius_top_left = 50
+corner_radius_bottom_right = 50
+corner_detail = 1
 
 [node name="Game" type="Node2D" unique_id=1699199360 node_paths=PackedStringArray("war_scene", "result_panel", "result_label")]
 script = ExtResource("game_script")
@@ -257,6 +276,7 @@ size_flags_vertical = 3
 position = Vector2(0, -4)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Screen/VBoxContainer" unique_id=966600163]
+z_index = 10
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 alignment = 1
@@ -325,83 +345,23 @@ theme_override_styles/background = SubResource("StyleBoxFlat_yxu1i")
 theme_override_styles/fill = SubResource("StyleBoxTexture_ikcf0")
 show_percentage = false
 
-[node name="BottomMenu" type="SubViewportContainer" parent="Screen/VBoxContainer" unique_id=1155747915]
-visible = false
-custom_minimum_size = Vector2(0, 75)
-custom_maximum_size = Vector2(-1, 75)
-layout_mode = 2
-stretch = true
-
-[node name="SubViewport" type="SubViewport" parent="Screen/VBoxContainer/BottomMenu" unique_id=901380566]
-handle_input_locally = false
-size = Vector2i(2, 75)
-render_target_update_mode = 0
-
-[node name="CanvasLayer" type="CanvasLayer" parent="Screen/VBoxContainer/BottomMenu/SubViewport" unique_id=1620962141]
-
-[node name="PanelContainer" type="PanelContainer" parent="Screen/VBoxContainer/BottomMenu/SubViewport/CanvasLayer" unique_id=91902020]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_k1lk4")
-
-[node name="MarginContainer" type="MarginContainer" parent="Screen/VBoxContainer/BottomMenu/SubViewport/CanvasLayer/PanelContainer" unique_id=1287999739]
-layout_mode = 2
-
 [node name="Panel_result" type="Panel" parent="Screen" unique_id=605933305]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Screen/Panel_result" unique_id=1050286407]
 visible = false
-layout_mode = 1
+z_index = 20
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -10.0
-offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 200
-theme_override_constants/margin_top = 200
-theme_override_constants/margin_right = 200
-theme_override_constants/margin_bottom = 200
-
-[node name="Panel" type="Panel" parent="Screen/Panel_result/MarginContainer" unique_id=605602520]
-layout_mode = 2
-
-[node name="EmblemAnchor" type="Control" parent="Screen/Panel_result/MarginContainer/Panel" unique_id=2142501430]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-grow_horizontal = 2
-mouse_filter = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Screen/Panel_result/MarginContainer/Panel/EmblemAnchor" unique_id=2142501422]
-position = Vector2(-2, 139)
-texture = ExtResource("7_gee14")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Screen/Panel_result/MarginContainer/Panel" unique_id=802849343]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-offset_left = 45.0
-offset_top = 300.0
-offset_right = -55.0
-offset_bottom = 625.0
-grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Screen/Panel_result" unique_id=1200315778]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -442,11 +402,14 @@ label_settings = SubResource("LabelSettings_8nddg")
 
 [node name="Panel_Pause" type="Panel" parent="Screen" unique_id=902267816]
 visible = false
+z_index = 21
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Screen/Panel_Pause" unique_id=1617957815]
 layout_mode = 1
@@ -490,6 +453,69 @@ theme_override_font_sizes/font_size = 50
 text = "Back"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Panel_unlock" type="Panel" parent="Screen" unique_id=283159085]
+visible = false
+z_index = 30
+anchors_preset = -1
+anchor_right = 0.9990001
+anchor_bottom = 1.0
+offset_right = -0.080078125
+offset_bottom = 3.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Screen/Panel_unlock" unique_id=615339696]
+layout_mode = 0
+offset_top = 290.0
+offset_right = 1920.0
+offset_bottom = 790.0
+alignment = 1
+
+[node name="Panel" type="Panel" parent="Screen/Panel_unlock/HBoxContainer" unique_id=2138943383]
+custom_minimum_size = Vector2(500, 500)
+custom_maximum_size = Vector2(500, 500)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_qo26i")
+
+[node name="Sprite2D_defenderImage" type="Sprite2D" parent="Screen/Panel_unlock/HBoxContainer/Panel" unique_id=1131666711]
+position = Vector2(247.99998, 224.99997)
+scale = Vector2(1.2890624, 1.2265625)
+texture = ExtResource("7_gee14")
+
+[node name="Label2_defenderName" type="Label" parent="Screen/Panel_unlock/HBoxContainer/Panel" unique_id=623390289]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 372.0
+offset_right = 437.0
+offset_bottom = 417.0
+theme_override_font_sizes/font_size = 20
+text = "defender weapon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Screen/Panel_unlock/HBoxContainer/Panel" unique_id=902313399]
+layout_mode = 0
+offset_left = -33.0
+offset_top = 442.0
+offset_right = 557.0
+offset_bottom = 576.0
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_7d38m")
+text = "UNLOCKED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Screen/Panel_unlock" unique_id=226371957]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 922.0
+offset_right = 1912.0
+offset_bottom = 1069.0
+theme_override_font_sizes/font_size = 30
+text = "Press any key"
+horizontal_alignment = 1
 
 [node name="WeaponPlacementManager" type="Node" parent="." unique_id=527467370 node_paths=PackedStringArray("weapon_list", "placement_parent", "defender_parent", "grid_layer", "path_layer")]
 script = ExtResource("3_wpm")

@@ -1,18 +1,8 @@
 [gd_scene format=3 uid="uid://t5860bnj3g3r"]
 
-[ext_resource type="Texture2D" uid="uid://c8eu41f1lxnmq" path="res://assets/Defenders/Tower/ShortGun/SG_base.png" id="1_32ok4"]
-[ext_resource type="PackedScene" uid="uid://b7qbqhd31khw" path="res://scenes/UnitsList/UnitListItems.tscn" id="1_c8odv"]
 [ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_c222c"]
 [ext_resource type="PackedScene" uid="uid://cxvbqtpkoih2w" path="res://scenes/CommonBackground/CommonBackground.tscn" id="2_qitkr"]
 [ext_resource type="Script" uid="uid://bk112y6m466dc" path="res://Scripts/UnitsList/units_list.gd" id="3_units"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
-bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
 
 [node name="UnitsList" type="Node2D" unique_id=90889675]
 script = ExtResource("3_units")
@@ -36,9 +26,9 @@ layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer" unique_id=112779750]
 layout_mode = 2
-theme_override_constants/margin_left = 200
+theme_override_constants/margin_left = 100
 theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 200
+theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 50
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/MarginContainer" unique_id=1016019625]
@@ -85,46 +75,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1104361205]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ScrollContainer" unique_id=1620919995]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer_list" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" unique_id=1104361205]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 100
-
-[node name="UnitListItems2" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=545892348 instance=ExtResource("1_c8odv")]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1317222553]
-layout_mode = 2
-alignment = 1
-
-[node name="Panel" type="Panel" parent="VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1431138234]
-custom_minimum_size = Vector2(1500, 800)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
-
-[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/Panel" unique_id=919491032]
-position = Vector2(717, 164)
-texture = ExtResource("1_32ok4")
-
-[node name="Label_description" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/Panel" unique_id=1794850712]
-layout_mode = 0
-offset_left = 66.0
-offset_top = 301.0
-offset_right = 1422.0
-offset_bottom = 702.0
-theme_override_fonts/font = ExtResource("2_c222c")
-theme_override_font_sizes/font_size = 27
-text = "A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.
-
-• Health: 150
-• Attacks: ground enemies inside its arc
-• Damage: 6 per bullet, 3 shots per second (about 18 damage per second)
-• Range: 5.3 tiles (340 px) in a 120-degree arc
-• Cost: 300 budget; ready time 4 seconds
-• Best against: soldiers; too weak alone against vehicles
-"
-autowrap_mode = 2
-
-[node name="UnitListItems" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1608427514 instance=ExtResource("1_c8odv")]
-layout_mode = 2
