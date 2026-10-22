@@ -99,13 +99,19 @@ func _relayout() -> void:
 	if content == null or not is_inside_tree() or _relayout_running:
 		return
 	_relayout_running = true
-	await get_tree().process_frame
+	# The tree is kept: the card may leave it while waiting (e.g. the page is closed).
+	var tree := get_tree()
+	await tree.process_frame
+	if not is_inside_tree():
+		return
 	if is_instance_valid(content):
 		content.position.x = side_margin
 		content.size.x = maxf(panel.size.x - side_margin * 2.0, 0.0)
 	# Let the containers re-sort for the new width before measuring.
 	for i in 2:
-		await get_tree().process_frame
+		await tree.process_frame
+		if not is_inside_tree():
+			return
 	if is_instance_valid(content) and (description_label == null or description_label.size.x > 0.0):
 		var row := image.get_parent() as Control if image else null
 		if row:

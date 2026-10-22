@@ -51,3 +51,4 @@ res://Scripts/Weapons/tile_highlight.gd
 res://Scripts/Teaser/teaser.gd
 res://Scripts/Managers/GameManager.gd
 res://Scripts/UnitsList/unit_list_item.gd
+res://Scripts/Splash/splash.gd
