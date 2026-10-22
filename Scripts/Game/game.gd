@@ -15,7 +15,11 @@ extends Node2D
 ## UnlockDefenderId defender as isEnabled = true and emits defender_unlocked (only when
 ## it was not unlocked before). Panel_unlock then shows that defender over the result
 ## (Sprite2D_defenderImage = res://assets/Icons/<imageName>, Label2_defenderName =
-## WeaponName) until the next key press, click or tap.
+## WeaponName) until the next key press, click or tap. It plays an unlock reveal: the
+## backdrop fades in, golden rays spin up behind the disc, the disc pops in, the icon
+## turns from a dark silhouette into full colour with a flash and sparkles, "UNLOCKED"
+## slams in, the name slides up and "Press any key" blinks. A press during the reveal
+## skips to its end; the next one closes the card with a short exit.
 
 const VICTORY_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected=1][b]Victory[/b][/wave][/shake]\n[pulse][font_size=62]Sector Secured"
 const DEFEAT_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected=1][b]DEFEAT[/b][/wave][/shake]\n[pulse][font_size=62]HQ OVERRUN"
@@ -47,6 +51,11 @@ var unlocked_defender: Dictionary = {}
 ## Box the defender icon is fitted into: the scene's placeholder image size.
 var _unlock_icon_box := Vector2.ZERO
 var _unlock_shown_at := 0
+## The reveal (skippable), the idle loops and the rays drawn behind the disc.
+var _unlock_intro: Tween
+var _unlock_loops: Array[Tween] = []
+var _unlock_rays: Node2D
+var _unlock_closing := false
 
 @onready var label_restart: Label = $Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer/Label_restart
 @onready var label_back: Label = $Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer/Label_back
@@ -224,6 +233,7 @@ func _show_unlock_panel(entry: Dictionary) -> void:
 		unlock_image.visible = texture != null
 	panel_unlock.visible = true
 	_unlock_shown_at = Time.get_ticks_msec()
+	_animate_unlock_panel()
 
 
 ## "Press any key": the first key press, click or tap closes the unlock card (and goes
@@ -236,8 +246,227 @@ func _input(event: InputEvent) -> void:
 	if not pressed:
 		return
 	get_viewport().set_input_as_handled()
-	if Time.get_ticks_msec() - _unlock_shown_at >= int(unlock_dismiss_delay * 1000.0):
+	if Time.get_ticks_msec() - _unlock_shown_at < int(unlock_dismiss_delay * 1000.0):
+		return
+	if _unlock_intro and _unlock_intro.is_valid() and _unlock_intro.is_running():
+		_unlock_intro.custom_step(60.0)  # skip to the end of the reveal
+	else:
+		_close_unlock_panel()
+
+
+# --- Unlock card animation ---------------------------------------------------
+
+func _unlock_disc() -> Control:
+	return panel_unlock.get_node_or_null("HBoxContainer/Panel") as Control
+
+
+func _unlock_banner() -> Control:
+	var disc := _unlock_disc()
+	return disc.get_node_or_null("Label") as Control if disc else null
+
+
+func _unlock_hint() -> Control:
+	return panel_unlock.get_node_or_null("Label") as Control
+
+
+## The reveal, then idle loops. Every part is optional (missing nodes are skipped).
+func _animate_unlock_panel() -> void:
+	_stop_unlock_animation()
+	_unlock_closing = false
+	var disc := _unlock_disc()
+	var banner := _unlock_banner()
+	var hint := _unlock_hint()
+	# Start states (applied now, before the first frame is drawn).
+	panel_unlock.modulate.a = 0.0
+	for part: CanvasItem in [disc, banner, unlock_name, hint]:
+		if part:
+			part.modulate.a = 0.0
+	var icon_scale := unlock_image.scale if unlock_image else Vector2.ONE
+	if unlock_image:
+		unlock_image.modulate = Color.BLACK
+		unlock_image.scale = icon_scale * 0.6
+	# Sizes and positions are known once the containers have laid the card out.
+	await get_tree().process_frame
+	if not panel_unlock.visible:
+		return
+	var name_rest := unlock_name.position if unlock_name else Vector2.ZERO
+	if disc:
+		disc.pivot_offset = disc.size * 0.5
+		disc.scale = Vector2.ONE * 0.2
+		disc.rotation = deg_to_rad(-12.0)
+	if banner:
+		banner.pivot_offset = banner.size * 0.5
+		banner.scale = Vector2.ONE * 2.4
+	if unlock_name:
+		unlock_name.position = name_rest + Vector2(0, 20)
+	_unlock_rays = _make_unlock_rays(disc)
+
+	var t := create_tween()
+	_unlock_intro = t
+	# 1. backdrop
+	t.tween_property(panel_unlock, "modulate:a", 1.0, 0.25)
+	# 2. rays + 3. disc pop
+	if _unlock_rays:
+		t.parallel().tween_property(_unlock_rays, "modulate:a", 1.0, 0.5).set_delay(0.1)
+		t.parallel().tween_property(_unlock_rays, "scale", Vector2.ONE, 0.6).set_delay(0.1) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if disc:
+		t.parallel().tween_property(disc, "modulate:a", 1.0, 0.15).set_delay(0.15)
+		t.parallel().tween_property(disc, "scale", Vector2.ONE, 0.45).set_delay(0.15) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.parallel().tween_property(disc, "rotation", 0.0, 0.45).set_delay(0.15) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# 4. icon: silhouette -> flash -> full colour, with a bounce and sparkles
+	if unlock_image:
+		t.tween_property(unlock_image, "modulate", Color(2.2, 2.0, 1.4), 0.12)
+		t.parallel().tween_property(unlock_image, "scale", icon_scale * 1.15, 0.12)
+		t.tween_callback(func(): _unlock_sparkles(unlock_image.position))
+		t.tween_property(unlock_image, "modulate", Color.WHITE, 0.3)
+		t.parallel().tween_property(unlock_image, "scale", icon_scale, 0.5) \
+			.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	# 5. "UNLOCKED" slams in, the disc shudders
+	if banner:
+		t.parallel().tween_property(banner, "modulate:a", 1.0, 0.1).set_delay(0.12)
+		t.parallel().tween_property(banner, "scale", Vector2.ONE, 0.16).set_delay(0.12) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_callback(func():
+			_play_unlock_sound("res://audio/impacts/heavy_impact_1.wav", -2.0, 0.9)
+			_shudder(disc))
+	# 6. name slides up
+	if unlock_name:
+		t.tween_property(unlock_name, "modulate:a", 1.0, 0.25)
+		t.parallel().tween_property(unlock_name, "position", name_rest, 0.3) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# 7. hint
+	if hint:
+		t.tween_property(hint, "modulate:a", 1.0, 0.3).set_delay(0.2)
+	t.tween_callback(_start_unlock_loops.bind(icon_scale))
+
+
+## Gentle loops once the reveal is done: glowing disc, bobbing icon, blinking hint.
+func _start_unlock_loops(icon_scale: Vector2) -> void:
+	var disc := _unlock_disc()
+	var hint := _unlock_hint()
+	if unlock_image:
+		unlock_image.scale = icon_scale
+	if disc:
+		var glow := create_tween().set_loops()
+		glow.tween_property(disc, "self_modulate", Color(1.3, 1.2, 0.9), 0.8).set_trans(Tween.TRANS_SINE)
+		glow.tween_property(disc, "self_modulate", Color.WHITE, 0.8).set_trans(Tween.TRANS_SINE)
+		_unlock_loops.append(glow)
+	if unlock_image:
+		var rest := unlock_image.position
+		var bob := create_tween().set_loops()
+		bob.tween_property(unlock_image, "position", rest + Vector2(0, -6), 0.9).set_trans(Tween.TRANS_SINE)
+		bob.tween_property(unlock_image, "position", rest, 0.9).set_trans(Tween.TRANS_SINE)
+		_unlock_loops.append(bob)
+	if hint:
+		var blink := create_tween().set_loops()
+		blink.tween_property(hint, "modulate:a", 0.25, 0.6)
+		blink.tween_property(hint, "modulate:a", 1.0, 0.6)
+		_unlock_loops.append(blink)
+
+
+## Golden rays behind the disc, spinning slowly while the card is open.
+func _make_unlock_rays(disc: Control) -> Node2D:
+	if disc == null:
+		return null
+	var rays := Node2D.new()
+	rays.name = "UnlockRays"
+	panel_unlock.add_child(rays)
+	panel_unlock.move_child(rays, 0)  # behind the disc
+	rays.position = disc.get_global_rect().get_center() - panel_unlock.get_global_rect().position
+	rays.modulate.a = 0.0
+	rays.scale = Vector2.ONE * 0.3
+	var radius := maxf(disc.size.x, disc.size.y) * 1.1
+	rays.draw.connect(func():
+		var count := 16
+		for i in count:
+			var a := TAU * i / count
+			var half := TAU / count * 0.22
+			rays.draw_colored_polygon(PackedVector2Array([Vector2.ZERO,
+				Vector2.from_angle(a - half) * radius, Vector2.from_angle(a + half) * radius]),
+				Color(1.0, 0.72, 0.2, 0.22))
+		rays.draw_circle(Vector2.ZERO, radius * 0.62, Color(1.0, 0.75, 0.25, 0.12)))
+	rays.queue_redraw()
+	var spin := create_tween().set_loops()
+	spin.tween_property(rays, "rotation", TAU, 14.0).from(0.0)
+	_unlock_loops.append(spin)
+	return rays
+
+
+func _unlock_sparkles(at: Vector2) -> void:
+	var disc := _unlock_disc()
+	if disc == null:
+		return
+	var sparks := CPUParticles2D.new()
+	sparks.one_shot = true
+	sparks.explosiveness = 0.9
+	sparks.amount = 36
+	sparks.lifetime = 0.8
+	sparks.position = at
+	sparks.direction = Vector2.UP
+	sparks.spread = 180.0
+	sparks.initial_velocity_min = 140.0
+	sparks.initial_velocity_max = 320.0
+	sparks.gravity = Vector2(0, 180)
+	sparks.damping_min = 60.0
+	sparks.damping_max = 120.0
+	sparks.scale_amount_min = 3.0
+	sparks.scale_amount_max = 7.0
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1.0, 0.95, 0.6, 1.0))
+	fade.set_color(1, Color(1.0, 0.6, 0.1, 0.0))
+	sparks.color_ramp = fade
+	disc.add_child(sparks)
+	sparks.emitting = true
+	sparks.finished.connect(sparks.queue_free)
+
+
+func _shudder(target: Control) -> void:
+	if target == null:
+		return
+	var shake := create_tween()
+	for angle in [3.0, -2.5, 1.5, -1.0, 0.0]:
+		shake.tween_property(target, "rotation", deg_to_rad(angle), 0.04)
+
+
+func _play_unlock_sound(path: String, volume_db: float, pitch: float) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = load(path)
+	player.volume_db = volume_db
+	player.pitch_scale = pitch
+	player.finished.connect(player.queue_free)
+	add_child(player)
+	player.play()
+
+
+## Short exit (the card shrinks and fades), then the result panel beneath it.
+func _close_unlock_panel() -> void:
+	if _unlock_closing:
+		return
+	_unlock_closing = true
+	var disc := _unlock_disc()
+	var out := create_tween().set_parallel()
+	out.tween_property(panel_unlock, "modulate:a", 0.0, 0.2)
+	if disc:
+		out.tween_property(disc, "scale", Vector2.ONE * 0.8, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	out.chain().tween_callback(func():
 		panel_unlock.visible = false
+		panel_unlock.modulate.a = 1.0
+		_stop_unlock_animation())
+
+
+func _stop_unlock_animation() -> void:
+	if _unlock_intro and _unlock_intro.is_valid():
+		_unlock_intro.kill()
+	for loop in _unlock_loops:
+		if loop and loop.is_valid():
+			loop.kill()
+	_unlock_loops.clear()
+	if is_instance_valid(_unlock_rays):
+		_unlock_rays.queue_free()
+	_unlock_rays = null
 
 
 # --- Pause menu --------------------------------------------------------------
