@@ -106,6 +106,10 @@ func _ready() -> void:
 		var overlay := preload("res://Scripts/Debug/defender_debug_overlay.gd").new()
 		overlay.name = "DefenderDebugOverlay"
 		war_ground.get_parent().add_child.call_deferred(overlay)
+		# Ctrl+F3 debug overlay for the war areas (hidden until toggled).
+		var areas := preload("res://Scripts/Debug/war_area_debug_overlay.gd").new()
+		areas.name = "WarAreaDebugOverlay"
+		war_ground.get_parent().add_child.call_deferred(areas)
 
 
 func _exit_tree() -> void:

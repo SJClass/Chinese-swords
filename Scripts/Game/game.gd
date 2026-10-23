@@ -84,6 +84,7 @@ var _unlock_closing := false
 
 
 func _ready() -> void:
+	_lift_panels_above_battlefield()
 	_keep_pause_button_in_safe_area()
 	level_config = GameLevelData.get_active_sub_level()
 	if not level_config.is_empty():
@@ -97,6 +98,27 @@ func _ready() -> void:
 	_connect_enemy_progress()
 	_connect_budget_label()
 	_setup_unlock_panel()
+
+
+# --- Panels above the battlefield ------------------------------------------------
+
+## The result, pause and unlock panels move onto their own canvas layer above Screen.
+## In Screen they were ordered with the battlefield by z_index only, and aircraft (35),
+## missiles (40), lock reticles (50)… outrank them, so they were drawn over the menus.
+## A higher CanvasLayer always draws above, whatever z_index the battlefield uses.
+func _lift_panels_above_battlefield() -> void:
+	var screen := get_node_or_null("Screen") as CanvasLayer
+	if screen == null:
+		return
+	var overlays := CanvasLayer.new()
+	overlays.name = "Overlays"
+	overlays.layer = screen.layer + 1
+	add_child(overlays)
+	# In their scene order (result, pause, unlock): the unlock card stays over the result.
+	for panel_name in ["Panel_result", "Panel_Pause", "Panel_unlock"]:
+		var panel := screen.get_node_or_null(panel_name) as Control
+		if panel:
+			panel.reparent(overlays, false)
 
 
 # --- Defender budget ------------------------------------------------------------

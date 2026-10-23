@@ -1,5 +1,7 @@
 extends Node2D
-## Debug overlay for defenders, toggled with F3 (off by default, no gameplay effect).
+## Debug overlay for defenders, toggled with F3 (off by default, no gameplay effect;
+## F3 also shows / hides the war-area overlay with it; Ctrl+F3 or Shift+F3 toggles that
+## overlay alone).
 ## For every defender it draws its detection reach, a line to its current target,
 ## and a label with the target and how many shots it has fired. Works the same in
 ## desktop and Web builds, so firing can be checked visually in the browser.
@@ -17,8 +19,11 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == TOGGLE_KEY:
+	# Plain F3 only: Ctrl+F3 / Shift+F3 is the war-area overlay (war_area_debug_overlay.gd).
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == TOGGLE_KEY \
+			and not event.ctrl_pressed and not event.shift_pressed:
 		visible = not visible
+		set_meta("handled_frame", Engine.get_process_frames())  # the war-area overlay follows this press
 		set_process(visible)
 		queue_redraw()
 		print("[DefenderDebug] overlay %s" % ("ON" if visible else "OFF"))

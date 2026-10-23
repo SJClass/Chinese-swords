@@ -228,12 +228,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Screen/VBoxContainer/MarginContainer_Top_Menu/HBoxContainer2" unique_id=1026607856]
+clip_contents = true
 layout_mode = 2
 alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Screen/VBoxContainer/MarginContainer_Top_Menu/HBoxContainer2/VBoxContainer" unique_id=1353215870]
 custom_minimum_size = Vector2(1080, 110)
 custom_maximum_size = Vector2(1080, 110)
+clip_contents = false
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 3

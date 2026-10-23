@@ -1,7 +1,8 @@
+Sprite2D
 Label
+AnimationPlayer
 Panel
 VBoxContainer
-Sprite2D
 HBoxContainer
 MarginContainer
 TextureRect
@@ -9,6 +10,5 @@ ScrollContainer
 VScrollBar
 RichTextLabel
 ProgressBar
-AnimationPlayer
 TileMapLayer
 Line2D

@@ -48,6 +48,8 @@ const KEY_CREATION_TIME := "creationTime"
 ## The card picture: Defenders[].imageName, a file in ICON_DIR.
 const KEY_IMAGE_NAME := "imageName"
 const ICON_DIR := "res://assets/Icons/"
+## The debug overlay (Ctrl/Shift+F3) finds the manager through this group.
+const GROUP := &"weapon_placement_manager"
 
 ## Every weapon's settings. The JSON's Defenders choose which of them are listed.
 @export var catalog: WeaponCatalog
@@ -121,6 +123,7 @@ var _placement_rules: Array[Callable] = []
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_placement_rules = [
 		_rule_inside_battlefield,
 		_rule_allowed_tile_type,
@@ -549,14 +552,33 @@ func _validate_placement(data: WeaponData, tile: Vector2i) -> Dictionary:
 	return {"ok": true, "reason": ""}
 
 
+## A tile is placeable when its centre lies inside the placement area (the battlefield
+## enemies move in) and on screen. The grid layer only provides the tile size and
+## coordinates, so how the map is painted (which layer holds the ground tiles) doesn't
+## matter.
 func _rule_inside_battlefield(_data: WeaponData, tiles: Array[Vector2i]) -> String:
 	var visible_rect := _visible_world_rect()
+	var area := get_placement_rect()
 	for tile in tiles:
-		if grid_layer.get_cell_source_id(tile) == -1:
-			return "outside the battlefield"
-		if not visible_rect.has_point(grid_layer.to_global(grid_layer.map_to_local(tile))):
+		var center := grid_layer.to_global(grid_layer.map_to_local(tile))
+		if area.has_area():
+			if not area.has_point(center):
+				return "outside the battlefield"
+		elif grid_layer.get_cell_source_id(tile) == -1:
+			return "outside the battlefield"  # no battlefield to go by: painted grid tiles only
+		if not visible_rect.has_point(center):
 			return "outside the visible battlefield"
 	return ""
+
+
+## Where defenders can be placed (global): the battlefield enemies move in
+## (WarGround.get_battlefield_rect). Empty when there is no battlefield; placement then
+## falls back to the grid layer's painted tiles.
+func get_placement_rect() -> Rect2:
+	var ground := defender_parent if is_instance_valid(defender_parent) else null
+	if ground and ground.has_method("get_battlefield_rect"):
+		return ground.get_battlefield_rect()
+	return Rect2()
 
 
 func _rule_allowed_tile_type(data: WeaponData, tiles: Array[Vector2i]) -> String:

@@ -443,9 +443,10 @@ func _get_spawn_area() -> Rect2i:
 	return _visible_rows(get_used_rect())
 
 
-## `area` trimmed to the rows that lie completely inside this ground's viewport.
-## The painted battlefield can be taller than what the screen shows (here: 14 rows
-## painted, 13 visible), and enemies keep to their spawn row.
+## `area` trimmed to the rows that are playable: completely on screen and, in the game,
+## with their centre inside the play area between the menus (_play_area_local). The
+## painted ground can be taller than that (e.g. a row continued under the top menu),
+## and enemies keep to their spawn row, so a hidden row must never be used.
 func _visible_rows(area: Rect2i) -> Rect2i:
 	if not is_inside_tree() or tile_set == null:
 		return area
@@ -454,9 +455,28 @@ func _visible_rows(area: Rect2i) -> Rect2i:
 	var tile_h := float(tile_set.tile_size.y)
 	var first := maxi(area.position.y, ceili(visible_area.position.y / tile_h - 0.001))
 	var last := mini(area.end.y, floori(visible_area.end.y / tile_h + 0.001))  # exclusive
+	# The game's menus cover part of the screen: only rows whose centre lies inside the
+	# play area between them (WarScene's container) count. Ground painted under the menus
+	# (for looks) is never part of the battlefield, wherever the layout puts WarScene.
+	var play_area := _play_area_local()
+	if play_area.has_area():
+		first = maxi(first, ceili(play_area.position.y / tile_h - 0.5 - 0.001))
+		last = mini(last, floori(play_area.end.y / tile_h - 0.5 + 0.001) + 1)
 	if last <= first:
 		return area  # nothing fully visible: don't block spawning
 	return Rect2i(area.position.x, first, area.size.x, last - first)
+
+
+## The play area between the game's menus, local to this ground: the rect of the Control
+## that holds WarScene (game.tscn's field container). Empty when WarScene isn't inside a
+## Control (e.g. the teaser), which then goes by the screen alone.
+func _play_area_local() -> Rect2:
+	var holder := get_parent().get_parent() as Control if get_parent() else null
+	if holder == null or not holder.is_inside_tree():
+		return Rect2()
+	var rect := holder.get_global_rect()
+	var to_local := global_transform.affine_inverse()
+	return Rect2(to_local * rect.position, to_local.basis_xform(rect.size))
 
 
 func _random_y_in(area: Rect2i) -> float:

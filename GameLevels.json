@@ -4386,7 +4386,7 @@
 				"• Cost: 300 budget; ready time 4 seconds",
 				"• Best against: soldiers; too weak alone against vehicles"
 			],
-			"creationTime": 4,
+			"creationTime": 5,
 			"isEnabled": true,
 			"isSelected": true
 		},
@@ -4405,7 +4405,7 @@
 				"• Cost: 440 budget; ready time 8 seconds",
 				"• Best against: soldiers and light vehicles; the Heavy Tank out-ranges it"
 			],
-			"creationTime": 8,
+			"creationTime": 10,
 			"isEnabled": true,
 			"isSelected": true
 		},
@@ -4443,7 +4443,7 @@
 				"• Cost: 480 budget; ready time 10 seconds",
 				"• Best against: Heavy Tanks and Infantry Fighting Vehicles, which it can hit long before they reach it"
 			],
-			"creationTime": 10,
+			"creationTime": 12,
 			"isEnabled": true,
 			"isSelected": true
 		},
@@ -4462,7 +4462,7 @@
 				"• Cost: 460 budget; ready time 9 seconds",
 				"• Best against: rocket soldiers and vehicles that come close; the Heavy Tank out-ranges it"
 			],
-			"creationTime": 9,
+			"creationTime": 11,
 			"isEnabled": true,
 			"isSelected": true
 		},
@@ -4481,7 +4481,7 @@
 				"• Net speed: 5.5 tiles per second (350 px/s)",
 				"• Cost: 320 budget; ready time 4.5 seconds"
 			],
-			"creationTime": 4.5,
+			"creationTime": 5.5,
 			"isEnabled": true,
 			"isSelected": true
 		},
@@ -4500,7 +4500,7 @@
 				"• Cost: 360 budget; ready time 5 seconds",
 				"• Best against: drones and helicopters; jets pass through its range quickly"
 			],
-			"creationTime": 5,
+			"creationTime": 7,
 			"isEnabled": true,
 			"isSelected": true
 		},
@@ -4519,7 +4519,7 @@
 				"• Cost: 500 budget; ready time 11 seconds",
 				"• Best against: helicopters and jets"
 			],
-			"creationTime": 11,
+			"creationTime": 14,
 			"isEnabled": true,
 			"isSelected": true
 		},
@@ -4538,7 +4538,7 @@
 				"• Cost: 640 budget; ready time 12 seconds",
 				"• Best against: Missile Helicopters, Jet Fighters and Jet Bombers"
 			],
-			"creationTime": 12,
+			"creationTime": 15,
 			"isEnabled": true,
 			"isSelected": true
 		},

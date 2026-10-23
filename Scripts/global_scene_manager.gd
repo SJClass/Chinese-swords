@@ -180,6 +180,13 @@ func _create_fade_overlay() -> void:
 func _fade_to(alpha: float, on_done := Callable()) -> void:
 	if _fade_tween:
 		_fade_tween.kill()
+	# Fading in while the screen is already clear (e.g. after an instant change): nothing
+	# to animate, so the new scene must not be blocked for the length of a fade.
+	if alpha <= 0.0 and _fade_rect.modulate.a <= 0.0:
+		_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if on_done.is_valid():
+			on_done.call()
+		return
 	_fade_rect.color = fade_color
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	var duration := fade_duration if transitions_enabled else 0.0

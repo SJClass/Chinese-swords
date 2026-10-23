@@ -52,3 +52,7 @@ res://Scripts/Teaser/teaser.gd
 res://Scripts/Managers/GameManager.gd
 res://Scripts/UnitsList/unit_list_item.gd
 res://Scripts/Splash/splash.gd
+res://Scripts/Debug/defender_debug_overlay.gd
+res://Scripts/Debug/war_area_debug_overlay.gd
+res://zz_rows.gd
+res://Scripts/global_scene_manager.gd
