@@ -19,8 +19,11 @@ extends Node2D
 ##   14.0–17.6  end card
 ## Times are real seconds (the slow-motion stretch slows the battle, not the edit).
 ## Audio: the score (audio/teaser/warfield_teaser_score.ogg) is started so its hit lands
-## on the end card; before it, generated effects (siren, rumble, whooshes, sub booms,
-## riser, hits in audio/teaser/) and the units' own battle sounds.
+## on the end card; before it, effects in audio/teaser/ and the units' own battle
+## sounds. heli.ogg, march.ogg and march_crowd.ogg are excerpts of real recordings from
+## Pixabay (Pixabay Content License): "Helicopter Flying Over" (TheFealdoProject),
+## "marching-loop" (freesound_community), "Army Marching Steps Ambience Noise"
+## (Alex_Jauk); the other effects are generated.
 ## The battlefield's waves are stopped and it can never record a level completion
 ## (victory_possible = false): GameLevels.json is untouched.
 
@@ -143,15 +146,18 @@ const CUES := [
 	# opening: background rumble, typewriter (below), carriage bell, air-raid siren
 	[0.0, "rumble.ogg", -4.0, 1.0], [0.35, "hit.ogg", -6.0, 1.0], [1.08, "type_bell.ogg", -10.0, 1.0],
 	[1.35, "siren.ogg", -6.0, 1.0],
-	# roll-call: whooshes + hurried military preparation underneath
-	[3.15, "prep.ogg", 4.0, 1.0],
-	[3.2, "whoosh.ogg", -4.0, 1.1], [3.55, "whoosh.ogg", -4.0, 0.95], [3.9, "whoosh.ogg", -4.0, 1.2],
-	[4.25, "whoosh.ogg", -4.0, 1.0],
+	# roll-call: whooshes + hurried military preparation underneath, and the troops
+	# start marching (real recordings: clear boots in step + the squad around them),
+	# carrying on under the column shot
+	[3.15, "prep.ogg", 8.0, 1.0],
+	[3.15, "march.ogg", 3.0, 1.0], [3.15, "march_crowd.ogg", -1.0, 1.0],
+	[3.2, "whoosh.ogg", -9.0, 1.1], [3.55, "whoosh.ogg", -9.0, 0.95], [3.9, "whoosh.ogg", -9.0, 1.2],
+	[4.25, "whoosh.ogg", -9.0, 1.0],
 	# the column: soldiers marching and tanks travelling
-	[4.6, "whoosh.ogg", -2.0, 0.8], [4.55, "march.ogg", -5.0, 1.0], [4.55, "tank.ogg", -6.0, 1.0],
+	[4.6, "whoosh.ogg", -2.0, 0.8], [4.55, "tank.ogg", -6.0, 1.0],
 	[6.4, "whoosh.ogg", -6.0, 0.9],
-	# helicopters
-	[8.0, "whoosh.ogg", -6.0, 1.0], [7.0, "heli.ogg", 5.0, 1.0],
+	# helicopters: a real fly-over recording, swelling as they come in, peaking overhead
+	[8.0, "whoosh.ogg", -8.0, 1.0], [7.0, "heli.ogg", 6.0, 1.0],
 	[9.6, "whoosh.ogg", -6.0, 1.1],
 	# jets: supersonic fly-by
 	[10.85, "whoosh.ogg", -1.0, 0.7], [10.95, "jet_flyby.ogg", -5.0, 1.0],
