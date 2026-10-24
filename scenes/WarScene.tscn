@@ -216,47 +216,104 @@ size = Vector2(107, 846)
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
-bg_color = Color(0.7529412, 0.22352941, 0.16862746, 0.5411765)
+bg_color = Color(0.7528677, 0.22376983, 0.1680183, 0.31800002)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abwdy"]
 bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nyirw"]
-animation = &"Wall_Upper_fire_2"
+[sub_resource type="Animation" id="Animation_ddmfa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fkd5h"]
-animation = &"Wall_Upper_fire_3"
+[sub_resource type="Animation" id="Animation_v5jmx"]
+resource_name = "fuel_active"
+length = 1.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_34udf"]
-animation = &"Wall_upper_fire_4"
+[sub_resource type="Animation" id="Animation_onjhr"]
+resource_name = "fuel_fire_stage_1"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+}
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2t5ug"]
-animation = &"Wall_Upper_fire_1"
+[sub_resource type="Animation" id="Animation_hxsb7"]
+resource_name = "fuel_fire_stage_2"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+}
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_35in6"]
+[sub_resource type="Animation" id="Animation_n44l6"]
+resource_name = "fuel_fire_stage_3"
+length = 1.5999999999999999
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+}
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4n2no"]
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_dpfvl"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qo26i"]
-graph_offset = Vector2(-90.81912, -12.681244)
-nodes/output/position = Vector2(1510, 110)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_2t5ug")
-nodes/Animation/position = Vector2(-40, 170)
-"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_nyirw")
-"nodes/Animation 2/position" = Vector2(-30, 360)
-nodes/Blend2/node = SubResource("AnimationNodeBlend2_dpfvl")
-nodes/Blend2/position = Vector2(270, 140)
-"nodes/Blend2 2/node" = SubResource("AnimationNodeBlend2_35in6")
-"nodes/Blend2 2/position" = Vector2(670, 110)
-"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_fkd5h")
-"nodes/Animation 3/position" = Vector2(420, 390)
-"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_34udf")
-"nodes/Animation 4/position" = Vector2(730.03284, 388.30072)
-"nodes/Blend2 3/node" = SubResource("AnimationNodeBlend2_4n2no")
-"nodes/Blend2 3/position" = Vector2(1110, 120)
-node_connections = [&"output", 0, &"Blend2 3", &"Blend2", 0, &"Animation", &"Blend2", 1, &"Animation 2", &"Blend2 2", 0, &"Blend2", &"Blend2 2", 1, &"Animation 3", &"Blend2 3", 0, &"Blend2 2", &"Blend2 3", 1, &"Animation 4"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lt2r1"]
+_data = {
+&"RESET": SubResource("Animation_ddmfa"),
+&"fuel_active": SubResource("Animation_v5jmx"),
+&"fuel_fire_stage_1": SubResource("Animation_onjhr"),
+&"fuel_fire_stage_2": SubResource("Animation_hxsb7"),
+&"fuel_fire_stage_3": SubResource("Animation_n44l6")
+}
 
 [sub_resource type="Animation" id="Animation_ppv1n"]
 length = 0.001
@@ -275,7 +332,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/path = NodePath("../Sprite2D_fire_on_wall_top:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -287,7 +344,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../Sprite2D_fire_on_wall_top:frame")
+tracks/2/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -299,7 +356,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top:frame")
+tracks/3/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top2:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -311,7 +368,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top2:frame")
+tracks/4/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top3:frame")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -323,7 +380,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top3:frame")
+tracks/5/path = NodePath("../Sprite2D_fire_on_wall_bottom:frame")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -335,7 +392,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../Sprite2D_fire_on_wall_bottom:frame")
+tracks/6/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom:frame")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -347,7 +404,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom:frame")
+tracks/7/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom2:frame")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -359,22 +416,10 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom2:frame")
+tracks/8/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom3:frame")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom3:frame")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -452,9 +497,73 @@ tracks/0/keys = {
 "values": [64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]
 }
 
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ano5f"]
+_data = {
+&"RESET": SubResource("Animation_ppv1n"),
+&"Radar_active": SubResource("Animation_yrxyr"),
+&"Radar_fire_stage_1": SubResource("Animation_t1yyo"),
+&"Radar_fire_stage_2": SubResource("Animation_ano5f"),
+&"Radar_fire_stage_3": SubResource("Animation_nyirw")
+}
+
 [sub_resource type="Animation" id="Animation_fkd5h"]
-resource_name = "fire_stage_explosion"
-length = 1.8
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_lt2r1"]
+resource_name = "Radar_Explosion"
+length = 1.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_035xv"]
+_data = {
+&"RESET": SubResource("Animation_fkd5h"),
+&"Radar_Explosion": SubResource("Animation_lt2r1")
+}
+
+[sub_resource type="Animation" id="Animation_idhj0"]
+resource_name = "Barreck_active"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_nrbae"]
+resource_name = "Barreck_fire_explosion"
+length = 1.5999999999999999
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -469,15 +578,102 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 }
 
-[sub_resource type="Animation" id="Animation_34udf"]
-resource_name = "Wall_Upper_fire_1"
-length = 1.2
-loop_mode = 1
+[sub_resource type="Animation" id="Animation_onpav"]
+resource_name = "Barreck_fire_stage_1"
+length = 1.5999999999999999
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D_fire_on_wall_top:frame")
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+}
+
+[sub_resource type="Animation" id="Animation_q3htj"]
+resource_name = "Barreck_fire_stage_2"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+}
+
+[sub_resource type="Animation" id="Animation_3g3cc"]
+resource_name = "Barreck_fire_stage_3"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+}
+
+[sub_resource type="Animation" id="Animation_cx4j1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pychj"]
+_data = {
+&"Barreck_active": SubResource("Animation_idhj0"),
+&"Barreck_fire_explosion": SubResource("Animation_nrbae"),
+&"Barreck_fire_stage_1": SubResource("Animation_onpav"),
+&"Barreck_fire_stage_2": SubResource("Animation_q3htj"),
+&"Barreck_fire_stage_3": SubResource("Animation_3g3cc"),
+&"RESET": SubResource("Animation_cx4j1")
+}
+
+[sub_resource type="Animation" id="Animation_ol12h"]
+resource_name = "Barreck_explosion"
+length = 1.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -485,87 +681,338 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_akmjr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0r284"]
+_data = {
+&"Barreck_explosion": SubResource("Animation_ol12h"),
+&"RESET": SubResource("Animation_akmjr")
+}
+
+[sub_resource type="Animation" id="Animation_it4gd"]
+resource_name = "Antenna_active"
+length = 1.5999999999999999
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_71o4a"]
+resource_name = "Antenna_fire_explosion"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_j7ejr"]
+resource_name = "Antenna_fire_stage_1"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+}
+
+[sub_resource type="Animation" id="Animation_ppdvt"]
+resource_name = "Antenna_fire_stage_2"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+}
+
+[sub_resource type="Animation" id="Animation_lo88v"]
+resource_name = "Antenna_fire_stage_3"
+length = 1.5999999999999999
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+}
+
+[sub_resource type="Animation" id="Animation_q7pm4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1wcj6"]
+_data = {
+&"Antenna_active": SubResource("Animation_it4gd"),
+&"Antenna_fire_explosion": SubResource("Animation_71o4a"),
+&"Antenna_fire_stage_1": SubResource("Animation_j7ejr"),
+&"Antenna_fire_stage_2": SubResource("Animation_ppdvt"),
+&"Antenna_fire_stage_3": SubResource("Animation_lo88v"),
+&"RESET": SubResource("Animation_q7pm4")
+}
+
+[sub_resource type="Animation" id="Animation_iqvlk"]
+resource_name = "Antinna_explosion"
+length = 1.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_yhhwv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p75td"]
+_data = {
+&"Antinna_explosion": SubResource("Animation_iqvlk"),
+&"RESET": SubResource("Animation_yhhwv")
+}
+
+[sub_resource type="Animation" id="Animation_34udf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Radar2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_Radar2/Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
 }
 
 [sub_resource type="Animation" id="Animation_2t5ug"]
-resource_name = "Wall_Upper_fire_2"
-length = 1.2
+resource_name = "radar_Active"
+length = 3.2
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top:frame")
+tracks/0/path = NodePath("Sprite2D_Radar2:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
 }
 
 [sub_resource type="Animation" id="Animation_35in6"]
-resource_name = "Wall_Upper_fire_3"
-length = 1.2
+resource_name = "Radar_fire_stage_3"
+length = 3.2
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top2:frame")
+tracks/0/path = NodePath("Sprite2D_Radar2:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+"values": [64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]
 }
 
 [sub_resource type="Animation" id="Animation_4n2no"]
-resource_name = "Wall_lower_fire_1"
-length = 1.2
-loop_mode = 1
+resource_name = "Radar_fire_stage_explosion"
+length = 1.5999999999999999
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D_fire_on_wall_bottom:frame")
+tracks/0/path = NodePath("Sprite2D_Radar2/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+"values": [0, 1, 2, 3, 4, 5]
 }
 
 [sub_resource type="Animation" id="Animation_dpfvl"]
-resource_name = "Wall_lower_fire_2"
-length = 1.2
+resource_name = "Radar_fire_statge_1"
+length = 3.2
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom:frame")
+tracks/0/path = NodePath("Sprite2D_Radar2:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0.001, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+"values": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]
 }
 
 [sub_resource type="Animation" id="Animation_i33tt"]
-resource_name = "Wall_lower_fire_3"
+resource_name = "Radar_fire_statge_2"
+length = 3.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Radar2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ddmfa"]
+_data = {
+&"RESET": SubResource("Animation_34udf"),
+&"Radar_Active": SubResource("Animation_2t5ug"),
+&"Radar_fire_stage_3": SubResource("Animation_35in6"),
+&"Radar_fire_stage_explosion": SubResource("Animation_4n2no"),
+&"Radar_fire_statge_1": SubResource("Animation_dpfvl"),
+&"Radar_fire_statge_2": SubResource("Animation_i33tt")
+}
+
+[sub_resource type="Animation" id="Animation_bmc5m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_2c1n1"]
+resource_name = "Radar_2_explosion"
 length = 1.2
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom2:frame")
+tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -575,32 +1022,21 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 }
 
-[sub_resource type="Animation" id="Animation_ddmfa"]
-resource_name = "Wall_lower_fire_4"
-length = 1.2
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D_fire_on_wall_bottom/Sprite2D_fire_on_wall_bottom3:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mgara"]
+_data = {
+&"RESET": SubResource("Animation_bmc5m"),
+&"Radar_2_explosion": SubResource("Animation_2c1n1")
 }
 
-[sub_resource type="Animation" id="Animation_v5jmx"]
-resource_name = "Wall_upper_fire_4"
+[sub_resource type="Animation" id="Animation_ggk8a"]
+resource_name = "Fire_active"
 length = 1.2
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D_fire_on_wall_top/Sprite2D_fire_on_wall_top3:frame")
+tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -609,23 +1045,209 @@ tracks/0/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_fire_on_wall_top:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D_fire_on_wall_top2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D_fire_on_wall_top3:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ano5f"]
+[sub_resource type="Animation" id="Animation_baw53"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_fire_on_wall_top:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D_fire_on_wall_top2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D_fire_on_wall_top3:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2t1mj"]
 _data = {
-&"RESET": SubResource("Animation_ppv1n"),
-&"Radar_active": SubResource("Animation_yrxyr"),
-&"Radar_fire_stage_1": SubResource("Animation_t1yyo"),
-&"Radar_fire_stage_2": SubResource("Animation_ano5f"),
-&"Radar_fire_stage_3": SubResource("Animation_nyirw"),
-&"Radar_fire_stage_explosion": SubResource("Animation_fkd5h"),
-&"Wall_Upper_fire_1": SubResource("Animation_34udf"),
-&"Wall_Upper_fire_2": SubResource("Animation_2t5ug"),
-&"Wall_Upper_fire_3": SubResource("Animation_35in6"),
-&"Wall_lower_fire_1": SubResource("Animation_4n2no"),
-&"Wall_lower_fire_2": SubResource("Animation_dpfvl"),
-&"Wall_lower_fire_3": SubResource("Animation_i33tt"),
-&"Wall_lower_fire_4": SubResource("Animation_ddmfa"),
-&"Wall_upper_fire_4": SubResource("Animation_v5jmx")
+&"Fire_active": SubResource("Animation_ggk8a"),
+&"RESET": SubResource("Animation_baw53")
+}
+
+[sub_resource type="Animation" id="Animation_yxd5q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_fire_on_wall_bottom:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D_fire_on_wall_bottom2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D_fire_on_wall_bottom3:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_lyqq2"]
+resource_name = "fire_active"
+length = 1.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_fire_on_wall_bottom:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.001, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D_fire_on_wall_bottom2:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.001, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D_fire_on_wall_bottom3:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.001, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fg51a"]
+_data = {
+&"RESET": SubResource("Animation_yxd5q"),
+&"fire_active": SubResource("Animation_lyqq2")
 }
 
 [node name="WarScene" type="Node2D" unique_id=1025902711 node_paths=PackedStringArray("war_ground", "war_sky", "sector")]
@@ -689,43 +1311,6 @@ offset_right = 167.0
 offset_bottom = 833.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_abwdy")
 
-[node name="AnimationTree" type="AnimationTree" parent="WarGround/Area2D_sector/Panel" unique_id=1569058479]
-root_node = NodePath("../Sprite2D_Radar")
-tree_root = SubResource("AnimationNodeBlendTree_qo26i")
-anim_player = NodePath("../AnimationPlayer")
-parameters/Blend2/blend_amount = 0.5
-"parameters/Blend2 2/blend_amount" = 0.5
-"parameters/Blend2 3/blend_amount" = 0.5
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel" unique_id=1642826142]
-root_node = NodePath("../Sprite2D_Radar")
-libraries/ = SubResource("AnimationLibrary_ano5f")
-autoplay = &"Wall_lower_fire_1"
-
-[node name="Sprite2D_Radar" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=187915532]
-position = Vector2(55, 189)
-texture = ExtResource("8_w5ck7")
-hframes = 8
-vframes = 16
-
-[node name="Sprite2D" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_Radar" unique_id=1864229108]
-texture = ExtResource("13_4n2no")
-hframes = 8
-vframes = 2
-
-[node name="Sprite2D_Antina" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=1339804490]
-position = Vector2(56.00006, 626)
-texture = ExtResource("10_ppv1n")
-hframes = 8
-vframes = 8
-
-[node name="Sprite2D" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_Antina" unique_id=332750925]
-position = Vector2(21.999989, 81.999985)
-scale = Vector2(0.63621277, 0.6248499)
-texture = ExtResource("13_4n2no")
-hframes = 8
-vframes = 2
-
 [node name="Sprite2D_FuelTank" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=1482352549]
 position = Vector2(97, -1.9999924)
 scale = Vector2(1.0194445, 1.0194445)
@@ -740,18 +1325,87 @@ texture = ExtResource("13_4n2no")
 hframes = 8
 vframes = 2
 
+[node name="AnimationPlayer_fuel" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_FuelTank" unique_id=839631971]
+libraries/ = SubResource("AnimationLibrary_lt2r1")
+autoplay = &"fuel_active"
+
+[node name="Sprite2D_Radar" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=187915532]
+position = Vector2(55, 189)
+texture = ExtResource("8_w5ck7")
+hframes = 8
+vframes = 16
+
+[node name="Sprite2D" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_Radar" unique_id=1864229108]
+texture = ExtResource("13_4n2no")
+hframes = 8
+vframes = 2
+
+[node name="AnimationPlayer_radar" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_Radar" unique_id=291429229]
+libraries/ = SubResource("AnimationLibrary_ano5f")
+autoplay = &"Radar_active"
+
+[node name="AnimationPlayer_radar_explosion" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_Radar" unique_id=423694821]
+libraries/ = SubResource("AnimationLibrary_035xv")
+
 [node name="Sprite2D_barreck" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=659858622]
-position = Vector2(81, 399)
+position = Vector2(82, 388)
+scale = Vector2(1.132, 1.1320001)
 texture = ExtResource("12_ano5f")
 hframes = 8
 vframes = 8
 
 [node name="Sprite2D" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_barreck" unique_id=1310293636]
-position = Vector2(32.000027, -29)
-scale = Vector2(0.99410677, 0.99410677)
+position = Vector2(-0.88339233, -8.833918)
+scale = Vector2(1.1792287, 1.1792287)
 texture = ExtResource("13_4n2no")
 hframes = 8
 vframes = 2
+
+[node name="AnimationPlayer_barreck" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_barreck" unique_id=1909583608]
+libraries/ = SubResource("AnimationLibrary_pychj")
+autoplay = &"Barreck_active"
+
+[node name="AnimationPlayer_barreck_explosion" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_barreck" unique_id=1747419681]
+libraries/ = SubResource("AnimationLibrary_0r284")
+
+[node name="Sprite2D_Antenna" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=1339804490]
+position = Vector2(67, 613)
+texture = ExtResource("10_ppv1n")
+hframes = 8
+vframes = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_Antenna" unique_id=332750925]
+position = Vector2(21.999989, 81.999985)
+scale = Vector2(0.63621277, 0.6248499)
+texture = ExtResource("13_4n2no")
+hframes = 8
+vframes = 2
+
+[node name="AnimationPlayer_antenna" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_Antenna" unique_id=1637655790]
+libraries/ = SubResource("AnimationLibrary_1wcj6")
+autoplay = &"Antenna_active"
+
+[node name="AnimationPlayer_Antinna_explosion" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_Antenna" unique_id=127527863]
+libraries/ = SubResource("AnimationLibrary_p75td")
+
+[node name="Sprite2D_Radar2" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=969946364]
+position = Vector2(74, 776)
+texture = ExtResource("8_w5ck7")
+hframes = 8
+vframes = 16
+
+[node name="AnimationPlayer_radar_2" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_Radar2" unique_id=1823072419]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ddmfa")
+autoplay = &"Radar_Active"
+
+[node name="Sprite2D" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_Radar2" unique_id=1275642801]
+texture = ExtResource("13_4n2no")
+hframes = 8
+vframes = 2
+
+[node name="AnimationPlayer_Radar_2_explosion" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_Radar2" unique_id=752856449]
+libraries/ = SubResource("AnimationLibrary_mgara")
 
 [node name="Label" type="Label" parent="WarGround/Area2D_sector/Panel" unique_id=1690214580]
 layout_mode = 0
@@ -769,60 +1423,68 @@ text = "ARMY SECTOR"
 horizontal_alignment = 1
 
 [node name="Sprite2D_fire_on_wall_top" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=1208268341]
-position = Vector2(3.2499924, -75.841)
-scale = Vector2(0.3380682, 0.3380682)
+position = Vector2(10, -85)
+scale = Vector2(0.48011386, 0.48011392)
 texture = ExtResource("13_nyirw")
 hframes = 6
 vframes = 2
 
 [node name="Sprite2D_fire_on_wall_top" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_top" unique_id=1853942081]
-position = Vector2(18.52658, 683.3694)
-scale = Vector2(0.9763763, 0.97637635)
+position = Vector2(-22.911257, 506.1299)
+scale = Vector2(1.027259, 1.0272591)
 texture = ExtResource("13_nyirw")
 hframes = 6
 vframes = 2
 
 [node name="Sprite2D_fire_on_wall_top2" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_top" unique_id=950129705]
-position = Vector2(18.52658, 864.0012)
-scale = Vector2(0.9763763, 0.97637635)
+position = Vector2(-10.414112, 735.2422)
+scale = Vector2(0.69357365, 0.6935738)
 texture = ExtResource("13_nyirw")
 hframes = 6
 vframes = 2
 
 [node name="Sprite2D_fire_on_wall_top3" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_top" unique_id=367743235]
-position = Vector2(9.263405, 1368.8442)
+position = Vector2(20.828348, 347.8341)
 scale = Vector2(0.9763763, 0.97637635)
 texture = ExtResource("13_nyirw")
 hframes = 6
 vframes = 2
 
+[node name="AnimationPlayer_fire" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_top" unique_id=2112322086]
+libraries/ = SubResource("AnimationLibrary_2t1mj")
+autoplay = &"Fire_active"
+
 [node name="Sprite2D_fire_on_wall_bottom" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=1597111480]
-position = Vector2(3.9999485, 524)
-scale = Vector2(0.20076853, 0.23712413)
+position = Vector2(5.999962, 482.00003)
+scale = Vector2(0.4365558, 0.5156083)
 texture = ExtResource("13_nyirw")
 hframes = 6
 vframes = 2
 
 [node name="Sprite2D_fire_on_wall_bottom" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_bottom" unique_id=1630326073]
-position = Vector2(14.942331, 497.62982)
+position = Vector2(25.197165, 337.4655)
 scale = Vector2(0.9763763, 0.97637635)
 texture = ExtResource("13_nyirw")
 hframes = 6
 vframes = 2
 
 [node name="Sprite2D_fire_on_wall_bottom2" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_bottom" unique_id=2054518631]
-position = Vector2(14.942331, 1062.7345)
-scale = Vector2(0.9763763, 0.97637635)
+position = Vector2(-16.034618, 482.92462)
+scale = Vector2(0.63135284, 0.6313529)
 texture = ExtResource("13_nyirw")
 hframes = 6
 vframes = 2
 
 [node name="Sprite2D_fire_on_wall_bottom3" type="Sprite2D" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_bottom" unique_id=135185911]
-position = Vector2(9.263405, 1368.8442)
+position = Vector2(27.488005, 643.8998)
 scale = Vector2(0.9763763, 0.97637635)
 texture = ExtResource("13_nyirw")
 hframes = 6
 vframes = 2
+
+[node name="AnimationPlayer_fire_2" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_bottom" unique_id=1201617425]
+libraries/ = SubResource("AnimationLibrary_fg51a")
+autoplay = &"fire_active"
 
 [node name="Path" type="TileMapLayer" parent="." unique_id=2084759430]
 tile_map_data = PackedByteArray("AAD//wAAAAADAAIAAAD//wEAAAADAAIAAAD//wIAAAADAAIAAAD//wMAAAADAAIAAAD//wQAAAADAAIAAAD//wUAAAADAAIAAAD//wYAAAADAAIAAAD//wcAAAADAAIAAAD//wgAAAADAAIAAAD//wkAAAADAAIAAAD//woAAAADAAIAAAD//wsAAAADAAIAAAD//wwAAAADAAIAAAD//w0AAAADAAIAAAD//w4AAAADAAIAAAD//w8AAAADAAIAAAD//xAAAAADAAIAAAD//xEAAAADAAIAAAD//xIAAAADAAIAAAD//xMAAAADAAIAAAD//xQAAAADAAIAAAD//xUAAAADAAIAAAD//xYAAAADAAIAAAD//xcAAAADAAIAAAD//xgAAAADAAIAAAD+/wAAAAACAAIAAAD+/wEAAAACAAIAAAD+/wIAAAACAAIAAAD+/wMAAAACAAIAAAD+/wQAAAACAAIAAAD+/wUAAAACAAIAAAD+/wYAAAACAAIAAAD+/wcAAAACAAIAAAD+/wgAAAACAAIAAAD+/wkAAAACAAIAAAD+/woAAAACAAIAAAD+/wsAAAACAAIAAAD+/wwAAAACAAIAAAD+/w0AAAACAAIAAAD+/w4AAAACAAIAAAD+/w8AAAACAAIAAAD+/xAAAAACAAIAAAD+/xEAAAACAAIAAAD+/xIAAAACAAIAAAD+/xMAAAACAAIAAAD+/xQAAAACAAIAAAD+/xUAAAACAAIAAAD+/xYAAAACAAIAAAD+/xcAAAACAAIAAAD+/xgAAAACAAIAAAD+////AAACAAIAAAD+//7/AAACAAIAAAD+//3/AAAGAAUAAAD+//z/AAAGAAQAAAD+//v/AAACAAIAAAD+//r/AAACAAIAAAD+//n/AAACAAIAAAD+//j/AAACAAIAAAD+//f/AAACAAIAAAD+//b/AAACAAIAAAD+//X/AAACAAIAAAD+//T/AAACAAIAAAD+//P/AAACAAIAAAD+//L/AAACAAIAAAD+//H/AAACAAIAAAD/////AAADAAIAAAD///7/AAADAAIAAAD///3/AAADAAIAAAD///z/AAADAAIAAAD///v/AAADAAIAAAD///r/AAADAAIAAAD///n/AAADAAIAAAD///j/AAADAAIAAAD///f/AAADAAIAAAD///b/AAADAAIAAAD///X/AAADAAIAAAD///T/AAADAAIAAAD///P/AAADAAIAAAD///L/AAADAAIAAAD///H/AAADAAIAAAAfAAAAAAAGAAIAAAAfAP//AAAGAAIAAAAfAP7/AAAGAAIAAAAfAP3/AAAGAAIAAAAfAPz/AAAGAAIAAAAfAPv/AAAGAAIAAAAfAPr/AAAGAAIAAAAfAPn/AAAGAAIAAAAfAPj/AAAGAAIAAAAfAPf/AAAGAAIAAAAfAPb/AAAGAAIAAAAfAPX/AAAGAAIAAAAfAPT/AAAGAAIAAAAfAPP/AAAGAAIAAAAfAPL/AAAGAAIAAAAfAPH/AAAGAAIAAAAfAAEAAAAGAAIAAAAfAAIAAAAGAAIAAAAfAAMAAAAGAAIAAAAfAAQAAAAGAAIAAAAfAAUAAAAGAAIAAAAfAAYAAAAGAAIAAAAfAAcAAAAGAAIAAAAfAAgAAAAGAAIAAAAfAAkAAAAGAAIAAAAfAAoAAAAGAAIAAAAfAAsAAAAGAAIAAAAfAAwAAAAGAAIAAAAfAA0AAAAGAAIAAAAfAA4AAAAGAAIAAAAfAA8AAAAGAAIAAAAfABAAAAAGAAIAAAAfABEAAAAGAAIAAAAfABIAAAAGAAIAAAAfABMAAAAGAAIAAAAfABQAAAAGAAIAAAAfABUAAAAGAAIAAAAfABYAAAAGAAIAAAAfABcAAAAGAAIAAAAfABgAAAAGAAIAAAAgABgAAAADAAIAAAAgABcAAAADAAIAAAAgABYAAAADAAIAAAAgABUAAAADAAIAAAAgABQAAAADAAIAAAAgABMAAAADAAIAAAAgABIAAAADAAIAAAAgABEAAAADAAIAAAAgABAAAAADAAIAAAAgAA8AAAADAAIAAAAgAA4AAAADAAIAAAAgAA0AAAADAAIAAAAgAAwAAAADAAIAAAAgAAsAAAADAAIAAAAgAAoAAAADAAIAAAAgAAkAAAADAAIAAAAgAAgAAAADAAIAAAAgAAcAAAADAAIAAAAgAAYAAAADAAIAAAAgAAUAAAADAAIAAAAgAAQAAAADAAIAAAAgAAMAAAADAAIAAAAgAAIAAAADAAIAAAAgAAEAAAADAAIAAAAgAAAAAAADAAIAAAAgAP//AAADAAIAAAAgAP7/AAAHAAMAAAAgAP3/AAAHAAIAAAAgAPz/AAADAAIAAAAgAPv/AAADAAIAAAAgAPr/AAADAAIAAAAgAPn/AAADAAIAAAAgAPj/AAADAAIAAAAgAPf/AAADAAIAAAAgAPb/AAADAAIAAAAgAPX/AAADAAIAAAAgAPT/AAADAAIAAAAgAPP/AAADAAIAAAAgAPL/AAADAAIAAAAgAPH/AAADAAIAAAAhAP3/AAAEAAQAAAAiAP3/AAAEAAQAAAAjAP3/AAAEAAQAAAAkAP3/AAAEAAQAAAAlAP3/AAAEAAQAAAAmAP3/AAAEAAQAAAAnAP3/AAAEAAQAAAAoAP3/AAAEAAQAAAApAP3/AAAEAAQAAAAhAP7/AAAEAAUAAAAiAP7/AAAEAAUAAAAjAP7/AAAEAAUAAAAkAP7/AAAEAAUAAAAlAP7/AAAEAAUAAAAmAP7/AAAEAAUAAAAnAP7/AAAEAAUAAAAoAP7/AAAEAAUAAAApAP7/AAAEAAUAAAD9//z/AAAFAAQAAAD8//z/AAAFAAQAAAD7//z/AAAFAAQAAAD6//z/AAAFAAQAAAD5//z/AAAFAAQAAAD4//z/AAAFAAQAAAD3//z/AAAFAAQAAAD2//z/AAAFAAQAAAD9//3/AAAFAAUAAAD8//3/AAAFAAUAAAD7//3/AAAFAAUAAAD6//3/AAAFAAUAAAD5//3/AAAFAAUAAAD4//3/AAAFAAUAAAD3//3/AAAFAAUAAAD2//3/AAAFAAUAAAAeAAwAAQAFAAEAAFAeAA0AAQAFAAEAAFAhAAQAAQAFAAEAAFAhAAUAAQAFAAEAAFAhAAYAAQAFAAEAAFAjAAYAAQAFAAEAAFAjAAUAAQAFAAEAAFAjAAQAAQAFAAEAAFAhAAgAAQAEAAAAAAAhAAkAAQAEAAAAAAAhAAoAAQAEAAAAAAAhAP//AQAEAAAAADAiAP//AQAEAAAAADAjAP//AQAEAAAAADAhAAEAAQAEAAAAADAhAAIAAQAEAAIAAAAiAAIAAQAEAAIAAAAjAAIAAQAEAAIAAAAjAAMAAQAEAAIAAAAiAAMAAQAEAAIAAAAjAAgAAQAEAAIAAAAkAAgAAQAEAAIAAAAlAAgAAQAEAAIAAAAlAAkAAQAEAAIAAAAlAAoAAQAEAAIAAAAlAAsAAQAEAAIAAAAkAAsAAQAEAAIAAAAjAAsAAQAEAAIAAAAeAAMAAQAEAAIAAAAeAAQAAQAEAAIAAAAlAP//AQAFAAAAAAAlAAAAAQAFAAAAAAAkAAcAAQAFAAAAAAAlAAcAAQAFAAAAAAAhAA0AAQAFAAAAAAAiAA0AAQAFAAAAAAAeAA4AAQAFAAAAAAAlAAEAAQADAAIAAAAlAAIAAQADAAIAAAAlAAMAAQADAAIAAAAlAAQAAQADAAIAAAAlAAUAAQADAAIAAAAlAAYAAQADAAIAAAAeAP3/AQAFAAAAAAAeAP7/AQAFAAAAAAAhAPz/AQAFAAAAAAAiAPz/AQAFAAAAAAAhABEAAQAFAAAAAAAhABIAAQAFAAAAAAA=")

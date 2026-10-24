@@ -8,9 +8,18 @@ extends Area2D
 ## (enemies are the "player" group), and each projectile is counted once. Defender
 ## bullets and rockets can't reach it (they don't collide with the defender layer)
 ## and are ignored even if they did.
+##
+## Hit side: every enemy hit is classed as on the upper or the lower half of the sector
+## (the hit point against the vertical middle of its CollisionShape2D) and reported by
+## sector_hit. Once the damage taken passes wall_fire_damage_threshold, a hit on the
+## upper half shows Sprite2D_fire_on_wall_top, a hit on the lower half
+## Sprite2D_fire_on_wall_bottom (both hidden at the start; once shown they stay).
+## Later damage stages can hook into sector_hit / _update_damage_visuals the same way.
 
 signal sector_damaged(current_damage: float, max_damage: float)
 signal sector_destroyed
+## An enemy hit landed at `point` (global), on the upper half when `upper` is true.
+signal sector_hit(point: Vector2, upper: bool)
 
 ## Enemies (soldiers, vehicles, rocket soldiers) are in this group.
 const ENEMY_GROUP := &"player"
@@ -29,6 +38,13 @@ const DEFENDER_GROUP := &"defender"
 ## Played once when the sector reaches 100% damage.
 @export var destroyed_sound_effect: SoundEffect
 
+@export_group("Damage visuals")
+## The wall fires start once the damage taken (sector_damage) is above this.
+@export_range(0.0, 10000.0, 0.5) var wall_fire_damage_threshold := 10.0
+## Shown by hits on the upper / lower half (found by name when left empty).
+@export var fire_on_wall_top: CanvasItem
+@export var fire_on_wall_bottom: CanvasItem
+
 ## Damage taken so far (0 .. sector_max_damage).
 var sector_damage: float = 0.0
 
@@ -40,6 +56,13 @@ func _ready() -> void:
 	sector_damage = 0.0
 	if targetable_by_enemies:
 		add_to_group(DEFENDER_GROUP)
+	if fire_on_wall_top == null:
+		fire_on_wall_top = find_child("Sprite2D_fire_on_wall_top", true, false) as CanvasItem
+	if fire_on_wall_bottom == null:
+		fire_on_wall_bottom = find_child("Sprite2D_fire_on_wall_bottom", true, false) as CanvasItem
+	for fire in [fire_on_wall_top, fire_on_wall_bottom]:
+		if fire:
+			fire.visible = false
 	_update_damage_bar()
 
 
@@ -63,6 +86,10 @@ func take_damage(amount: float, source: Node = null) -> void:
 	sector_damage = minf(sector_damage + amount, sector_max_damage)
 	_update_damage_bar()
 	sector_damaged.emit(sector_damage, sector_max_damage)
+	var point: Vector2 = source.global_position if source is Node2D else global_position
+	var upper := is_upper_half(point)
+	sector_hit.emit(point, upper)
+	_update_damage_visuals(upper)
 	if sector_damage >= sector_max_damage:
 		sector_damage = sector_max_damage
 		_update_damage_bar()
@@ -80,6 +107,24 @@ func _is_valid_damage_source(source: Node) -> bool:
 	if shooter_group != &"":
 		return shooter_group == ENEMY_GROUP
 	return source.is_in_group(ENEMY_GROUP)
+
+
+## Whether `point` (global) is on the upper half of the sector: above the vertical
+## middle of its collision area (its own position when it has no shape).
+func is_upper_half(point: Vector2) -> bool:
+	var shape_node := get_node_or_null("CollisionShape2D") as Node2D
+	var middle := shape_node.global_position.y if shape_node else global_position.y
+	return point.y < middle
+
+
+## Damage visuals for a hit on the upper / lower half: past wall_fire_damage_threshold
+## the wall on that side catches fire (and keeps burning).
+func _update_damage_visuals(upper: bool) -> void:
+	if sector_damage <= wall_fire_damage_threshold:
+		return
+	var fire := fire_on_wall_top if upper else fire_on_wall_bottom
+	if fire and not fire.visible:
+		fire.visible = true
 
 
 ## Where an enemy at `from` should aim: the nearest point of the sector's area (just

@@ -58,3 +58,4 @@ res://zz_rows.gd
 res://Scripts/global_scene_manager.gd
 res://Scripts/Defenders/Tower/Rocket Launcher/rocket_launcher.gd
 res://Scripts/Enemy/Soldier/Soldier.gd
+res://Scripts/War/sector.gd

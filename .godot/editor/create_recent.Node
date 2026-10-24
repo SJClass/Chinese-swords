@@ -1,7 +1,8 @@
+AnimationPlayer
 AnimationTree
+Node2D
 Sprite2D
 Label
-AnimationPlayer
 Panel
 VBoxContainer
 HBoxContainer
@@ -11,5 +12,3 @@ ScrollContainer
 VScrollBar
 RichTextLabel
 ProgressBar
-TileMapLayer
-Line2D
