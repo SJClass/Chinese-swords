@@ -11,10 +11,14 @@ extends Area2D
 ##
 ## Hit side: every enemy hit is classed as on the upper or the lower half of the sector
 ## (the hit point against the vertical middle of its CollisionShape2D) and reported by
-## sector_hit. Once the damage taken passes wall_fire_damage_threshold, a hit on the
-## upper half shows Sprite2D_fire_on_wall_top, a hit on the lower half
-## Sprite2D_fire_on_wall_bottom (both hidden at the start; once shown they stay).
-## Later damage stages can hook into sector_hit / _update_damage_visuals the same way.
+## sector_hit.
+##
+## Damage stages: each hit plays the buildings' animations of the DAMAGE_STAGES rows for
+## its half (upper / lower) whose threshold the damage taken (in percent of
+## sector_max_damage) has reached. A building never steps back to a lighter stage (a later
+## hit on the other half can only push it further), each explosion plays once, and the
+## wall fires (Sprite2D_fire_on_wall_top / _bottom, hidden at the start) show once their
+## Fire_Active is played.
 
 signal sector_damaged(current_damage: float, max_damage: float)
 signal sector_destroyed
@@ -39,17 +43,74 @@ const DEFENDER_GROUP := &"defender"
 @export var destroyed_sound_effect: SoundEffect
 
 @export_group("Damage visuals")
-## The wall fires start once the damage taken (sector_damage) is above this.
-@export_range(0.0, 10000.0, 0.5) var wall_fire_damage_threshold := 10.0
-## Shown by hits on the upper / lower half (found by name when left empty).
+## Shown when their fire animation starts (found by name when left empty).
 @export var fire_on_wall_top: CanvasItem
 @export var fire_on_wall_bottom: CanvasItem
+
+## Per half: [damage % reached, {AnimationPlayer name: animation}], lightest first.
+const DAMAGE_STAGES := {
+	"upper": [
+		[10, {"AnimationPlayer_fire": "Fire_Active"}],
+		[25, {"AnimationPlayer_fuel": "fuel_fire_stage_1"}],
+		[35, {"AnimationPlayer_fuel": "fuel_fire_stage_2", "AnimationPlayer_radar": "Radar_fire_stage_1"}],
+		[45, {"AnimationPlayer_fuel": "fuel_fire_stage_2", "AnimationPlayer_radar": "Radar_fire_stage_1",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_1"}],
+		[50, {"AnimationPlayer_fuel": "fuel_fire_stage_3", "AnimationPlayer_radar": "Radar_fire_stage_2",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_1", "AnimationPlayer_antenna": "Antenna_fire_stage_1"}],
+		[60, {"AnimationPlayer_fuel": "fuel_fire_stage_3", "AnimationPlayer_radar": "Radar_fire_stage_3",
+			"AnimationPlayer_radar_explosion": "Radar_Explosion", "AnimationPlayer_barreck": "Barreck_fire_stage_2",
+			"AnimationPlayer_antenna": "Antenna_fire_stage_2", "AnimationPlayer_radar_2": "Radar_fire_stage_1",
+			"AnimationPlayer_fire_2": "Fire_Active"}],
+		[70, {"AnimationPlayer_fuel": "fuel_fire_stage_3", "AnimationPlayer_radar": "Radar_fire_stage_3",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_2", "AnimationPlayer_antenna": "Antenna_fire_stage_3",
+			"AnimationPlayer_Antinna_explosion": "Antinna_explosion", "AnimationPlayer_radar_2": "Radar_fire_stage_2",
+			"AnimationPlayer_fire_2": "Fire_Active"}],
+		[80, {"AnimationPlayer_fuel": "fuel_fire_stage_3", "AnimationPlayer_radar": "Radar_fire_stage_3",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_2", "AnimationPlayer_antenna": "Antenna_fire_stage_3",
+			"AnimationPlayer_radar_2": "Radar_fire_stage_3", "AnimationPlayer_Radar_2_explosion": "Radar_2_explosion",
+			"AnimationPlayer_fire_2": "Fire_Active"}],
+		[90, {"AnimationPlayer_fuel": "fuel_fire_stage_3", "AnimationPlayer_radar": "Radar_fire_stage_3",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_3", "AnimationPlayer_barreck_explosion": "Barreck_explosion",
+			"AnimationPlayer_antenna": "Antenna_fire_stage_3", "AnimationPlayer_radar_2": "Radar_fire_stage_3",
+			"AnimationPlayer_fire_2": "Fire_Active"}],
+	],
+	"lower": [
+		[10, {"AnimationPlayer_fire_2": "Fire_Active"}],
+		[25, {"AnimationPlayer_antenna": "Antenna_fire_stage_1"}],
+		[35, {"AnimationPlayer_antenna": "Antenna_fire_stage_2", "AnimationPlayer_radar_2": "Radar_fire_stage_1"}],
+		[45, {"AnimationPlayer_antenna": "Antenna_fire_stage_2", "AnimationPlayer_radar_2": "Radar_fire_stage_1",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_1"}],
+		[50, {"AnimationPlayer_antenna": "Antenna_fire_stage_3", "AnimationPlayer_Antinna_explosion": "Antinna_explosion",
+			"AnimationPlayer_radar_2": "Radar_fire_stage_2", "AnimationPlayer_barreck": "Barreck_fire_stage_1",
+			"AnimationPlayer_radar": "Radar_fire_stage_1"}],
+		[60, {"AnimationPlayer_antenna": "Antenna_fire_stage_3", "AnimationPlayer_radar_2": "Radar_fire_stage_2",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_2", "AnimationPlayer_radar": "Radar_fire_stage_2",
+			"AnimationPlayer_fuel": "fuel_fire_stage_1", "AnimationPlayer_fire": "Fire_Active"}],
+		[70, {"AnimationPlayer_antenna": "Antenna_fire_stage_3", "AnimationPlayer_radar_2": "Radar_fire_stage_3",
+			"AnimationPlayer_Radar_2_explosion": "Radar_2_explosion", "AnimationPlayer_barreck": "Barreck_fire_stage_2",
+			"AnimationPlayer_radar": "Radar_fire_stage_2", "AnimationPlayer_fuel": "fuel_fire_stage_2",
+			"AnimationPlayer_fire": "Fire_Active"}],
+		[80, {"AnimationPlayer_antenna": "Antenna_fire_stage_3", "AnimationPlayer_radar_2": "Radar_fire_stage_3",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_2", "AnimationPlayer_radar": "Radar_fire_stage_3",
+			"AnimationPlayer_radar_explosion": "Radar_Explosion", "AnimationPlayer_fuel": "fuel_fire_stage_3",
+			"AnimationPlayer_fire": "Fire_Active"}],
+		[90, {"AnimationPlayer_antenna": "Antenna_fire_stage_3", "AnimationPlayer_radar_2": "Radar_fire_stage_3",
+			"AnimationPlayer_barreck": "Barreck_fire_stage_3", "AnimationPlayer_barreck_explosion": "Barreck_explosion",
+			"AnimationPlayer_radar": "Radar_fire_stage_3", "AnimationPlayer_fuel": "fuel_fire_stage_3",
+			"AnimationPlayer_fire": "Fire_Active"}],
+	],
+}
 
 ## Damage taken so far (0 .. sector_max_damage).
 var sector_damage: float = 0.0
 
 var _destroyed := false
 var _hit_projectiles := {}
+## Damage stages: the stage each building player shows (see _stage_rank), the explosion
+## players that have played, and the players found by name.
+var _stage_ranks := {}
+var _explosions_played := {}
+var _stage_players := {}
 
 
 func _ready() -> void:
@@ -63,6 +124,9 @@ func _ready() -> void:
 	for fire in [fire_on_wall_top, fire_on_wall_bottom]:
 		if fire:
 			fire.visible = false
+	_stage_ranks.clear()
+	_explosions_played.clear()
+	_stage_players.clear()
 	_update_damage_bar()
 
 
@@ -89,7 +153,7 @@ func take_damage(amount: float, source: Node = null) -> void:
 	var point: Vector2 = source.global_position if source is Node2D else global_position
 	var upper := is_upper_half(point)
 	sector_hit.emit(point, upper)
-	_update_damage_visuals(upper)
+	_play_damage_stage(upper)
 	if sector_damage >= sector_max_damage:
 		sector_damage = sector_max_damage
 		_update_damage_bar()
@@ -117,14 +181,59 @@ func is_upper_half(point: Vector2) -> bool:
 	return point.y < middle
 
 
-## Damage visuals for a hit on the upper / lower half: past wall_fire_damage_threshold
-## the wall on that side catches fire (and keeps burning).
-func _update_damage_visuals(upper: bool) -> void:
-	if sector_damage <= wall_fire_damage_threshold:
+## Plays the damage stage a hit on the upper / lower half has reached: the rows of
+## DAMAGE_STAGES for that half whose threshold the damage taken has reached, lightest
+## first. Buildings end on the highest row's stage; a big hit that jumps past a row still
+## sets off that row's wall fire / explosion.
+func _play_damage_stage(upper: bool) -> void:
+	var percent := get_damage_percent()
+	for row: Array in DAMAGE_STAGES["upper" if upper else "lower"]:
+		if percent < row[0]:
+			break
+		for player_name: String in row[1]:
+			_play_stage_animation(player_name, row[1][player_name])
+
+
+## Plays `animation` on the player named `player_name`: an explosion only once, any other
+## stage only when it is heavier than what the player shows (never back to a lighter one).
+func _play_stage_animation(player_name: String, animation: String) -> void:
+	var player := _get_stage_player(player_name)
+	if player == null:
 		return
-	var fire := fire_on_wall_top if upper else fire_on_wall_bottom
-	if fire and not fire.visible:
+	if not player.has_animation(animation):
+		push_warning("Sector: %s has no animation \"%s\"." % [player_name, animation])
+		return
+	if player_name.containsn("explosion"):
+		if _explosions_played.has(player_name):
+			return
+		_explosions_played[player_name] = true
+	else:
+		var rank := _stage_rank(animation)
+		if rank <= _stage_ranks.get(player_name, 0):
+			return
+		_stage_ranks[player_name] = rank
+	player.play(animation)
+	# The wall fires are hidden until their fire starts.
+	var fire := player.get_parent() as CanvasItem
+	if fire and (fire == fire_on_wall_top or fire == fire_on_wall_bottom):
 		fire.visible = true
+
+
+## How heavy a stage animation is: *_fire_stage_N = N, Fire_Active = 1 (idle/active = 0).
+static func _stage_rank(animation: String) -> int:
+	var at := animation.findn("stage_")
+	if at >= 0:
+		return animation.substr(at + 6).to_int()
+	return 1 if animation.containsn("fire") else 0
+
+
+func _get_stage_player(player_name: String) -> AnimationPlayer:
+	if not _stage_players.has(player_name):
+		var player := find_child(player_name, true, false) as AnimationPlayer
+		if player == null:
+			push_warning("Sector: no AnimationPlayer named %s." % player_name)
+		_stage_players[player_name] = player
+	return _stage_players[player_name]
 
 
 ## Where an enemy at `from` should aim: the nearest point of the sector's area (just

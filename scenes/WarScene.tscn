@@ -257,6 +257,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_onjhr"]
 resource_name = "fuel_fire_stage_1"
 length = 1.5999999999999999
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -274,6 +275,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_hxsb7"]
 resource_name = "fuel_fire_stage_2"
 length = 1.5999999999999999
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -483,6 +485,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_nyirw"]
 resource_name = "fire_stage_2"
 length = 3.2
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -581,6 +584,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_onpav"]
 resource_name = "Barreck_fire_stage_1"
 length = 1.5999999999999999
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -598,6 +602,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_q3htj"]
 resource_name = "Barreck_fire_stage_2"
 length = 1.5999999999999999
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -615,6 +620,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_3g3cc"]
 resource_name = "Barreck_fire_stage_3"
 length = 1.5999999999999999
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -742,6 +748,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_j7ejr"]
 resource_name = "Antenna_fire_stage_1"
 length = 1.5999999999999999
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -759,6 +766,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_ppdvt"]
 resource_name = "Antenna_fire_stage_2"
 length = 1.5999999999999999
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -776,6 +784,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_lo88v"]
 resource_name = "Antenna_fire_stage_3"
 length = 1.5999999999999999
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -946,7 +955,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_dpfvl"]
-resource_name = "Radar_fire_statge_1"
+resource_name = "Radar_fire_stage_1"
 length = 3.2
 loop_mode = 1
 step = 0.1
@@ -964,8 +973,9 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_i33tt"]
-resource_name = "Radar_fire_statge_2"
+resource_name = "Radar_fire_stage_2"
 length = 3.2
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -986,8 +996,8 @@ _data = {
 &"Radar_Active": SubResource("Animation_2t5ug"),
 &"Radar_fire_stage_3": SubResource("Animation_35in6"),
 &"Radar_fire_stage_explosion": SubResource("Animation_4n2no"),
-&"Radar_fire_statge_1": SubResource("Animation_dpfvl"),
-&"Radar_fire_statge_2": SubResource("Animation_i33tt")
+&"Radar_fire_stage_1": SubResource("Animation_dpfvl"),
+&"Radar_fire_stage_2": SubResource("Animation_i33tt")
 }
 
 [sub_resource type="Animation" id="Animation_bmc5m"]
@@ -1029,7 +1039,7 @@ _data = {
 }
 
 [sub_resource type="Animation" id="Animation_ggk8a"]
-resource_name = "Fire_active"
+resource_name = "Fire_Active"
 length = 1.2
 loop_mode = 1
 step = 0.1
@@ -1135,7 +1145,7 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2t1mj"]
 _data = {
-&"Fire_active": SubResource("Animation_ggk8a"),
+&"Fire_Active": SubResource("Animation_ggk8a"),
 &"RESET": SubResource("Animation_baw53")
 }
 
@@ -1191,7 +1201,7 @@ tracks/3/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_lyqq2"]
-resource_name = "fire_active"
+resource_name = "Fire_Active"
 length = 1.2
 loop_mode = 1
 step = 0.1
@@ -1247,7 +1257,7 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fg51a"]
 _data = {
 &"RESET": SubResource("Animation_yxd5q"),
-&"fire_active": SubResource("Animation_lyqq2")
+&"Fire_Active": SubResource("Animation_lyqq2")
 }
 
 [node name="WarScene" type="Node2D" unique_id=1025902711 node_paths=PackedStringArray("war_ground", "war_sky", "sector")]
@@ -1452,7 +1462,7 @@ vframes = 2
 
 [node name="AnimationPlayer_fire" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_top" unique_id=2112322086]
 libraries/ = SubResource("AnimationLibrary_2t1mj")
-autoplay = &"Fire_active"
+autoplay = &"Fire_Active"
 
 [node name="Sprite2D_fire_on_wall_bottom" type="Sprite2D" parent="WarGround/Area2D_sector/Panel" unique_id=1597111480]
 position = Vector2(5.999962, 482.00003)
@@ -1484,7 +1494,7 @@ vframes = 2
 
 [node name="AnimationPlayer_fire_2" type="AnimationPlayer" parent="WarGround/Area2D_sector/Panel/Sprite2D_fire_on_wall_bottom" unique_id=1201617425]
 libraries/ = SubResource("AnimationLibrary_fg51a")
-autoplay = &"fire_active"
+autoplay = &"Fire_Active"
 
 [node name="Path" type="TileMapLayer" parent="." unique_id=2084759430]
 tile_map_data = PackedByteArray("AAD//wAAAAADAAIAAAD//wEAAAADAAIAAAD//wIAAAADAAIAAAD//wMAAAADAAIAAAD//wQAAAADAAIAAAD//wUAAAADAAIAAAD//wYAAAADAAIAAAD//wcAAAADAAIAAAD//wgAAAADAAIAAAD//wkAAAADAAIAAAD//woAAAADAAIAAAD//wsAAAADAAIAAAD//wwAAAADAAIAAAD//w0AAAADAAIAAAD//w4AAAADAAIAAAD//w8AAAADAAIAAAD//xAAAAADAAIAAAD//xEAAAADAAIAAAD//xIAAAADAAIAAAD//xMAAAADAAIAAAD//xQAAAADAAIAAAD//xUAAAADAAIAAAD//xYAAAADAAIAAAD//xcAAAADAAIAAAD//xgAAAADAAIAAAD+/wAAAAACAAIAAAD+/wEAAAACAAIAAAD+/wIAAAACAAIAAAD+/wMAAAACAAIAAAD+/wQAAAACAAIAAAD+/wUAAAACAAIAAAD+/wYAAAACAAIAAAD+/wcAAAACAAIAAAD+/wgAAAACAAIAAAD+/wkAAAACAAIAAAD+/woAAAACAAIAAAD+/wsAAAACAAIAAAD+/wwAAAACAAIAAAD+/w0AAAACAAIAAAD+/w4AAAACAAIAAAD+/w8AAAACAAIAAAD+/xAAAAACAAIAAAD+/xEAAAACAAIAAAD+/xIAAAACAAIAAAD+/xMAAAACAAIAAAD+/xQAAAACAAIAAAD+/xUAAAACAAIAAAD+/xYAAAACAAIAAAD+/xcAAAACAAIAAAD+/xgAAAACAAIAAAD+////AAACAAIAAAD+//7/AAACAAIAAAD+//3/AAAGAAUAAAD+//z/AAAGAAQAAAD+//v/AAACAAIAAAD+//r/AAACAAIAAAD+//n/AAACAAIAAAD+//j/AAACAAIAAAD+//f/AAACAAIAAAD+//b/AAACAAIAAAD+//X/AAACAAIAAAD+//T/AAACAAIAAAD+//P/AAACAAIAAAD+//L/AAACAAIAAAD+//H/AAACAAIAAAD/////AAADAAIAAAD///7/AAADAAIAAAD///3/AAADAAIAAAD///z/AAADAAIAAAD///v/AAADAAIAAAD///r/AAADAAIAAAD///n/AAADAAIAAAD///j/AAADAAIAAAD///f/AAADAAIAAAD///b/AAADAAIAAAD///X/AAADAAIAAAD///T/AAADAAIAAAD///P/AAADAAIAAAD///L/AAADAAIAAAD///H/AAADAAIAAAAfAAAAAAAGAAIAAAAfAP//AAAGAAIAAAAfAP7/AAAGAAIAAAAfAP3/AAAGAAIAAAAfAPz/AAAGAAIAAAAfAPv/AAAGAAIAAAAfAPr/AAAGAAIAAAAfAPn/AAAGAAIAAAAfAPj/AAAGAAIAAAAfAPf/AAAGAAIAAAAfAPb/AAAGAAIAAAAfAPX/AAAGAAIAAAAfAPT/AAAGAAIAAAAfAPP/AAAGAAIAAAAfAPL/AAAGAAIAAAAfAPH/AAAGAAIAAAAfAAEAAAAGAAIAAAAfAAIAAAAGAAIAAAAfAAMAAAAGAAIAAAAfAAQAAAAGAAIAAAAfAAUAAAAGAAIAAAAfAAYAAAAGAAIAAAAfAAcAAAAGAAIAAAAfAAgAAAAGAAIAAAAfAAkAAAAGAAIAAAAfAAoAAAAGAAIAAAAfAAsAAAAGAAIAAAAfAAwAAAAGAAIAAAAfAA0AAAAGAAIAAAAfAA4AAAAGAAIAAAAfAA8AAAAGAAIAAAAfABAAAAAGAAIAAAAfABEAAAAGAAIAAAAfABIAAAAGAAIAAAAfABMAAAAGAAIAAAAfABQAAAAGAAIAAAAfABUAAAAGAAIAAAAfABYAAAAGAAIAAAAfABcAAAAGAAIAAAAfABgAAAAGAAIAAAAgABgAAAADAAIAAAAgABcAAAADAAIAAAAgABYAAAADAAIAAAAgABUAAAADAAIAAAAgABQAAAADAAIAAAAgABMAAAADAAIAAAAgABIAAAADAAIAAAAgABEAAAADAAIAAAAgABAAAAADAAIAAAAgAA8AAAADAAIAAAAgAA4AAAADAAIAAAAgAA0AAAADAAIAAAAgAAwAAAADAAIAAAAgAAsAAAADAAIAAAAgAAoAAAADAAIAAAAgAAkAAAADAAIAAAAgAAgAAAADAAIAAAAgAAcAAAADAAIAAAAgAAYAAAADAAIAAAAgAAUAAAADAAIAAAAgAAQAAAADAAIAAAAgAAMAAAADAAIAAAAgAAIAAAADAAIAAAAgAAEAAAADAAIAAAAgAAAAAAADAAIAAAAgAP//AAADAAIAAAAgAP7/AAAHAAMAAAAgAP3/AAAHAAIAAAAgAPz/AAADAAIAAAAgAPv/AAADAAIAAAAgAPr/AAADAAIAAAAgAPn/AAADAAIAAAAgAPj/AAADAAIAAAAgAPf/AAADAAIAAAAgAPb/AAADAAIAAAAgAPX/AAADAAIAAAAgAPT/AAADAAIAAAAgAPP/AAADAAIAAAAgAPL/AAADAAIAAAAgAPH/AAADAAIAAAAhAP3/AAAEAAQAAAAiAP3/AAAEAAQAAAAjAP3/AAAEAAQAAAAkAP3/AAAEAAQAAAAlAP3/AAAEAAQAAAAmAP3/AAAEAAQAAAAnAP3/AAAEAAQAAAAoAP3/AAAEAAQAAAApAP3/AAAEAAQAAAAhAP7/AAAEAAUAAAAiAP7/AAAEAAUAAAAjAP7/AAAEAAUAAAAkAP7/AAAEAAUAAAAlAP7/AAAEAAUAAAAmAP7/AAAEAAUAAAAnAP7/AAAEAAUAAAAoAP7/AAAEAAUAAAApAP7/AAAEAAUAAAD9//z/AAAFAAQAAAD8//z/AAAFAAQAAAD7//z/AAAFAAQAAAD6//z/AAAFAAQAAAD5//z/AAAFAAQAAAD4//z/AAAFAAQAAAD3//z/AAAFAAQAAAD2//z/AAAFAAQAAAD9//3/AAAFAAUAAAD8//3/AAAFAAUAAAD7//3/AAAFAAUAAAD6//3/AAAFAAUAAAD5//3/AAAFAAUAAAD4//3/AAAFAAUAAAD3//3/AAAFAAUAAAD2//3/AAAFAAUAAAAeAAwAAQAFAAEAAFAeAA0AAQAFAAEAAFAhAAQAAQAFAAEAAFAhAAUAAQAFAAEAAFAhAAYAAQAFAAEAAFAjAAYAAQAFAAEAAFAjAAUAAQAFAAEAAFAjAAQAAQAFAAEAAFAhAAgAAQAEAAAAAAAhAAkAAQAEAAAAAAAhAAoAAQAEAAAAAAAhAP//AQAEAAAAADAiAP//AQAEAAAAADAjAP//AQAEAAAAADAhAAEAAQAEAAAAADAhAAIAAQAEAAIAAAAiAAIAAQAEAAIAAAAjAAIAAQAEAAIAAAAjAAMAAQAEAAIAAAAiAAMAAQAEAAIAAAAjAAgAAQAEAAIAAAAkAAgAAQAEAAIAAAAlAAgAAQAEAAIAAAAlAAkAAQAEAAIAAAAlAAoAAQAEAAIAAAAlAAsAAQAEAAIAAAAkAAsAAQAEAAIAAAAjAAsAAQAEAAIAAAAeAAMAAQAEAAIAAAAeAAQAAQAEAAIAAAAlAP//AQAFAAAAAAAlAAAAAQAFAAAAAAAkAAcAAQAFAAAAAAAlAAcAAQAFAAAAAAAhAA0AAQAFAAAAAAAiAA0AAQAFAAAAAAAeAA4AAQAFAAAAAAAlAAEAAQADAAIAAAAlAAIAAQADAAIAAAAlAAMAAQADAAIAAAAlAAQAAQADAAIAAAAlAAUAAQADAAIAAAAlAAYAAQADAAIAAAAeAP3/AQAFAAAAAAAeAP7/AQAFAAAAAAAhAPz/AQAFAAAAAAAiAPz/AQAFAAAAAAAhABEAAQAFAAAAAAAhABIAAQAFAAAAAAA=")
