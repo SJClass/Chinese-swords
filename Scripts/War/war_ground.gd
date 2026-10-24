@@ -51,7 +51,8 @@ const ENEMY_TYPES: Array[StringName] = [SOLDIER, SOLDIER_WITH_ROCKET, TANK_INFAN
 ## Direction new enemies face, in degrees (0 = up, 90 = right, 180 = down, 270 = left).
 @export var spawn_facing_degrees := 90.0
 ## Aircraft (scenes whose root has is_air_unit = true, e.g. HelicopterGunship) are
-## placed here instead of on the ground: WarScene's WarSky layer.
+## placed here instead of on the ground: WarScene's WarSky layer, in the sky level
+## AIR_SKY_LEVELS gives their scene (WarSky itself for any other aircraft).
 @export var war_sky: Node2D
 ## Area (in tile cells) enemies may spawn in. Leave empty to use the painted rows that
 ## are fully visible on screen (enemies march along their row, so a hidden row would
@@ -202,6 +203,13 @@ func spawn_wave_enemy(scene: PackedScene) -> Node2D:
 
 
 var _air_scenes := {}
+## Which child of war_sky each aircraft scene (file name without .tscn) is placed in.
+const AIR_SKY_LEVELS := {
+	"DroneWithGun": "SkyLevel_1", "HelicopterGunship": "SkyLevel_1",
+	"DroneWithRockets": "SkyLevel_2", "HelicopterMissileLauncher": "SkyLevel_2",
+	"JetFighter": "SkyLevel_3", "JetBomber": "SkyLevel_3",
+}
+var _warned_sky_levels := {}
 ## Largest distance an enemy has been placed left of the battlefield (see _note_entry_depth).
 var _max_entry_offset := 0.0
 
@@ -215,14 +223,26 @@ func _is_air_scene(scene: PackedScene) -> bool:
 	return _air_scenes[scene.resource_path]
 
 
-## An aircraft enters WarSky just outside the battlefield's entry edge (off-screen), at a random height,
+## The sky level `scene`'s aircraft go in (see AIR_SKY_LEVELS); war_sky itself when the
+## scene isn't listed or the level node is missing (warned once).
+func _sky_parent_for(scene: PackedScene) -> Node:
+	var scene_name := scene.resource_path.get_file().get_basename()
+	var level: String = AIR_SKY_LEVELS.get(scene_name, "")
+	var parent := war_sky.get_node_or_null(level) if level != "" else null
+	if parent == null and not _warned_sky_levels.has(scene_name):
+		_warned_sky_levels[scene_name] = true
+		push_warning("WarGround: no sky level for %s (%s); placed in %s." % [scene_name, level if level != "" else "not listed", war_sky.name])
+	return parent if parent else war_sky
+
+
+## An aircraft enters its sky level in WarSky just outside the battlefield's entry edge (off-screen), at a random height,
 ## facing the same way as ground enemies. Reported like any other wave enemy.
 func _spawn_air_enemy(scene: PackedScene) -> Node2D:
 	var field := get_battlefield_rect()
 	var margin := minf(96.0, field.size.y * 0.25)
 	var enemy: Node2D = scene.instantiate()
 	enemy.rotation_degrees = spawn_facing_degrees
-	war_sky.add_child(enemy)
+	_sky_parent_for(scene).add_child(enemy)
 	enemy.global_position = Vector2(_entry_edge_global_x() - _entry_offset(enemy), randf_range(field.position.y + margin, field.end.y - margin))
 	_note_entry_depth(enemy)
 	enemy_spawned.emit(enemy, true)
