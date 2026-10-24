@@ -147,6 +147,8 @@ func _physics_process(delta: float) -> void:
 	var marching := not (stop_to_fire and target != null)
 	if marching:
 		_move_forward()
+	else:
+		velocity = Vector2.ZERO  # standing to shoot: report it (defenders lead by it)
 	_keep_inside_battlefield()
 	_animate_body(delta, marching)
 

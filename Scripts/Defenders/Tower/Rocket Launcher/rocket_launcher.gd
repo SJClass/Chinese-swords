@@ -81,6 +81,12 @@ var rocket_states := {RocketSlot.ROCKET_ONE: RocketState.READY, RocketSlot.ROCKE
 var _reload_timers := {}
 var _cooldown_timer: Timer
 var _next_search_msec := 0
+## The target's movement as actually seen (px/s, smoothed), used to lead it. An enemy's
+## own `velocity` can be stale: a soldier that stops to shoot kept its marching velocity,
+## so rockets were led past it.
+var _measured_velocity := Vector2.ZERO
+var _measured_target: WeakRef
+var _measured_last := Vector2.ZERO
 
 
 # --- Setup (Turret hooks) --------------------------------------------------
@@ -213,8 +219,25 @@ func _release_target() -> void:
 # --- Aiming (full 360°) ----------------------------------------------------
 
 func _update_aim(delta: float) -> void:
+	_measure_target_motion(delta)
 	if target:
 		_aim_at_target(delta)
+
+
+## Tracks how fast the target really moves (from its aim point's positions), smoothed
+## over a few frames; resets when the target changes.
+func _measure_target_motion(delta: float) -> void:
+	if target == null or not is_instance_valid(target) or _target_aim_node == null:
+		_measured_target = null
+		_measured_velocity = Vector2.ZERO
+		return
+	var point := _target_aim_node.global_position
+	if _measured_target == null or _measured_target.get_ref() != target:
+		_measured_target = weakref(target)
+		_measured_velocity = Vector2.ZERO
+	elif delta > 0.0:
+		_measured_velocity = _measured_velocity.lerp((point - _measured_last) / delta, 0.25)
+	_measured_last = point
 
 
 func _aim_at_target(delta: float) -> void:
@@ -231,11 +254,11 @@ func _desired_launcher_rotation() -> float:
 ## Where the target will be when a rocket launched from `from` reaches it.
 func _predicted_target_position(from: Vector2) -> Vector2:
 	var point := _target_aim_node.global_position
-	if lead_target and rocket_speed > 0.0 and "velocity" in target:
-		var velocity: Vector2 = target.get("velocity")
-		# Two passes are plenty for slow ground targets.
+	if lead_target and rocket_speed > 0.0 and _measured_velocity.length() > 1.0:
+		# Led by how the target really moves (stopped = aimed straight at it). Two passes
+		# are plenty for slow ground targets.
 		for i in 2:
-			point = _target_aim_node.global_position + velocity * (from.distance_to(point) / rocket_speed)
+			point = _target_aim_node.global_position + _measured_velocity * (from.distance_to(point) / rocket_speed)
 	return point
 
 

@@ -56,3 +56,5 @@ res://Scripts/Debug/defender_debug_overlay.gd
 res://Scripts/Debug/war_area_debug_overlay.gd
 res://zz_rows.gd
 res://Scripts/global_scene_manager.gd
+res://Scripts/Defenders/Tower/Rocket Launcher/rocket_launcher.gd
+res://Scripts/Enemy/Soldier/Soldier.gd
