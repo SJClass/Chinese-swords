@@ -67,6 +67,7 @@ const ENEMY_SCENE_PATHS := {
 	"JetBomber.tscn": "res://scenes/Enemy/JetBomber/JetBomber.tscn",
 	"DroneWithGun.tscn": "res://scenes/Enemy/Drones/DroneWithGun.tscn",
 	"DroneWithRockets.tscn": "res://scenes/Enemy/Drones/DroneWithRockets.tscn",
+	"BallisticMissiles.tscn": "res://scenes/Enemy/Ballistic missiles/BallisticMissiles.tscn",
 }
 
 static var _shared: GameLevelData
