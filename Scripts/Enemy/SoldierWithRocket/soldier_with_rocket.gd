@@ -111,6 +111,7 @@ func _update_movement(delta: float) -> void:
 		_move_forward()
 	else:
 		velocity = Vector2.ZERO
+	_update_make_way(delta)
 	_keep_inside_battlefield()
 	_animate_body(delta, marching)
 

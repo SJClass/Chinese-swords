@@ -65,6 +65,17 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 ## Where bullets are added. Leave empty to use this soldier's parent.
 @export var projectile_container: Node
 
+@export_group("Make Way For Vehicles")
+## Step aside to a free tile row when blocking a vehicle (standing in the path its
+## obstacle check stops for) or bumping into one, then march on.
+@export var make_way_for_vehicles := true
+## How fast the soldier sidesteps into the new row.
+@export_range(20.0, 2000.0, 10.0, "suffix:px/s") var lane_change_speed := 220.0
+## Least time between two row changes (no jitter between rows).
+@export_range(0.0, 5.0, 0.05, "suffix:s") var lane_change_cooldown := 0.6
+## Rows to either side the soldier may move to.
+@export_range(1, 6, 1) var lane_change_max_rows := 3
+
 @export_group("Health")
 @export_range(1.0, 1000.0, 1.0) var max_health := 100.0
 @export var health_bar: ProgressBar
@@ -123,6 +134,16 @@ var _recoil_offset := 0.0
 var _flash_tween: Tween
 var _warned_about_range := false
 
+## Making way for vehicles: the point being sidestepped to (null = none), the vehicle
+## bumped into by the last move, and the timers between checks / row changes.
+var _lane_target: Variant = null
+var _bumped_vehicle: Node2D
+var _make_way_check := 0.0
+var _make_way_cooldown := 0.0
+## Vehicles only start checking their path this far behind the soldier.
+const MAKE_WAY_LOOK_BEHIND := 200.0
+const MAKE_WAY_CHECK_INTERVAL := 0.1
+
 
 func _ready() -> void:
 	# Lets turrets and other defenders recognise this body as a target.
@@ -149,6 +170,7 @@ func _physics_process(delta: float) -> void:
 		_move_forward()
 	else:
 		velocity = Vector2.ZERO  # standing to shoot: report it (defenders lead by it)
+	_update_make_way(delta)
 	_keep_inside_battlefield()
 	_animate_body(delta, marching)
 
@@ -174,9 +196,127 @@ func _move_forward() -> void:
 	var forward := -global_transform.y.normalized()
 	velocity = forward * walk_speed
 	move_and_slide()
+	_bumped_vehicle = null
+	for i in get_slide_collision_count():
+		var other := get_slide_collision(i).get_collider() as Node2D
+		if _is_vehicle(other):
+			_bumped_vehicle = other
 
 	if loop_across_screen and _bounds.has_area():
 		_wrap_around_screen(forward)
+
+
+# --- Making way for vehicles ------------------------------------------------
+
+## Sidesteps into a free row while one is chosen; otherwise, now and then, checks whether
+## a vehicle is held up by (or ran into) this soldier and picks a row out of its way.
+func _update_make_way(delta: float) -> void:
+	if _lane_target != null:
+		var to: Vector2 = _lane_target - global_position
+		var step := lane_change_speed * delta
+		if to.length() <= step:
+			global_position = _lane_target
+			_lane_target = null
+		else:
+			global_position += to.normalized() * step
+		return
+	_make_way_cooldown = maxf(_make_way_cooldown - delta, 0.0)
+	_make_way_check -= delta
+	if not make_way_for_vehicles or _make_way_cooldown > 0.0 or _make_way_check > 0.0:
+		return
+	_make_way_check = MAKE_WAY_CHECK_INTERVAL
+	var vehicle := _find_blocked_vehicle()
+	if vehicle == null:
+		return
+	var target: Variant = _find_free_row(vehicle)
+	if target != null:
+		_lane_target = target
+		_make_way_cooldown = lane_change_cooldown
+
+
+## Vehicles have an obstacle check in front of the hull (they stop while it's hit).
+func _is_vehicle(node: Node) -> bool:
+	return is_instance_valid(node) and node != self and node.is_in_group(&"player") \
+		and not node.is_queued_for_deletion() and node.get("obstacle_cast") is ShapeCast2D
+
+
+## A vehicle this soldier holds up (it's in the vehicle's obstacle check) or bumped into.
+func _find_blocked_vehicle() -> Node2D:
+	if _is_vehicle(_bumped_vehicle):
+		return _bumped_vehicle
+	for node in get_tree().get_nodes_in_group(&"player"):
+		if not _is_vehicle(node):
+			continue
+		var cast: ShapeCast2D = node.get("obstacle_cast")
+		for i in cast.get_collision_count():
+			if cast.get_collider(i) == self:
+				return node
+	return null
+
+
+## The centre of the nearest tile row (to either side, away from `vehicle` first) that is
+## on the battlefield, out of every vehicle's path and free of other bodies; null if none.
+func _find_free_row(vehicle: Node2D) -> Variant:
+	var ground := get_parent() as TileMapLayer
+	if ground == null or ground.tile_set == null:
+		return null
+	var forward := -global_transform.y.normalized()
+	var horizontal := absf(forward.x) >= absf(forward.y)
+	var across := Vector2(0, 1) if horizontal else Vector2(1, 0)
+	var row_step := Vector2i(0, 1) if horizontal else Vector2i(1, 0)
+	var cell := ground.local_to_map(ground.to_local(global_position))
+	# The side away from the vehicle first (below it when level with it).
+	var away := 1 if (global_position - vehicle.global_position).dot(across) >= 0.0 else -1
+	for distance in range(1, lane_change_max_rows + 1):
+		for side in [away, -away]:
+			var centre := ground.to_global(ground.map_to_local(cell + row_step * distance * side))
+			# Only move across: keep the current position along the direction of travel.
+			var point := global_position + across * (centre - global_position).dot(across)
+			if _is_free_row_point(point, across, forward):
+				return point
+	return null
+
+
+func _is_free_row_point(point: Vector2, across: Vector2, forward: Vector2) -> bool:
+	if _bounds.has_area():
+		var lo := _bounds.position.dot(across)
+		var hi := _bounds.end.dot(across)
+		if point.dot(across) < lo or point.dot(across) > hi:
+			return false
+	var half := _half_size_across()
+	for node in get_tree().get_nodes_in_group(&"player"):
+		if not _is_vehicle(node):
+			continue
+		var vehicle := node as Node2D
+		# Only vehicles behind or level with the soldier can drive into it.
+		var behind := (global_position - vehicle.global_position).dot(forward)
+		if behind < -MAKE_WAY_LOOK_BEHIND * 0.25 or behind > MAKE_WAY_LOOK_BEHIND:
+			continue
+		var width: float = vehicle.get("obstacle_detection_width") if "obstacle_detection_width" in vehicle else 64.0
+		var lane_half := width * 0.5 * absf(vehicle.global_scale.x)
+		if absf((point - vehicle.global_position).dot(across)) < lane_half + half:
+			return false
+	# Nothing else standing there.
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = collision_shape.shape
+	query.transform = collision_shape.global_transform
+	query.transform.origin += point - global_position
+	query.collision_mask = 1
+	query.exclude = [get_rid()]
+	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+## Half the soldier's collision size across its direction of travel (global px).
+func _half_size_across() -> float:
+	var shape := collision_shape.shape
+	var scale_x := absf(collision_shape.global_scale.x)
+	if shape is CapsuleShape2D:
+		return (shape as CapsuleShape2D).radius * scale_x
+	if shape is CircleShape2D:
+		return (shape as CircleShape2D).radius * scale_x
+	if shape is RectangleShape2D:
+		return (shape as RectangleShape2D).size.x * 0.5 * scale_x
+	return 24.0
 
 
 ## Combines marching sway/bob, rifle aim, hit jolt and recoil into the sprite pose.
@@ -548,6 +688,7 @@ func _notify_enemy_destroyed() -> void:
 ## Takes the soldier out of play: no movement, no collisions, no longer a target.
 func _disable_player() -> void:
 	velocity = Vector2.ZERO
+	_lane_target = null
 	_disable_weapon()
 	remove_from_group("player")
 	# Deferred: damage usually arrives from a physics callback.
