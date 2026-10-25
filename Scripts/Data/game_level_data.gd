@@ -73,6 +73,7 @@ const ENEMY_SCENE_PATHS := {
 	"BallisticMissiles.tscn": "res://scenes/Enemy/Ballistic missiles/BallisticMissiles.tscn",
 	"RocketLaunchTruck.tscn": "res://scenes/Enemy/RocketLaunchTruck/RocketLaunchTruck.tscn",
 	"AirDropFlight.tscn": "res://scenes/Enemy/AirDropFlight/AirDropFlight.tscn",
+	"ArmoredPersonnelCarrier.tscn": "res://scenes/Enemy/ArmoredPersonnelCarrier/ArmoredPersonnelCarrier.tscn",
 }
 
 static var _shared: GameLevelData

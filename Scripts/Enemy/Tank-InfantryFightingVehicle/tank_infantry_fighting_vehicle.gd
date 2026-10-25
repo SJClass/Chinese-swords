@@ -99,17 +99,19 @@ const DEFAULT_SHELL := preload("res://scenes/Enemy/Tank-InfantryFightingVehicle/
 @export_range(0.0, 10.0, 0.1, "suffix:s") var explosion_duration := 1.8
 @export_range(0.0, 3.0, 0.05, "suffix:s") var wreck_fade_time := 0.5
 
-@onready var base_sprite: Sprite2D = $Sprite2D_Base
-@onready var gun: Sprite2D = $Sprite2D_Gun
-@onready var firing_point: Marker2D = $Sprite2D_Gun/FiringPoint
-@onready var muzzle_flash: Sprite2D = $Sprite2D_Gun/FiringPoint/MuzzleFlash
-@onready var muzzle_smoke: CPUParticles2D = $Sprite2D_Gun/FiringPoint/MuzzleSmoke
+# Vehicles built on this script with other node names (e.g. the APC) override the
+# _find_* functions; the muzzle flash/smoke and the explosion node are optional.
+@onready var base_sprite: Sprite2D = _find_base_sprite()
+@onready var gun: Sprite2D = _find_gun()
+@onready var firing_point: Marker2D = gun.get_node_or_null("FiringPoint") as Marker2D
+@onready var muzzle_flash: Sprite2D = gun.get_node_or_null("FiringPoint/MuzzleFlash") as Sprite2D
+@onready var muzzle_smoke: CPUParticles2D = gun.get_node_or_null("FiringPoint/MuzzleSmoke") as CPUParticles2D
 @onready var health_bar: ProgressBar = $ProgressBar
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var detection_area: Area2D = $DetectionArea
 @onready var obstacle_cast: ShapeCast2D = $ObstacleCast
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var explosion: Node2D = $Effects/ExplosionEffect
+@onready var animation_player: AnimationPlayer = _find_animation_player()
+@onready var explosion: Node2D = get_node_or_null("Effects/ExplosionEffect") as Node2D
 
 var move_state := MoveState.MOVING
 var combat_state := CombatState.IDLE
@@ -135,6 +137,18 @@ var _hit_tween: Tween
 var _destroy_tween: Tween
 ## Guards enemy_destroyed so a vehicle is only ever counted once.
 var death_processed := false
+
+
+func _find_base_sprite() -> Sprite2D:
+	return get_node_or_null("Sprite2D_Base") as Sprite2D
+
+
+func _find_gun() -> Sprite2D:
+	return get_node_or_null("Sprite2D_Gun") as Sprite2D
+
+
+func _find_animation_player() -> AnimationPlayer:
+	return get_node_or_null("AnimationPlayer") as AnimationPlayer
 
 
 func _ready() -> void:
@@ -164,8 +178,10 @@ func _initialize_vehicle() -> void:
 	detection_area.body_exited.connect(_on_candidate_exited)
 
 	_configure_obstacle_cast()
-	muzzle_flash.hide()
-	muzzle_smoke.emitting = false
+	if muzzle_flash:
+		muzzle_flash.hide()
+	if muzzle_smoke:
+		muzzle_smoke.emitting = false
 	_set_explosion_emitting(false)
 
 	# The movement animation is driven here so it can follow the actual movement.
@@ -499,6 +515,8 @@ func _forget_projectile(shell: Node) -> void:
 
 
 func _play_muzzle_flash() -> void:
+	if muzzle_flash == null:
+		return
 	if _flash_tween:
 		_flash_tween.kill()
 	muzzle_flash.show()
@@ -508,7 +526,8 @@ func _play_muzzle_flash() -> void:
 	_flash_tween = create_tween()
 	_flash_tween.tween_property(muzzle_flash, "modulate:a", 0.0, muzzle_flash_duration)
 	_flash_tween.tween_callback(muzzle_flash.hide)
-	muzzle_smoke.restart()
+	if muzzle_smoke:
+		muzzle_smoke.restart()
 
 
 ## Kicks the gun back along the barrel and eases it home. Only the gun moves.
@@ -628,8 +647,10 @@ func _stop_everything() -> void:
 	for tween in [_recoil_tween, _flash_tween, _hit_tween]:
 		if tween:
 			tween.kill()
-	muzzle_flash.hide()
-	muzzle_smoke.emitting = false
+	if muzzle_flash:
+		muzzle_flash.hide()
+	if muzzle_smoke:
+		muzzle_smoke.emitting = false
 	health_bar.hide()
 
 	for signal_callable in [[detection_area.area_entered, _on_candidate_entered], [detection_area.area_exited, _on_candidate_exited], [detection_area.body_entered, _on_candidate_entered], [detection_area.body_exited, _on_candidate_exited]]:
@@ -645,11 +666,14 @@ func _stop_everything() -> void:
 ## knocked askew. Returns how long the wreck should stay before fading.
 func _play_explosion() -> float:
 	var duration := explosion_duration
-	for particles in explosion.get_children():
+	if explosion == null:
+		# No explosion node in the scene: the shared big-blast effect, vehicle-sized.
+		BallisticEffects.play_explosion(get_parent(), global_position, 70.0, 3.0)
+	for particles in (explosion.get_children() if explosion else []):
 		if particles is CPUParticles2D:
 			particles.restart()
 			duration = maxf(duration, particles.lifetime)
-	var light := explosion.get_node_or_null("BlastLight") as PointLight2D
+	var light := explosion.get_node_or_null("BlastLight") as PointLight2D if explosion else null
 	var wreck := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if light:
 		light.energy = explosion_light_energy
@@ -663,6 +687,8 @@ func _play_explosion() -> float:
 
 
 func _set_explosion_emitting(active: bool) -> void:
+	if explosion == null:
+		return
 	for particles in explosion.get_children():
 		if particles is CPUParticles2D:
 			particles.emitting = active

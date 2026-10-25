@@ -235,7 +235,9 @@ func _update_make_way(delta: float) -> void:
 
 
 ## Vehicles have an obstacle check in front of the hull (they stop while it's hit).
-func _is_vehicle(node: Node) -> bool:
+## (Untyped: the vehicle last bumped into may have been destroyed since; a freed
+## object can't be passed as a Node, it just isn't a vehicle any more.)
+func _is_vehicle(node: Variant) -> bool:
 	return is_instance_valid(node) and node != self and node.is_in_group(&"player") \
 		and not node.is_queued_for_deletion() and node.get("obstacle_cast") is ShapeCast2D
 
