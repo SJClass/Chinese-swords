@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://57e26tutmv0v"]
+
+[ext_resource type="Script" uid="uid://6e72g60h6nl" path="res://Scripts/Electromagnetic Railgun/electromagnetic_railgun.gd" id="1_u0bfy"]
+[ext_resource type="Texture2D" uid="uid://coakq22xgyecf" path="res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_hull_sheet.png" id="2_diao5"]
+[ext_resource type="Texture2D" uid="uid://besaan38vkym3" path="res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_turret_fire_sheet.png" id="3_8gyw6"]
+[ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="4_fire"]
+[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
+size = Vector2(150.00003, 212.50012)
+
+[sub_resource type="Animation" id="Animation_u0bfy"]
+resource_name = "Active"
+length = 3.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1000001, 3.2, 3.3, 3.4, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+}
+
+[sub_resource type="Animation" id="Animation_diao5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_diao5"]
+_data = {
+&"Active": SubResource("Animation_u0bfy"),
+&"RESET": SubResource("Animation_diao5")
+}
+
+[sub_resource type="Animation" id="Animation_8gyw6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_xq6xb"]
+resource_name = "firing"
+length = 4.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6, 0.70000005, 0.8000001, 0.9000001, 1, 1.1, 1.2, 1.3000001, 1.4000001, 1.5000001, 1.6000001, 1.7000002, 1.8000002, 1.9000001, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7000003, 2.8000002, 2.9000003, 3.0000002, 3.1000004, 3.2000003, 3.3000002, 3.4000003, 3.5000002, 3.6000004, 3.7000003, 3.8000002, 3.9000003, 4, 4.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j257u"]
+_data = {
+&"RESET": SubResource("Animation_8gyw6"),
+&"firing": SubResource("Animation_xq6xb")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 1680.0
+
+[node name="ElectromagneticRailgun" type="Area2D" unique_id=1952842540 node_paths=PackedStringArray("firing_point", "health_bar")]
+rotation = -1.5707964
+scale = Vector2(0.4, 0.4)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_u0bfy")
+laser_width = 11.5
+laser_duration = 0.24
+detection_radius = 420.0
+barrel_direction_degrees = -90.0
+fire_rate = 1.0
+bullet_damage = 150.0
+projectile_speed = 1800.0
+spread_degrees = 0.5
+firing_point = NodePath("Sprite2D_gun/FiringPoint")
+fire_sound_effect = ExtResource("4_fire")
+fire_volume_db = 3.0
+destroyed_sound_effect = ExtResource("5_destroyed")
+recoil_amount = 7.0
+recoil_kick_degrees = 0.5
+recoil_recovery_speed = 8.0
+max_health = 350.0
+health_bar = NodePath("ProgressBar")
+
+[node name="Sprite2D_base_Lower" type="Sprite2D" parent="." unique_id=135515600]
+position = Vector2(-7.8680506e-07, 18)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_diao5")
+hframes = 6
+vframes = 6
+
+[node name="Sprite2D_base_Lower" type="Sprite2D" parent="Sprite2D_base_Lower" unique_id=589757248]
+position = Vector2(0, 128)
+scale = Vector2(0.6, 0.714)
+texture = ExtResource("2_diao5")
+hframes = 6
+vframes = 6
+
+[node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=1047458569]
+position = Vector2(-3.934025e-07, 9)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_diao5")
+flip_v = true
+hframes = 6
+vframes = 6
+
+[node name="Sprite2D_gun" type="Sprite2D" parent="." unique_id=74231777]
+position = Vector2(-3.9340256e-07, 9)
+texture = ExtResource("3_8gyw6")
+offset = Vector2(0, -100)
+hframes = 13
+vframes = 4
+
+[node name="FiringPoint" type="Marker2D" parent="Sprite2D_gun" unique_id=74231790]
+position = Vector2(0, -325)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1894547316]
+offset_left = -170.0
+offset_top = -57.000008
+offset_right = -151.0
+offset_bottom = 95.99999
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 2
+show_percentage = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1461457867]
+position = Vector2(3.6828094e-06, 48.75)
+scale = Vector2(0.9999994, 0.9999994)
+shape = SubResource("RectangleShape2D_8nddg")
+
+[node name="AnimationPlayer-Base" type="AnimationPlayer" parent="." unique_id=912058569]
+libraries/ = SubResource("AnimationLibrary_diao5")
+autoplay = &"Active"
+
+[node name="AnimationPlayer_gun" type="AnimationPlayer" parent="." unique_id=639559312]
+libraries/ = SubResource("AnimationLibrary_j257u")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1952842560]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1952842561]
+shape = SubResource("CircleShape2D_detect")

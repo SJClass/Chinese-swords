@@ -13,8 +13,9 @@
 [ext_resource type="Resource" uid="uid://08uxdr6cnffx" path="res://data/weapons/drone_catcher.tres" id="11_catcher"]
 [ext_resource type="Resource" uid="uid://7j7uk4shqc7w" path="res://data/weapons/tank_trap.tres" id="12_trap"]
 [ext_resource type="Resource" uid="uid://cnakyirtbgrtl" path="res://data/weapons/ground_missile.tres" id="13_ground_missile"]
-[ext_resource type="Resource" path="res://data/weapons/ground_missile_heavy.tres" id="14_ground_missile_heavy"]
+[ext_resource type="Resource" uid="uid://gk57285ydbsx" path="res://data/weapons/ground_missile_heavy.tres" id="14_ground_missile_heavy"]
+[ext_resource type="Resource" path="res://data/weapons/electromagnetic_railgun.tres" id="15_railgun"]
 
 [resource]
 script = ExtResource("1_vb5tc")
-weapons = Array[ExtResource("2_6hbgv")]([ExtResource("3_stsgd"), ExtResource("4_topkj"), ExtResource("5_6hbgv"), ExtResource("6_mine"), ExtResource("7_laser"), ExtResource("8_aa"), ExtResource("9_sam"), ExtResource("10_ads"), ExtResource("11_catcher"), ExtResource("12_trap"), ExtResource("13_ground_missile"), ExtResource("14_ground_missile_heavy")])
+weapons = Array[ExtResource("2_6hbgv")]([ExtResource("3_stsgd"), ExtResource("4_topkj"), ExtResource("5_6hbgv"), ExtResource("6_mine"), ExtResource("7_laser"), ExtResource("8_aa"), ExtResource("9_sam"), ExtResource("10_ads"), ExtResource("11_catcher"), ExtResource("12_trap"), ExtResource("13_ground_missile"), ExtResource("14_ground_missile_heavy"), ExtResource("15_railgun")])

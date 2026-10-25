@@ -4589,6 +4589,25 @@
 			"creationTime": 30,
 			"isEnabled": true,
 			"isSelected": true
+		},
+		{
+			"DefenderId": 112,
+			"SceneName": "ElectromagneticRailgun.tscn",
+			"WeaponName": "Railgun",
+			"type": "Ground",
+			"imageName": "hover_rail_icon.png",
+			"Description": "An electromagnetic railgun: it charges its rails, then fires one hypersonic slug with a flash of energy along the line of fire. Slow, but each shot hits hard and reaches far.",
+			"perks": [
+				"• Health: 260",
+				"• Attacks: ground enemies in every direction, one heavy shot at a time",
+				"• Damage: 90 per shot, about one shot every 2.8 seconds",
+				"• Range: 6.5 tiles (420 px), all around",
+				"• Cost: 520 budget",
+				"• Best against: vehicles and tough targets at range"
+			],
+			"creationTime": 14,
+			"isEnabled": true,
+			"isSelected": true
 		}
 	],
 	"enemies": [
