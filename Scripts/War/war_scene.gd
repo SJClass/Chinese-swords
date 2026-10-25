@@ -62,13 +62,15 @@ var victory_possible := true
 ## Defender budget for this game session: the maximum health of every enemy
 ## destroyed so far, minus the health cost of the defenders claimed from the weapon
 ## menu. Runtime only (never saved); set to the sub-level's StartingBudget
-## (GameLevels.json; default_starting_budget when missing) at the start of every
+## (GameLevels.json; default_starting_budget when missing) plus its bonus (when it
+## has one) at the start of every
 ## sublevel (start_level; a restart reloads the scene). Never negative. The weapon menu
 ## (WeaponPlacementManager) reads it through the methods under "Defender budget".
 var Total_destroyed_enemy_health := 0.0
 ## Budget a sub-level starts with when GameLevels.json gives it no StartingBudget.
 @export_range(0.0, 100000.0, 1.0) var default_starting_budget := 300.0
-## The budget the current sub-level started with (its StartingBudget, else the default).
+## The budget the current sub-level started with: its StartingBudget (else the
+## default) plus its bonus.
 var starting_budget := 0.0
 
 ## Runs the selected mission's waves (GameLevels.json); the only source of enemies.
@@ -146,7 +148,7 @@ func load_selected_sublevel() -> int:
 	var mission := GameLevelData.resolve_active_sub_level()
 	var sub: Dictionary = mission.get("sub_level", {})
 	var from_json: float = float(sub.get("starting_budget", -1.0))
-	starting_budget = from_json if from_json >= 0.0 else default_starting_budget
+	starting_budget = (from_json if from_json >= 0.0 else default_starting_budget) + float(sub.get("bonus", 0.0))
 	victory_possible = wave_director.configure(war_ground, mission)
 	if not victory_possible:
 		push_error("WarScene: can't start the mission: %s" % wave_director.error_message)

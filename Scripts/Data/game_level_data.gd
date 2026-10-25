@@ -47,6 +47,9 @@ const KEY_TOTAL_ENEMIES := "totalEneny"
 ## Optional: the defender budget (WarScene.Total_destroyed_enemy_health) the sub-level
 ## starts with. Missing = WarScene's default_starting_budget.
 const KEY_STARTING_BUDGET := "StartingBudget"
+## Optional: extra budget on top of StartingBudget (the sub-level starts with both).
+## Missing, null or empty = no bonus.
+const KEY_BONUS := "bonus"
 const KEY_WAVES := "Waves"
 const KEY_WAVE_NAME := "WaveName"
 const KEY_WAVE_ENEMIES := "numberOfEnemy"
@@ -333,6 +336,14 @@ func _normalize_sub_level(source: Dictionary, where: String, level_id: Variant) 
 			sub.starting_budget = float(budget)
 		else:
 			warnings.append("%s: %s should be a number >= 0, found %s; the default is used." % [where, KEY_STARTING_BUDGET, JSON.stringify(budget)])
+	# Optional bonus added to the starting budget: 0 when not set.
+	sub.bonus = 0.0
+	var bonus: Variant = source.get(KEY_BONUS)
+	if bonus != null and not (bonus is String and (bonus as String).strip_edges() == ""):
+		if (bonus is int or bonus is float) and bonus >= 0:
+			sub.bonus = float(bonus)
+		else:
+			warnings.append("%s: %s should be a number >= 0, found %s; no bonus is added." % [where, KEY_BONUS, JSON.stringify(bonus)])
 	var waves: Variant = _require(source, KEY_WAVES, TYPE_ARRAY, where, sub, [])
 	used.append_array([KEY_TOTAL_ENEMIES, KEY_WAVES])
 	var wave_sum := 0
