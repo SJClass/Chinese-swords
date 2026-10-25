@@ -592,7 +592,9 @@ func _rule_allowed_tile_type(data: WeaponData, tiles: Array[Vector2i]) -> String
 	return ""
 
 
-func _rule_not_occupied(_data: WeaponData, tiles: Array[Vector2i]) -> String:
+func _rule_not_occupied(data: WeaponData, tiles: Array[Vector2i]) -> String:
+	if data.get_rules().ignore_occupancy:
+		return ""
 	for tile in tiles:
 		if _occupied.has(tile) and is_instance_valid(_occupied[tile]):
 			return "tile already has a weapon"
@@ -601,7 +603,7 @@ func _rule_not_occupied(_data: WeaponData, tiles: Array[Vector2i]) -> String:
 
 func _rule_not_blocked(data: WeaponData, tiles: Array[Vector2i]) -> String:
 	var rules := data.get_rules()
-	if not rules.check_physics_blockers:
+	if not rules.check_physics_blockers or rules.ignore_occupancy:
 		return ""
 	var rect := _footprint_rect(data, tiles[0])
 	var shape := RectangleShape2D.new()
@@ -700,7 +702,8 @@ func _place_weapon(data: WeaponData, tile: Vector2i) -> Node2D:
 	# tree so it never detects from the wrong spot.
 	weapon.position = (container as Node2D).to_local(center) if container is Node2D else center
 	container.add_child(weapon)
-	_register_occupied_tile(_footprint_tiles(data, tile), weapon)
+	if data.get_rules().occupies_tiles:
+		_register_occupied_tile(_footprint_tiles(data, tile), weapon)
 	_consume_weapon(data)
 	_activate_weapon(weapon)
 	return weapon

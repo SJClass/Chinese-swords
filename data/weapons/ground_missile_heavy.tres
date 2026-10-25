@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://gk57285ydbsx"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://cf36vvgdr7t3y" path="res://scenes/Defenders/GroundMissile/GroundMissileHeavy.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Resource_ground_missile_heavy_rules"]
+script = ExtResource("1_rules")
+allow_on_path = true
+check_physics_blockers = false
+ignore_occupancy = true
+occupies_tiles = false
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"ground_missile_heavy"
+weapon_name = "Ground Missile Heavy"
+weapon_scene = ExtResource("3_scene")
+placement_rules = SubResource("Resource_ground_missile_heavy_rules")

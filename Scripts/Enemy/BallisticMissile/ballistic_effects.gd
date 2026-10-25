@@ -175,8 +175,8 @@ static func shake_screen(context: Node, strength: float, duration: float) -> voi
 	var item := context as CanvasItem
 	var layer := item.get_canvas_layer_node() if item else null
 	if layer:
-		var base: Vector2 = layer.get_meta(&"shake_base", layer.offset)
-		var running := layer.get_meta(&"shake_tween", null) as Tween
+		var base: Vector2 = layer.get_meta(&"shake_base") if layer.has_meta(&"shake_base") else layer.offset
+		var running: Tween = layer.get_meta(&"shake_tween") if layer.has_meta(&"shake_tween") else null
 		if running and running.is_valid():
 			running.kill()
 		layer.set_meta(&"shake_base", base)

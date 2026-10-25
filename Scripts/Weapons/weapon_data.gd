@@ -28,14 +28,17 @@ func is_available_at(level: int) -> bool:
 
 ## What the defender costs from the defender budget (WarScene's
 ## Total_destroyed_enemy_health): its max_health as set on the weapon scene
-## (script default + scene override). Read once. A defender without health (the
-## Mine cannot be damaged) costs 0.
+## (script default + scene override), or its strike_cost for a one-off weapon without
+## health (the GroundMissile). Read once. A defender without either (the Mine cannot
+## be damaged) costs 0.
 func get_health_cost() -> float:
 	if _health_cost < 0.0:
 		_health_cost = 0.0
 		if weapon_scene:
 			var instance := weapon_scene.instantiate()
-			if "max_health" in instance:
+			if "strike_cost" in instance:
+				_health_cost = maxf(float(instance.get("strike_cost")), 0.0)
+			elif "max_health" in instance:
 				_health_cost = maxf(float(instance.get("max_health")), 0.0)
 			instance.free()
 	return _health_cost

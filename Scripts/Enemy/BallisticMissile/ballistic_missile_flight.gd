@@ -1,7 +1,8 @@
 extends Node2D
-## One ballistic missile in flight, fired by the BallisticMissiles vehicle. Created in
-## code (launch()) and added to the battlefield, not to the vehicle: the vehicle's
-## animations, its death or its next launch never touch a missile in the air.
+## One ballistic missile in flight, fired by the BallisticMissiles vehicle (launch(), at
+## defenders) or by a GroundMissile strike (launch_from(), at enemies). Created in code
+## and added to the battlefield, not to its launcher: the launcher's animations, its
+## death or its next launch never touch a missile in the air.
 ##
 ## Flight (top-down with height, like the aircraft and bombs): the missile's ground
 ## point travels from the launch point to the target's aim point while its height
@@ -13,10 +14,12 @@ extends Node2D
 ## destroyed meanwhile, the missile still lands where the target was.
 ##
 ## Impact: one explosion (BallisticEffects.play_explosion) and one round of blast damage:
-## every defender whose hit box is within blast_radius takes damage once, scaled by its
-## distance from the centre (full at the centre, min_damage_ratio at the edge). The
-## sector takes sector_damage instead (scaled the same way). shooter_group "player"
-## marks it as enemy fire. The node frees itself once its trail has faded.
+## every unit of target_group (on damage_mask) whose hit box is within blast_radius takes
+## damage once, scaled by its distance from the centre (full at the centre,
+## min_damage_ratio at the edge); units in exclude_group are spared. The sector takes
+## sector_damage instead (scaled the same way). shooter_group says whose fire it is
+## ("player" = enemy fire, "defender" = the player's). The node frees itself once its
+## trail has faded.
 
 signal exploded(position: Vector2, hits: Array[Node])
 
@@ -37,6 +40,8 @@ var max_flight_time := 4.0
 var apex_height := 260.0
 var damage_mask := 2
 var target_group: StringName = &"defender"
+## Units of this group are never damaged (e.g. aircraft for a ground strike).
+var exclude_group: StringName = &""
 var shooter_group: StringName = &"player"
 var explosion_sound_effect: SoundEffect
 var screen_shake := 12.0
@@ -58,24 +63,31 @@ var _exploded := false
 ## Starts the flight from `source` (the missile on the launcher, whose look, size and
 ## place it takes) toward `target_node` (aimed at `aim_point`).
 func launch(source: Sprite2D, target_node: Node2D, aim_point: Vector2) -> void:
+	launch_from(source.texture, source.global_scale.abs(), source.global_position, target_node, aim_point)
+
+
+## Starts the flight of a missile looking like `texture` at `size` (global scale) from
+## `from` (global) toward `aim_point`, following `target_node` while it is valid (null
+## = a fixed point).
+func launch_from(texture: Texture2D, size: Vector2, from: Vector2, target_node: Node2D, aim_point: Vector2) -> void:
 	z_index = MISSILE_Z
 	target = target_node
-	_start = source.global_position
+	_start = from
 	_impact_point = aim_point
-	_base_scale = source.global_scale.abs()
+	_base_scale = size
 	_shadow = Sprite2D.new()
-	_shadow.texture = source.texture
+	_shadow.texture = texture
 	_shadow.modulate = Color(0, 0, 0, 0.3)
 	_shadow.z_as_relative = false
 	_shadow.z_index = 5
 	add_child(_shadow)
 	_sprite = Sprite2D.new()
-	_sprite.texture = source.texture
+	_sprite.texture = texture
 	add_child(_sprite)
 	var tail := Node2D.new()
 	tail.name = "Tail"
 	# The texture's nose points up: the nozzle is at its bottom edge.
-	tail.position = Vector2(0, source.texture.get_height() * 0.5)
+	tail.position = Vector2(0, texture.get_height() * 0.5)
 	_sprite.add_child(tail)
 	_trail = BallisticEffects.make_trail(tail, clampf(_base_scale.x * 2.2, 0.6, 1.6))
 	var distance := _start.distance_to(_impact_point)
@@ -205,6 +217,8 @@ func _is_sector(unit: Node) -> bool:
 func _damageable_of(collider: Object) -> Node:
 	var node := collider as Node
 	while node:
+		if exclude_group != &"" and node.is_in_group(exclude_group):
+			return null
 		if node.is_in_group(target_group) and node.has_method("take_damage"):
 			if node.has_method("is_alive") and not node.is_alive():
 				return null

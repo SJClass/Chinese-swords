@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://88f1ih517v3l"]
+
+[ext_resource type="Texture2D" uid="uid://omxq7h0uh7va" path="res://assets/Defenders/GroundMissile/Missile.png" id="1_ka8de"]
+[ext_resource type="Texture2D" uid="uid://dc4vxbc10n5uo" path="res://assets/Enemy/Helicopter Missile launcher/Missile_lock_reticle.png" id="2_q3t5u"]
+[ext_resource type="Script" uid="uid://ddcgvbafujxa0" path="res://Scripts/Defenders/GroundMissile/ground_missile.gd" id="3_script"]
+
+[node name="GroundMissile" type="Node2D" unique_id=600067722]
+script = ExtResource("3_script")
+missile_scale = 0.3
+damage = 250.0
+launch_offscreen_distance = 500.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1129432490]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_ka8de")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1908174432]
+texture = ExtResource("2_q3t5u")

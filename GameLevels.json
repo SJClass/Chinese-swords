@@ -4555,6 +4555,40 @@
 			"creationTime": 3,
 			"isEnabled": true,
 			"isSelected": true
+		},
+		{
+			"DefenderId": 110,
+			"SceneName": "GroundMissile.tscn",
+			"WeaponName": "Missile Strike",
+			"type": "Ground",
+			"imageName": "GroundMissile.png",
+			"Description": "Call in a ballistic missile from behind your sector. Drop the target marker on any tile, even under enemies or your own defences, and a missile arcs in and flattens the spot. One strike per card.",
+			"perks": [
+				"• Damage: 320 at the centre, down to 25% at the edge",
+				"• Blast radius: 2.7 tiles (170 px)",
+				"• Hits: ground enemies only (soldiers and vehicles)",
+				"• Placement: any battlefield tile, never blocks a tile"
+			],
+			"creationTime": 20,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 111,
+			"SceneName": "GroundMissileHeavy.tscn",
+			"WeaponName": "Heavy Missile Strike",
+			"type": "Ground",
+			"imageName": "Missile_heavy.png",
+			"Description": "Three ballistic missiles from behind your sector, one after another on the same track. Drop the target marker on any tile and the column pounds the spot three times over.",
+			"perks": [
+				"• Missiles: 3, each 320 damage at the centre, down to 25% at the edge",
+				"• Blast radius: 2.7 tiles (170 px) per missile",
+				"• Hits: ground enemies only (soldiers and vehicles)",
+				"• Placement: any battlefield tile, never blocks a tile"
+			],
+			"creationTime": 30,
+			"isEnabled": true,
+			"isSelected": true
 		}
 	],
 	"enemies": [
