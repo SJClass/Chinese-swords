@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://bbcpc5fvqnhh2"]
+
+[ext_resource type="Texture2D" uid="uid://dqq1gqqnbofpc" path="res://assets/Enemy/RailBotGun/Rail_bot_gun_anima.png" id="1_frs0j"]
+[ext_resource type="Texture2D" uid="uid://besaan38vkym3" path="res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_turret_fire_sheet.png" id="2_k35ep"]
+[ext_resource type="Script" uid="uid://drnsao7n3ohsi" path="res://Scripts/Enemy/RailBotGun/rail_bot_gun.gd" id="3_script"]
+[ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="4_fire"]
+[ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="5_explosion"]
+
+[sub_resource type="Animation" id="Animation_6pjg8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_y7nxe"]
+resource_name = "fire"
+length = 4.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6, 0.70000005, 0.8000001, 0.9000001, 1, 1.1, 1.2, 1.3000001, 1.4000001, 1.5000001, 1.6000001, 1.7000002, 1.8000002, 1.9000001, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7000003, 2.8000002, 2.9000003, 3.0000002, 3.1000004, 3.2000003, 3.3000002, 3.4000003, 3.5000002, 3.6000004, 3.7000003, 3.8000002, 3.9000003, 4, 4.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lm1qd"]
+_data = {
+&"RESET": SubResource("Animation_6pjg8"),
+&"firing": SubResource("Animation_y7nxe")
+}
+
+[sub_resource type="Animation" id="Animation_frs0j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_k35ep"]
+resource_name = "forwardMovement"
+length = 4.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.5999999, 1.6999999, 1.8, 1.8999999, 1.9999999, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1, 3.1999998, 3.2999997, 3.3999999, 3.4999998, 3.6, 3.6999998, 3.7999997, 3.8999999, 3.9999998, 4.1, 4.2000003, 4.3, 4.4, 4.5, 4.6, 4.7000003),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+}
+
+[sub_resource type="Animation" id="Animation_qcvnv"]
+resource_name = "idle"
+length = 2.4000000000000004
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.5999999, 1.6999999, 1.8, 1.8999999, 1.9999999, 2.1000001, 2.2, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6pjg8"]
+_data = {
+&"RESET": SubResource("Animation_frs0j"),
+&"forwardMovement": SubResource("Animation_k35ep"),
+&"idle": SubResource("Animation_qcvnv")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
+size = Vector2(132, 246)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 1267.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle"]
+size = Vector2(140, 4)
+
+[node name="RailBotGun" type="CharacterBody2D" unique_id=601471597]
+rotation = 1.5707964
+scale = Vector2(0.35, 0.35)
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("3_script")
+movement_speed = 30.0
+firing_range = 380.0
+damage = 70.0
+aim_angle = 360.0
+projectile_speed = 1400.0
+aim_speed = 60.0
+aim_tolerance = 3.0
+spread_degrees = 0.5
+max_health = 600.0
+fire_sound_effect = ExtResource("4_fire")
+fire_volume_db = 2.0
+destroyed_sound_effect = ExtResource("5_explosion")
+recoil_distance = 6.0
+recoil_duration = 0.5
+
+[node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=20690761]
+texture = ExtResource("1_frs0j")
+hframes = 8
+vframes = 9
+
+[node name="Sprite2D_gun" type="Sprite2D" parent="Sprite2D_base" unique_id=1708605532]
+position = Vector2(-4, -7)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_k35ep")
+offset = Vector2(0, -102)
+hframes = 13
+vframes = 4
+
+[node name="FiringPoint" type="Marker2D" parent="Sprite2D_base/Sprite2D_gun" unique_id=1708605540]
+position = Vector2(0, -327)
+
+[node name="AnimationPlayer_gun" type="AnimationPlayer" parent="Sprite2D_base/Sprite2D_gun" unique_id=768596165]
+libraries/ = SubResource("AnimationLibrary_lm1qd")
+
+[node name="AnimationPlayer_vehicle" type="AnimationPlayer" parent="Sprite2D_base" unique_id=1703880850]
+libraries/ = SubResource("AnimationLibrary_6pjg8")
+autoplay = &"forwardMovement"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2013482801]
+position = Vector2(-7.0000067, -6.9999995)
+shape = SubResource("RectangleShape2D_8nddg")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=436626013]
+offset_left = -146.0
+offset_top = -56.999992
+offset_right = -129.8402
+offset_bottom = 43.76954
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=601471610]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=601471611]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="ObstacleCast" type="ShapeCast2D" parent="." unique_id=601471612]
+position = Vector2(0, -135)
+shape = SubResource("RectangleShape2D_obstacle")
+target_position = Vector2(0, -90)
+collision_mask = 3
+collide_with_areas = true

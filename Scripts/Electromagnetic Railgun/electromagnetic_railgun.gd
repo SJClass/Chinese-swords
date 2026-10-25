@@ -165,111 +165,27 @@ func _rest_gun_animation() -> void:
 ## The MG's projectile, dressed as a railgun slug: brighter, cyan, long tracer.
 func _spawn_projectile() -> Vector2:
 	var direction := super._spawn_projectile()
-	var slug: Node = _active_projectiles.back() if not _active_projectiles.is_empty() else null
-	var tracer := slug.get_node_or_null("Tracer") as Line2D if slug else null
-	if tracer:
-		tracer.points = PackedVector2Array([Vector2.ZERO, Vector2(-slug_tracer_length, 0.0)])
-		tracer.width = 5.0
-		tracer.gradient = BallisticEffects.ramp([0.0, 0.25, 1.0], [Color.WHITE, energy_color, Color(energy_color, 0.0)])
+	if not _active_projectiles.is_empty():
+		RailgunEffects.style_slug(_active_projectiles.back(), energy_color, slug_tracer_length)
 	return direction
 
 
-# --- Effects -----------------------------------------------------------------------
+# --- Effects (shared with the other rail weapons: RailgunEffects) --------------------
 
-## Energy gathering at the muzzle while the rails charge.
 func _make_charge_effect() -> CPUParticles2D:
-	if firing_point == null:
-		return null
-	var charge := BallisticEffects.particles(firing_point, {
-		"amount": 26, "lifetime": 0.45, "local_coords": true,
-		"emission_shape": CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE, "emission_sphere_radius": 70.0,
-		"spread": 180.0, "initial_velocity_min": 0.0, "initial_velocity_max": 10.0,
-		"radial_accel_min": -320.0, "radial_accel_max": -220.0,
-		"scale_amount_min": 0.12, "scale_amount_max": 0.3,
-		"color_ramp": BallisticEffects.ramp([0.0, 0.3, 1.0], [Color(energy_color, 0.0), Color(energy_color, 0.9), Color(1, 1, 1, 0.0)]),
-	})
-	var additive := CanvasItemMaterial.new()
-	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	charge.material = additive
-	return charge
+	return RailgunEffects.make_charge_effect(firing_point, energy_color)
 
 
-## The laser flash along the line of fire: a wide glow and a white-hot core, gone in
-## laser_duration. Light only, no damage.
 func _play_laser(from: Vector2, to: Vector2) -> void:
-	var holder := Node2D.new()
-	holder.z_index = 40
-	var container: Node = projectile_container if projectile_container else get_parent()
-	container.add_child(holder)
-	var additive := CanvasItemMaterial.new()
-	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	var beams: Array[Line2D] = []
-	# Line2D points are in the holder's own space (the battlefield may be offset/scaled).
-	var local_from := holder.to_local(from)
-	var local_to := holder.to_local(to)
-	for layer in [[laser_width * 2.4, Color(energy_color, 0.45)], [laser_width, Color(energy_color, 0.95)], [laser_width * 0.35, Color.WHITE]]:
-		var beam := Line2D.new()
-		beam.points = PackedVector2Array([local_from, local_to])
-		beam.width = layer[0]
-		beam.default_color = layer[1]
-		beam.begin_cap_mode = Line2D.LINE_CAP_ROUND
-		beam.end_cap_mode = Line2D.LINE_CAP_ROUND
-		beam.material = additive
-		holder.add_child(beam)
-		beams.append(beam)
-	var fade := holder.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	for beam in beams:
-		fade.tween_property(beam, "width", beam.width * 0.15, laser_duration)
-	fade.tween_property(holder, "modulate:a", 0.0, laser_duration)
-	fade.chain().tween_callback(holder.queue_free)
+	RailgunEffects.play_laser(_effects_container(), from, to, energy_color, laser_width, laser_duration)
 
 
-## Muzzle burst at the discharge: a cyan-white flash, sparks thrown forward and an
-## electric crackle around the muzzle.
 func _play_discharge_burst(at: Vector2, direction: Vector2) -> void:
-	var container: Node = projectile_container if projectile_container else get_parent()
-	var holder := Node2D.new()
-	holder.z_index = 41
-	container.add_child(holder)
-	holder.global_position = at
-	var additive := CanvasItemMaterial.new()
-	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	var sparks := BallisticEffects.particles(holder, {
-		"amount": 22, "lifetime": 0.35, "one_shot": true, "explosiveness": 1.0,
-		"direction": direction, "spread": 28.0,
-		"initial_velocity_min": 160.0, "initial_velocity_max": 420.0,
-		"damping_min": 300.0, "damping_max": 600.0,
-		"scale_amount_min": 0.06, "scale_amount_max": 0.16,
-		"color_ramp": BallisticEffects.ramp([0.0, 0.5, 1.0], [Color.WHITE, energy_color, Color(energy_color, 0.0)]),
-	})
-	var crackle := BallisticEffects.particles(holder, {
-		"amount": 14, "lifetime": 0.25, "one_shot": true, "explosiveness": 0.9,
-		"emission_shape": CPUParticles2D.EMISSION_SHAPE_SPHERE, "emission_sphere_radius": 10.0,
-		"spread": 180.0, "initial_velocity_min": 40.0, "initial_velocity_max": 120.0,
-		"scale_amount_min": 0.15, "scale_amount_max": 0.35,
-		"color_ramp": BallisticEffects.ramp([0.0, 1.0], [Color(energy_color, 0.9), Color(energy_color, 0.0)]),
-	})
-	for emitter in [sparks, crackle]:
-		emitter.material = additive
-		emitter.emitting = true
-	var glow := Sprite2D.new()
-	glow.texture = BallisticEffects.soft_texture()
-	glow.material = additive
-	glow.modulate = Color(energy_color.lightened(0.5), 1.0)
-	glow.scale = Vector2.ONE * 0.5
-	holder.add_child(glow)
-	var light := PointLight2D.new()
-	light.texture = BallisticEffects.soft_texture()
-	light.texture_scale = 3.0
-	light.color = energy_color
-	light.energy = 1.6
-	holder.add_child(light)
-	var tween := holder.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(glow, "scale", Vector2.ONE * 1.3, 0.16)
-	tween.tween_property(glow, "modulate:a", 0.0, 0.2)
-	tween.tween_property(light, "energy", 0.0, 0.3)
-	tween.chain().tween_interval(0.3)
-	tween.chain().tween_callback(holder.queue_free)
+	RailgunEffects.play_discharge_burst(_effects_container(), at, direction, energy_color)
+
+
+func _effects_container() -> Node:
+	return projectile_container if projectile_container else get_parent()
 
 
 ## The MG's charred wreck, plus a blast (the railgun has no blast particles of its own).

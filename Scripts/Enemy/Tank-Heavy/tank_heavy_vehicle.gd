@@ -42,14 +42,21 @@ var is_dead: bool:
 	get:
 		return life_state != LifeState.ALIVE
 
-@onready var barrel: Sprite2D = $Sprite2D_Gun/Sprite2D_Barrel
+# Vehicles built on this script without a separate barrel (e.g. RailBotGun) override
+# _find_barrel and the recoil.
+@onready var barrel: Sprite2D = _find_barrel()
 
 var _barrel_rest_position := Vector2.ZERO
 var _aim_held := 0.0
 
 
+func _find_barrel() -> Sprite2D:
+	return get_node_or_null("Sprite2D_Gun/Sprite2D_Barrel") as Sprite2D
+
+
 func _initialize_vehicle() -> void:
-	_barrel_rest_position = barrel.position
+	if barrel:
+		_barrel_rest_position = barrel.position
 	super._initialize_vehicle()
 
 
