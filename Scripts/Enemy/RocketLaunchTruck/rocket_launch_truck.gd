@@ -4,7 +4,11 @@ extends CharacterBody2D
 ## + "vehicle" groups, the same health bar, signals and damage rules).
 ##
 ## It never stops: it drives forward (local up, -Y, like the other enemies) the whole
-## time, firing and reloading included. Its launcher is fixed facing forward: it only
+## time, firing and reloading included. It doesn't drive over other ground vehicles
+## either: one in its path (its obstacle check) makes it steer into a free row beside
+## it (1..lane_change_max_rows away) and carry on; only with no free row does it slow to
+## the speed of the vehicle ahead and follow it. Soldiers step out of its way themselves.
+## Its launcher is fixed facing forward: it only
 ## fires at a defender (any "defender" node, the sector included, as for the other
 ## enemies) that is within firing_range AND inside the forward cone (±fire_cone_degrees/2).
 ##
@@ -48,10 +52,13 @@ const TUBE_ROWS := 5
 @export_range(0.0, 400.0, 1.0, "suffix:px/s") var movement_speed := 45.0
 @export var loop_across_battlefield := true
 ## Path check in front of the hull, in the truck's own (unscaled) units like the tanks'.
-## The truck never stops for it: soldiers read it to step out of the truck's way.
+## A ground vehicle in it makes the truck change rows (soldiers read it to step aside).
 @export_range(1.0, 600.0, 1.0, "suffix:px") var obstacle_detection_distance := 90.0
 @export_range(4.0, 600.0, 1.0, "suffix:px") var obstacle_detection_width := 260.0
 @export_range(0.0, 600.0, 1.0, "suffix:px") var hull_front_offset := 210.0
+## Sideways speed while changing rows, and how many rows it may move over.
+@export_range(10.0, 1000.0, 5.0, "suffix:px/s") var lane_change_speed := 90.0
+@export_range(1, 6, 1) var lane_change_max_rows := 2
 
 @export_category("Animations")
 @export var idle_animation: StringName = &"idle"
@@ -119,6 +126,9 @@ var _aim_direction := Vector2.UP
 var _scan_left := 0.0
 var _speed_modifiers := {}
 var _bounds := Rect2()
+## Changing rows: the across-track coordinate being steered to (NAN = none).
+var _lane_target := NAN
+var _lane_check := 0.0
 var _hit_tween: Tween
 var _destroy_tween: Tween
 ## Tube positions (in Sprite2D's space), in firing order.
@@ -181,13 +191,37 @@ func _forward() -> Vector2:
 	return -global_transform.y.normalized()
 
 
+## Actually moving (held by a tank trap, or behind a stopped vehicle with no free row: not).
 func is_moving() -> bool:
-	return movement_speed * get_speed_multiplier() > 0.5
+	return velocity.length() > 0.5
 
 
 func _update_movement() -> void:
-	obstacle_cast.force_shapecast_update()  # only so soldiers can tell they block it
-	velocity = _forward() * movement_speed * get_speed_multiplier()
+	var delta := get_physics_process_delta_time()
+	var forward := _forward()
+	var across := forward.orthogonal()
+	var speed := movement_speed * get_speed_multiplier()
+	obstacle_cast.force_shapecast_update()
+	var blocker := _vehicle_ahead()
+	if is_nan(_lane_target) and blocker:
+		_lane_check -= delta
+		if _lane_check <= 0.0:
+			_lane_check = 0.25
+			_lane_target = _free_lane_across(blocker)
+	if not is_nan(_lane_target):
+		# Steer into the new row while driving on.
+		var offset := _lane_target - global_position.dot(across)
+		var step := lane_change_speed * delta
+		if absf(offset) <= step:
+			global_position += across * offset
+			_lane_target = NAN
+		else:
+			global_position += across * signf(offset) * step
+	elif blocker:
+		# No free row: follow the vehicle ahead at its speed instead of driving over it.
+		var ahead_speed := maxf(blocker.get("velocity").dot(forward) if "velocity" in blocker else 0.0, 0.0)
+		speed = minf(speed, ahead_speed)
+	velocity = forward * speed
 	move_and_slide()
 	if loop_across_battlefield and _bounds.has_area():
 		_wrap_around_battlefield()
@@ -207,6 +241,51 @@ func get_speed_multiplier() -> float:
 	for value in _speed_modifiers.values():
 		multiplier = minf(multiplier, value)
 	return multiplier
+
+
+## The nearest ground vehicle (another enemy vehicle) in the path check, or null.
+func _vehicle_ahead() -> Node2D:
+	for i in obstacle_cast.get_collision_count():
+		var other := obstacle_cast.get_collider(i) as Node2D
+		if other and other != self and other.is_in_group(VEHICLE_GROUP) \
+				and (not other.has_method("is_alive") or other.is_alive()):
+			return other
+	return null
+
+
+## The across-track coordinate of the nearest free row beside `blocker` (away from
+## it first), or NAN. A row is free when it is on the battlefield and nothing stands
+## where the truck would be in it, nor a little ahead of that.
+func _free_lane_across(blocker: Node2D) -> float:
+	var forward := _forward()
+	var across := forward.orthogonal()
+	var row := 64.0
+	var ground := get_parent() as TileMapLayer
+	if ground and ground.tile_set:
+		row = ground.tile_set.tile_size.y * absf(ground.global_scale.y)
+	var away := 1.0 if (global_position - blocker.global_position).dot(across) >= 0.0 else -1.0
+	for rows in range(1, lane_change_max_rows + 1):
+		for side in [away, -away]:
+			var point: Vector2 = global_position + across * side * row * rows
+			if _bounds.has_area() and not _bounds.has_point(point):
+				continue
+			if _is_lane_clear(point, forward):
+				return point.dot(across)
+	return NAN
+
+
+func _is_lane_clear(point: Vector2, forward: Vector2) -> bool:
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = collision_shape.shape
+	query.collision_mask = 1  # ground units
+	query.exclude = [get_rid()]
+	for ahead in [0.0, 60.0]:
+		query.transform = collision_shape.global_transform
+		query.transform.origin += point - global_position + forward * ahead
+		for hit in get_world_2d().direct_space_state.intersect_shape(query, 4):
+			if hit.collider is Node and hit.collider.is_in_group(VEHICLE_GROUP):
+				return false
+	return true
 
 
 func _create_obstacle_cast() -> void:

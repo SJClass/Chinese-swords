@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cq2tx0ksehrhh"]
+
+[ext_resource type="Script" uid="uid://dw51mg60qvgta" path="res://Scripts/Enemy/AirDropFlight/air_drop_parachute.gd" id="1_sr1lg"]
+[ext_resource type="Texture2D" uid="uid://c1b83tji6365i" path="res://assets/Enemy/AirDropFlight/paratrooper_sheet.png" id="1_vq8mf"]
+
+[sub_resource type="Animation" id="Animation_vq8mf"]
+resource_name = "Paratroop_down"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [14, 15, 16, 17, 18, 19]
+}
+
+[sub_resource type="Animation" id="Animation_sr1lg"]
+resource_name = "Paratroop_fly"
+length = 0.9
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.012498533, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7, 8, 9, 10, 11, 12]
+}
+
+[sub_resource type="Animation" id="Animation_w8h0i"]
+resource_name = "Paratroop_jump"
+length = 0.39999999999999997
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_gomcy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_31o1o"]
+_data = {
+&"Paratroop_down": SubResource("Animation_vq8mf"),
+&"Paratroop_fly": SubResource("Animation_sr1lg"),
+&"Paratroop_jump": SubResource("Animation_w8h0i"),
+&"RESET": SubResource("Animation_gomcy")
+}
+
+[node name="AirDropParachute" type="Node2D" unique_id=298802605]
+script = ExtResource("1_sr1lg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1238193601]
+texture = ExtResource("1_vq8mf")
+hframes = 5
+vframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=79495749]
+libraries/ = SubResource("AnimationLibrary_31o1o")
