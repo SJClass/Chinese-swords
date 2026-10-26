@@ -9,13 +9,18 @@ extends Node2D
 ##              SECTOR DEFENSE reveals, embers and smoke, then the title punches
 ##              through to the opening screen; the timeline below starts after it
 ##   0.0–3.2    olive screen, rumble, "SECTOR 7 · 05:00 HRS" → the base wakes: siren, WARNING
-##   3.2–4.6    roll-call: quick cuts on SAM, Scud, Laser Gun, Drone Catcher (named)
-##   4.6–6.4    the armored column rolls along the road, soldier files beside it
+##   3.2–4.6    roll-call: quick cuts on SAM, Scud, Laser Gun, Railgun, Drone Catcher (named)
+##   4.6–6.4    the armored column rolls along the road (heavy tank, Rail Bot Gun, APC,
+##              rocket truck, IFV), soldier files beside it; a ballistic missile
+##              launcher drives up beside the road
 ##   6.4–8.0    it runs into the minefield and a tank trap
 ##   8.0–9.6    attack helicopters strike the base
-##   9.6–10.9   drone swarm; the Drone Catcher nets one
-##   10.9–12.9  fighter jet, then the bomber's carpet-bombing in slow motion
-##   12.9–14.0  the defence fights back: aircraft and the heavy tank go down; riser, flash
+##   9.6–10.9   drone swarm; the Drone Catcher nets one; a cargo plane comes in
+##   10.9–12.9  fighter jet, then the bomber's carpet-bombing in slow motion; the cargo
+##              plane's paratroopers drift down, the ballistic missile arcs at the SAM,
+##              and a heavy missile strike is called in on the column
+##   12.9–14.0  the defence fights back: the strike lands, aircraft and the heavy tank go
+##              down; riser, flash
 ##   14.0–17.6  end card
 ## Times are real seconds (the slow-motion stretch slows the battle, not the edit).
 ## Audio: the score (audio/teaser/warfield_teaser_score.ogg) is started so its hit lands
@@ -63,6 +68,11 @@ const ENEMY := {
 	"drone_rockets": "res://scenes/Enemy/Drones/DroneWithRockets.tscn",
 	"jet": "res://scenes/Enemy/JetFighter/JetFighter.tscn",
 	"bomber": "res://scenes/Enemy/JetBomber/JetBomber.tscn",
+	"rail_bot": "res://scenes/Enemy/RailBotGun/RailBotGun.tscn",
+	"apc": "res://scenes/Enemy/ArmoredPersonnelCarrier/ArmoredPersonnelCarrier.tscn",
+	"rocket_truck": "res://scenes/Enemy/RocketLaunchTruck/RocketLaunchTruck.tscn",
+	"ballistic": "res://scenes/Enemy/Ballistic missiles/BallisticMissiles.tscn",
+	"airdrop": "res://scenes/Enemy/AirDropFlight/AirDropFlight.tscn",
 }
 const DEFENDER := {
 	"mg": "res://scenes/Defenders/Tower/MG/MG.tscn",
@@ -75,6 +85,8 @@ const DEFENDER := {
 	"catcher": "res://scenes/Defenders/Tower/DroneCatcher/DronCatcher.tscn",
 	"mine": "res://scenes/Defenders/MineAndTrap/Mine/Mine.tscn",
 	"trap": "res://scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn",
+	"railgun": "res://scenes/Defenders/Tower/Electromagnetic railgun/ElectromagneticRailgun.tscn",
+	"heavy_strike": "res://scenes/Defenders/GroundMissile/GroundMissileHeavy.tscn",
 }
 
 ## The road the column drives along (battlefield-local, centre line and width).
@@ -89,9 +101,10 @@ const DEFENDERS := [
 	["sam", Vector2(1770, 110)], ["scud", Vector2(1490, 170)], ["mg", Vector2(1310, 300)],
 	["rocket", Vector2(1730, 330)], ["laser", Vector2(1610, 448)], ["sentry", Vector2(1370, 620)],
 	["flak", Vector2(1760, 610)], ["mg", Vector2(1530, 770)], ["catcher", Vector2(1810, 830)],
+	["railgun", Vector2(1610, 230)],
 ]
 ## Roll-call cuts: (start s, defender type, zoom).
-const ROLL_CALL := [[3.2, "sam", 1.9], [3.55, "scud", 1.9], [3.9, "laser", 1.9], [4.25, "catcher", 1.9]]
+const ROLL_CALL := [[3.2, "sam", 1.9], [3.48, "scud", 1.9], [3.76, "laser", 1.9], [4.04, "railgun", 1.9], [4.32, "catcher", 1.9]]
 ## The base gets ready (while the siren winds down and through the roll-call): every
 ## turret sweeps through practice aims; these practice shots are fired on cue so each
 ## roll-call close-up has action in it. (seconds, defender index in DEFENDERS, burst size)
@@ -104,9 +117,11 @@ const PRACTICE := [
 ## Units, by time: (seconds, type, battlefield-local position, starting health share).
 const UNITS := [
 	# the armored column on the road, soldier files beside it
-	[4.3, "heavy_tank", Vector2(640, ROAD_Y), 1.0], [4.3, "ifv", Vector2(510, ROAD_Y), 1.0],
-	[4.3, "ifv", Vector2(390, ROAD_Y), 1.0], [4.3, "ifv", Vector2(270, ROAD_Y), 1.0],
+	[4.3, "heavy_tank", Vector2(640, ROAD_Y), 1.0], [4.3, "rail_bot", Vector2(510, ROAD_Y), 1.0],
+	[4.3, "apc", Vector2(390, ROAD_Y), 1.0], [4.3, "rocket_truck", Vector2(270, ROAD_Y), 1.0],
 	[4.3, "ifv", Vector2(150, ROAD_Y), 1.0],
+	# a ballistic missile launcher off the road (it fires once BALLISTIC_FIRE_AT arms it)
+	[4.3, "ballistic", Vector2(700, 270), 1.0],
 	[4.3, "soldier", Vector2(700, ROAD_Y - 88), 1.0], [4.3, "soldier", Vector2(630, ROAD_Y - 88), 1.0],
 	[4.3, "rocket_soldier", Vector2(560, ROAD_Y - 88), 1.0], [4.3, "soldier", Vector2(490, ROAD_Y - 88), 1.0],
 	[4.3, "soldier", Vector2(420, ROAD_Y - 88), 1.0], [4.3, "rocket_soldier", Vector2(350, ROAD_Y - 88), 1.0],
@@ -122,6 +137,8 @@ const UNITS := [
 	[9.2, "drone_gun", Vector2(1500, 680), 1.0], [9.3, "drone_rockets", Vector2(1420, 540), 1.0],
 	[9.4, "drone_gun", Vector2(1560, 790), 1.0], [9.5, "drone_gun", Vector2(1380, 740), 1.0],
 	[9.5, "drone_rockets", Vector2(1470, 860), 1.0],
+	# a cargo plane drops paratroopers (out of shot until the wide jet shot)
+	[10.4, "airdrop", Vector2(430, 720), 1.0],
 	# jets
 	[10.85, "jet", Vector2(520, 250), 0.5], [11.0, "bomber", Vector2(760, ROAD_Y - 10), 0.5],
 ]
@@ -138,6 +155,12 @@ const SHOTS := [
 ]
 ## Bomb chain along the road ahead of the column: (seconds, battlefield-local x).
 const BOMBS := [[11.35, 980.0], [11.5, 1070.0], [11.65, 1160.0], [11.8, 1250.0], [11.95, 1340.0], [12.1, 1430.0], [12.25, 1500.0]]
+## The ballistic missile launcher gets its long range (until then it just drives): it
+## deploys, fires at the SAM and the missile lands during the slow-motion bombing.
+const BALLISTIC_FIRE_AT := 8.9
+## The heavy missile strike is called in on the column (three missiles from behind
+## the base, landing as the defence fights back).
+const STRIKE_AT := 10.6
 ## Slow motion: (start s, end s, time scale).
 const SLOW_MO := [[11.45, 12.15, 0.35]]
 ## Generated sound cues: (seconds, file in audio/teaser/, volume dB, pitch).
@@ -151,8 +174,8 @@ const CUES := [
 	# carrying on under the column shot
 	[3.15, "prep.ogg", 8.0, 1.0],
 	[3.15, "march.ogg", 3.0, 1.0], [3.15, "march_crowd.ogg", -1.0, 1.0],
-	[3.2, "whoosh.ogg", -9.0, 1.1], [3.55, "whoosh.ogg", -9.0, 0.95], [3.9, "whoosh.ogg", -9.0, 1.2],
-	[4.25, "whoosh.ogg", -9.0, 1.0],
+	[3.2, "whoosh.ogg", -9.0, 1.1], [3.48, "whoosh.ogg", -9.0, 0.95], [3.76, "whoosh.ogg", -9.0, 1.2],
+	[4.04, "whoosh.ogg", -9.0, 1.05], [4.32, "whoosh.ogg", -9.0, 1.0],
 	# the column: soldiers marching and tanks travelling
 	[4.6, "whoosh.ogg", -2.0, 0.8], [4.55, "tank.ogg", -6.0, 1.0],
 	[6.4, "whoosh.ogg", -6.0, 0.9],
@@ -216,6 +239,8 @@ var _soft_dot: Texture2D
 ## Master-bus limiter while the teaser plays (explosions, score and battle sounds stack
 ## up); removed again when it ends.
 var _limiter: AudioEffectHardLimiter
+## The ballistic missile launcher (armed at BALLISTIC_FIRE_AT).
+var _ballistic: Node2D
 
 
 func _ready() -> void:
@@ -361,6 +386,16 @@ func _spawn(entry: Array) -> void:
 	var helicopter: bool = entry[1] == "gunship" or entry[1] == "missile_heli"
 	if helicopter:
 		enemy.set("flying_speed", 260.0)  # sweeping in fast
+	if entry[1] == "airdrop":
+		# Fast across the shot, two quick groups dropped straight under it.
+		enemy.set("flying_speed", 210.0)
+		enemy.set("group_interval", 2.4)
+		enemy.set("max_groups", 2)
+		enemy.set("landing_reference_health", 1.0e9)
+	if entry[1] == "ballistic":
+		enemy.set("firing_range", 0.0)  # armed later (BALLISTIC_FIRE_AT)
+		enemy.set("missile_speed", 620.0)
+		_ballistic = enemy
 	if enemy.get("is_air_unit") == true:
 		war_scene.war_sky.add_child(enemy)
 		enemy.global_position = war_scene.to_global(entry[2])
@@ -382,6 +417,7 @@ func _spawn(entry: Array) -> void:
 func _column_vehicles() -> Array:
 	var vehicles: Array = war_scene.war_ground.get_children().filter(func(n):
 		return n.is_in_group(&"vehicle") and is_instance_valid(n) and not n.is_queued_for_deletion() \
+			and absf(n.position.y - ROAD_Y) < 60.0 \
 			and (not n.has_method("is_alive") or n.is_alive()))
 	vehicles.sort_custom(func(a, b): return a.position.x > b.position.x)
 	return vehicles
@@ -396,7 +432,9 @@ func _lay_mine() -> void:
 	var lead: Node2D = vehicles[0]
 	var mine := _add_defender("mine", lead.position + Vector2(64, 0))
 	mine.tree_exiting.connect(func():
-		if is_inside_tree():
+		# Only when the mine itself went off (it frees itself after its blast), not when
+		# the whole teaser is torn down (e.g. the splash handing over to the landing page).
+		if is_inside_tree() and mine.is_queued_for_deletion():
 			_big_explosion(mine.global_position, 1.3))
 
 
@@ -407,6 +445,25 @@ func _lay_tank_trap() -> void:
 		return
 	var second: Node2D = vehicles[1]
 	_add_defender("trap", second.position + Vector2(40, 0))
+
+
+## The ballistic missile launcher gets its range: it targets the SAM and fires.
+func _arm_ballistic() -> void:
+	if is_instance_valid(_ballistic):
+		_ballistic.set("firing_range", 1300.0)
+
+
+## A heavy missile strike (three missiles from behind the base) on the column, aimed
+## a little ahead of the heavy tank (where it will be when they land).
+func _call_missile_strike() -> void:
+	var vehicles := _column_vehicles()
+	if vehicles.is_empty():
+		return
+	var lead: Node2D = vehicles[0]
+	var strike := (load(DEFENDER["heavy_strike"]) as PackedScene).instantiate() as Node2D
+	strike.position = lead.position + Vector2(70, 0)
+	war_scene.war_ground.add_child(strike)
+	strike.set("enabled", true)
 
 
 ## An aircraft still flying (and, with `ground`, the heavy tank) is destroyed with a
@@ -934,6 +991,8 @@ func _run_beats() -> void:
 	_beat(score_start(), func(): _play_sound(SCORE, score_volume_db))
 	_beat(6.45, _lay_mine)
 	_beat(7.05, _lay_tank_trap)
+	_beat(BALLISTIC_FIRE_AT, _arm_ballistic)
+	_beat(STRIKE_AT, _call_missile_strike)
 	_beat(13.05, _shoot_down)
 	_beat(13.35, _shoot_down.bind(true))
 	_beat(13.65, _shoot_down)
