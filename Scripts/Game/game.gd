@@ -4,6 +4,9 @@ extends Node2D
 ## WarScene.game_winning is true, the defeat message otherwise. The message is BBCode
 ## in a RichTextLabel, whose effects (shake, wave, pulse) provide the animation.
 ## The panel's Restart and Back labels navigate through the global SceneManager.
+## result_freeze_delay seconds after the panel appears the battlefield freezes where it
+## is (WarScene disabled: units, shots, effects and waves stop, still drawn); the
+## result and unlock panels, their animations and input keep working.
 ##
 ## Pause menu: Label_close (its frame panel is the button) pauses the SceneTree (every gameplay node inherits the
 ## pause: movement, firing, projectiles, timers, spawning, effects) and shows
@@ -35,6 +38,9 @@ const DEFEAT_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected
 ## Input is ignored this long after Panel_unlock appears, so a tap already on its way
 ## doesn't dismiss it unseen.
 @export_range(0.0, 3.0, 0.05, "suffix:s") var unlock_dismiss_delay := 0.5
+## Seconds after the result panel appears before the battle freezes (0 = at once,
+## negative = never).
+@export_range(-1.0, 30.0, 0.1, "suffix:s") var result_freeze_delay := 3.0
 
 const ICON_DIR := "res://assets/Icons/"
 
@@ -212,8 +218,19 @@ func show_game_result() -> void:
 	result_label.text = VICTORY_TEXT if game_winning else DEFEAT_TEXT
 	result_panel.visible = true
 	_play_result_sound()
+	if result_freeze_delay >= 0.0:
+		get_tree().create_timer(result_freeze_delay).timeout.connect(_freeze_battlefield)
 	if game_winning and not unlocked_defender.is_empty():
 		_show_unlock_panel(unlocked_defender)
+
+
+## Stops the battle where it is: everything under WarScene stops processing (movement,
+## firing, projectiles, effects, waves; their sounds pause) and stays on screen. The
+## result and unlock panels and this node are outside it and keep running.
+func _freeze_battlefield() -> void:
+	if not is_inside_tree() or not is_instance_valid(war_scene):
+		return
+	war_scene.process_mode = Node.PROCESS_MODE_DISABLED
 
 
 # --- Defender unlock -----------------------------------------------------------
