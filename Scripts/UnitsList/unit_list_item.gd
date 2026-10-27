@@ -2,13 +2,13 @@ extends HBoxContainer
 ## One card of the Units & Towers list (UnitListItems.tscn), filled from a
 ## GameLevels.json "enemies" or "Defenders" entry by setup():
 ##   Label (heading row)  WeaponName
-##   Sprite2D_image       res://assets/Icons/<imageName>, fitted into the size the
+##   Sprite2D_image       res://assets/Icons-weapons/<imageName>, fitted into the size the
 ##                        placeholder image has in the scene, at its position
 ##   Label_description    Description, then each "perks" item on its own line
 ## The nodes are found by name, so the layout can be rearranged in the editor. The card
 ## grows taller when the text needs more room than the designed height.
 
-const ICON_DIR := "res://assets/Icons/"
+const ICON_DIR := "res://assets/Icons-weapons/"
 const KEY_NAME := "WeaponName"
 const KEY_IMAGE_NAME := "imageName"
 const KEY_DESCRIPTION := "Description"

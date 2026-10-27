@@ -47,7 +47,7 @@ const KEY_SELECTED := "isSelected"
 const KEY_CREATION_TIME := "creationTime"
 ## The card picture: Defenders[].imageName, a file in ICON_DIR.
 const KEY_IMAGE_NAME := "imageName"
-const ICON_DIR := "res://assets/Icons/"
+const ICON_DIR := "res://assets/Icons-weapons/"
 ## The debug overlay (Ctrl/Shift+F3) finds the manager through this group.
 const GROUP := &"weapon_placement_manager"
 

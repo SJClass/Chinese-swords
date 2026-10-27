@@ -46,7 +46,7 @@ enum WeaponState { LOCKED, PREPARING, READY, SELECTED, PLACING, WAITING }
 
 @export_group("Overrides")
 ## The card picture. The game menu sets it from GameLevels.json Defenders[].imageName
-## (res://assets/Icons/). Empty = weapon_data.weapon_icon, or failing that the
+## (res://assets/Icons-weapons/). Empty = weapon_data.weapon_icon, or failing that the
 ## weapon's own sprites.
 @export var weapon_icon: Texture2D:
 	set(value):

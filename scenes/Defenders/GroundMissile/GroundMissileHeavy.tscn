@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cf36vvgdr7t3y"]
 
-[ext_resource type="Texture2D" uid="uid://bpnqwytskn4ul" path="res://assets/Icons/Missile_heavy.png" id="1_c72u5"]
+[ext_resource type="Texture2D" uid="uid://bpnqwytskn4ul" path="res://assets/Icons-weapons/Missile_heavy.png" id="1_c72u5"]
 [ext_resource type="Script" uid="uid://cesqlglqdjlwk" path="res://scenes/Defenders/GroundMissile/ground_missile_heavy.gd" id="1_tmtyx"]
 [ext_resource type="Texture2D" uid="uid://dc4vxbc10n5uo" path="res://assets/Enemy/Helicopter Missile launcher/Missile_lock_reticle.png" id="2_tmtyx"]
 

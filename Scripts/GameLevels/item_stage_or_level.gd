@@ -3,7 +3,9 @@ extends Panel
 ## reports taps; the page decides what they mean. Loads no data itself.
 ##
 ## The card keeps the scene's design (frame, gradient, inner border, labels, emblem)
-## and restyles it per state:
+## and restyles it per state. The emblem (Sprite2D_icon) shows the stage's picture:
+## GameLevels.json Levels[].levelIcon, a file in STAGE_ICON_DIR, fitted into the box the
+## scene's placeholder image takes (kept as it is when the stage has none):
 ##   COMPLETED  every sub-level cleared: amber frame, check badge, full bar, star total
 ##   CURRENT    the stage being played: amber frame, "x / y CLEARED"
 ##   LOCKED     later stages: grey, lock badge, "LOCKED", taps only shake the card
@@ -23,6 +25,9 @@ const GREY := Color(0.38, 0.38, 0.36)
 const GREY_TEXT := Color(0.6, 0.6, 0.57)
 const SEGMENT_OFF := Color(0.24, 0.23, 0.2)
 const EMBLEM_ART := "stage_emblem_%d"
+## The stage picture: GameLevels.json Levels[].levelIcon, a file in this folder.
+const KEY_LEVEL_ICON := "levelIcon"
+const STAGE_ICON_DIR := "res://assets/Icons-stages/"
 
 ## Position of this stage in GameLevels.json (0-based) and its normalised data.
 var stage_index := -1
@@ -35,7 +40,8 @@ var connector_length := 40.0
 
 @onready var title_label: Label = $Label
 @onready var name_label: Label = $Label2
-@onready var emblem: Sprite2D = $Sprite2D
+## The stage emblem: Sprite2D_icon (formerly Sprite2D), else the first Sprite2D child.
+@onready var emblem: Sprite2D = _find_emblem()
 @onready var footer_label: Label = $Label3
 @onready var progress_bar: Control = get_node_or_null("ProgressBar")
 @onready var gradient: CanvasItem = get_node_or_null("TextureRect")
@@ -47,11 +53,16 @@ var _segments: HBoxContainer
 var _footer_star: LevelIcon
 var _badge: LevelIcon
 var _glow_tween: Tween
+## On-screen size of the emblem's placeholder image in the scene; stage pictures are
+## fitted into it.
+var _emblem_box := Vector2(160, 160)
 var _hover_tween: Tween
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	if emblem and emblem.texture:
+		_emblem_box = emblem.texture.get_size() * emblem.scale.abs()
 	# Clip the children to the card's shape and still draw the card itself (its
 	# frame, glow, pointer and connector).
 	clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
@@ -72,15 +83,43 @@ func _ready() -> void:
 	add_child(_badge)
 
 
+## The stage's picture (levelIcon in STAGE_ICON_DIR), or null with a warning when the
+## key is set but the file isn't there (null without a warning when there is no key).
+func _stage_icon(data: Dictionary) -> Texture2D:
+	var raw: Dictionary = data.get("raw", {}) if data.get("raw") is Dictionary else {}
+	var icon_name: Variant = raw.get(KEY_LEVEL_ICON, data.get(KEY_LEVEL_ICON))
+	if not icon_name is String or (icon_name as String).strip_edges() == "":
+		return null
+	var path := STAGE_ICON_DIR.path_join((icon_name as String).strip_edges())
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	push_warning("ItemStageOrLevel: stage \"%s\": %s \"%s\" not found at %s." % [data.get("name", "?"), KEY_LEVEL_ICON, icon_name, path])
+	return null
+
+
+func _find_emblem() -> Sprite2D:
+	for node_name in ["Sprite2D_icon", "Sprite2D"]:
+		var node := get_node_or_null(node_name) as Sprite2D
+		if node:
+			return node
+	for child in get_children():
+		if child is Sprite2D:
+			return child
+	push_warning("ItemStageOrLevel: no emblem Sprite2D found.")
+	return null
+
+
 func set_stage(index: int, data: Dictionary, progress: Dictionary) -> void:
 	stage_index = index
 	stage_data = data
 	title_label.text = "STAGE %02d" % (index + 1)
 	name_label.text = data.get("name", "") if data.get("name", "") != "" else "(unnamed)"
-	var art := LevelIcon.find_art(EMBLEM_ART % (index + 1))
-	if art:
+	var art := _stage_icon(data)
+	if art == null:
+		art = LevelIcon.find_art(EMBLEM_ART % (index + 1))
+	if art and emblem:
 		emblem.texture = art
-		emblem.scale = Vector2.ONE * (160.0 / maxf(art.get_width(), art.get_height()))
+		emblem.scale = Vector2.ONE * minf(_emblem_box.x / art.get_width(), _emblem_box.y / art.get_height())
 	_fill_segments(progress)
 	_set_footer_progress(progress)
 
@@ -97,7 +136,8 @@ func set_state(new_state: State) -> void:
 		gradient.modulate = Color.WHITE if state == State.COMPLETED else (Color(0.3, 0.3, 0.3) if locked else Color(0.55, 0.5, 0.42))
 	title_label.add_theme_color_override("font_color", GREY_TEXT if locked else AMBER)
 	name_label.add_theme_color_override("font_color", GREY_TEXT if locked else Color.WHITE)
-	emblem.modulate = Color(0.42, 0.42, 0.42, 0.85) if locked else Color.WHITE
+	if emblem:
+		emblem.modulate = Color(0.42, 0.42, 0.42, 0.85) if locked else Color.WHITE
 	# Badge: check on finished stages (top-right), lock on locked ones (on the emblem).
 	_badge.visible = state != State.CURRENT
 	if state == State.COMPLETED:
@@ -105,7 +145,7 @@ func set_state(new_state: State) -> void:
 		_badge.position = Vector2(size.x - 62, 14)
 	elif locked:
 		_badge.kind = LevelIcon.Kind.LOCK
-		_badge.position = emblem.position + Vector2(22, 18)
+		_badge.position = (emblem.position if emblem else size * 0.5) + Vector2(22, 18)
 	if locked:
 		_footer_star.hide()
 		footer_label.text = "LOCKED"

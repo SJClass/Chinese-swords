@@ -17,7 +17,7 @@ extends Node2D
 ## Unlocks: on victory GameManager.complete_level() saves the mission's
 ## UnlockDefenderId defender as isEnabled = true and emits defender_unlocked (only when
 ## it was not unlocked before). Panel_unlock then shows that defender over the result
-## (Sprite2D_defenderImage = res://assets/Icons/<imageName>, Label2_defenderName =
+## (Sprite2D_defenderImage = res://assets/Icons-weapons/<imageName>, Label2_defenderName =
 ## WeaponName) until the next key press, click or tap. It plays an unlock reveal: the
 ## backdrop fades in, golden rays spin up behind the disc, the disc pops in, the icon
 ## turns from a dark silhouette into full colour with a flash and sparkles, "UNLOCKED"
@@ -42,7 +42,7 @@ const DEFEAT_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected
 ## negative = never).
 @export_range(-1.0, 30.0, 0.1, "suffix:s") var result_freeze_delay := 3.0
 
-const ICON_DIR := "res://assets/Icons/"
+const ICON_DIR := "res://assets/Icons-weapons/"
 
 var game_winning := false
 var result_shown := false
