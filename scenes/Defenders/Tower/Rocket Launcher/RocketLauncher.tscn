@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dqf2aq4w0rab5" path="res://assets/Defenders/Tower/Rocket Launcher/rocket_launcher_base.png" id="1_3cubm"]
 [ext_resource type="Script" uid="uid://bjyo7w2npt3qn" path="res://Scripts/Defenders/Tower/Rocket Launcher/rocket_launcher.gd" id="1_r8mg0"]
-[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG/mg_bullet.tscn" id="2_oy54s"]
 [ext_resource type="Texture2D" uid="uid://cdhfm8ty3ygmf" path="res://assets/Defenders/Tower/Rocket Launcher/rocket_launcher_arm_empty.png" id="2_r8mg0"]
 [ext_resource type="Texture2D" uid="uid://d2nfw21f8euqn" path="res://assets/Defenders/Tower/Rocket Launcher/rocket.png" id="3_pjksh"]
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_launcher_launch"]
@@ -92,47 +91,34 @@ collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_r8mg0")
-rocket_damage = 75.0
 minimum_firing_range = 200.0
 maximum_firing_range = 600.0
+rocket_damage = 75.0
 rocket_one = NodePath("Sprite2D_Launcher/Sprite2D_Rocket_One")
 rocket_two = NodePath("Sprite2D_Launcher/Sprite2D_Rocket_two")
 launch_smoke = NodePath("LaunchSmoke")
 fire_particles = NodePath("Destruction/Fire")
 shockwave = NodePath("Destruction/Shockwave")
-target_domains = null
 barrel_direction_degrees = -90.0
-fire_rate = null
-bullet_scene = 8.0
-bullet_damage = ExtResource("2_oy54s")
 projectile_speed = 10.0
 spread_degrees = 0.0
 effective_range = 2.5
-fire_animation = null
-enable_fire_audio = null
 fire_sound_effect = ExtResource("fx_launcher_launch")
-fire_volume_db = null
 destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
-fire_sound_pitch_variation = null
 recoil_amount = 3.0
 recoil_kick_degrees = 0.0
 recoil_recovery_speed = 10.0
-max_health = 240.0
+max_health = 250.0
 health_bar = NodePath("ProgressBar")
-hit_flash_color = null
-hit_flash_duration = Color(1, 0.6, 0.5, 1)
 blast_particles = NodePath("Destruction/Blast")
 spark_particles = NodePath("Destruction/Sparks")
 debris_particles = NodePath("Destruction/Debris")
 smoke_particles = NodePath("Destruction/Smoke")
 blast_light = NodePath("Destruction/BlastLight")
 blast_light_energy = 2.0
-destroyed_tint = 2.5
 destruction_duration = 2.2
 wreck_fade_time = 0.6
-remove_bullets_on_destroy = 0.4
-muzzle_flash_duration = null
-muzzle_light_energy = null
+remove_bullets_on_destroy = true
 
 [node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=350207614]
 texture = ExtResource("1_3cubm")

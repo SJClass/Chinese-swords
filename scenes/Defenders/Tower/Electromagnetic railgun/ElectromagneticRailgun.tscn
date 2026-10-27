@@ -94,7 +94,7 @@ _data = {
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 1680.0
+radius = 1050.0
 
 [node name="ElectromagneticRailgun" type="Area2D" unique_id=1952842540 node_paths=PackedStringArray("firing_point", "health_bar")]
 rotation = -1.5707964

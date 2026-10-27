@@ -8,6 +8,7 @@
 				{
 					"totalEneny": 30,
 					"SublevelId": 1001,
+					"bonus": 0,
 					"StartingBudget": 1500,
 					"Waves": [
 						{
@@ -58,6 +59,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 1002,
+					"bonus": 0,
 					"StartingBudget": 1500,
 					"Waves": [
 						{
@@ -108,6 +110,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 1003,
+					"bonus": 0,
 					"StartingBudget": 1500,
 					"Waves": [
 						{
@@ -170,6 +173,7 @@
 				{
 					"totalEneny": 70,
 					"SublevelId": 1004,
+					"bonus": 0,
 					"StartingBudget": 1500,
 					"Waves": [
 						{
@@ -268,6 +272,7 @@
 				{
 					"totalEneny": 70,
 					"SublevelId": 1005,
+					"bonus": 0,
 					"StartingBudget": 2000,
 					"Waves": [
 						{
@@ -366,6 +371,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 1006,
+					"bonus": 0,
 					"StartingBudget": 2000,
 					"Waves": [
 						{
@@ -444,6 +450,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 1007,
+					"bonus": 0,
 					"StartingBudget": 1800,
 					"Waves": [
 						{
@@ -542,6 +549,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 1008,
+					"bonus": 0,
 					"StartingBudget": 1900,
 					"Waves": [
 						{
@@ -640,6 +648,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 1009,
+					"bonus": 0,
 					"StartingBudget": 2000,
 					"Waves": [
 						{
@@ -738,6 +747,7 @@
 				{
 					"totalEneny": 150,
 					"SublevelId": 1010,
+					"bonus": 0,
 					"StartingBudget": 3100,
 					"Waves": [
 						{
@@ -843,6 +853,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 2001,
+					"bonus": 0,
 					"StartingBudget": 3200,
 					"Waves": [
 						{
@@ -941,6 +952,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 2002,
+					"bonus": 0,
 					"StartingBudget": 3300,
 					"Waves": [
 						{
@@ -1039,6 +1051,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 2003,
+					"bonus": 0,
 					"StartingBudget": 3400,
 					"Waves": [
 						{
@@ -1101,6 +1114,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 2004,
+					"bonus": 0,
 					"StartingBudget": 3500,
 					"Waves": [
 						{
@@ -1199,6 +1213,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 2005,
+					"bonus": 0,
 					"StartingBudget": 3600,
 					"Waves": [
 						{
@@ -1313,6 +1328,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 2006,
+					"bonus": 0,
 					"StartingBudget": 3600,
 					"Waves": [
 						{
@@ -1427,6 +1443,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 2007,
+					"bonus": 0,
 					"StartingBudget": 3700,
 					"Waves": [
 						{
@@ -1549,6 +1566,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 2008,
+					"bonus": 0,
 					"StartingBudget": 3800,
 					"Waves": [
 						{
@@ -1679,6 +1697,7 @@
 				{
 					"totalEneny": 71,
 					"SublevelId": 2009,
+					"bonus": 0,
 					"StartingBudget": 3900,
 					"Waves": [
 						{
@@ -1809,6 +1828,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 2010,
+					"bonus": 0,
 					"StartingBudget": 4000,
 					"Waves": [
 						{
@@ -1950,6 +1970,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 3001,
+					"bonus": 0,
 					"StartingBudget": 4000,
 					"Waves": [
 						{
@@ -2096,6 +2117,7 @@
 				{
 					"totalEneny": 70,
 					"SublevelId": 3002,
+					"bonus": 0,
 					"StartingBudget": 4000,
 					"Waves": [
 						{
@@ -2242,6 +2264,7 @@
 				{
 					"totalEneny": 70,
 					"SublevelId": 3003,
+					"bonus": 0,
 					"StartingBudget": 4000,
 					"Waves": [
 						{
@@ -2388,6 +2411,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 3004,
+					"bonus": 0,
 					"StartingBudget": 4500,
 					"Waves": [
 						{
@@ -2534,6 +2558,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 3005,
+					"bonus": 0,
 					"StartingBudget": 4500,
 					"Waves": [
 						{
@@ -2680,6 +2705,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 3006,
+					"bonus": 0,
 					"StartingBudget": 4500,
 					"Waves": [
 						{
@@ -2834,6 +2860,7 @@
 				{
 					"totalEneny": 50,
 					"SublevelId": 3007,
+					"bonus": 0,
 					"StartingBudget": 4500,
 					"Waves": [
 						{
@@ -2992,6 +3019,7 @@
 				{
 					"totalEneny": 70,
 					"SublevelId": 3008,
+					"bonus": 0,
 					"StartingBudget": 4500,
 					"Waves": [
 						{
@@ -3150,6 +3178,7 @@
 				{
 					"totalEneny": 70,
 					"SublevelId": 3009,
+					"bonus": 0,
 					"StartingBudget": 4500,
 					"Waves": [
 						{
@@ -3316,6 +3345,7 @@
 				{
 					"totalEneny": 70,
 					"SublevelId": 3010,
+					"bonus": 0,
 					"StartingBudget": 4500,
 					"Waves": [
 						{
@@ -3489,6 +3519,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 4001,
+					"bonus": 0,
 					"StartingBudget": 5000,
 					"Waves": [
 						{
@@ -3661,12 +3692,15 @@
 						}
 					],
 					"IsCompleted": true,
+					"UnlockDefenderId": null,
 					"Starts": 0
 				},
 				{
 					"totalEneny": 100,
 					"SublevelId": 4002,
+					"bonus": 0,
 					"StartingBudget": 5000,
+					"UnlockDefenderId": null,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
@@ -3843,6 +3877,7 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 4003,
+					"bonus": 0,
 					"StartingBudget": 5000,
 					"Waves": [
 						{
@@ -4023,6 +4058,1456 @@
 						}
 					],
 					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 100,
+					"SublevelId": 4004,
+					"bonus": 0,
+					"StartingBudget": 5000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 20,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 30,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 8
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 4
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 40,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 8
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 5
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 100,
+					"SublevelId": 4005,
+					"bonus": 0,
+					"StartingBudget": 5000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 20,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 30,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 8
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 4
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 40,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 8
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 3
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": 110,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 100,
+					"SublevelId": 4006,
+					"bonus": 5000,
+					"StartingBudget": 5000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 20,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 30,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 4
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 40,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 8
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 3
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 70,
+					"SublevelId": 4007,
+					"bonus": 5000,
+					"StartingBudget": 5000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 7,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 14,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 21,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 6
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 28,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 8
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 5
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 70,
+					"SublevelId": 4008,
+					"bonus": 5000,
+					"StartingBudget": 5000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 7,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 14,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 21,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 5
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 28,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 6
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 100,
+					"SublevelId": 4009,
+					"bonus": 5000,
+					"StartingBudget": 5000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 20,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 30,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 40,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 4
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 100,
+					"SublevelId": 4010,
+					"bonus": 5000,
+					"StartingBudget": 5000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 20,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 30,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 40,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "RocketLaunchTruck.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": 111,
 					"Starts": 0
 				}
 			]
@@ -4035,25 +5520,90 @@
 				{
 					"totalEneny": 100,
 					"SublevelId": 5001,
-					"StartingBudget": 300,
+					"bonus": 2000,
+					"StartingBudget": 5000,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
-							"numberOfEnemy": 40,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 40
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 20,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 30
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
 								}
 							]
 						},
@@ -4063,70 +5613,188 @@
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 30
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 10
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 10
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 40,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 30
+									"Count": 13
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
 								}
 							]
 						}
 					],
-					"IsCompleted": false,
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
 					"Starts": 0
 				},
 				{
 					"totalEneny": 100,
 					"SublevelId": 5002,
-					"StartingBudget": 300,
+					"bonus": 5000,
+					"StartingBudget": 5000,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
-							"numberOfEnemy": 40,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 30
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 0
+									"Count": 5
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 2
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 20,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 0
+									"Count": 3
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 3
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
 								}
 							]
 						},
@@ -4136,60 +5804,114 @@
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 0
+									"Count": 10
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 8
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 4
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 40,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 13
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 0
+									"Count": 5
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 3
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 3
 								}
 							]
 						}
 					],
-					"IsCompleted": false,
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
 					"Starts": 0
 				},
 				{
-					"totalEneny": 100,
+					"totalEneny": 70,
 					"SublevelId": 5003,
-					"StartingBudget": 300,
+					"bonus": 0,
+					"StartingBudget": 5000,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
-							"numberOfEnemy": 40,
+							"numberOfEnemy": 7,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 30
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
@@ -4197,43 +5919,91 @@
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 4
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithGun.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 14,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 2
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 0
+									"Count": 2
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 3
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 4
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 21,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
@@ -4241,21 +6011,238 @@
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 6
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 28,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 70,
+					"SublevelId": 5004,
+					"bonus": 5000,
+					"StartingBudget": 5000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 7,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 14,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 21,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
@@ -4267,26 +6254,118 @@
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 28,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
 								}
 							]
 						}
 					],
-					"IsCompleted": false,
+					"IsCompleted": true,
+					"UnlockDefenderId": 112,
 					"Starts": 0
 				},
 				{
 					"totalEneny": 100,
-					"SublevelId": 5004,
-					"StartingBudget": 300,
+					"SublevelId": 5005,
+					"bonus": 5000,
+					"StartingBudget": 10000,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
-							"numberOfEnemy": 40,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 30
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
@@ -4294,33 +6373,105 @@
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 2
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithGun.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 20,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 0
+									"Count": 2
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
 								}
 							]
 						},
@@ -4330,7 +6481,7 @@
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 1
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
@@ -4338,21 +6489,242 @@
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 40,
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 6
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 70,
+					"SublevelId": 5006,
+					"bonus": 5000,
+					"StartingBudget": 10000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 7,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 14,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 21,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
@@ -4364,12 +6736,1115 @@
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 28,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
 									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 5
 								}
 							]
 						}
 					],
-					"IsCompleted": false,
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 70,
+					"SublevelId": 5007,
+					"bonus": 5000,
+					"StartingBudget": 10000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 7,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 14,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 21,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 28,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 5
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 100,
+					"SublevelId": 5008,
+					"bonus": 5000,
+					"StartingBudget": 10000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 20,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 30,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 40,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 5
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 100,
+					"SublevelId": 5009,
+					"bonus": 5000,
+					"StartingBudget": 10000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 20,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 30,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 40,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 4
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
+					"Starts": 0
+				},
+				{
+					"totalEneny": 150,
+					"SublevelId": 5010,
+					"bonus": 5000,
+					"StartingBudget": 10000,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 15,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 30,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 0
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 45,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetBomber.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 1
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 60,
+							"Enemy": [
+								{
+									"Name": "Soldier.tscn",
+									"Count": 10
+								},
+								{
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 10
+								},
+								{
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 6
+								},
+								{
+									"Name": "TankHeavyVehicle.tscn",
+									"Count": 4
+								},
+								{
+									"Name": "DroneWithGun.tscn",
+									"Count": 10
+								},
+								{
+									"Name": "DroneWithRockets.tscn",
+									"Count": 5
+								},
+								{
+									"Name": "HelicopterGunship.tscn",
+									"Count": 3
+								},
+								{
+									"Name": "HelicopterMissileLauncher.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "JetFighter.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "BallisticMissiles.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "AirDropFlight.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								},
+								{
+									"Name": "RailBotGun.tscn",
+									"Count": 2
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"UnlockDefenderId": null,
 					"Starts": 0
 				}
 			]
@@ -4392,7 +7867,7 @@
 				"• Best against: soldiers; too weak alone against vehicles"
 			],
 			"creationTime": 5,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": true
 		},
 		{
@@ -4469,7 +7944,7 @@
 			],
 			"creationTime": 11,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 105,
@@ -4488,7 +7963,7 @@
 			],
 			"creationTime": 5.5,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 106,
@@ -4558,7 +8033,7 @@
 				"• Health: 320"
 			],
 			"creationTime": 3,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": true
 		},
 		{
@@ -4775,6 +8250,42 @@
 				"• Movement: flies straight at 2.7 tiles per second (170 px/s)",
 				"• Countered by: SAM System and Scud Missile; spread your defenders out"
 			]
+		},
+		{
+			"EnemiesId": 210,
+			"SceneName": "BallisticMissiles.tscn",
+			"WeaponName": "Ballist Missile",
+			"type": "Ground",
+			"imageName": "BallisticMissile.png",
+			"Description": "Need to add proper text",
+			"perks": []
+		},
+		{
+			"EnemiesId": 211,
+			"SceneName": "RocketLaunchTruck.tscn",
+			"WeaponName": "Rocket launch Truck",
+			"type": "Ground",
+			"imageName": "rocket_truck_icon.png",
+			"Description": "Need to add proper text",
+			"perks": []
+		},
+		{
+			"EnemiesId": 211,
+			"SceneName": "ArmoredPersonnelCarrier.tscn",
+			"WeaponName": "Armored Personnel Carrier",
+			"type": "Ground",
+			"imageName": "carrier_icon.png",
+			"Description": "Need to add proper text",
+			"perks": []
+		},
+		{
+			"EnemiesId": 212,
+			"SceneName": "RailBotGun.tscn",
+			"WeaponName": "Rail Bot Gun",
+			"type": "Ground",
+			"imageName": "rail_bot_icon.png",
+			"Description": "Need to add proper text",
+			"perks": []
 		}
 	]
 }

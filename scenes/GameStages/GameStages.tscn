@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://n24o2peby1nj"]
+
+[ext_resource type="PackedScene" uid="uid://cxvbqtpkoih2w" path="res://scenes/CommonBackground/CommonBackground.tscn" id="1_y3jf6"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_dkdq4"]
+
+[node name="GameStages" type="Node2D" unique_id=576858895]
+
+[node name="CommonBackground" parent="." unique_id=2088269169 instance=ExtResource("1_y3jf6")]
+
+[node name="Panel" type="Panel" parent="." unique_id=1067077707]
+offset_right = 2053.0
+offset_bottom = 1091.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=653451668]
+offset_right = 1980.0
+offset_bottom = 1080.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1128376376]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer" unique_id=974108674]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/MarginContainer" unique_id=1095758186]
+layout_mode = 2
+
+[node name="Panel_Menu" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=53983748]
+custom_minimum_size = Vector2(200, 60)
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/Panel_Menu" unique_id=322962658]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 21.0
+theme_override_font_sizes/font_size = 30
+text = "     ‹ MENU"
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1656475446]
+custom_minimum_size = Vector2(500, 60)
+custom_maximum_size = Vector2(500, 60)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_dkdq4")
+theme_override_fonts/bold_font = ExtResource("2_dkdq4")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "[font_size=60][b]WAR [color=orange]FIELD[/color][/b]
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_title" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=656076238]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Stages and Levels
+"
+vertical_alignment = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/VBoxContainer" unique_id=917549932]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer/ScrollContainer" unique_id=1903145793]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/ScrollContainer/MarginContainer" unique_id=1245007609]
+custom_minimum_size = Vector2(0, 800)
+custom_maximum_size = Vector2(-1, 800)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/VBoxContainer/ScrollContainer/MarginContainer/HBoxContainer" unique_id=1667378154]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2

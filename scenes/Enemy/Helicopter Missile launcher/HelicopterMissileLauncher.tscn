@@ -64,12 +64,14 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 
 [node name="HelicopterMissileLauncher" type="Node2D" unique_id=1156914717 node_paths=PackedStringArray("health_bar")]
 z_index = 35
-rotation = -1.5707964
+rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_hpn00")
 attack_range = 550.0
 missile_damage = 60.0
-attack_flying_speed = 110.0
+missile_max_speed = 380.0
+flying_speed = 90.0
+attack_flying_speed = 90.0
 turn_speed = 10.0
 detection_range = 600.0
 firing_range = 650.0
@@ -102,6 +104,7 @@ texture = ExtResource("2_chws7")
 hframes = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1430975683]
+modulate = Color(1, 1, 1, 0.469)
 position = Vector2(98, 130)
 scale = Vector2(0.734375, 0.734375)
 texture = ExtResource("3_chws7")

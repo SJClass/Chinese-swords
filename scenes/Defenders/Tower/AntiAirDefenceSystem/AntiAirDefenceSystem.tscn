@@ -184,7 +184,7 @@ size = Vector2(210.00002, 210.00003)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 1400.0
+radius = 1866.6666
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
 bg_color = Color(0.10980392, 0.09019608, 0.039215688, 1)
@@ -208,10 +208,11 @@ launcher_animation_player = NodePath("AnimationPlayer_Launcher")
 reload_animation_player = NodePath("AnimationPlayer_Reload")
 aim_radius = 8.0
 missile_scene = ExtResource("2_bqneg")
-missile_speed = 160.0
-missile_acceleration = 700.0
-missile_max_speed = 640.0
+missile_speed = 150.0
+missile_acceleration = 300.0
+missile_max_speed = 440.0
 missile_turn_speed = 170.0
+missile_damage = 80.0
 missile_launch_spread = 10.0
 missile_max_distance = 1100.0
 detection_range = 560.0

@@ -1,13 +1,4 @@
-res://export_presets.cfg
-res://zz_shot.gd
-res://zz_shot_runner.gd
-res://Scripts/landing_page.gd
-res://Scripts/Game/game.gd
-res://Scripts/Game Admin Panel/game_admin_panel.gd
-res://Scripts/War/war_scene.gd
-res://GameLevels.json
-res://Scripts/game_levels.gd
-res://scenes/WarScene.tscn
+res://scenes/Enemy/RocketLaunchTruck/RocketLaunchTruck.tscn
 res://data/weapons/mg.tres
 res://data/weapons/sg.tres
 res://data/weapons/rocket_launcher.tres
@@ -18,44 +9,21 @@ res://data/weapons/anti_aircraft_missile.tres
 res://data/weapons/anti_air_defence_system.tres
 res://data/weapons/drone_catcher.tres
 res://data/weapons/tank_trap.tres
-res://scenes/game.tscn
-res://scenes/UnitsList/UnitsList.tscn
-res://scenes/UnitsList/UnitListItem.tscn
-res://scenes/UnitsList/UnitListItems.tscn
-res://scenes/LandingPage.tscn
-res://scenes/CommonBackground/CommonBackground.tscn
-res://Scripts/UnitsList/units_list.gd
-res://Scripts/Weapons/weapon_placement_manager.gd
-res://scenes/UI/weapon_menu_item.tscn
-res://Scripts/Weapons/weapon_menu_item.gd
-res://scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn
-res://scenes/Defenders/Tower/AntiAirCraftGun/AntiAirCraftGun.tscn
-res://scenes/Defenders/Tower/AntiAirCraftMissile/AntiAirCraftMissile.tscn
-res://scenes/Defenders/Tower/AntiAirDefenceSystem/AntiAirDefenceSystem.tscn
-res://scenes/Defenders/Tower/DroneCatcher/DronCatcher.tscn
-res://scenes/Defenders/Tower/LaserGun/LaserGun.tscn
-res://scenes/Defenders/Tower/MG/MG.tscn
-res://scenes/Defenders/Tower/ShortGun/SGun.tscn
-res://scenes/Enemy/Drones/DroneWithGun.tscn
-res://scenes/Enemy/Drones/DroneWithRockets.tscn
-res://scenes/Enemy/Helicopter Gunship/HelicopterGunship.tscn
-res://scenes/Enemy/Helicopter Missile launcher/HelicopterMissileLauncher.tscn
-res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn
-res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn
-res://scenes/UI/CommonBGTiles.tscn
-res://Scripts/UI/common_bg_tiles.gd
-res://Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd
-res://Scripts/War/war_ground.gd
-res://Scripts/Weapons/weapon_visuals.gd
-res://Scripts/Weapons/tile_highlight.gd
-res://Scripts/Teaser/teaser.gd
-res://Scripts/Managers/GameManager.gd
+res://data/weapons/ground_missile.tres
+res://data/weapons/ground_missile_heavy.tres
+res://data/weapons/electromagnetic_railgun.tres
+res://GameLevels.json
+res://scenes/Defenders/Tower/Electromagnetic railgun/ElectromagneticRailgun.tscn
+res://Scripts/Game/game.gd
+res://scenes/WarScene.tscn
+res://scenes/GameStages/GameStages.tscn
+res://scenes/GameLevels/ItemStageOrLevel.tscn
+res://Scripts/GameLevels/item_stage_or_level.gd
+res://scenes/GameLevels/GameLevels.tscn
+res://scenes/GameLevels/ItemSubLevel.tscn
+res://Scripts/GameLevels/item_sub_level.gd
 res://Scripts/UnitsList/unit_list_item.gd
-res://Scripts/Splash/splash.gd
-res://Scripts/Debug/defender_debug_overlay.gd
-res://Scripts/Debug/war_area_debug_overlay.gd
-res://zz_rows.gd
-res://Scripts/global_scene_manager.gd
-res://Scripts/Defenders/Tower/Rocket Launcher/rocket_launcher.gd
-res://Scripts/Enemy/Soldier/Soldier.gd
-res://Scripts/War/sector.gd
+res://Scripts/Weapons/weapon_menu_item.gd
+res://Scripts/Weapons/weapon_placement_manager.gd
+res://scenes/WeaponSelector/WeaponSelector.tscn
+res://scenes/WeaponSelector/WeaponSelectorItem.tscn

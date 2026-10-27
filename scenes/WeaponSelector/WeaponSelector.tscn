@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://ct2m726cf3kay"]
+
+[ext_resource type="PackedScene" uid="uid://cxvbqtpkoih2w" path="res://scenes/CommonBackground/CommonBackground.tscn" id="1_8ypik"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_pbs24"]
+[ext_resource type="PackedScene" uid="uid://gkroi6rje6c1" path="res://scenes/WeaponSelector/WeaponSelectorItem.tscn" id="3_h2tvs"]
+[ext_resource type="Texture2D" uid="uid://ctjw4l12kettu" path="res://assets/Icons-weapons/MG.png" id="3_pbs24"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1lk4"]
+bg_color = Color(0.106126174, 0.09320182, 0.03876, 0.79600006)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+border_width_top = 5
+border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abwdy"]
+bg_color = Color(0.106126174, 0.09320182, 0.03876, 0.82600003)
+
+[node name="WeaponSelector" type="Node2D" unique_id=503347393]
+
+[node name="CommonBackground" parent="." unique_id=2088269169 instance=ExtResource("1_8ypik")]
+
+[node name="Panel" type="Panel" parent="." unique_id=429329245]
+offset_right = 2053.0
+offset_bottom = 1096.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1lk4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=842305140]
+offset_right = 1980.0
+offset_bottom = 1080.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=647343390]
+layout_mode = 2
+
+[node name="MarginContainer_title" type="MarginContainer" parent="VBoxContainer/VBoxContainer" unique_id=1211319818]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_title" unique_id=1090565556]
+layout_mode = 2
+
+[node name="Panel_Menu" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_title/HBoxContainer" unique_id=644597884]
+custom_minimum_size = Vector2(200, 60)
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer_title/HBoxContainer/Panel_Menu" unique_id=1922056352]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 21.0
+theme_override_font_sizes/font_size = 30
+text = "     ‹ MENU"
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/VBoxContainer/MarginContainer_title/HBoxContainer" unique_id=638788983]
+custom_minimum_size = Vector2(500, 60)
+custom_maximum_size = Vector2(500, 60)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_pbs24")
+theme_override_fonts/bold_font = ExtResource("2_pbs24")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "[font_size=60][b]WAR [color=orange]FIELD[/color][/b]
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_title" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer_title/HBoxContainer" unique_id=81662381]
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(-1, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Stages and Levels
+"
+vertical_alignment = 2
+
+[node name="MarginContainer_content" type="MarginContainer" parent="VBoxContainer/VBoxContainer" unique_id=1685234922]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="Panel" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content" unique_id=130124460]
+custom_minimum_size = Vector2(0, 1000)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qo26i")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel" unique_id=731474213]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 1778.0
+offset_bottom = 805.0
+size_flags_vertical = 3
+
+[node name="ScrollContainer_weapons" type="ScrollContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer" unique_id=406141102]
+custom_minimum_size = Vector2(1000, 800)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_weapons" unique_id=1290513355]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 0
+
+[node name="HFlowContainer_defenders" type="HFlowContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_weapons/MarginContainer" unique_id=262830666]
+custom_minimum_size = Vector2(0, 400)
+custom_maximum_size = Vector2(-1, 400)
+layout_mode = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 30
+
+[node name="Panel2" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_weapons/MarginContainer/HFlowContainer_defenders" unique_id=1528915356]
+custom_minimum_size = Vector2(295, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+
+[node name="Panel" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_weapons/MarginContainer/HFlowContainer_defenders" unique_id=509387552]
+custom_minimum_size = Vector2(295, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+
+[node name="WeaponSelectorItem" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_weapons/MarginContainer/HFlowContainer_defenders" unique_id=1800950954 instance=ExtResource("3_h2tvs")]
+layout_mode = 2
+
+[node name="ScrollContainer_details" type="ScrollContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer" unique_id=1183107312]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details" unique_id=2026074940]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_abwdy")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel" unique_id=783606488]
+layout_mode = 0
+offset_right = 773.0
+offset_bottom = 796.0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel/MarginContainer" unique_id=1765029069]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel/MarginContainer/VBoxContainer" unique_id=670234410]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Name"
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel/MarginContainer/VBoxContainer" unique_id=1370456992]
+custom_minimum_size = Vector2(0, 300)
+custom_maximum_size = Vector2(-1, 300)
+layout_mode = 2
+texture = ExtResource("3_pbs24")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel/MarginContainer/VBoxContainer" unique_id=1459110562]
+layout_mode = 2
+text = "A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.
+"
+autowrap_mode = 2

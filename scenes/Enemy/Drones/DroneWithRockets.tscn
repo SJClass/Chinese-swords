@@ -91,15 +91,19 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 
 [node name="DroneWithRockets" type="Node2D" unique_id=1297007670 node_paths=PackedStringArray("health_bar")]
 z_index = 35
+rotation = 1.5707964
 scale = Vector2(0.3, 0.3)
 script = ExtResource("1_i5y3e")
+rocket_speed = 180.0
 rocket_damage = 35.0
+flying_speed = 80.0
 max_health = 110.0
 health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=1297007701]
 modulate = Color(0, 0, 0, 0.213)
-position = Vector2(136, -151)
+self_modulate = Color(1, 1, 1, 0.354)
+position = Vector2(141, 150)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("2_i5y3e")
 hframes = 4

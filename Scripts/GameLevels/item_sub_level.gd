@@ -20,7 +20,7 @@ enum State { CLEARED, NEXT, SEALED, BOSS, INVALID }
 const AMBER := Color(0.97, 0.66, 0.1)
 const RED := Color(0.86, 0.33, 0.25)
 const GREY_TEXT := Color(0.55, 0.55, 0.52)
-const FRAME_GREY := Color(0.45, 0.44, 0.4)
+const FRAME_GREY :=  Color(0.45, 0.44, 0.4)
 const CONNECTOR := Color(0.42, 0.41, 0.38)
 
 ## Where this sub-level is in GameLevels.json (0-based) and its normalised data.

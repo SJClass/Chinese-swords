@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="3_7ykyj"]
 [ext_resource type="PackedScene" uid="uid://dqmvfjs41vdjt" path="res://scenes/GameLevels/ItemStageOrLevel.tscn" id="4_3erfe"]
 [ext_resource type="PackedScene" uid="uid://ccc5dnrdjyhrs" path="res://scenes/GameLevels/ItemSubLevel.tscn" id="5_0vmm6"]
-[ext_resource type="Script" path="res://Scripts/UI/centered_content.gd" id="6_center"]
+[ext_resource type="Script" uid="uid://ddpcfovgsan4w" path="res://Scripts/UI/centered_content.gd" id="6_center"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.03137255, 0.015686275, 0, 0.5529412)

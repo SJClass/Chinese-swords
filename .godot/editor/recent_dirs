@@ -1,7 +1,11 @@
+res://Scripts/WeaponSelector/
+res://Scripts/Electromagnetic Railgun/
+res://Scripts/Enemy/ArmoredPersonnelCarrier/
+res://Scripts/Enemy/AirDropFlight/
+res://Scripts/Enemy/BallisticMissile/
 /Users/arun/Documents/Projects/Godot/Builds/iOS-project/
 /Users/arun/Documents/Projects/Godot/Builds/iOS/
 /Users/arun/Documents/Projects/Godot/Builds/mac/
-res://Scripts/Enemy/DroneWithGun/
 res://Scripts/Enemy/JetBomber/
 res://Scripts/Enemy/JetFighter/
 res://Scripts/Defenders/Tower/AntiAirDefenceSystem/
@@ -22,7 +26,3 @@ res://
 /Users/arun/Documents/Projects/Godot/Builds/
 res://Scripts/Enemy/SoldierWithRocket/
 res://Scripts/Defenders/Tower/Rocket Launcher/
-res://Scripts/Enemy/Tank-InfantryFightingVehicle/
-res://assets/Enemy/Soldier/
-res://Scripts/Defenders/Tower/ShortGun/
-res://assets/Defenders/Tower/MG/

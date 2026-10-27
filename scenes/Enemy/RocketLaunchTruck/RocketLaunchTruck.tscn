@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bj7o485a7tovm" path="res://assets/Enemy/RocketLaunchTruck/rocket_truck_sheet.png" id="1_h5kiy"]
 [ext_resource type="Texture2D" uid="uid://dwcmkjkulc8tr" path="res://assets/Enemy/RocketLaunchTruck/TruckRocket.png" id="2_sp060"]
-[ext_resource type="Script" path="res://Scripts/Enemy/RocketLaunchTruck/rocket_launch_truck.gd" id="3_script"]
+[ext_resource type="Script" uid="uid://cymg23bht20kn" path="res://Scripts/Enemy/RocketLaunchTruck/rocket_launch_truck.gd" id="3_script"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ciwu8"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -27,7 +27,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_rfql2"]
 resource_name = "idle"
-length = 0.39999999999999997
+length = 0.4
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -112,6 +112,9 @@ scale = Vector2(0.3, 0.3)
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("3_script")
+movement_speed = 70.0
+obstacle_detection_distance = 150.0
+max_health = 300.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=897865022]
 texture = ExtResource("1_h5kiy")
