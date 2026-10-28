@@ -14,10 +14,15 @@ extends Panel
 ## the list instead). The entry is the game's loaded data (GameManager), so the in-game weapon menu
 ## (which lists weapons that are enabled and selected) follows it; the file is not
 ## written. Locked cards ignore taps.
+## Every tap also gives a short zoom pulse (feedback) and reports the card (tapped), so
+## the page can show the weapon's details, locked or not. The card's border is amber
+## (SELECTED_BORDER) while TextureRect-tick is showing, grey (UNSELECTED_BORDER) otherwise.
 ## Nodes are found by name, so the card's layout can be rearranged in the editor.
 
 ## The weapon's selection changed by a tap.
 signal selection_toggled(entry: Dictionary, selected: bool)
+## The card was tapped (any card, locked ones too).
+signal tapped(item: Control)
 
 const ICON_DIR := "res://assets/Icons-weapons/"
 const KEY_NAME := "WeaponName"
@@ -28,6 +33,10 @@ const KEY_SELECTED := "isSelected"
 const STATUS_PANEL := "Panel0-status"
 ## A press that moves farther than this before release is a drag (scrolling), not a tap.
 const TAP_SLOP := 14.0
+const SELECTED_BORDER := Color("e89a09")
+const UNSELECTED_BORDER := Color("778c8f92")
+## Tap feedback: the card grows to this scale and settles back.
+const TAP_ZOOM := 1.06
 
 @onready var status_panel: Control = find_child(STATUS_PANEL, true, false) as Control
 @onready var title_label: Label = find_child("Label_title", true, false) as Label
@@ -42,6 +51,9 @@ var _entry := {}
 var _creation_caption := ""
 ## Where the current press started (local), or null when there is none.
 var _press_at: Variant = null
+## This card's own copy of the panel style (its border colour changes per card).
+var _style: StyleBoxFlat
+var _zoom_tween: Tween
 
 
 ## Call before or after the card enters the tree.
@@ -60,8 +72,17 @@ func _ready() -> void:
 	for child in find_children("*", "Control", true, false):
 		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	gui_input.connect(_on_gui_input)
+	var style := get_theme_stylebox("panel") as StyleBoxFlat
+	if style:
+		_style = style.duplicate()
+		add_theme_stylebox_override("panel", _style)
 	if not _entry.is_empty():
 		_apply()
+
+
+## The weapon's GameLevels.json entry.
+func get_entry() -> Dictionary:
+	return _entry
 
 
 func is_enabled() -> bool:
@@ -91,6 +112,9 @@ func _update_status() -> void:
 		unselected_icon.visible = enabled and not is_selected()
 	if selected_icon:
 		selected_icon.visible = enabled and is_selected()
+	if _style:
+		var ticked := selected_icon.visible if selected_icon else (enabled and is_selected())
+		_style.border_color = SELECTED_BORDER if ticked else UNSELECTED_BORDER
 
 
 ## A tap or click (press and release in about the same place) toggles the selection of
@@ -108,11 +132,24 @@ func _on_gui_input(event: InputEvent) -> void:
 	if press:
 		_press_at = event.position
 		return
-	var tapped: bool = _press_at != null and (event.position as Vector2).distance_to(_press_at) <= TAP_SLOP
+	var is_tap: bool = _press_at != null and (event.position as Vector2).distance_to(_press_at) <= TAP_SLOP
 	_press_at = null
-	if tapped:
+	if is_tap:
 		accept_event()
+		_play_tap_zoom()
 		toggle_selection()
+		tapped.emit(self)
+
+
+## A quick, smooth zoom out and back from the card's centre.
+func _play_tap_zoom() -> void:
+	if _zoom_tween:
+		_zoom_tween.kill()
+	pivot_offset = size * 0.5
+	scale = Vector2.ONE
+	_zoom_tween = create_tween()
+	_zoom_tween.tween_property(self, "scale", Vector2.ONE * TAP_ZOOM, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_zoom_tween.tween_property(self, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func toggle_selection() -> void:
