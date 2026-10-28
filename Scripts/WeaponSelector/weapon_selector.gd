@@ -18,6 +18,10 @@ extends Node2D
 ##   Label_title          WeaponName
 ##   TextureRect-icon     res://assets/Icons-weapons/<imageName>
 ##   Label2_description   Description, then each "perks" item on its own line
+##
+## Navigation (through the global SceneManager): Panel_Go_btn ("GO") starts the game
+## (game.tscn, the mission chosen on the Game Levels page); Panel_Menu goes back to
+## the previous page (Game Levels when there is none).
 
 const ITEM_SCENE := preload("res://scenes/WeaponSelector/WeaponSelectorItem.tscn")
 ## Description + perks, as the Units list writes it.
@@ -36,6 +40,9 @@ const TAB_INACTIVE_BORDER_WIDTH := 2
 const TAB_TRANSITION := 0.25
 ## A press that moves farther than this before release is not a tap.
 const TAP_SLOP := 14.0
+const GAME_SCENE := "res://scenes/game.tscn"
+## Where Panel_Menu goes when there is no previous page (scene run on its own).
+const FALLBACK_SCENE := "res://scenes/GameLevels/GameLevels.tscn"
 
 @onready var defender_list: Container = find_child("HFlowContainer_defenders", true, false) as Container
 ## The details panel's parts (looked up inside it: the page header has a Label_title too).
@@ -45,6 +52,8 @@ const TAP_SLOP := 14.0
 @onready var detail_description: Label = details.find_child("Label2_description", true, false) as Label if details else null
 @onready var defender_tab: Panel = find_child("Panel_Defender", true, false) as Panel
 @onready var enemy_tab: Panel = find_child("Panel_Enemy", true, false) as Panel
+@onready var panel_menu: Control = find_child("Panel_Menu", true, false) as Control
+@onready var panel_go: Control = find_child("Panel_Go_btn", true, false) as Control
 
 var current_tab := Tab.DEFENDERS
 ## Each tab's own copy of its panel style (tweened on toggle).
@@ -69,6 +78,8 @@ func _ready() -> void:
 	if defender_tab == null or enemy_tab == null:
 		push_warning("WeaponSelector: Panel_Defender / Panel_Enemy missing; the list can't be switched.")
 	_style_tabs(false)
+	_make_button(panel_menu, go_back, "Panel_Menu")
+	_make_button(panel_go, start_game, "Panel_Go_btn")
 	if defender_list == null:
 		push_warning("WeaponSelector: HFlowContainer_defenders is missing; no weapons are listed.")
 		return
@@ -187,6 +198,50 @@ func _play_press_pulse(tab: Control) -> void:
 	var tween := tab.create_tween()
 	tween.tween_property(tab, "scale", Vector2.ONE * 0.94, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(tab, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+# --- Navigation ------------------------------------------------------------------------
+
+## `button` (a panel and its decorations) runs `action` when clicked or tapped.
+func _make_button(button: Control, action: Callable, node_name: String) -> void:
+	if button == null:
+		push_warning("WeaponSelector: no %s node found; that button is unavailable." % node_name)
+		return
+	button.mouse_filter = Control.MOUSE_FILTER_STOP
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	# Its decorative panels and label would catch taps first; let them through.
+	for child in button.find_children("*", "Control", true, false):
+		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.gui_input.connect(_on_button_gui_input.bind(button, action))
+
+
+func _on_button_gui_input(event: InputEvent, button: Control, action: Callable) -> void:
+	# Touch arrives here as an emulated left click (input_devices/pointing/emulate_mouse_from_touch);
+	# raw touch is handled only when that emulation is off, so a tap triggers once.
+	var mouse_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
+	var touch: bool = event is InputEventScreenTouch and event.pressed \
+			and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
+	if mouse_click or touch:
+		button.accept_event()
+		action.call()
+
+
+## GO: a quick press pulse, then the animated change to the game.
+func start_game() -> void:
+	if SceneManager.is_transitioning:
+		return
+	if panel_go:
+		_play_press_pulse(panel_go)
+	SceneManager.change_scene(GAME_SCENE)
+
+
+func go_back() -> void:
+	if SceneManager.is_transitioning:
+		return
+	if SceneManager.can_go_back():
+		SceneManager.go_back()
+	else:
+		SceneManager.change_scene(FALLBACK_SCENE)
 
 
 static func _scroll_of(node: Node) -> ScrollContainer:

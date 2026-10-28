@@ -13,7 +13,7 @@ const NEXT_SCENE := "res://scenes/LandingPage.tscn"
 ## The end card's menu rows (in the landing page copy) and the pages they open: the same
 ## as Scripts/landing_page.gd.
 const MENU := [
-	["UI/Panel/VBoxContainer/HBoxContainer/Label_NewGame", "res://scenes/game.tscn"],
+	["UI/Panel/VBoxContainer/HBoxContainer/Label_NewGame", "res://scenes/GameLevels/GameLevels.tscn"],
 	["UI/Panel/VBoxContainer/HBoxContainer2/Label2_Unit&Towers", "res://scenes/UnitsList/UnitsList.tscn"],
 	["UI/Panel/VBoxContainer/HBoxContainer3/Label2", "res://scenes/GameLevels/GameLevels.tscn"],
 ]

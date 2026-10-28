@@ -1,9 +1,9 @@
 extends Node2D
 ## Landing page menu. Clicking (or tapping) a menu entry opens its scene through the
 ## global SceneManager, which animates the change and ignores repeated clicks
-## during the transition.
+## during the transition. New Game opens the mission selection (Game Levels), which
+## leads on to the weapon selector and then the game.
 
-const GAME_SCENE := "res://scenes/game.tscn"
 const LEVELS_SCENE := "res://scenes/GameLevels/GameLevels.tscn"
 const UNITS_SCENE := "res://scenes/UnitsList/UnitsList.tscn"
 
@@ -13,7 +13,7 @@ const UNITS_SCENE := "res://scenes/UnitsList/UnitsList.tscn"
 
 
 func _ready() -> void:
-	_make_menu_entry(label_new_game, GAME_SCENE)
+	_make_menu_entry(label_new_game, LEVELS_SCENE)
 	_make_menu_entry(label_levels, LEVELS_SCENE)
 	_make_menu_entry(label_units, UNITS_SCENE)
 
@@ -33,7 +33,4 @@ func _on_menu_entry_gui_input(event: InputEvent, label: Label, scene_path: Strin
 			and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
 	if mouse_click or touch:
 		label.accept_event()
-		if scene_path == GAME_SCENE:
-			# New Game plays the first mission of GameLevels.json (no stale selection).
-			GameLevelData.select_first_sub_level()
 		SceneManager.change_scene(scene_path)

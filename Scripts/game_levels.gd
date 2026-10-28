@@ -9,7 +9,8 @@ extends Node2D
 ##                              the game with that configuration later
 ##
 ## Clicking (or tapping) Panel_Menu ("‹ MENU") goes back to the page that opened
-## this one, and Panel_Go_btn ("GO") opens the game, both through the global
+## this one, and Panel_Go_btn ("GO") opens the weapon selector (which then starts
+## the game), both through the global
 ## SceneManager (animated scene change; repeated taps are ignored meanwhile).
 
 ## The user picked a sub-level; `data` is its normalised JSON configuration.
@@ -19,7 +20,7 @@ const STAGE_ITEM_SCENE := preload("res://scenes/GameLevels/ItemStageOrLevel.tscn
 const SUB_LEVEL_ITEM_SCENE := preload("res://scenes/GameLevels/ItemSubLevel.tscn")
 ## Where to go when there is no previous page (e.g. this scene was run on its own).
 const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
-const GAME_SCENE := "res://scenes/game.tscn"
+const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
 
 @onready var panel_menu: Control = find_child("Panel_Menu", true, false)
 @onready var panel_go: Control = find_child("Panel_Go_btn", true, false)
@@ -301,7 +302,8 @@ func _on_panel_go_gui_input(event: InputEvent) -> void:
 		start_game()
 
 
-## Opens the game: a quick press pulse on GO, then the animated scene change.
+## Hands the chosen mission over and opens the weapon selector: a quick press pulse
+## on GO, then the animated scene change.
 ## (The chosen sub-level is available from get_selected_sub_level() for when the
 ## game starts reading its configuration.)
 func start_game() -> void:
@@ -317,7 +319,7 @@ func start_game() -> void:
 	var pulse := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	pulse.tween_property(panel_go, "scale", Vector2(0.93, 0.93), 0.06)
 	pulse.tween_property(panel_go, "scale", Vector2.ONE, 0.12)
-	SceneManager.change_scene(GAME_SCENE)
+	SceneManager.change_scene(WEAPON_SELECTOR_SCENE)
 
 
 func go_back() -> void:
