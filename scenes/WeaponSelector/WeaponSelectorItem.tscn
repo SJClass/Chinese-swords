@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://d2x7404x8cewj" path="res://Scripts/WeaponSelector/weapon_selector_item.gd" id="1_wnscu"]
 [ext_resource type="Texture2D" uid="uid://ctjw4l12kettu" path="res://assets/Icons-weapons/MG.png" id="2_x5qo1"]
+[ext_resource type="Texture2D" uid="uid://cnvh7c5womx7u" path="res://assets/Icons-stages/unchecked.png" id="3_u1ndr"]
 [ext_resource type="Texture2D" uid="uid://d0iv520tgy5cg" path="res://assets/Icons-stages/lock.png" id="3_x5qo1"]
+[ext_resource type="Texture2D" uid="uid://dqbjsy36ssup1" path="res://assets/Icons-stages/checked.png" id="5_b0yof"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fg6q4"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -11,17 +13,25 @@ border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
 border_color = Color(0.46666667, 0.54901963, 0.56078434, 0.57254905)
+corner_radius_top_right = 50
+corner_radius_bottom_left = 50
+corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.46666667, 0.54901963, 0.56078434, 0.57254905)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+corner_radius_top_left = 30
+corner_radius_bottom_right = 30
+corner_detail = 1
 
 [node name="WeaponSelectorItem" type="Panel" unique_id=1800950954]
-custom_minimum_size = Vector2(295, 400)
+custom_minimum_size = Vector2(290, 400)
+offset_right = 290.0
+offset_bottom = 400.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_fg6q4")
 script = ExtResource("1_wnscu")
 
@@ -57,6 +67,7 @@ expand_mode = 4
 stretch_mode = 5
 
 [node name="Label-space3" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1016456526]
+visible = false
 layout_mode = 2
 
 [node name="Label-Rank" type="Label" parent="MarginContainer/VBoxContainer" unique_id=251618545]
@@ -71,7 +82,7 @@ text = "Health -"
 layout_mode = 2
 text = "Creation Time -"
 
-[node name="Panel" type="Panel" parent="." unique_id=1535678313]
+[node name="Panel0-status" type="Panel" parent="." unique_id=1535678313]
 layout_mode = 0
 offset_left = 87.0
 offset_top = 129.0
@@ -79,12 +90,32 @@ offset_right = 212.0
 offset_bottom = 254.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
 
-[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=937093150]
+[node name="TextureRect-lock" type="TextureRect" parent="Panel0-status" unique_id=937093150]
 layout_mode = 0
 offset_left = 13.0
 offset_top = 12.0
 offset_right = 115.0
 offset_bottom = 114.0
 texture = ExtResource("3_x5qo1")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="TextureRect-tick-unselect" type="TextureRect" parent="Panel0-status" unique_id=1789680059]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 115.0
+offset_bottom = 114.0
+texture = ExtResource("3_u1ndr")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="TextureRect-tick" type="TextureRect" parent="Panel0-status" unique_id=57254124]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 115.0
+offset_bottom = 114.0
+texture = ExtResource("5_b0yof")
 expand_mode = 5
 stretch_mode = 5

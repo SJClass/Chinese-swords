@@ -1,11 +1,151 @@
 extends Panel
+## One weapon card of the weapon selector page (WeaponSelectorItem.tscn), filled from a
+## GameLevels.json "Defenders" entry by setup():
+##   Label_title          WeaponName
+##   TextureRect          res://assets/Icons-weapons/<imageName> (the one in the card's
+##                        content; hidden when the file is missing)
+##   Label_creation_time  creationTime, after the label's own caption ("Creation Time -")
+##   Panel0-status        the weapon's status, one of its three pictures:
+##     TextureRect-lock            isEnabled false (locked)
+##     TextureRect-tick-unselect   isEnabled true, isSelected false
+##     TextureRect-tick            isEnabled true, isSelected true
+## Selecting: a tap or click on an unlocked card toggles its isSelected (the two ticks
+## swap). It counts on release, and only if the pointer didn't move away (a drag scrolls
+## the list instead). The entry is the game's loaded data (GameManager), so the in-game weapon menu
+## (which lists weapons that are enabled and selected) follows it; the file is not
+## written. Locked cards ignore taps.
+## Nodes are found by name, so the card's layout can be rearranged in the editor.
+
+## The weapon's selection changed by a tap.
+signal selection_toggled(entry: Dictionary, selected: bool)
+
+const ICON_DIR := "res://assets/Icons-weapons/"
+const KEY_NAME := "WeaponName"
+const KEY_IMAGE_NAME := "imageName"
+const KEY_CREATION_TIME := "creationTime"
+const KEY_ENABLED := "isEnabled"
+const KEY_SELECTED := "isSelected"
+const STATUS_PANEL := "Panel0-status"
+## A press that moves farther than this before release is a drag (scrolling), not a tap.
+const TAP_SLOP := 14.0
+
+@onready var status_panel: Control = find_child(STATUS_PANEL, true, false) as Control
+@onready var title_label: Label = find_child("Label_title", true, false) as Label
+@onready var image: TextureRect = _find_image()
+@onready var creation_time_label: Label = find_child("Label_creation_time", true, false) as Label
+@onready var lock_icon: CanvasItem = find_child("TextureRect-lock", true, false) as CanvasItem
+@onready var unselected_icon: CanvasItem = find_child("TextureRect-tick-unselect", true, false) as CanvasItem
+@onready var selected_icon: CanvasItem = find_child("TextureRect-tick", true, false) as CanvasItem
+
+var _entry := {}
+## The creation time label's caption from the scene (e.g. "Creation Time -").
+var _creation_caption := ""
+## Where the current press started (local), or null when there is none.
+var _press_at: Variant = null
 
 
-# Called when the node enters the scene tree for the first time.
+## Call before or after the card enters the tree.
+func setup(entry: Dictionary) -> void:
+	_entry = entry
+	if is_node_ready():
+		_apply()
+
+
 func _ready() -> void:
-	pass # Replace with function body.
+	if creation_time_label:
+		_creation_caption = creation_time_label.text.strip_edges()
+	# The whole card is the button: its contents let taps through to it. PASS: drags
+	# still reach the scroll list around the cards.
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	for child in find_children("*", "Control", true, false):
+		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gui_input.connect(_on_gui_input)
+	if not _entry.is_empty():
+		_apply()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func is_enabled() -> bool:
+	return _entry.get(KEY_ENABLED) == true
+
+
+func is_selected() -> bool:
+	return _entry.get(KEY_SELECTED) == true
+
+
+func _apply() -> void:
+	if title_label:
+		title_label.text = str(_entry.get(KEY_NAME, ""))
+	if image:
+		_show_image(_entry.get(KEY_IMAGE_NAME))
+	if creation_time_label:
+		creation_time_label.text = "%s %s" % [_creation_caption, _format_time(_entry.get(KEY_CREATION_TIME))]
+	_update_status()
+
+
+## The one status picture that fits isEnabled / isSelected.
+func _update_status() -> void:
+	var enabled := is_enabled()
+	if lock_icon:
+		lock_icon.visible = not enabled
+	if unselected_icon:
+		unselected_icon.visible = enabled and not is_selected()
+	if selected_icon:
+		selected_icon.visible = enabled and is_selected()
+
+
+## A tap or click (press and release in about the same place) toggles the selection of
+## an unlocked weapon. Touches arrive as touch events (the mouse events emulated from
+## them are ignored, so a tap counts once).
+func _on_gui_input(event: InputEvent) -> void:
+	var press: bool
+	if event is InputEventScreenTouch:
+		press = event.pressed
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.device != InputEvent.DEVICE_ID_EMULATION:
+		press = event.pressed
+	else:
+		return
+	if press:
+		_press_at = event.position
+		return
+	var tapped: bool = _press_at != null and (event.position as Vector2).distance_to(_press_at) <= TAP_SLOP
+	_press_at = null
+	if tapped:
+		accept_event()
+		toggle_selection()
+
+
+func toggle_selection() -> void:
+	if _entry.is_empty() or not is_enabled():
+		return
+	_entry[KEY_SELECTED] = not is_selected()
+	_update_status()
+	selection_toggled.emit(_entry, is_selected())
+
+
+## The weapon picture: the TextureRect in the card's content (not one of the status
+## pictures).
+func _find_image() -> TextureRect:
+	var status := get_node_or_null(STATUS_PANEL)
+	for node in find_children("*", "TextureRect", true, false):
+		if status == null or not status.is_ancestor_of(node):
+			return node
+	return null
+
+
+func _show_image(image_name: Variant) -> void:
+	var path := ICON_DIR.path_join(image_name) if image_name is String and image_name != "" else ""
+	var texture: Texture2D = load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+	if texture == null:
+		push_warning("WeaponSelectorItem: no image for \"%s\" (%s = %s)." % [_entry.get(KEY_NAME, "?"), KEY_IMAGE_NAME, image_name])
+	image.texture = texture
+	image.visible = texture != null
+
+
+## "12s" for a number of seconds, "-" when it isn't one.
+static func _format_time(value: Variant) -> String:
+	if value is int or (value is float and is_finite(value) and value == floorf(value)):
+		return "%ds" % int(value)
+	if value is float and is_finite(value):
+		return "%.1fs" % value
+	return "-"

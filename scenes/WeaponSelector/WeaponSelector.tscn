@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_pbs24"]
 [ext_resource type="PackedScene" uid="uid://gkroi6rje6c1" path="res://scenes/WeaponSelector/WeaponSelectorItem.tscn" id="3_h2tvs"]
 [ext_resource type="Texture2D" uid="uid://ctjw4l12kettu" path="res://assets/Icons-weapons/MG.png" id="3_pbs24"]
+[ext_resource type="Script" uid="uid://bnt5ob8ulwua8" path="res://Scripts/WeaponSelector/weapon_selector.gd" id="4_script"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1lk4"]
 bg_color = Color(0.106126174, 0.09320182, 0.03876, 0.79600006)
@@ -13,13 +14,11 @@ bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
 border_width_top = 5
 border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
-bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abwdy"]
 bg_color = Color(0.106126174, 0.09320182, 0.03876, 0.82600003)
 
 [node name="WeaponSelector" type="Node2D" unique_id=503347393]
+script = ExtResource("4_script")
 
 [node name="CommonBackground" parent="." unique_id=2088269169 instance=ExtResource("1_8ypik")]
 
@@ -30,7 +29,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_k1lk4")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=842305140]
 offset_right = 1980.0
-offset_bottom = 1080.0
+offset_bottom = 1164.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
@@ -90,9 +89,19 @@ theme_override_constants/margin_left = 100
 theme_override_constants/margin_right = 100
 
 [node name="Panel" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content" unique_id=130124460]
-custom_minimum_size = Vector2(0, 1000)
+custom_minimum_size = Vector2(0, 850)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qo26i")
+
+[node name="Panel2" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel" unique_id=2026074940]
+layout_mode = 0
+offset_left = 1018.0
+offset_top = 5.0
+offset_right = 1783.0
+offset_bottom = 849.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_abwdy")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel" unique_id=731474213]
 layout_mode = 0
@@ -122,16 +131,6 @@ layout_mode = 2
 theme_override_constants/h_separation = 30
 theme_override_constants/v_separation = 30
 
-[node name="Panel2" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_weapons/MarginContainer/HFlowContainer_defenders" unique_id=1528915356]
-custom_minimum_size = Vector2(295, 400)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
-
-[node name="Panel" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_weapons/MarginContainer/HFlowContainer_defenders" unique_id=509387552]
-custom_minimum_size = Vector2(295, 400)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
-
 [node name="WeaponSelectorItem" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_weapons/MarginContainer/HFlowContainer_defenders" unique_id=1800950954 instance=ExtResource("3_h2tvs")]
 layout_mode = 2
 
@@ -139,31 +138,23 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Panel" type="Panel" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details" unique_id=2026074940]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details" unique_id=783606488]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_abwdy")
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel" unique_id=783606488]
-layout_mode = 0
-offset_right = 773.0
-offset_bottom = 796.0
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel/MarginContainer" unique_id=1765029069]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/MarginContainer" unique_id=1765029069]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel/MarginContainer/VBoxContainer" unique_id=670234410]
+[node name="Label_title" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/MarginContainer/VBoxContainer" unique_id=670234410]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "Name"
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel/MarginContainer/VBoxContainer" unique_id=1370456992]
+[node name="TextureRect-icon" type="TextureRect" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/MarginContainer/VBoxContainer" unique_id=1370456992]
 custom_minimum_size = Vector2(0, 300)
 custom_maximum_size = Vector2(-1, 300)
 layout_mode = 2
@@ -171,8 +162,18 @@ texture = ExtResource("3_pbs24")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="Label2" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/Panel/MarginContainer/VBoxContainer" unique_id=1459110562]
+[node name="Label2_description" type="Label" parent="VBoxContainer/VBoxContainer/MarginContainer_content/Panel/HBoxContainer/ScrollContainer_details/MarginContainer/VBoxContainer" unique_id=1459110562]
+custom_minimum_size = Vector2(673, 500)
+custom_maximum_size = Vector2(673, 500)
 layout_mode = 2
 text = "A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.
+
+A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.
+
+
+A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.
+
+
+A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.
 "
-autowrap_mode = 2
+autowrap_mode = 3
