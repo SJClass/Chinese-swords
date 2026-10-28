@@ -1,12 +1,12 @@
+HBoxContainer
 Panel
-VBoxContainer
-TextureRect
 Label
+TextureRect
+VBoxContainer
 MarginContainer
 RichTextLabel
 Sprite2D
 ScrollContainer
-HBoxContainer
 PanelContainer
 HFlowContainer
 AnimationPlayer

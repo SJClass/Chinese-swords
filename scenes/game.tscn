@@ -143,6 +143,9 @@ result_label = NodePath("Screen/Panel_result/VBoxContainer/RichTextLabel")
 [node name="CommonBgTiles" parent="Screen" unique_id=628563930 instance=ExtResource("2_gee14")]
 show_blocks = false
 show_vehicles = false
+mud_amount = null
+mud_patch_frequency = null
+ground_seed = null
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Screen" unique_id=1011173157]
 anchors_preset = -1
@@ -393,14 +396,22 @@ theme_override_constants/v_separation = 18
 alignment = 1
 
 [node name="Label_restart" type="Label" parent="Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer" unique_id=1188849344]
+custom_minimum_size = Vector2(450.4, 130)
+custom_maximum_size = Vector2(450, 130)
 layout_mode = 2
 text = "Restart"
 label_settings = SubResource("LabelSettings_qo26i")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Label_back" type="Label" parent="Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer" unique_id=894988293]
+custom_minimum_size = Vector2(450, 130)
+custom_maximum_size = Vector2(450, 130)
 layout_mode = 2
 text = "Back"
 label_settings = SubResource("LabelSettings_8nddg")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Panel_Pause" type="Panel" parent="Screen" unique_id=902267816]
 visible = false

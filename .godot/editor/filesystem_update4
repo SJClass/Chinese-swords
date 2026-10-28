@@ -27,3 +27,14 @@ res://Scripts/Weapons/weapon_menu_item.gd
 res://Scripts/Weapons/weapon_placement_manager.gd
 res://scenes/WeaponSelector/WeaponSelector.tscn
 res://scenes/WeaponSelector/WeaponSelectorItem.tscn
+res://Scripts/WeaponSelector/weapon_selector_item.gd
+res://Scripts/WeaponSelector/weapon_selector.gd
+res://Scripts/game_levels.gd
+res://Scripts/landing_page.gd
+res://Scripts/Splash/splash.gd
+res://scenes/LandingPage.tscn
+res://scenes/game.tscn
+res://Scripts/global_scene_manager.gd
+res://scenes/UI/CommonBGTiles.tscn
+res://Scripts/UI/common_bg_tiles.gd
+res://Scripts/Managers/GameManager.gd

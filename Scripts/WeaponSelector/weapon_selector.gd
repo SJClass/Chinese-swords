@@ -19,7 +19,9 @@ extends Node2D
 ##   TextureRect-icon     res://assets/Icons-weapons/<imageName>
 ##   Label2_description   Description, then each "perks" item on its own line
 ##
-## Navigation (through the global SceneManager): Panel_Go_btn ("GO") starts the game
+## Navigation (through the global SceneManager): Panel_Go_btn ("GO") saves the weapon
+## selection (each entry's isSelected, to GameLevels.json through GameManager, when
+## it changed) and then starts the game
 ## (game.tscn, the mission chosen on the Game Levels page) in this page's place, so
 ## going back from the game returns to Game Levels, not here; Panel_Menu goes back to
 ## the previous page (Game Levels when there is none).
@@ -234,6 +236,7 @@ func start_game() -> void:
 		return
 	if panel_go:
 		_play_press_pulse(panel_go)
+	GameManager.save_weapon_selection()  # failures are reported; the game still starts
 	SceneManager.replace_scene(GAME_SCENE)
 
 

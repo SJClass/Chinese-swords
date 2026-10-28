@@ -7887,7 +7887,7 @@
 			],
 			"creationTime": 10,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 102,
@@ -7925,7 +7925,7 @@
 			],
 			"creationTime": 12,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 104,
@@ -7943,7 +7943,7 @@
 				"• Best against: rocket soldiers and vehicles that come close; the Heavy Tank out-ranges it"
 			],
 			"creationTime": 11,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false
 		},
 		{
@@ -7982,7 +7982,7 @@
 			],
 			"creationTime": 7,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 107,
@@ -8001,7 +8001,7 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 108,
@@ -8020,7 +8020,7 @@
 			],
 			"creationTime": 15,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 109,
@@ -8051,7 +8051,7 @@
 			],
 			"creationTime": 20,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 111,
@@ -8068,7 +8068,7 @@
 			],
 			"creationTime": 30,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		},
 		{
 			"DefenderId": 112,
@@ -8087,7 +8087,7 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": false
 		}
 	],
 	"enemies": [
@@ -8105,7 +8105,9 @@
 				"• Attack range: 3.5 tiles (225 px)",
 				"• Movement: walks at 0.6 tiles per second (40 px/s) and stops to shoot",
 				"• Countered by: MG Nest, Sentry Gun, Laser Gun and Mines"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 201,
@@ -8121,7 +8123,9 @@
 				"• Attack range: 4.7 tiles (300 px)",
 				"• Movement: walks at 0.6 tiles per second (40 px/s) and stands still while aiming and reloading",
 				"• Countered by: MG Nest and Laser Gun, which reach him first or kill him between rockets"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 202,
@@ -8137,7 +8141,9 @@
 				"• Attack range: 4.1 tiles (260 px), forward arc only",
 				"• Movement: drives at 0.7 tiles per second (45 px/s) and keeps moving while firing",
 				"• Countered by: Rocket Launcher, several guns together, Tank Trap (slows it to half speed)"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 203,
@@ -8153,7 +8159,9 @@
 				"• Attack range: 6.3 tiles (400 px), in every direction",
 				"• Movement: drives at 0.3 tiles per second (22 px/s) and stops while fighting",
 				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 204,
@@ -8169,7 +8177,9 @@
 				"• Detection range: 6.6 tiles (420 px); attack range: 4.7 tiles (300 px)",
 				"• Movement: flies at 1.1 tiles per second (70 px/s), slowing to 0.4 tiles per second while attacking",
 				"• Countered by: Flak Gun, Drone Catcher, Scud Missile, SAM System"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 205,
@@ -8185,7 +8195,9 @@
 				"• Detection range: 6.6 tiles (420 px); attack range: 4.7 tiles (300 px)",
 				"• Movement: flies at 1.1 tiles per second (70 px/s), slowing to 0.4 tiles per second while attacking",
 				"• Countered by: Flak Gun, Drone Catcher, Scud Missile, SAM System; keep defenders spread out against splash"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 206,
@@ -8201,7 +8213,9 @@
 				"• Detection range: 6.6 tiles (420 px); attack range: 5.9 tiles (380 px), forward only",
 				"• Movement: flies at 1.7 tiles per second (110 px/s), slowing to 0.4 tiles per second while attacking",
 				"• Countered by: Flak Gun, Scud Missile, SAM System"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 207,
@@ -8217,7 +8231,9 @@
 				"• Detection range: 9.4 tiles (600 px); attack range: 8.6 tiles (550 px)",
 				"• Movement: flies at 1.7 tiles per second (110 px/s) without slowing down",
 				"• Countered by: SAM System (also intercepts its missiles), Scud Missile"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 208,
@@ -8233,7 +8249,9 @@
 				"• Attack range: between 3.1 and 9.4 tiles (200 to 600 px) ahead of it",
 				"• Movement: flies at 3.6 tiles per second (230 px/s), always at full speed",
 				"• Countered by: SAM System and Scud Missile placed close together"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 209,
@@ -8249,7 +8267,9 @@
 				"• Target area: defenders within 4.7 tiles (300 px) of its flight path",
 				"• Movement: flies straight at 2.7 tiles per second (170 px/s)",
 				"• Countered by: SAM System and Scud Missile; spread your defenders out"
-			]
+			],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 210,
@@ -8258,7 +8278,9 @@
 			"type": "Ground",
 			"imageName": "BallisticMissile.png",
 			"Description": "Need to add proper text",
-			"perks": []
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 211,
@@ -8267,7 +8289,9 @@
 			"type": "Ground",
 			"imageName": "rocket_truck_icon.png",
 			"Description": "Need to add proper text",
-			"perks": []
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 211,
@@ -8276,7 +8300,9 @@
 			"type": "Ground",
 			"imageName": "carrier_icon.png",
 			"Description": "Need to add proper text",
-			"perks": []
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
 		},
 		{
 			"EnemiesId": 212,
@@ -8285,7 +8311,9 @@
 			"type": "Ground",
 			"imageName": "rail_bot_icon.png",
 			"Description": "Need to add proper text",
-			"perks": []
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
 		}
 	]
 }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnvh7c5womx7u"
-path="res://.godot/imported/checked-2.png-fe8726ad2a1576027061db1b4b527147.ctex"
+uid="uid://b6ly4vdbvi5wi"
+path="res://.godot/imported/grass_mud_atlas.png-dba3c7949c6e0bfd826a274b5c3f99da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Icons-stages/checked-2.png"
-dest_files=["res://.godot/imported/checked-2.png-fe8726ad2a1576027061db1b4b527147.ctex"]
+source_file="res://assets/environment/tiles/Background/grass_mud_atlas.png"
+dest_files=["res://.godot/imported/grass_mud_atlas.png-dba3c7949c6e0bfd826a274b5c3f99da.ctex"]
 
 [params]
 

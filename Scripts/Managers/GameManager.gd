@@ -46,12 +46,15 @@ const KEY_DEFENDERS := "Defenders"
 const KEY_ENEMIES := "enemies"
 const KEY_DEFENDER_ID := "DefenderId"
 const KEY_DEFENDER_ENABLED := "isEnabled"
+const KEY_SELECTED := "isSelected"
 const KEY_UNLOCK_DEFENDER_ID := "UnlockDefenderId"
 
 ## True when run from the editor: res://GameLevels.json is read and written directly.
 var uses_project_file := OS.has_feature("editor")
 ## The merged JSON document (configuration + saved progress), exactly as it is saved.
 var document: Dictionary = {}
+## isSelected of every Defenders / enemies entry as last loaded or saved.
+var _saved_selection := []
 
 
 func _ready() -> void:
@@ -76,6 +79,7 @@ func reload_level_data() -> bool:
 		push_error("GameManager: %s should contain a JSON object." % SOURCE_PATH)
 	if not uses_project_file:
 		_apply_saved_progress()
+	_saved_selection = _selection()
 	# GameLevelData does the validation and the normalised view of the same document.
 	data.parse(JSON.stringify(document))
 	data.report_problems()
@@ -126,6 +130,29 @@ func save_level_data() -> bool:
 	if error != OK:
 		push_error("GameManager: Failed to save GameLevels.json (%s: %s)." % [path, error_string(error)])
 		return false
+	_saved_selection = _selection()
+	return true
+
+
+## True when an isSelected was changed (by the weapon selector) since the file was
+## loaded or last saved.
+func has_unsaved_selection() -> bool:
+	return _selection() != _saved_selection
+
+
+## Saves the weapon selection: the isSelected of every Defenders / enemies entry, as
+## it is now in the loaded document (the weapon selector toggles them there). Nothing
+## is written when it hasn't changed. Returns false (reported) when the file can't be
+## written.
+func save_weapon_selection() -> bool:
+	if not has_unsaved_selection():
+		return true
+	if document.is_empty():
+		push_error("GameManager: can't save the weapon selection: GameLevels.json is not loaded.")
+		return false
+	if not save_level_data():
+		return false
+	print("GameManager: weapon selection saved to %s." % get_save_path())
 	return true
 
 
@@ -239,8 +266,9 @@ func _read_json(path: String, required: bool) -> Dictionary:
 	return {"ok": true, "value": _whole_numbers_as_int(json.data)}
 
 
-## Applies every IsCompleted = true and every unlocked defender (isEnabled = true)
-## from the saved copy to the loaded configuration.
+## Applies every IsCompleted = true, every unlocked defender (isEnabled = true) and
+## the saved weapon selection (isSelected of each defender) from the saved copy to the
+## loaded configuration.
 func _apply_saved_progress() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
@@ -262,6 +290,19 @@ func _apply_saved_progress() -> void:
 			var defender := _find_defender(saved_defender[KEY_DEFENDER_ID])
 			if not defender.is_empty():
 				defender[KEY_DEFENDER_ENABLED] = true
+	for saved_defender in _list(saved.value, KEY_DEFENDERS):
+		if saved_defender is Dictionary and saved_defender.get(KEY_SELECTED) is bool and saved_defender.get(KEY_DEFENDER_ID) is int:
+			var defender := _find_defender(saved_defender[KEY_DEFENDER_ID])
+			if not defender.is_empty():
+				defender[KEY_SELECTED] = saved_defender[KEY_SELECTED]
+
+
+## isSelected of every Defenders and enemies entry, in file order.
+func _selection() -> Array:
+	var states := []
+	for entry in _list(document, KEY_DEFENDERS) + _list(document, KEY_ENEMIES):
+		states.append(entry.get(KEY_SELECTED) if entry is Dictionary else null)
+	return states
 
 
 ## The sub-level object inside `document` (reports which id is missing).
