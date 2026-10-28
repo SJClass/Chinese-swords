@@ -17,6 +17,10 @@ extends Panel
 ## Every tap also gives a short zoom pulse (feedback) and reports the card (tapped), so
 ## the page can show the weapon's details, locked or not. The card's border is amber
 ## (SELECTED_BORDER) while TextureRect-tick is showing, grey (UNSELECTED_BORDER) otherwise.
+## Used for "Defenders" and "enemies" entries alike; Label_creation_time is hidden for
+## entries without a creationTime (enemies). Enemy cards are set up with selectable
+## false: enemies can't be picked to play, so they always show TextureRect-tick (amber
+## border) and taps don't toggle anything (they still zoom and show the details).
 ## Nodes are found by name, so the card's layout can be rearranged in the editor.
 
 ## The weapon's selection changed by a tap.
@@ -47,6 +51,7 @@ const TAP_ZOOM := 1.06
 @onready var selected_icon: CanvasItem = find_child("TextureRect-tick", true, false) as CanvasItem
 
 var _entry := {}
+var _selectable := true
 ## The creation time label's caption from the scene (e.g. "Creation Time -").
 var _creation_caption := ""
 ## Where the current press started (local), or null when there is none.
@@ -56,9 +61,11 @@ var _style: StyleBoxFlat
 var _zoom_tween: Tween
 
 
-## Call before or after the card enters the tree.
-func setup(entry: Dictionary) -> void:
+## Call before or after the card enters the tree. selectable false: a card that always
+## shows the tick and can't be toggled (enemies).
+func setup(entry: Dictionary, selectable := true) -> void:
 	_entry = entry
+	_selectable = selectable
 	if is_node_ready():
 		_apply()
 
@@ -100,20 +107,22 @@ func _apply() -> void:
 		_show_image(_entry.get(KEY_IMAGE_NAME))
 	if creation_time_label:
 		creation_time_label.text = "%s %s" % [_creation_caption, _format_time(_entry.get(KEY_CREATION_TIME))]
+		creation_time_label.visible = _entry.has(KEY_CREATION_TIME)
 	_update_status()
 
 
 ## The one status picture that fits isEnabled / isSelected.
 func _update_status() -> void:
-	var enabled := is_enabled()
+	var enabled := is_enabled() or not _selectable
+	var selected := is_selected() or not _selectable
 	if lock_icon:
 		lock_icon.visible = not enabled
 	if unselected_icon:
-		unselected_icon.visible = enabled and not is_selected()
+		unselected_icon.visible = enabled and not selected
 	if selected_icon:
-		selected_icon.visible = enabled and is_selected()
+		selected_icon.visible = enabled and selected
 	if _style:
-		var ticked := selected_icon.visible if selected_icon else (enabled and is_selected())
+		var ticked := selected_icon.visible if selected_icon else (enabled and selected)
 		_style.border_color = SELECTED_BORDER if ticked else UNSELECTED_BORDER
 
 
@@ -153,7 +162,7 @@ func _play_tap_zoom() -> void:
 
 
 func toggle_selection() -> void:
-	if _entry.is_empty() or not is_enabled():
+	if _entry.is_empty() or not _selectable or not is_enabled():
 		return
 	_entry[KEY_SELECTED] = not is_selected()
 	_update_status()

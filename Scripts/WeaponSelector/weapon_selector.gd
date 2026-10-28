@@ -1,11 +1,20 @@
 extends Node2D
-## Weapon selector page (WeaponSelector.tscn): lists every weapon of GameLevels.json
-## "Defenders" (GameManager.get_defenders(), in file order) as a WeaponSelectorItem in
-## HFlowContainer_defenders. The placeholder cards the scene has there for designing
-## are removed first.
+## Weapon selector page (WeaponSelector.tscn): lists GameLevels.json entries as
+## WeaponSelectorItem cards in HFlowContainer_defenders. The placeholder cards the scene
+## has there for designing are removed first.
+##
+## Tabs: Panel_Defender and Panel_Enemy act as a two-way toggle. Tapping one makes it
+## the active tab (amber, no border) and the other inactive (dark, grey 2 px border),
+## with a smooth colour/border transition and a small press pulse, and fills the list:
+##   Panel_Defender   "Defenders" (GameManager.get_defenders())
+##   Panel_Enemy      "enemies"   (GameManager.get_enemies())
+## Defender cards show lock / tick status from isEnabled / isSelected, and a tap on an
+## enabled one toggles its isSelected (in memory). Enemy cards can't be selected to play:
+## they always show TextureRect-tick and taps only show their details.
+## The page opens on Defenders.
 ##
 ## Details: the panel in ScrollContainer_details shows the weapon last tapped (the
-## first one when the page opens):
+## first one of the list when it is filled):
 ##   Label_title          WeaponName
 ##   TextureRect-icon     res://assets/Icons-weapons/<imageName>
 ##   Label2_description   Description, then each "perks" item on its own line
@@ -15,36 +24,87 @@ const ITEM_SCENE := preload("res://scenes/WeaponSelector/WeaponSelectorItem.tscn
 const UnitListItem := preload("res://Scripts/UnitsList/unit_list_item.gd")
 const ICON_DIR := "res://assets/Icons-weapons/"
 
+enum Tab { DEFENDERS, ENEMIES }
+
+const TAB_ACTIVE_BG := Color("e89a09")
+const TAB_ACTIVE_BORDER := Color("e89a09")
+const TAB_ACTIVE_BORDER_WIDTH := 0
+const TAB_INACTIVE_BG := Color("1c170a")
+const TAB_INACTIVE_BORDER := Color("778c8f92")
+const TAB_INACTIVE_BORDER_WIDTH := 2
+## Length of a tab's colour/border transition.
+const TAB_TRANSITION := 0.25
+## A press that moves farther than this before release is not a tap.
+const TAP_SLOP := 14.0
+
 @onready var defender_list: Container = find_child("HFlowContainer_defenders", true, false) as Container
 ## The details panel's parts (looked up inside it: the page header has a Label_title too).
 @onready var details: Node = find_child("ScrollContainer_details", true, false)
 @onready var detail_title: Label = details.find_child("Label_title", true, false) as Label if details else null
 @onready var detail_icon: TextureRect = details.find_child("TextureRect-icon", true, false) as TextureRect if details else null
 @onready var detail_description: Label = details.find_child("Label2_description", true, false) as Label if details else null
+@onready var defender_tab: Panel = find_child("Panel_Defender", true, false) as Panel
+@onready var enemy_tab: Panel = find_child("Panel_Enemy", true, false) as Panel
+
+var current_tab := Tab.DEFENDERS
+## Each tab's own copy of its panel style (tweened on toggle).
+var _tab_styles := {}
+var _tab_tweens := {}
+var _tab_press_at := {}
 
 
 func _ready() -> void:
+	for tab in [defender_tab, enemy_tab]:
+		if tab == null:
+			continue
+		var style := tab.get_theme_stylebox("panel") as StyleBoxFlat
+		if style:
+			style = style.duplicate()
+			tab.add_theme_stylebox_override("panel", style)
+			_tab_styles[tab] = style
+		tab.mouse_filter = Control.MOUSE_FILTER_STOP
+		for child in tab.find_children("*", "Control", true, false):
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tab.gui_input.connect(_on_tab_gui_input.bind(tab))
+	if defender_tab == null or enemy_tab == null:
+		push_warning("WeaponSelector: Panel_Defender / Panel_Enemy missing; the list can't be switched.")
+	_style_tabs(false)
 	if defender_list == null:
 		push_warning("WeaponSelector: HFlowContainer_defenders is missing; no weapons are listed.")
 		return
 	_populate()
 
 
+## Shows the Defenders or enemies list (and restyles the tabs).
+func select_tab(tab: Tab) -> void:
+	if tab == current_tab:
+		return
+	current_tab = tab
+	_style_tabs(true)
+	if defender_list:
+		_populate()
+
+
 func _populate() -> void:
 	for child in defender_list.get_children():
 		defender_list.remove_child(child)
 		child.queue_free()
+	var enemies := current_tab == Tab.ENEMIES
 	var first: Dictionary = {}
-	for entry in GameManager.get_defenders():
+	for entry in (GameManager.get_enemies() if enemies else GameManager.get_defenders()):
 		if not entry is Dictionary:
-			push_warning("WeaponSelector: a Defenders entry isn't an object; skipped.")
+			push_warning("WeaponSelector: a list entry isn't an object; skipped.")
 			continue
 		var item := ITEM_SCENE.instantiate()
-		item.setup(entry)
+		item.setup(entry, not enemies)
 		item.tapped.connect(_on_item_tapped)
 		defender_list.add_child(item)
 		if first.is_empty():
 			first = entry
+	var scroll := _scroll_of(defender_list)
+	if scroll:
+		scroll.scroll_vertical = 0
+		scroll.scroll_horizontal = 0
 	if not first.is_empty():
 		show_details(first)
 
@@ -53,7 +113,7 @@ func _on_item_tapped(item: Control) -> void:
 	show_details(item.get_entry())
 
 
-## Fills the details panel with one Defenders entry.
+## Fills the details panel with one Defenders / enemies entry.
 func show_details(entry: Dictionary) -> void:
 	if detail_title:
 		detail_title.text = str(entry.get("WeaponName", ""))
@@ -67,3 +127,70 @@ func show_details(entry: Dictionary) -> void:
 		detail_icon.visible = texture != null
 	if detail_description:
 		detail_description.text = UnitListItem.describe(entry)
+
+
+# --- Tabs ----------------------------------------------------------------------------
+
+## A tap (press and release in about the same place) on a tab selects it. Touches
+## arrive as touch events; the mouse events emulated from them are ignored.
+func _on_tab_gui_input(event: InputEvent, tab: Panel) -> void:
+	var press: bool
+	if event is InputEventScreenTouch:
+		press = event.pressed
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.device != InputEvent.DEVICE_ID_EMULATION:
+		press = event.pressed
+	else:
+		return
+	tab.accept_event()
+	if press:
+		_tab_press_at[tab] = event.position
+		return
+	var start: Variant = _tab_press_at.get(tab)
+	_tab_press_at.erase(tab)
+	if start == null or (event.position as Vector2).distance_to(start) > TAP_SLOP:
+		return
+	_play_press_pulse(tab)
+	select_tab(Tab.DEFENDERS if tab == defender_tab else Tab.ENEMIES)
+
+
+## Active / inactive look of both tabs, tweened or at once.
+func _style_tabs(animate: bool) -> void:
+	var active := defender_tab if current_tab == Tab.DEFENDERS else enemy_tab
+	for tab in [defender_tab, enemy_tab]:
+		var style: StyleBoxFlat = _tab_styles.get(tab)
+		if style == null:
+			continue
+		var on: bool = tab == active
+		var bg := TAB_ACTIVE_BG if on else TAB_INACTIVE_BG
+		var border := TAB_ACTIVE_BORDER if on else TAB_INACTIVE_BORDER
+		var width := TAB_ACTIVE_BORDER_WIDTH if on else TAB_INACTIVE_BORDER_WIDTH
+		if _tab_tweens.get(tab):
+			_tab_tweens[tab].kill()
+		if not animate:
+			style.bg_color = bg
+			style.border_color = border
+			style.set_border_width_all(width)
+			continue
+		var tween := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(style, "bg_color", bg, TAB_TRANSITION)
+		tween.tween_property(style, "border_color", border, TAB_TRANSITION)
+		for side in ["border_width_left", "border_width_top", "border_width_right", "border_width_bottom"]:
+			tween.tween_property(style, side, width, TAB_TRANSITION)
+		_tab_tweens[tab] = tween
+
+
+## A quick press-in and spring back, like a button.
+func _play_press_pulse(tab: Control) -> void:
+	tab.pivot_offset = tab.size * 0.5
+	tab.scale = Vector2.ONE
+	var tween := tab.create_tween()
+	tween.tween_property(tab, "scale", Vector2.ONE * 0.94, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(tab, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+static func _scroll_of(node: Node) -> ScrollContainer:
+	var parent := node.get_parent() if node else null
+	while parent and not parent is ScrollContainer:
+		parent = parent.get_parent()
+	return parent as ScrollContainer
