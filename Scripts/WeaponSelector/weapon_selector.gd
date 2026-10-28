@@ -20,7 +20,8 @@ extends Node2D
 ##   Label2_description   Description, then each "perks" item on its own line
 ##
 ## Navigation (through the global SceneManager): Panel_Go_btn ("GO") starts the game
-## (game.tscn, the mission chosen on the Game Levels page); Panel_Menu goes back to
+## (game.tscn, the mission chosen on the Game Levels page) in this page's place, so
+## going back from the game returns to Game Levels, not here; Panel_Menu goes back to
 ## the previous page (Game Levels when there is none).
 
 const ITEM_SCENE := preload("res://scenes/WeaponSelector/WeaponSelectorItem.tscn")
@@ -226,13 +227,14 @@ func _on_button_gui_input(event: InputEvent, button: Control, action: Callable) 
 		action.call()
 
 
-## GO: a quick press pulse, then the animated change to the game.
+## GO: a quick press pulse, then the animated change to the game, replacing this page
+## in the history (the game's Back leads to Game Levels).
 func start_game() -> void:
 	if SceneManager.is_transitioning:
 		return
 	if panel_go:
 		_play_press_pulse(panel_go)
-	SceneManager.change_scene(GAME_SCENE)
+	SceneManager.replace_scene(GAME_SCENE)
 
 
 func go_back() -> void:

@@ -9,6 +9,8 @@ extends Node
 ##
 ##   SceneManager.change_scene("res://scenes/game.tscn")   # forward
 ##   SceneManager.go_back()                                # back to the previous scene
+##   SceneManager.replace_scene("res://scenes/game.tscn")  # forward, leaving no way back
+##                                                         # to the scene being left
 ##   SceneManager.restart_current_scene()                  # fresh copy, history untouched
 ##
 ## Forward navigation pushes the scene being left onto the history; going back pops
@@ -16,7 +18,10 @@ extends Node
 ##   LandingPage -> game -> Levels      history [LandingPage, game]
 ##   go_back()  -> game                 history [LandingPage]
 ##   go_back()  -> LandingPage          history []
-## Restarting reloads the current scene without touching the history.
+## Restarting reloads the current scene without touching the history. Replacing goes
+## forward without recording the scene being left, so going back skips it:
+##   Levels -> WeaponSelector -> replace_scene(game)   history [.., Levels]
+##   go_back()  -> Levels
 ##
 ## Every change is animated: the screen fades to dark, the scene changes, and the
 ## new scene fades in. The overlay swallows clicks while it runs.
@@ -40,7 +45,7 @@ var transitions_enabled := true
 var fade_duration := 0.3
 var fade_color := Color(0.06, 0.07, 0.04)
 
-enum Move { FORWARD, BACK, RESTART }
+enum Move { FORWARD, BACK, RESTART, REPLACE }
 
 var _pending_path := ""
 var _pending_move := Move.FORWARD
@@ -63,6 +68,15 @@ func change_scene(scene_path: String) -> void:
 	if scene_path == current_scene_path:
 		return  # already there; no duplicate instance
 	_navigate(scene_path, Move.FORWARD)
+
+
+## Goes forward to `scene_path` without recording the scene being left: go_back() from
+## there returns to the scene before it (e.g. the weapon selector is skipped on the way
+## back from the game).
+func replace_scene(scene_path: String) -> void:
+	if scene_path == current_scene_path:
+		return
+	_navigate(scene_path, Move.REPLACE)
 
 
 ## Returns to the previous scene in the history (does nothing if there is none).
