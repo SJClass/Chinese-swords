@@ -1,26 +1,43 @@
 @tool
 extends Node2D
-## Shared menu background (CommonBGTiles.tscn): a grass floor with patches of mud.
+## Shared menu background (CommonBGTiles.tscn): a ground floor with patches.
 ##
-## The `background` layer uses one small tile sheet (grass_mud_atlas.png, 64 px tiles)
-## whose tiles all share the same pixels along their edges, so any tile fits any
-## neighbour without seams:
-##   row 0, cols 0-3   grass variants
-##   row 0, cols 4-6   mud variants
-##   rows 1-2          grass/mud edge tiles for the 14 mixed corner patterns, index
+## Five ground layers share one layout, each with its own small tile sheet (64 px tiles,
+## in assets/environment/tiles/Background):
+##   background_GreenMud                 green lawn + mud      grass_mud_atlas.png
+##   background_yellowishGreenlawn_Mud   yellowish lawn + mud  yellow_lawn_mud_atlas.png
+##   Background_green_lawn_withrocks     yellowish lawn + mud + rocks
+##                                                             yellow_lawn_rocks_atlas.png
+##   background_desert                   sand + packed gravel  desert_atlas.png
+##   background_snow                     snow + frozen dirt    snow_atlas.png
+## Every sheet has the same layout, and its tiles all share the same pixels along their
+## edges, so any tile fits any neighbour without seams ("ground" = lawn / sand / snow,
+## "patch" = mud / gravel / dirt):
+##   row 0, cols 0-3   ground variants
+##   row 0, cols 4-6   patch variants
+##   rows 1-2          ground/patch edge tiles for the 14 mixed corner patterns, index
 ##                     (corner bits - 1) row-major, 7 per row; bits TL=1, TR=2, BL=4,
-##                     BR=8, a set bit = mud at that corner
-## Where the mud lies is decided per map vertex by a seeded noise (same pattern every
-## run), and each cell takes the tile matching its four corners. The scene saves the
-## floor of the 1920x1080 design area; at runtime the whole visible area (screens of
-## any shape) is generated the same way, so the ground continues edge to edge. The
-## decoration layers (blocks, vehicles) stay as designed.
-## Each of the three layers can be shown or hidden per instance (Inspector → Layers);
-## the toggles also apply live in the editor.
+##                     BR=8, a set bit = patch at that corner
+## Where the patches lie is decided per map vertex by a seeded noise (same pattern
+## every run), and each cell takes the tile matching its four corners; all ground
+## layers get the same cells, so switching between them keeps the layout. The scene
+## saves the floor of the 1920x1080 design area; at runtime the whole visible area
+## (screens of any shape) is generated the same way, so the ground continues edge to
+## edge. The decoration layers (blocks, vehicles) stay as designed.
+## Each layer can be shown or hidden per instance (Inspector → Layers); the toggles
+## also apply live in the editor. Show one ground at a time: where several are shown,
+## the one lowest in the scene tree (drawn last) covers the others.
 
-const LAYER_BACKGROUND := "background"
+const LAYER_GREEN_MUD := "background_GreenMud"
+const LAYER_YELLOW_LAWN_MUD := "background_yellowishGreenlawn_Mud"
+const LAYER_YELLOW_LAWN_ROCKS := "Background_green_lawn_withrocks"
+const LAYER_DESERT := "background_desert"
+const LAYER_SNOW := "background_snow"
 const LAYER_BLOCKS := "blocks"
 const LAYER_VEHICLES := "vehicles"
+## Layers painted by `paint` (same tile layout on each).
+const GROUND_LAYERS: Array[String] = [LAYER_GREEN_MUD, LAYER_YELLOW_LAWN_MUD,
+		LAYER_YELLOW_LAWN_ROCKS, LAYER_DESERT, LAYER_SNOW]
 
 ## Tile sheet layout (see above).
 const GRASS_VARIANTS := 4
@@ -31,10 +48,30 @@ const ATLAS_SOURCE := 0
 const CALIBRATION_SIZE := 96
 
 @export_group("Layers")
-## Shows the `background` layer (the ground tiles).
-@export var show_background := true:
+## Shows the `background_GreenMud` layer (green lawn with mud).
+@export var show_green_mud := true:
 	set(value):
-		show_background = value
+		show_green_mud = value
+		_apply_layer_visibility()
+## Shows the `background_yellowishGreenlawn_Mud` layer (yellowish lawn with mud).
+@export var show_yellow_lawn_mud := false:
+	set(value):
+		show_yellow_lawn_mud = value
+		_apply_layer_visibility()
+## Shows the `Background_green_lawn_withrocks` layer (yellowish lawn, mud and rocks).
+@export var show_yellow_lawn_rocks := false:
+	set(value):
+		show_yellow_lawn_rocks = value
+		_apply_layer_visibility()
+## Shows the `background_desert` layer (sand with packed gravel).
+@export var show_desert := false:
+	set(value):
+		show_desert = value
+		_apply_layer_visibility()
+## Shows the `background_snow` layer (snow with frozen dirt).
+@export var show_snow := false:
+	set(value):
+		show_snow = value
 		_apply_layer_visibility()
 ## Shows the `blocks` layer.
 @export var show_blocks := true:
@@ -48,14 +85,15 @@ const CALIBRATION_SIZE := 96
 		_apply_layer_visibility()
 
 @export_group("Ground")
-## Share of the ground covered by mud (0 = all grass, 1 = all mud).
+## Share of the ground covered by patches (0 = none, 1 = all patch).
 @export_range(0.0, 1.0, 0.01) var mud_amount := 0.25
-## Size of the mud patches: higher = smaller, more scattered patches.
+## Size of the patches: higher = smaller, more scattered patches.
 @export_range(0.01, 1.0, 0.01) var mud_patch_frequency := 0.2
-## Changes the mud pattern (each seed gives another layout).
+## Changes the patch pattern (each seed gives another layout).
 @export var ground_seed := 7
 
-@onready var background: TileMapLayer = $background
+## Map coordinates of every ground layer (they all share the same transform).
+@onready var background: TileMapLayer = get_node(LAYER_GREEN_MUD)
 
 var _noise: FastNoiseLite
 var _threshold := 0.0
@@ -65,17 +103,20 @@ func _ready() -> void:
 	_apply_layer_visibility()
 	# Runtime only: the editor shows the floor saved in the scene, and never saves the
 	# extra cells of a larger screen.
-	if Engine.is_editor_hint() or background == null or background.tile_set == null:
+	if Engine.is_editor_hint() or background == null:
 		return
 	get_viewport().size_changed.connect(_fill.call_deferred)
 	_fill.call_deferred()
 
 
-## Applies the three toggles to their layers (once the scene's children exist).
+## Applies the toggles to their layers (once the scene's children exist).
 func _apply_layer_visibility() -> void:
 	if not is_node_ready():
 		return
-	for layer_visible: Array in [[LAYER_BACKGROUND, show_background], [LAYER_BLOCKS, show_blocks], [LAYER_VEHICLES, show_vehicles]]:
+	for layer_visible: Array in [[LAYER_GREEN_MUD, show_green_mud],
+			[LAYER_YELLOW_LAWN_MUD, show_yellow_lawn_mud], [LAYER_YELLOW_LAWN_ROCKS, show_yellow_lawn_rocks],
+			[LAYER_DESERT, show_desert], [LAYER_SNOW, show_snow],
+			[LAYER_BLOCKS, show_blocks], [LAYER_VEHICLES, show_vehicles]]:
 		var layer := get_node_or_null(NodePath(layer_visible[0])) as CanvasItem
 		if layer:
 			layer.visible = layer_visible[1]
@@ -91,8 +132,16 @@ func _fill() -> void:
 	paint(Rect2i(top_left, bottom_right - top_left + Vector2i.ONE))
 
 
-## Paints the floor on `cells` (map coordinates) of the background layer.
+## Paints the floor on `cells` (map coordinates) of every ground layer (hidden ones
+## too, so a toggle shows a complete floor at once).
 func paint(cells: Rect2i) -> void:
+	var layers: Array[TileMapLayer] = []
+	for layer_name in GROUND_LAYERS:
+		var layer := get_node_or_null(layer_name) as TileMapLayer
+		if layer and layer.tile_set:
+			layers.append(layer)
+	if layers.is_empty():
+		return
 	_prepare_noise()
 	# Corner flags first (one per vertex), shared by the four cells around each.
 	var size := cells.size + Vector2i.ONE
@@ -106,7 +155,9 @@ func paint(cells: Rect2i) -> void:
 			var bits := mud[y * size.x + x] | mud[y * size.x + x + 1] << 1 \
 					| mud[(y + 1) * size.x + x] << 2 | mud[(y + 1) * size.x + x + 1] << 3
 			var cell := cells.position + Vector2i(x, y)
-			background.set_cell(cell, ATLAS_SOURCE, _tile_for(bits, cell))
+			var tile := _tile_for(bits, cell)
+			for layer in layers:
+				layer.set_cell(cell, ATLAS_SOURCE, tile)
 
 
 func _prepare_noise() -> void:

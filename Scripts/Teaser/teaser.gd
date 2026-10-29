@@ -924,16 +924,8 @@ func _apply_view() -> void:
 ## Ground tiles everywhere any shot can look (the shared background only fills the
 ## screen it is on).
 func _fill_ground(tiles: Node) -> void:
-	var layer := tiles.get("background") as TileMapLayer
-	var source: int = tiles.get("_source") if tiles.get("_source") != null else -1
-	if layer == null or source < 0:
-		return
-	var atlas: Vector2i = tiles.get("_atlas")
-	var alternative: int = tiles.get("_alternative")
-	for x in range(-12, 44):
-		for y in range(-10, 28):
-			if layer.get_cell_source_id(Vector2i(x, y)) == -1:
-				layer.set_cell(Vector2i(x, y), source, atlas, alternative)
+	if tiles.has_method("paint"):
+		tiles.paint(Rect2i(-12, -10, 56, 38))
 
 ## A hard cut to the shot's framing, then a slow push / pan through it (in real time,
 ## unaffected by the slow motion).
