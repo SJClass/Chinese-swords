@@ -7887,7 +7887,7 @@
 			],
 			"creationTime": 10,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
 		},
 		{
 			"DefenderId": 102,
@@ -7925,7 +7925,7 @@
 			],
 			"creationTime": 12,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
 		},
 		{
 			"DefenderId": 104,
@@ -7963,7 +7963,7 @@
 			],
 			"creationTime": 5.5,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
 		},
 		{
 			"DefenderId": 106,
