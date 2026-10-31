@@ -1,0 +1,341 @@
+[gd_scene format=3 uid="uid://cx3upmgox8efb"]
+
+[ext_resource type="Script" uid="uid://dw7urwe3eby47" path="res://Scripts/Defenders/Tower/ArtilleryGunSystem/artillery_gun_system.gd" id="1_8hf4m"]
+[ext_resource type="Texture2D" uid="uid://brsav55jr6ba1" path="res://assets/Defenders/Tower/ArtilleryGunSystem/howitzer_base_fire_sheet.png" id="1_mi8xk"]
+[ext_resource type="Texture2D" uid="uid://dlbfcpj6vh8tm" path="res://assets/Defenders/Tower/ArtilleryGunSystem/howitzer_gun_fire_sheet.png" id="2_72rhn"]
+
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/ArtilleryGunSystem/artillery_shell.tscn" id="shell_scene"]
+[ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_launcher_launch"]
+[ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
+size = Vector2(250, 230)
+
+
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 1200.0
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_launch_smoke"]
+_data = [Vector2(0, 0.4), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_launch_smoke"]
+offsets = PackedFloat32Array(0, 0.1, 1)
+colors = PackedColorArray(1, 0.85, 0.5, 0.9, 0.75, 0.72, 0.68, 0.7, 0.6, 0.58, 0.55, 0)
+
+[sub_resource type="Gradient" id="Gradient_shockwave"]
+offsets = PackedFloat32Array(0, 0.72, 0.86, 1)
+colors = PackedColorArray(1, 0.9, 0.7, 0, 1, 0.9, 0.7, 0, 1, 0.85, 0.6, 0.9, 1, 0.8, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shockwave"]
+gradient = SubResource("Gradient_shockwave")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_blast_smoke_scale"]
+_data = [Vector2(0, 0.5), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_blast_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.3, 0.27, 0.24, 0, 0.28, 0.26, 0.23, 0.75, 0.45, 0.43, 0.4, 0)
+
+[sub_resource type="Gradient" id="Gradient_debris"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.55, 0.45, 0.28, 1, 0.42, 0.34, 0.2, 1, 0.42, 0.34, 0.2, 0)
+
+[sub_resource type="Curve" id="Curve_blast_scale"]
+_data = [Vector2(0, 0.6), 0.0, 2.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_blast"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.8, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85, 0.45, 0.15, 0.05, 0.4, 0.2, 0.08, 0.04, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
+
+[sub_resource type="Curve" id="Curve_fire_scale"]
+_data = [Vector2(0, 0.6), 0.0, 0.8, 0, 0, Vector2(1, 1.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.75, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.62, 0.15, 1, 0.85, 0.3, 0.05, 0.9, 0.3, 0.25, 0.22, 0.6, 0.2, 0.18, 0.17, 0)
+
+[sub_resource type="Animation" id="Animation_m6gby"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_gun:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_l0s8c"]
+resource_name = "firing"
+length = 4.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1000001, 3.2, 3.3, 3.4, 3.5, 3.6000001, 3.7, 3.8, 3.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_gun:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9, 3, 3.1000001, 3.2, 3.3, 3.4, 3.5, 3.6000001, 3.7, 3.8, 3.9, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 39]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v8h0n"]
+_data = {
+&"RESET": SubResource("Animation_m6gby"),
+&"firing": SubResource("Animation_l0s8c")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[node name="ArtilleryGunSystem" type="Area2D" unique_id=1297295289 node_paths=PackedStringArray("firing_animation_player", "muzzle", "fire_particles", "shockwave", "health_bar", "blast_particles", "spark_particles", "debris_particles", "smoke_particles", "blast_light")]
+rotation = -1.5707964
+scale = Vector2(0.4, 0.4)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_8hf4m")
+firing_animation_player = NodePath("Sprite2D_base/AnimationPlayer_base")
+muzzle = NodePath("Sprite2D_base/Sprite2D_gun/FiringPoint")
+minimum_firing_range = 200.0
+maximum_firing_range = 600.0
+target_vehicles_only = true
+rotation_speed_degrees = 60.0
+rocket_scene = ExtResource("shell_scene")
+rocket_speed = 1100.0
+rocket_damage = 75.0
+fire_particles = NodePath("Destruction/Fire")
+shockwave = NodePath("Destruction/Shockwave")
+barrel_direction_degrees = -90.0
+spread_degrees = 0.0
+fire_sound_effect = ExtResource("fx_launcher_launch")
+destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
+recoil_amount = 0.0
+recoil_kick_degrees = 0.0
+max_health = 250.0
+health_bar = NodePath("ProgressBar")
+blast_particles = NodePath("Destruction/Blast")
+spark_particles = NodePath("Destruction/Sparks")
+debris_particles = NodePath("Destruction/Debris")
+smoke_particles = NodePath("Destruction/Smoke")
+blast_light = NodePath("Destruction/BlastLight")
+blast_light_energy = 2.0
+destruction_duration = 2.2
+wreck_fade_time = 0.6
+remove_bullets_on_destroy = true
+
+[node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=481997713]
+texture = ExtResource("1_mi8xk")
+hframes = 10
+vframes = 4
+
+[node name="Sprite2D_gun" type="Sprite2D" parent="Sprite2D_base" unique_id=1778335677]
+position = Vector2(0, -72)
+texture = ExtResource("2_72rhn")
+offset = Vector2(0, -180)
+hframes = 10
+vframes = 4
+
+[node name="FiringPoint" type="Marker2D" parent="Sprite2D_base/Sprite2D_gun" unique_id=1297295301]
+position = Vector2(0, -267)
+
+[node name="AnimationPlayer_base" type="AnimationPlayer" parent="Sprite2D_base" unique_id=375488775]
+libraries/ = SubResource("AnimationLibrary_v8h0n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524888870]
+position = Vector2(-1.5, 3.5)
+shape = SubResource("RectangleShape2D_8nddg")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=553924515]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=4050543]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="Destruction" type="Node2D" parent="." unique_id=736203524]
+scale = Vector2(2, 2)
+
+[node name="Shockwave" type="Sprite2D" parent="Destruction" unique_id=1715373189]
+visible = false
+texture = SubResource("GradientTexture2D_shockwave")
+
+[node name="Smoke" type="CPUParticles2D" parent="Destruction" unique_id=989519824]
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 1.8
+one_shot = true
+explosiveness = 0.6
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 110.0
+damping_min = 40.0
+damping_max = 60.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 1.2
+scale_amount_max = 2.2
+scale_amount_curve = SubResource("Curve_blast_smoke_scale")
+color_ramp = SubResource("Gradient_blast_smoke")
+
+[node name="Debris" type="CPUParticles2D" parent="Destruction" unique_id=808818919]
+emitting = false
+amount = 14
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 420.0
+angular_velocity_min = -540.0
+angular_velocity_max = 540.0
+damping_min = 450.0
+damping_max = 600.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 7.0
+scale_amount_max = 14.0
+color_ramp = SubResource("Gradient_debris")
+
+[node name="Blast" type="CPUParticles2D" parent="Destruction" unique_id=1227136419]
+emitting = false
+amount = 28
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 240.0
+damping_min = 350.0
+damping_max = 450.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_blast_scale")
+color_ramp = SubResource("Gradient_blast")
+
+[node name="Sparks" type="CPUParticles2D" parent="Destruction" unique_id=1873146075]
+material = SubResource("CanvasItemMaterial_additive")
+emitting = false
+amount = 24
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 350.0
+initial_velocity_max = 700.0
+damping_min = 600.0
+damping_max = 900.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_sparks")
+
+[node name="BlastLight" type="PointLight2D" parent="Destruction" unique_id=1078731560]
+color = Color(1, 0.62, 0.25, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_soft")
+texture_scale = 10.0
+
+[node name="Fire" type="CPUParticles2D" parent="Destruction" unique_id=330273499]
+emitting = false
+amount = 40
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.35
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 30.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+damping_min = 10.0
+damping_max = 20.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_fire_scale")
+color_ramp = SubResource("Gradient_fire")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1311880329]
+offset_left = -143.0
+offset_top = -44.0
+offset_right = -131.0
+offset_bottom = 43.0
+value = 100.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")

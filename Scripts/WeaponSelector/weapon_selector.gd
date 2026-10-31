@@ -25,6 +25,10 @@ extends Node2D
 ## (game.tscn, the mission chosen on the Game Levels page) in this page's place, so
 ## going back from the game returns to Game Levels, not here; Panel_Menu goes back to
 ## the previous page (Game Levels when there is none).
+##
+## Screens of another shape (stretch aspect "expand", e.g. wider phones): the page's
+## 1920x1080 layout (VBoxContainer2) stays centred and its dark backdrop (Panel) covers
+## the whole screen (ScreenFit).
 
 const ITEM_SCENE := preload("res://scenes/WeaponSelector/WeaponSelectorItem.tscn")
 ## Description + perks, as the Units list writes it.
@@ -57,6 +61,9 @@ const FALLBACK_SCENE := "res://scenes/GameLevels/GameLevels.tscn"
 @onready var enemy_tab: Panel = find_child("Panel_Enemy", true, false) as Panel
 @onready var panel_menu: Control = find_child("Panel_Menu", true, false) as Control
 @onready var panel_go: Control = find_child("Panel_Go_btn", true, false) as Control
+## The dark backdrop and the page layout (direct children of this node).
+@onready var backdrop: Control = get_node_or_null("Panel") as Control
+@onready var layout: Control = get_node_or_null("VBoxContainer2") as Control
 
 var current_tab := Tab.DEFENDERS
 ## Each tab's own copy of its panel style (tweened on toggle).
@@ -66,6 +73,8 @@ var _tab_press_at := {}
 
 
 func _ready() -> void:
+	get_viewport().size_changed.connect(_fit_layout)
+	_fit_layout()
 	for tab in [defender_tab, enemy_tab]:
 		if tab == null:
 			continue
@@ -87,6 +96,16 @@ func _ready() -> void:
 		push_warning("WeaponSelector: HFlowContainer_defenders is missing; no weapons are listed.")
 		return
 	_populate()
+
+
+## Centres the layout on the screen and stretches the backdrop over all of it.
+func _fit_layout() -> void:
+	if backdrop:
+		var rect := ScreenFit.visible_rect(self)
+		backdrop.position = rect.position
+		backdrop.size = rect.size
+	if layout:
+		layout.position = ScreenFit.design_offset(self)
 
 
 ## Shows the Defenders or enemies list (and restyles the tabs).

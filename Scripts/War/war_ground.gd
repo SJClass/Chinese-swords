@@ -107,6 +107,11 @@ var _streams := {}
 
 
 func _ready() -> void:
+	# Tyre / track / foot marks of moving enemies, on the ground under every unit.
+	var marks: Node2D = preload("res://Scripts/War/ground_marks.gd").new()
+	marks.name = "GroundMarks"
+	add_child(marks)
+	move_child(marks, 0)
 	for type in ENEMY_TYPES:
 		# Each stream owns a Timer child: freed with this node, so a pending spawn can
 		# never fire into a scene that has been left or reloaded.

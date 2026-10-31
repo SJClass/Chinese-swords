@@ -397,11 +397,34 @@ func _setup_battlefield_fit() -> void:
 	_surround_path = get_node_or_null("GroundSurroundPath") as TileMapLayer
 	_path_source = find_child("Path", true, false) as TileMapLayer
 	if _battlefield_view == null:
+		_centre_in_layout()
 		return
 	# Exactly the battlefield's visible rows (not the 4 px of the row below them).
 	_battlefield_view.size = BATTLEFIELD_DESIGN_SIZE
 	get_viewport().size_changed.connect(_fit_battlefield)
 	_fit_battlefield()
+
+
+## Without its own SubViewportContainer (the game layout places WarScene directly in
+## a container row): on screens wider than the design the battlefield moves right by
+## half the extra width, so it sits centred in the row. Everything in it moves
+## together, so gameplay doesn't change; enemies still enter from the screen's left
+## edge (WarGround's entry edge follows the visible screen).
+var _authored_position := Vector2.ZERO
+
+
+func _centre_in_layout() -> void:
+	var row := get_parent() as Control
+	if row == null:
+		return
+	_authored_position = position
+	row.resized.connect(_centre_in_row.bind(row))
+	_centre_in_row(row)
+
+
+func _centre_in_row(row: Control) -> void:
+	var extra := maxf(row.size.x - BATTLEFIELD_DESIGN_SIZE.x, 0.0)
+	position.x = _authored_position.x + floorf(extra * 0.5)
 
 
 func _fit_battlefield() -> void:
