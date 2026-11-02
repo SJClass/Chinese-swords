@@ -216,6 +216,7 @@ const AIR_SKY_LEVELS := {
 	"A10JetBomber": "SkyLevel_3", "AirDropFlight": "SkyLevel_3",
 	"HeavyLiftTiltrotor": "SkyLevel_3",
 	"SuicideHeavyDrone": "SkyLevel_3",
+	"SuicideLightDrone": "SkyLevel_3",
 }
 var _warned_sky_levels := {}
 ## Largest distance an enemy has been placed left of the battlefield (see _note_entry_depth).
