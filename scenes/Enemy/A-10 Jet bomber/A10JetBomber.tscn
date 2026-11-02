@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://bmb600gcj6tan"]
+
+[ext_resource type="Script" uid="uid://b2pb0h6t2fle2" path="res://Scripts/Enemy/A10JetBomber/a_10_jet_bomber.gd" id="1_4678w"]
+[ext_resource type="Texture2D" uid="uid://dhp5icxw1705s" path="res://assets/Enemy/A-10 Jet bomber/a10_clean.png" id="2_pctc5"]
+[ext_resource type="Texture2D" uid="uid://bd137wlqirtpy" path="res://assets/Enemy/JetBomber/jet_bomb.png" id="3_4yun7"]
+[ext_resource type="Texture2D" uid="uid://df3jq1a2f13jn" path="res://assets/Enemy/A-10 Jet bomber/a10_shadow.png" id="4_shadow"]
+[ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="5_hurtbox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="Animation" id="Animation_flying"]
+resource_name = "flying"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bomber"]
+_data = {
+&"flying": SubResource("Animation_flying")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 262.0687
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 180.0
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_blast_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.3, 0.27, 0.24, 0, 0.28, 0.26, 0.23, 0.75, 0.45, 0.43, 0.4, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_blast"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.8, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85, 0.45, 0.15, 0.05, 0.4, 0.2, 0.08, 0.04, 0)
+
+[node name="A10JetBomber" type="Node2D" unique_id=357696396 node_paths=PackedStringArray("health_bar")]
+z_index = 35
+rotation = 1.5707964
+scale = Vector2(0.22, 0.22)
+script = ExtResource("1_4678w")
+drop_interval_min = 0.8
+drop_interval_max = 0.12000000000000001
+bomb_reload_time = 8.0
+bomb_damage = 50.0
+bomb_gravity = 320.0
+flying_speed = 305.0
+speed_change_rate = 75.0
+max_health = 450.0
+health_bar = NodePath("ProgressBar")
+
+[node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=2115380476]
+modulate = Color(1, 1, 1, 0.45)
+position = Vector2(70, 95)
+scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D_ShadowImage" type="Sprite2D" parent="Sprite2D_Shadow" unique_id=1333216324]
+rotation = -1.5707964
+scale = Vector2(2.7, 2.7)
+texture = ExtResource("4_shadow")
+offset = Vector2(150, 150)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1757652708]
+
+[node name="Sprite2D_Body" type="Sprite2D" parent="Sprite2D" unique_id=646539977]
+rotation = -1.5707964
+texture = ExtResource("2_pctc5")
+
+[node name="Sprite2D_Bomb_1" type="Sprite2D" parent="Sprite2D" unique_id=1062381479]
+position = Vector2(-162.9, -28.8)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_4yun7")
+
+[node name="Sprite2D_Bomb_2" type="Sprite2D" parent="Sprite2D" unique_id=1720128936]
+position = Vector2(-216.8, -16.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_4yun7")
+
+[node name="Sprite2D_Bomb_3" type="Sprite2D" parent="Sprite2D" unique_id=611628640]
+position = Vector2(-278.7, -4.4)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_4yun7")
+
+[node name="Sprite2D_Bomb_4" type="Sprite2D" parent="Sprite2D" unique_id=2058851502]
+position = Vector2(162.1, -35.8)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_4yun7")
+
+[node name="Sprite2D_Bomb_5" type="Sprite2D" parent="Sprite2D" unique_id=1165177407]
+position = Vector2(227.2, -24.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_4yun7")
+
+[node name="Sprite2D_Bomb_6" type="Sprite2D" parent="Sprite2D" unique_id=1811491907]
+position = Vector2(284.3, -18.4)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_4yun7")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=167724932]
+offset_left = -372.0
+offset_top = -106.0
+offset_right = -337.0
+offset_bottom = 106.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=386763527]
+libraries/ = SubResource("AnimationLibrary_bomber")
+autoplay = &"flying"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=709993767]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=2056366036]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=445724286]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1719301117]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="Explosion" type="Node2D" parent="." unique_id=1685011584]
+visible = false
+scale = Vector2(2.2, 2.2)
+
+[node name="Smoke" type="CPUParticles2D" parent="Explosion" unique_id=1709546096]
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.6
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 110.0
+damping_min = 40.0
+damping_max = 60.0
+scale_amount_min = 1.2
+scale_amount_max = 2.4
+color_ramp = SubResource("Gradient_blast_smoke")
+
+[node name="Blast" type="CPUParticles2D" parent="Explosion" unique_id=753143017]
+material = SubResource("CanvasItemMaterial_additive")
+emitting = false
+amount = 32
+texture = SubResource("GradientTexture2D_soft")
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 260.0
+damping_min = 300.0
+damping_max = 400.0
+scale_amount_max = 2.2
+color_ramp = SubResource("Gradient_blast")
