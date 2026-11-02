@@ -113,7 +113,8 @@ var death_processed := false
 
 @onready var sprite: Sprite2D = _find_body_sprite()
 @onready var shadow: Sprite2D = get_node_or_null("Sprite2D_Shadow")
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+## Aircraft whose player has another name set it before super._ready().
+@onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
 @onready var detection_area: Area2D = $DetectionArea
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var explosion: Node2D = get_node_or_null("Explosion")

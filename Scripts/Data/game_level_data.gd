@@ -75,6 +75,7 @@ const ENEMY_SCENE_PATHS := {
 	"BallisticMissiles.tscn": "res://scenes/Enemy/Ballistic missiles/BallisticMissiles.tscn",
 	"RocketLaunchTruck.tscn": "res://scenes/Enemy/RocketLaunchTruck/RocketLaunchTruck.tscn",
 	"AirDropFlight.tscn": "res://scenes/Enemy/AirDropFlight/AirDropFlight.tscn",
+	"HeavyLiftTiltrotor.tscn": "res://scenes/Enemy/Heavy-lift tiltrotor/HeavyLiftTiltrotor.tscn",
 	"ArmoredPersonnelCarrier.tscn": "res://scenes/Enemy/ArmoredPersonnelCarrier/ArmoredPersonnelCarrier.tscn",
 	"RailBotGun.tscn": "res://scenes/Enemy/RailBotGun/RailBotGun.tscn",
 }

@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://cbxwi7ct4wxhp"]
+
+[ext_resource type="Texture2D" uid="uid://dqk7sjt24m67a" path="res://assets/Enemy/Heavy lift tiltrotor/tiltrotor_shadow_cruise.png" id="1_ltgl0"]
+[ext_resource type="Script" uid="uid://dg8yoywdbm2wi" path="res://Scripts/Enemy/HeavyLiftTiltrotor/heavy_lift_tiltrotor.gd" id="1_wrxvk"]
+[ext_resource type="Texture2D" uid="uid://c3podyql0lrld" path="res://assets/Enemy/Heavy lift tiltrotor/tiltrotor.png" id="2_wrxvk"]
+[ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="Animation" id="Animation_mjpqp"]
+resource_name = "Flying"
+length = 3.0000000000000004
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_AirCraft:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+}
+
+[sub_resource type="Animation" id="Animation_lxtey"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_AirCraft:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_5pu0c"]
+resource_name = "Stay"
+length = 3.0000000000000004
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_AirCraft:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5, 1.6, 1.7, 1.8000001, 1.9, 2, 2.1000001, 2.2, 2.3, 2.4, 2.5, 2.6000001, 2.7, 2.8, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]
+}
+
+[sub_resource type="Animation" id="Animation_crhng"]
+resource_name = "Stay_hover"
+length = 1.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_AirCraft:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [30, 31, 32, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45, 46, 47]
+}
+
+[sub_resource type="Animation" id="Animation_wrxvk"]
+resource_name = "Stay_hover_reverse"
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_75otj"]
+_data = {
+&"Flying": SubResource("Animation_mjpqp"),
+&"RESET": SubResource("Animation_lxtey"),
+&"Stay": SubResource("Animation_5pu0c"),
+&"Stay_hover": SubResource("Animation_crhng"),
+&"Stay_hover_reverse": SubResource("Animation_wrxvk")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 64.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 290.0
+
+[node name="HeavyLiftTiltrotor" type="Node2D" unique_id=1809883942 node_paths=PackedStringArray("health_bar")]
+z_index = 35
+rotation = 1.5707964
+scale = Vector2(0.26, 0.26)
+script = ExtResource("1_wrxvk")
+flying_speed = 310.0
+health_bar = NodePath("ProgressBar")
+
+[node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=2040586020]
+modulate = Color(0, 0, 0, 0.3)
+position = Vector2(60, 80)
+rotation = -1.5707964
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("1_ltgl0")
+
+[node name="Sprite2D_AirCraft" type="Sprite2D" parent="." unique_id=877578352]
+rotation = -1.5707964
+texture = ExtResource("2_wrxvk")
+hframes = 10
+vframes = 8
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1627576819]
+offset_left = -440.0
+offset_top = -52.0
+offset_right = -422.0
+offset_bottom = 53.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="AnimationPlayer_tiltrotor" type="AnimationPlayer" parent="." unique_id=602320659]
+libraries/ = SubResource("AnimationLibrary_75otj")
+autoplay = &"Flying"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=289681538]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=879052520]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1712176893]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=929375101]
+shape = SubResource("CircleShape2D_hurtbox")
