@@ -68,6 +68,7 @@ const ENEMY_SCENE_PATHS := {
 	"HelicopterMissileLauncher.tscn": "res://scenes/Enemy/Helicopter Missile launcher/HelicopterMissileLauncher.tscn",
 	"JetFighter.tscn": "res://scenes/Enemy/JetFighter/JetFighter.tscn",
 	"JetBomber.tscn": "res://scenes/Enemy/JetBomber/JetBomber.tscn",
+	"StealthBomber.tscn": "res://scenes/Enemy/StealthBomber/StealthBomber.tscn",
 	"DroneWithGun.tscn": "res://scenes/Enemy/Drones/DroneWithGun.tscn",
 	"DroneWithRockets.tscn": "res://scenes/Enemy/Drones/DroneWithRockets.tscn",
 	"BallisticMissiles.tscn": "res://scenes/Enemy/Ballistic missiles/BallisticMissiles.tscn",
