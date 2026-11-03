@@ -1,14 +1,15 @@
-[gd_resource type="Resource" script_class="SoundEffect" format=3]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://critarct6l5j"]
 
-[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_d2bdq"]
-[ext_resource type="AudioStream" path="res://audio/weapons/rifle/rifle_shot_1.wav" id="2_rwovr"]
-[ext_resource type="AudioStream" path="res://audio/weapons/rifle/rifle_shot_2.wav" id="3_4qcc4"]
-[ext_resource type="AudioStream" path="res://audio/weapons/rifle/rifle_shot_3.wav" id="4_pq7m1"]
+[ext_resource type="Script" uid="uid://cnjmwnvfpnfh0" path="res://Scripts/Audio/sound_effect.gd" id="1_d2bdq"]
+[ext_resource type="AudioStream" uid="uid://y4n3acetjvqn" path="res://audio/weapons/rifle/ak47_shot_1.wav" id="2_ak1"]
+[ext_resource type="AudioStream" uid="uid://3dxx5xqmtuca" path="res://audio/weapons/rifle/ak47_shot_2.wav" id="3_ak2"]
+[ext_resource type="AudioStream" uid="uid://ch4s5ssey6w6w" path="res://audio/weapons/rifle/ak47_shot_3.wav" id="4_ak3"]
+[ext_resource type="AudioStream" uid="uid://bdbkiwbgb3y0c" path="res://audio/weapons/rifle/ak47_shot_4.wav" id="5_ak4"]
 
 [resource]
 script = ExtResource("1_d2bdq")
-streams = Array[AudioStream]([ExtResource("2_rwovr"), ExtResource("3_4qcc4"), ExtResource("4_pq7m1")])
+streams = Array[AudioStream]([ExtResource("2_ak1"), ExtResource("3_ak2"), ExtResource("4_ak3"), ExtResource("5_ak4")])
 volume_db = -7.0
-pitch_min = 0.95
-pitch_max = 1.06
+pitch_min = 0.96
+pitch_max = 1.04
 max_instances = 5

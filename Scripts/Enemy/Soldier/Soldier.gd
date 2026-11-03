@@ -96,6 +96,14 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 @export_range(-30.0, 12.0, 0.5, "suffix:dB") var fire_volume_db := 0.0
 ## Played once when the soldier dies.
 @export var death_sound_effect: SoundEffect
+## Boots: played on every step. Each soldier keeps its own pace, so a group sounds
+## like men advancing over rough ground, not a parade.
+@export var footstep_sound_effect: SoundEffect = preload("res://audio/effects/soldier_footstep.tres")
+@export_range(-30.0, 12.0, 0.5, "suffix:dB") var footstep_volume_db := 0.0
+## How much each soldier's pace differs from steps_per_second (0.15 = +/-15 %), and how
+## uneven its own steps are from one to the next.
+@export_range(0.0, 0.5, 0.01) var pace_variation := 0.15
+@export_range(0.0, 0.5, 0.01) var step_irregularity := 0.12
 
 @export_group("Death")
 @export var death_animation: StringName = &"Death"
@@ -117,6 +125,12 @@ var health := 0.0
 var state := State.ALIVE
 
 var _step_time := 0.0
+var _last_step := -1
+## This soldier's own pace (steps per second) and the pace of its current step.
+var _pace := 0.0
+var _step_pace := 0.0
+## This soldier's footsteps: a little louder or softer than the others' (weight, boots).
+var _footstep_level_db := 0.0
 var _bounds := Rect2()
 var _hit_offset := Vector2.ZERO
 var _hit_tween: Tween
@@ -155,6 +169,11 @@ func _ready() -> void:
 	health = max_health
 	_update_health_bar()
 	_setup_weapon()
+	# Every soldier walks to its own rhythm, starting on a different foot.
+	_pace = steps_per_second * (1.0 + randf_range(-pace_variation, pace_variation))
+	_step_pace = _pace
+	_step_time = randf() * TAU * 2.0
+	_footstep_level_db = randf_range(-3.0, 2.0)
 	# Wait one frame so the hosting scene's tile layers are fully set up.
 	await get_tree().process_frame
 	_bounds = _compute_scene_bounds()
@@ -326,14 +345,29 @@ func _animate_body(delta: float, marching: bool) -> void:
 	var sway := 0.0
 	var bob := 0.0
 	if marching:
-		_step_time += delta * steps_per_second * TAU
+		_step_time += delta * _step_pace * TAU
 		# Shoulders roll left/right once per step pair; body bobs once per step.
 		sway = deg_to_rad(sway_degrees) * sin(_step_time * 0.5)
 		bob = -bob_pixels * abs(sin(_step_time * 0.5))
+		# A foot comes down each time the bob returns to the ground.
+		var step := floori(_step_time * 0.5 / PI)
+		if step != _last_step:
+			if _last_step >= 0:
+				_play_footstep()
+			_last_step = step
+			# Uneven ground, a glance to the side: no two steps quite alike.
+			_step_pace = _pace * (1.0 + randf_range(-step_irregularity, step_irregularity))
+	else:
+		_last_step = -1
 
 	sprite.rotation = _aim_rotation + sway
 	var recoil := Vector2(0.0, _recoil_offset).rotated(sprite.rotation)
 	sprite.position = sprite_base_pos + _hit_offset + recoil + Vector2(0, bob)
+
+
+func _play_footstep() -> void:
+	if footstep_sound_effect:
+		BattleAudio.play(footstep_sound_effect, self, global_position, footstep_volume_db + _footstep_level_db)
 
 
 func _wrap_around_screen(forward: Vector2) -> void:
