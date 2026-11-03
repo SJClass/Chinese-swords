@@ -3,9 +3,12 @@ extends "res://Scripts/Enemy/Soldier/Soldier.gd"
 ## detection and validation, aiming, health bar, hit reaction, death) comes from
 ## Soldier.gd; this script only replaces the rifle with a rocket attack cycle:
 ##
-##   WALKING -> target found -> AIMING (stops) -> aimed -> SHOOTING ("ShootOrFire",
-##   rocket leaves on the launch frame) -> REFILLING ("Refilling") -> WALKING
-##   Any state -> DEAD when health reaches zero.
+##   WALKING ("walking") -> target found -> AIMING (stops) -> aimed -> SHOOTING
+##   (one cycle of "ShootOrFire", rocket leaves on the launch frame) -> REFILLING
+##   (refill_animation, or holding the ready pose) -> WALKING
+##   Any state -> DEAD ("Death") when health reaches zero.
+##
+## Animations play on AnimationPlayer_soldier (found by Soldier.gd); no AnimationTree.
 ##
 ## Movement is only allowed in WALKING, so the soldier stays exactly where it
 ## stopped for the whole shoot-and-refill cycle.
@@ -34,7 +37,9 @@ const RPG_ROCKET_TEXTURE := preload("res://assets/Enemy/SoldierWithRocket/rpg_ro
 @export_category("Animations")
 @export var walk_animation: StringName = &"walking"
 @export var shoot_animation: StringName = &"ShootOrFire"
-@export var refill_animation: StringName = &"Refilling"
+## Optional. Empty = hold the ready pose (RESET) while refilling. The scene's old
+## "Refilling" track points at frames of the previous sprite sheet.
+@export var refill_animation: StringName = &""
 
 @export_category("Effects")
 @export var rocket_launch_effect_enabled := true
@@ -53,6 +58,9 @@ var rocket_state := SoldierRocketState.WALKING
 var can_move := true
 
 var _refill_timer: Timer
+## Ends the shot after one cycle of the shoot animation (it may loop, so
+## animation_finished can't be relied on).
+var _shot_timer: Timer
 var _rocket_fired_this_cycle := false
 
 
@@ -66,6 +74,10 @@ func _initialize_soldier() -> void:
 	_refill_timer.one_shot = true
 	_refill_timer.timeout.connect(_finish_refilling)
 	add_child(_refill_timer)
+	_shot_timer = Timer.new()
+	_shot_timer.one_shot = true
+	_shot_timer.timeout.connect(_finish_shot)
+	add_child(_shot_timer)
 	# Animations are driven directly so they follow the attack cycle exactly.
 	if animation_tree:
 		animation_tree.active = false
@@ -170,6 +182,8 @@ func _play_shoot_animation() -> void:
 		# No animation: fire straight away and go on to refilling.
 		_on_rocket_launch_frame()
 		_start_refilling()
+		return
+	_shot_timer.start(maxf(animation_player.get_animation(shoot_animation).length, 0.01))
 
 
 ## Called by the "ShootOrFire" animation on the frame where the rocket leaves the
@@ -234,6 +248,7 @@ func _play_launch_effect(at: Vector2, direction: Vector2) -> void:
 
 ## Target died or left before the rocket was launched: abandon the shot.
 func _cancel_rocket_attack() -> void:
+	_shot_timer.stop()
 	target = null
 	target_lost.emit()
 	_resume_walking()
@@ -242,11 +257,20 @@ func _cancel_rocket_attack() -> void:
 func _on_animation_finished(anim_name: StringName) -> void:
 	if state != State.ALIVE:
 		return
-	if anim_name == shoot_animation and rocket_state == SoldierRocketState.SHOOTING:
-		if _rocket_fired_this_cycle:
-			_start_refilling()
-		else:
-			_cancel_rocket_attack()
+	if anim_name == shoot_animation:
+		_finish_shot()
+
+
+## One cycle of the shoot animation is over: refill, or give up if the rocket
+## never left (target lost).
+func _finish_shot() -> void:
+	if state != State.ALIVE or rocket_state != SoldierRocketState.SHOOTING:
+		return
+	_shot_timer.stop()
+	if _rocket_fired_this_cycle:
+		_start_refilling()
+	else:
+		_cancel_rocket_attack()
 
 
 func _start_refilling() -> void:
@@ -255,6 +279,8 @@ func _start_refilling() -> void:
 	var duration := rocket_refill_time
 	if _play_animation(refill_animation):
 		duration = maxf(duration, animation_player.get_animation(refill_animation).length)
+	elif not _play_animation(&"RESET"):
+		animation_player.stop()
 	_refill_timer.start(maxf(duration, 0.01))
 
 
@@ -338,6 +364,8 @@ func _disable_weapon() -> void:
 	_rocket_fired_this_cycle = true
 	if _refill_timer:
 		_refill_timer.stop()
+	if _shot_timer:
+		_shot_timer.stop()
 	if launch_smoke:
 		launch_smoke.emitting = false
 
@@ -350,5 +378,7 @@ func _cleanup_player() -> void:
 	super()
 	if _refill_timer:
 		_refill_timer.stop()
+	if _shot_timer:
+		_shot_timer.stop()
 	if animation_player.animation_finished.is_connected(_on_animation_finished):
 		animation_player.animation_finished.disconnect(_on_animation_finished)

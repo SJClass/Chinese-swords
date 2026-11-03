@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c3hc2t1kp86in"]
 
-[ext_resource type="Resource" path="res://audio/effects/rpg_launch.tres" id="fx_rpg_launch"]
-[ext_resource type="Resource" path="res://audio/effects/soldier_death.tres" id="fx_soldier_death"]
 [ext_resource type="Texture2D" uid="uid://bn2nmyhrwj26l" path="res://assets/Enemy/SoldierWithRocket/rpg_soldier_sheet.png" id="1_iy2rq"]
 [ext_resource type="Script" uid="uid://dagn14yjt44cl" path="res://Scripts/Enemy/SoldierWithRocket/soldier_with_rocket.gd" id="1_pqjfu"]
+[ext_resource type="Resource" path="res://audio/effects/rpg_launch.tres" id="fx_rpg_launch"]
+[ext_resource type="Resource" uid="uid://nd6upmdohbmd" path="res://audio/effects/soldier_death.tres" id="fx_soldier_death"]
 
 [sub_resource type="Gradient" id="Gradient_blood_pool"]
 offsets = PackedFloat32Array(0, 0.6, 0.85, 1)
@@ -34,7 +34,6 @@ fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Animation" id="Animation_pqjfu"]
 resource_name = "Death"
-length = 1.5
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -43,10 +42,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+"values": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
 }
 
 [sub_resource type="Animation" id="Animation_l28w7"]
@@ -84,6 +83,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_ths5f"]
 resource_name = "ShootOrFire"
 length = 1.4
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -92,10 +92,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -114,7 +114,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_v6xoq"]
 resource_name = "walking"
-length = 1.2
+length = 0.8
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -124,10 +124,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6, 0.7, 0.79999995, 0.9, 0.99999994),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+"values": [19, 20, 21, 22, 23, 24, 25, 26]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yg6mk"]
@@ -139,52 +139,9 @@ _data = {
 &"walking": SubResource("Animation_v6xoq")
 }
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tfgqr"]
-animation = &"Death"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xf14g"]
-animation = &"Refilling"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20qk1"]
-animation = &"ShootOrFire"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u836v"]
-animation = &"walking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pm60d"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p0wst"]
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j4t0s"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bow8t"]
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pm6fe"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xf8s0"]
-advance_mode = 0
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8nddg"]
-states/Death/node = SubResource("AnimationNodeAnimation_tfgqr")
-states/Death/position = Vector2(668.525, 167.88751)
-states/End/position = Vector2(900, 156.5)
-states/Refilling/node = SubResource("AnimationNodeAnimation_xf14g")
-states/Refilling/position = Vector2(791, 58.229996)
-states/ShootOrFire/node = SubResource("AnimationNodeAnimation_20qk1")
-states/ShootOrFire/position = Vector2(597, -14.770004)
-states/walking/node = SubResource("AnimationNodeAnimation_u836v")
-states/walking/position = Vector2(483, 91)
-transitions = ["Start", "walking", SubResource("AnimationNodeStateMachineTransition_pm60d"), "walking", "ShootOrFire", SubResource("AnimationNodeStateMachineTransition_p0wst"), "ShootOrFire", "Refilling", SubResource("AnimationNodeStateMachineTransition_j4t0s"), "walking", "Death", SubResource("AnimationNodeStateMachineTransition_bow8t"), "Death", "End", SubResource("AnimationNodeStateMachineTransition_pm6fe"), "Refilling", "walking", SubResource("AnimationNodeStateMachineTransition_xf8s0")]
-graph_offset = Vector2(-93.97499, -37.724995)
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8nddg"]
-radius = 42.0
-height = 122.0
+radius = 17.0
+height = 34.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -221,11 +178,10 @@ resource_local_to_scene = true
 radius = 251.00797
 
 [node name="SoldierWithRocket" type="CharacterBody2D" unique_id=1531756607 node_paths=PackedStringArray("launch_smoke", "firing_point", "muzzle_flash", "health_bar", "hit_blood", "death_blood", "blood_pool")]
+rotation = 1.5707964
 script = ExtResource("1_pqjfu")
-rocket_damage = 35.0
-fire_sound_effect = ExtResource("fx_rpg_launch")
-death_sound_effect = ExtResource("fx_soldier_death")
 rocket_sprite_scale = Vector2(0.1, 0.1)
+rocket_damage = 35.0
 rocket_range_margin = 400.0
 launch_smoke = NodePath("LaunchSmoke")
 fire_range = 300.0
@@ -236,6 +192,8 @@ max_health = 140.0
 health_bar = NodePath("ProgressBar")
 keep_health_bar_upright = false
 hit_blood = NodePath("HitBlood")
+fire_sound_effect = ExtResource("fx_rpg_launch")
+death_sound_effect = ExtResource("fx_soldier_death")
 death_blood = NodePath("DeathBlood")
 blood_pool = NodePath("BloodPool")
 blood_pool_grow_time = 0.4
@@ -249,10 +207,10 @@ scale = Vector2(1e-05, 1e-05)
 texture = SubResource("GradientTexture2D_blood_pool")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=882430735]
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_iy2rq")
 hframes = 8
-vframes = 6
+vframes = 5
 
 [node name="FiringPoint" type="Marker2D" parent="Sprite2D" unique_id=1523312501]
 position = Vector2(44, -85)
@@ -264,13 +222,8 @@ position = Vector2(0, -40)
 scale = Vector2(2, 2)
 texture = SubResource("GradientTexture2D_rifle_flash")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=87488917]
+[node name="AnimationPlayer_soldier" type="AnimationPlayer" parent="." unique_id=87488917]
 libraries/ = SubResource("AnimationLibrary_yg6mk")
-
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=288258868]
-active = false
-tree_root = SubResource("AnimationNodeStateMachine_8nddg")
-anim_player = NodePath("../AnimationPlayer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1496018496]
 shape = SubResource("CapsuleShape2D_8nddg")
