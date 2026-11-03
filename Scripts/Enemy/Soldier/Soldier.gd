@@ -28,6 +28,8 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 @export var steps_per_second := 1.6
 ## Small forward/back bob of the sprite along the walking direction (pixels).
 @export var bob_pixels := 1.5
+## Played on the AnimationPlayer while the soldier isn't firing.
+@export var run_animation: StringName = &"run"
 
 @export_group("Weapon")
 ## Opponents inside this radius (world pixels) are engaged. Keep it smaller than the
@@ -117,8 +119,10 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var sprite_base_pos := sprite.position
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var animation_player: AnimationPlayer = _find_animation_player()
+## Optional: scenes that still blend run/firing with an AnimationTree (SoldierWithRocket).
+## Without one, the script plays run_animation / fire_animation / death_animation itself.
+@onready var animation_tree: AnimationTree = get_node_or_null("AnimationTree") as AnimationTree
 @onready var fire_range_area: Area2D = $FireRangeArea
 
 var health := 0.0
@@ -169,6 +173,8 @@ func _ready() -> void:
 	health = max_health
 	_update_health_bar()
 	_setup_weapon()
+	if animation_tree == null:
+		_play_run_animation()
 	# Every soldier walks to its own rhythm, starting on a different foot.
 	_pace = steps_per_second * (1.0 + randf_range(-pace_variation, pace_variation))
 	_step_pace = _pace
@@ -578,11 +584,26 @@ func _spawn_projectile() -> Vector2:
 
 # --- Weapon: animation & effects -------------------------------------------
 
+func _find_animation_player() -> AnimationPlayer:
+	var player := get_node_or_null("AnimationPlayer_soldier") as AnimationPlayer
+	return player if player else get_node_or_null("AnimationPlayer") as AnimationPlayer
+
+
+## Loops the run animation (from wherever it is) unless it's already playing.
+func _play_run_animation() -> void:
+	if animation_player == null or not animation_player.has_animation(run_animation):
+		return
+	animation_player.speed_scale = 1.0
+	if animation_player.current_animation != run_animation:
+		animation_player.play(run_animation)
+
+
 ## Restarts the rifle animation for each shot, stretched so one cycle = one shot.
 func _play_fire_animation() -> void:
-	if not animation_player.has_animation(fire_animation):
+	if animation_player == null or not animation_player.has_animation(fire_animation):
 		return
-	animation_tree.active = false
+	if animation_tree:
+		animation_tree.active = false
 	var length := animation_player.get_animation(fire_animation).length
 	animation_player.speed_scale = length * fire_rate
 	animation_player.play(fire_animation)
@@ -591,11 +612,17 @@ func _play_fire_animation() -> void:
 
 ## Hands the sprite back to the walking animation.
 func _stop_fire_animation() -> void:
+	if animation_player == null:
+		return
 	if animation_player.current_animation == fire_animation:
 		animation_player.stop()
 	animation_player.speed_scale = 1.0
-	if is_alive():
+	if not is_alive():
+		return
+	if animation_tree:
 		animation_tree.active = true
+	else:
+		_play_run_animation()
 
 
 func _play_muzzle_flash() -> void:
@@ -745,7 +772,10 @@ func _disable_player() -> void:
 
 ## Returns how long the animation runs.
 func _play_death_animation() -> float:
-	animation_tree.active = false
+	if animation_tree:
+		animation_tree.active = false
+	if animation_player == null:
+		return 0.0
 	animation_player.speed_scale = 1.0
 	if not animation_player.has_animation(death_animation):
 		return 0.0
@@ -778,7 +808,8 @@ func _cleanup_player() -> void:
 		_hit_tween.kill()
 	if _flash_tween:
 		_flash_tween.kill()
-	animation_player.stop()
+	if animation_player:
+		animation_player.stop()
 	for particles: CPUParticles2D in [hit_blood, death_blood]:
 		if particles:
 			particles.emitting = false

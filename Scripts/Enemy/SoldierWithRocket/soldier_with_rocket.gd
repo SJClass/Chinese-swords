@@ -67,7 +67,8 @@ func _initialize_soldier() -> void:
 	_refill_timer.timeout.connect(_finish_refilling)
 	add_child(_refill_timer)
 	# Animations are driven directly so they follow the attack cycle exactly.
-	animation_tree.active = false
+	if animation_tree:
+		animation_tree.active = false
 	animation_player.animation_finished.connect(_on_animation_finished)
 	if launch_smoke:
 		launch_smoke.emitting = false
