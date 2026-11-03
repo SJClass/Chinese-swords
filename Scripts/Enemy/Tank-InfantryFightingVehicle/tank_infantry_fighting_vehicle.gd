@@ -33,6 +33,7 @@ const VEHICLE_GROUP := &"vehicle"
 ## Group of the defenders (MG, SG, ...). Only their projectiles damage the vehicle.
 const DEFENDER_GROUP := &"defender"
 const DEFAULT_SHELL := preload("res://scenes/Enemy/Tank-InfantryFightingVehicle/tank_shell.tscn")
+const SILENT_DB := -60.0
 
 @export_category("Movement")
 @export_range(0.0, 400.0, 1.0, "suffix:px/s") var movement_speed := 50.0
@@ -83,6 +84,12 @@ const DEFAULT_SHELL := preload("res://scenes/Enemy/Tank-InfantryFightingVehicle/
 @export_range(-30.0, 12.0, 0.5, "suffix:dB") var fire_volume_db := 0.0
 ## Played once when the vehicle explodes.
 @export var destroyed_sound_effect: SoundEffect
+## Engine/tracks loop, heard only while the vehicle drives (none = silent).
+@export var engine_sound: AudioStream
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var engine_volume_db := -12.0
+## Distance (world pixels) at which the engine fades out completely.
+@export_range(100.0, 10000.0, 10.0, "suffix:px") var engine_max_distance := 1400.0
+@export_range(0.0, 3.0, 0.05, "suffix:s") var engine_fade_time := 0.4
 
 @export_category("Effects")
 @export var muzzle_flash_enabled := true
@@ -135,6 +142,8 @@ var _recoil_tween: Tween
 var _flash_tween: Tween
 var _hit_tween: Tween
 var _destroy_tween: Tween
+var _engine_player: AudioStreamPlayer2D
+var _engine_tween: Tween
 ## Guards enemy_destroyed so a vehicle is only ever counted once.
 var death_processed := false
 
@@ -183,6 +192,7 @@ func _initialize_vehicle() -> void:
 	if muzzle_smoke:
 		muzzle_smoke.emitting = false
 	_set_explosion_emitting(false)
+	_create_engine_player()
 
 	# The movement animation is driven here so it can follow the actual movement.
 	var tree := get_node_or_null("AnimationTree") as AnimationTree
@@ -256,12 +266,14 @@ func _check_forward_obstacle() -> bool:
 func _start_movement() -> void:
 	move_state = MoveState.MOVING
 	_update_movement_animation()
+	_update_engine_sound()
 
 
 func _stop_movement() -> void:
 	move_state = MoveState.STOPPED
 	velocity = Vector2.ZERO
 	_update_movement_animation()
+	_update_engine_sound()
 
 
 ## The tracks animate only while the vehicle actually moves.
@@ -275,6 +287,40 @@ func _update_movement_animation() -> void:
 			animation_player.play(movement_animation)
 	else:
 		animation_player.pause()
+
+
+# --- Engine sound ----------------------------------------------------------
+
+func _create_engine_player() -> void:
+	if engine_sound == null:
+		return
+	_engine_player = AudioStreamPlayer2D.new()
+	_engine_player.name = "EngineSound"
+	_engine_player.stream = engine_sound
+	_engine_player.max_distance = engine_max_distance
+	_engine_player.volume_db = SILENT_DB
+	# Every vehicle sounds a little different and none run in step with another.
+	_engine_player.pitch_scale = randf_range(0.94, 1.06)
+	add_child(_engine_player)
+
+
+## The engine is heard while the vehicle drives: fades in on moving, out on stopping.
+func _update_engine_sound() -> void:
+	if _engine_player == null:
+		return
+	var running := move_state == MoveState.MOVING and life_state == LifeState.ALIVE
+	if running and not _engine_player.playing:
+		_engine_player.play(randf() * engine_sound.get_length())
+	_fade_engine(engine_volume_db if running else SILENT_DB, not running)
+
+
+func _fade_engine(volume_db: float, stop_after: bool) -> void:
+	if _engine_tween:
+		_engine_tween.kill()
+	_engine_tween = create_tween()
+	_engine_tween.tween_property(_engine_player, "volume_db", volume_db, maxf(engine_fade_time, 0.01))
+	if stop_after:
+		_engine_tween.tween_callback(_engine_player.stop)
 
 
 func _wrap_around_battlefield() -> void:
@@ -642,6 +688,7 @@ func _stop_everything() -> void:
 	move_state = MoveState.STOPPED
 	combat_state = CombatState.IDLE
 	animation_player.pause()
+	_update_engine_sound()
 	_set_target(null)
 	_candidates.clear()
 	for tween in [_recoil_tween, _flash_tween, _hit_tween]:
@@ -706,6 +753,10 @@ func _cleanup_vehicle() -> void:
 		if tween:
 			tween.kill()
 	animation_player.stop()
+	if _engine_tween:
+		_engine_tween.kill()
+	if _engine_player:
+		_engine_player.stop()
 	_set_explosion_emitting(false)
 	_set_target(null)
 	_candidates.clear()

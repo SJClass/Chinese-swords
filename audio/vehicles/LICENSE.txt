@@ -1,0 +1,12 @@
+Vehicle sounds
+==============
+
+ifv_engine_loop.wav
+  Source:  "Tank Moving sfx" by Kave_msri, Pixabay
+           https://pixabay.com/sound-effects/film-special-effects-tank-moving-sfx-319878/
+  License: Pixabay Content License (free for commercial and non-commercial use,
+           no attribution required; may not be sold or redistributed as a
+           standalone sound file)
+           https://pixabay.com/service/license-summary/
+  Edits:   mixed to mono, one 39.9 s period cut out of the 2 min recording and
+           looped with an 80 ms crossfade at the seam, normalised.
