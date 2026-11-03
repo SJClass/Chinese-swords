@@ -37,6 +37,10 @@ const RPG_ROCKET_TEXTURE := preload("res://assets/Enemy/SoldierWithRocket/rpg_ro
 @export_category("Animations")
 @export var walk_animation: StringName = &"walking"
 @export var shoot_animation: StringName = &"ShootOrFire"
+## Time in shoot_animation where the sprite sheet shows the launch flash; the rocket,
+## launch smoke and sound go off then. (A "_on_rocket_launch_frame" key in the
+## animation still works too; whichever comes first launches, only once.)
+@export_range(0.0, 5.0, 0.01, "suffix:s") var rocket_launch_time := 0.1
 ## Optional. Empty = hold the ready pose (RESET) while refilling. The scene's old
 ## "Refilling" track points at frames of the previous sprite sheet.
 @export var refill_animation: StringName = &""
@@ -110,6 +114,8 @@ func _physics_process(delta: float) -> void:
 			if not _rocket_fired_this_cycle:
 				if _is_locked_target_valid():
 					_aim_at_target(delta)
+					if _is_launch_frame_reached():
+						_on_rocket_launch_frame()
 				else:
 					_cancel_rocket_attack()
 		SoldierRocketState.REFILLING:
@@ -186,8 +192,13 @@ func _play_shoot_animation() -> void:
 	_shot_timer.start(maxf(animation_player.get_animation(shoot_animation).length, 0.01))
 
 
-## Called by the "ShootOrFire" animation on the frame where the rocket leaves the
-## tube, so the projectile and the picture are in sync.
+func _is_launch_frame_reached() -> bool:
+	return animation_player.current_animation == shoot_animation \
+		and animation_player.current_animation_position >= rocket_launch_time
+
+
+## Fires the rocket on the frame where it leaves the tube (rocket_launch_time, or an
+## animation key), so the projectile and the picture are in sync.
 func _on_rocket_launch_frame() -> void:
 	if state != State.ALIVE or rocket_state != SoldierRocketState.SHOOTING or _rocket_fired_this_cycle:
 		return

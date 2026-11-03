@@ -57,6 +57,10 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 ## Halt while engaging a target, then keep marching once it's gone.
 @export var stop_to_fire := true
 @export var fire_animation: StringName = &"Firing"
+## Time in fire_animation where the sprite sheet shows the muzzle flash. Each shot
+## starts the animation there, so the drawn flash, the bullet, the muzzle flash
+## effect and the sound all happen together.
+@export_range(0.0, 2.0, 0.01, "suffix:s") var fire_animation_shot_time := 0.1
 ## Bullets and the muzzle flash come from here. Child of the sprite so it follows the rifle.
 @export var firing_point: Marker2D
 @export var muzzle_flash: Sprite2D
@@ -598,7 +602,8 @@ func _play_run_animation() -> void:
 		animation_player.play(run_animation)
 
 
-## Restarts the rifle animation for each shot, stretched so one cycle = one shot.
+## Restarts the rifle animation on its muzzle-flash frame for each shot, stretched so
+## one cycle = one shot.
 func _play_fire_animation() -> void:
 	if animation_player == null or not animation_player.has_animation(fire_animation):
 		return
@@ -607,7 +612,7 @@ func _play_fire_animation() -> void:
 	var length := animation_player.get_animation(fire_animation).length
 	animation_player.speed_scale = length * fire_rate
 	animation_player.play(fire_animation)
-	animation_player.seek(0.0, true)
+	animation_player.seek(minf(fire_animation_shot_time, length), true)
 
 
 ## Hands the sprite back to the walking animation.
