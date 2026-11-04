@@ -66,11 +66,22 @@ const TARGET_AIR := 2
 @export_range(0.0, 1.0, 0.01) var bomb_inherit_velocity := 0.6
 @export_range(0.2, 15.0, 0.1, "suffix:s") var bomb_lifetime := 3.0
 
+@export_category("Flight Sound")
+## Distant jet rumble, heard the whole time the bomber flies (none = silent).
+@export var flight_sound: AudioStream = preload("res://audio/vehicles/stealth_bomber_flight_loop.wav")
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var flight_volume_db := -10.0
+## Distance (world pixels) at which the bomber can no longer be heard.
+@export_range(100.0, 10000.0, 10.0, "suffix:px") var flight_sound_max_distance := 2400.0
+
 var bomber_state := BomberState.SEARCHING
 var locked_target: Node2D
 
 var _slots: Array[Sprite2D] = []
 var _timer := 0.0
+var _flight_player: AudioStreamPlayer2D
+var _flight_tween: Tween
+
+const SILENT_DB := -60.0
 
 
 func _init() -> void:
@@ -98,6 +109,7 @@ func _find_guns() -> void:
 func _ready() -> void:
 	super._ready()
 	_place_detection_area()
+	_start_flight_sound()
 
 
 ## The target area lies under the flight path, ahead by the distance a bomb travels
@@ -269,6 +281,41 @@ func _set_bomber_state(new_state: BomberState) -> void:
 	if new_state != bomber_state:
 		bomber_state = new_state
 		bomber_state_changed.emit(bomber_state)
+
+
+# --- Flight sound --------------------------------------------------------------
+
+func _start_flight_sound() -> void:
+	if flight_sound == null:
+		return
+	_flight_player = AudioStreamPlayer2D.new()
+	_flight_player.name = "FlightSound"
+	_flight_player.stream = flight_sound
+	_flight_player.max_distance = flight_sound_max_distance
+	_flight_player.volume_db = SILENT_DB
+	# Two bombers never rumble in step.
+	_flight_player.pitch_scale = randf_range(0.95, 1.05)
+	add_child(_flight_player)
+	_flight_player.play(randf() * flight_sound.get_length())
+	_fade_flight_sound(flight_volume_db, 0.6)
+
+
+func _fade_flight_sound(volume_db: float, duration: float, on_done := Callable()) -> void:
+	if _flight_player == null:
+		return
+	if _flight_tween:
+		_flight_tween.kill()
+	_flight_tween = create_tween()
+	_flight_tween.tween_property(_flight_player, "volume_db", volume_db, duration)
+	if on_done.is_valid():
+		_flight_tween.tween_callback(on_done)
+
+
+## Out of play (shot down, or caught by a DroneCatcher's net): the engines die away.
+func _neutralize() -> void:
+	super._neutralize()
+	if _flight_player:
+		_fade_flight_sound(SILENT_DB, minf(death_duration, 0.8), _flight_player.stop)
 
 
 ## The gunship's death (stop, leave groups, report once, explode), plus: no lock and

@@ -24,3 +24,10 @@ light_drone_flight_loop.wav
   License: Pixabay Content License (as above)
   Edits:   mixed to mono, resampled to 44.1 kHz, the steady 34.75-44.75 s part
            levelled, looped with a 0.5 s equal-power crossfade, normalised.
+
+stealth_bomber_flight_loop.wav
+  Source:  "Plane Sound From Distance HQ" by tanweraman, Pixabay
+           https://pixabay.com/sound-effects/film-special-effects-plane-sound-from-distance-hq-247602/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled to 44.1 kHz, the steady 0.5-16 s part
+           levelled, looped with a 0.6 s equal-power crossfade, normalised.
