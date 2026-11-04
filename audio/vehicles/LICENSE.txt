@@ -17,3 +17,10 @@ heavy_tank_engine_loop.wav
   License: Pixabay Content License (as above)
   Edits:   mixed to mono, resampled from 24 kHz to 44.1 kHz, 0.1-9.25 s looped
            with a 0.4 s equal-power crossfade, normalised.
+
+light_drone_flight_loop.wav
+  Source:  "sound of flying drone_02" by l3hrja, Pixabay
+           https://pixabay.com/sound-effects/film-special-effects-sound-of-flying-drone-02-166962/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled to 44.1 kHz, the steady 34.75-44.75 s part
+           levelled, looped with a 0.5 s equal-power crossfade, normalised.

@@ -108,6 +108,16 @@ const ART_ROTATION := -PI * 0.5
 @export var explosion_sound_effect: SoundEffect = preload("res://audio/effects/vehicle_explosion.tres")
 @export_range(0.0, 40.0, 0.5) var explosion_shake := 6.0
 
+@export_category("Flight Sound")
+## Propeller/motor loop, heard the whole time the drone flies (none = silent).
+@export var flight_sound: AudioStream = preload("res://audio/vehicles/light_drone_flight_loop.wav")
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var flight_volume_db := -8.0
+## Distance (world pixels) at which the drone can no longer be heard.
+@export_range(100.0, 10000.0, 10.0, "suffix:px") var flight_sound_max_distance := 1600.0
+## The motors scream as it dives: pitch and loudness rise over the dive transition.
+@export_range(1.0, 2.0, 0.01) var dive_pitch_scale := 1.25
+@export_range(0.0, 12.0, 0.5, "suffix:dB") var dive_volume_boost_db := 3.0
+
 var drone_state := DroneState.CRUISING
 var locked_target: Node2D
 
@@ -122,6 +132,11 @@ var _aim := Vector2.ZERO
 var _sprite_scale := Vector2.ONE
 var _shadow_scale := Vector2.ONE
 var _trail: CPUParticles2D
+var _flight_player: AudioStreamPlayer2D
+var _flight_tween: Tween
+var _flight_pitch := 1.0
+
+const SILENT_DB := -60.0
 
 
 func _init() -> void:
@@ -156,6 +171,7 @@ func _ready() -> void:
 		impact_area.collision_mask = DEFENDER_LAYER
 		impact_area.monitorable = false
 		impact_area.monitoring = false
+	_start_flight_sound()
 
 
 # --- Flight ------------------------------------------------------------------------
@@ -328,6 +344,7 @@ func _begin_dive() -> void:
 	if animation_player:
 		create_tween().tween_property(animation_player, "speed_scale", dive_animation_speed, dive_transition_time)
 	_start_trail()
+	_dive_flight_sound()
 	dive_started.emit(locked_target)
 
 
@@ -360,6 +377,7 @@ func _detonate() -> void:
 	remove_from_group(AIR_GROUP)
 	set_physics_process(false)
 	_release_trail()
+	_stop_flight_sound(0.0)
 	if get_parent():
 		BallisticEffects.play_explosion(get_parent(), at, blast_radius, explosion_shake)
 	BattleAudio.play(explosion_sound_effect, self, at, 4.0)
@@ -441,6 +459,58 @@ func _set_drone_state(new_state: DroneState) -> void:
 	if new_state != drone_state:
 		drone_state = new_state
 		drone_state_changed.emit(drone_state)
+
+
+## Out of play (shot down, or caught by a DroneCatcher's net): the motors die away.
+func _neutralize() -> void:
+	super._neutralize()
+	_stop_flight_sound(minf(death_duration, 0.6))
+
+
+# --- Flight sound --------------------------------------------------------------
+
+func _start_flight_sound() -> void:
+	if flight_sound == null:
+		return
+	_flight_player = AudioStreamPlayer2D.new()
+	_flight_player.name = "FlightSound"
+	_flight_player.stream = flight_sound
+	_flight_player.max_distance = flight_sound_max_distance
+	_flight_player.volume_db = SILENT_DB
+	# Every drone sounds a little different and none buzz in step with another.
+	_flight_pitch = randf_range(0.93, 1.07)
+	_flight_player.pitch_scale = _flight_pitch
+	add_child(_flight_player)
+	_flight_player.play(randf() * flight_sound.get_length())
+	_tween_flight_sound().tween_property(_flight_player, "volume_db", flight_volume_db, 0.3)
+
+
+func _dive_flight_sound() -> void:
+	if _flight_player == null:
+		return
+	var tween := _tween_flight_sound().set_parallel()
+	tween.tween_property(_flight_player, "pitch_scale", _flight_pitch * dive_pitch_scale, dive_transition_time)
+	tween.tween_property(_flight_player, "volume_db", flight_volume_db + dive_volume_boost_db, dive_transition_time)
+
+
+func _stop_flight_sound(fade_time: float) -> void:
+	if _flight_player == null:
+		return
+	if fade_time <= 0.0:
+		if _flight_tween:
+			_flight_tween.kill()
+		_flight_player.stop()
+		return
+	var tween := _tween_flight_sound()
+	tween.tween_property(_flight_player, "volume_db", SILENT_DB, fade_time)
+	tween.tween_callback(_flight_player.stop)
+
+
+func _tween_flight_sound() -> Tween:
+	if _flight_tween:
+		_flight_tween.kill()
+	_flight_tween = create_tween()
+	return _flight_tween
 
 
 ## Shot down: the gunship's crash (a kill). No dive or blast afterwards.
