@@ -31,3 +31,10 @@ stealth_bomber_flight_loop.wav
   License: Pixabay Content License (as above)
   Edits:   mixed to mono, resampled to 44.1 kHz, the steady 0.5-16 s part
            levelled, looped with a 0.6 s equal-power crossfade, normalised.
+
+jet_bomber_flight_loop.wav
+  Source:  "Airplane_In_Air_04" by freesound_community, Pixabay
+           https://pixabay.com/sound-effects/city-airplane-in-air-04-31260/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled from 24 kHz to 44.1 kHz, 1.0-21.6 s looped
+           with a 0.6 s equal-power crossfade, normalised.
