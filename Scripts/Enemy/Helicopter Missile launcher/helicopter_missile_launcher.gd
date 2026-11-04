@@ -60,6 +60,15 @@ const LAUNCH_POINT_NAMES := ["Sprite2D_missile_1", "Sprite2D_missile_2", "Sprite
 ## A missile that hits nothing self-destructs after this long.
 @export_range(0.5, 15.0, 0.1, "suffix:s") var missile_lifetime := 4.0
 
+@export_category("Flight Sound")
+## Rotor chop, heard the whole time the helicopter flies (none = silent).
+@export var flight_sound: AudioStream = preload("res://audio/vehicles/heli_missile_rotor_loop.wav")
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var flight_volume_db := -8.0
+## Distance (world pixels) at which the helicopter can no longer be heard.
+@export_range(100.0, 10000.0, 10.0, "suffix:px") var flight_sound_max_distance := 1800.0
+
+const SILENT_DB := -60.0
+
 var salvo_state := SalvoState.SEARCHING
 var locked_targets: Array[Node2D] = []
 
@@ -68,12 +77,19 @@ var _launch_points: Array[Sprite2D] = []
 var _salvo_targets: Array[Node2D] = []
 var _salvo_index := 0
 var _salvo_timer := 0.0
+var _flight_player: AudioStreamPlayer2D
+var _flight_tween: Tween
 
 
 func _init() -> void:
 	# A wider forward cone than the gunship: missiles curve in from the sides.
 	forward_detection_angle = 70.0
 	detection_range = 450.0
+
+
+func _ready() -> void:
+	super._ready()
+	_start_flight_sound()
 
 
 ## No guns: the launch points are the four missile pylons.
@@ -277,3 +293,38 @@ func _die() -> void:
 	_clear_locks()
 	_salvo_targets.clear()
 	super._die()
+
+
+# --- Flight sound --------------------------------------------------------------
+
+func _start_flight_sound() -> void:
+	if flight_sound == null:
+		return
+	_flight_player = AudioStreamPlayer2D.new()
+	_flight_player.name = "FlightSound"
+	_flight_player.stream = flight_sound
+	_flight_player.max_distance = flight_sound_max_distance
+	_flight_player.volume_db = SILENT_DB
+	# Two helicopters never chop in step.
+	_flight_player.pitch_scale = randf_range(0.93, 1.07)
+	add_child(_flight_player)
+	_flight_player.play(randf() * flight_sound.get_length())
+	_fade_flight_sound(flight_volume_db, 0.6)
+
+
+func _fade_flight_sound(volume_db: float, duration: float, on_done := Callable()) -> void:
+	if _flight_player == null:
+		return
+	if _flight_tween:
+		_flight_tween.kill()
+	_flight_tween = create_tween()
+	_flight_tween.tween_property(_flight_player, "volume_db", volume_db, duration)
+	if on_done.is_valid():
+		_flight_tween.tween_callback(on_done)
+
+
+## Out of play (shot down, or caught by a DroneCatcher's net): the rotor dies away.
+func _neutralize() -> void:
+	super._neutralize()
+	if _flight_player:
+		_fade_flight_sound(SILENT_DB, minf(death_duration, 0.8), _flight_player.stop)

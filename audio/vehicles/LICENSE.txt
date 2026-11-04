@@ -38,3 +38,10 @@ jet_bomber_flight_loop.wav
   License: Pixabay Content License (as above)
   Edits:   mixed to mono, resampled from 24 kHz to 44.1 kHz, 1.0-21.6 s looped
            with a 0.6 s equal-power crossfade, normalised.
+
+heli_missile_rotor_loop.wav
+  Source:  "MILITARY ROTOR LOOP" by freesound_community, Pixabay
+           https://pixabay.com/sound-effects/film-special-effects-military-rotor-loop-106105/
+  License: Pixabay Content License (as above)
+  Edits:   resampled to 44.1 kHz, MP3 padding trimmed, 0.63 s looped on the
+           rotor rhythm with a 68 ms equal-power crossfade, levelled.
