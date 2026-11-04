@@ -101,6 +101,16 @@ var is_air_unit := true
 ## How long the crash/explosion plays before the wreck is removed.
 @export_range(0.2, 5.0, 0.1, "suffix:s") var death_duration := 1.4
 
+@export_category("Rotor Sound")
+## Rotor sound heard the whole time the aircraft flies (none = silent). Set in the
+## HelicopterGunship scene; aircraft built on this script have their own flight sound.
+@export var rotor_sound: AudioStream
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var rotor_volume_db := -8.0
+## Distance (world pixels) at which the rotor can no longer be heard.
+@export_range(100.0, 10000.0, 10.0, "suffix:px") var rotor_sound_max_distance := 1800.0
+
+const _ROTOR_SILENT_DB := -60.0
+
 var state := State.FLYING
 var health := 0.0
 var target: Node2D
@@ -137,6 +147,8 @@ var _sprite_rest := Vector2.ZERO
 var _offscreen_margin := 0.0
 var _was_in_firing_range := false
 var _hit_tween: Tween
+var _rotor_player: AudioStreamPlayer2D
+var _rotor_tween: Tween
 
 
 func _ready() -> void:
@@ -159,6 +171,7 @@ func _ready() -> void:
 		explosion.hide()
 	if animation_player.has_animation(FLY_ANIMATION):
 		animation_player.play(FLY_ANIMATION)
+	_start_rotor_sound()
 
 
 ## The airframe sprite (rotor sheet); aircraft with another node name override it.
@@ -574,6 +587,34 @@ func _neutralize() -> void:
 	if not death_processed:
 		death_processed = true
 		enemy_destroyed.emit(self)
+	if _rotor_player:
+		_fade_rotor_sound(_ROTOR_SILENT_DB, minf(death_duration, 0.8), _rotor_player.stop)
+
+
+# --- Rotor sound ---------------------------------------------------------------
+
+func _start_rotor_sound() -> void:
+	if rotor_sound == null:
+		return
+	_rotor_player = AudioStreamPlayer2D.new()
+	_rotor_player.name = "RotorSound"
+	_rotor_player.stream = rotor_sound
+	_rotor_player.max_distance = rotor_sound_max_distance
+	_rotor_player.volume_db = _ROTOR_SILENT_DB
+	# Two gunships never chop in step.
+	_rotor_player.pitch_scale = randf_range(0.93, 1.07)
+	add_child(_rotor_player)
+	_rotor_player.play(randf() * rotor_sound.get_length())
+	_fade_rotor_sound(rotor_volume_db, 0.6)
+
+
+func _fade_rotor_sound(volume_db: float, duration: float, on_done := Callable()) -> void:
+	if _rotor_tween:
+		_rotor_tween.kill()
+	_rotor_tween = create_tween()
+	_rotor_tween.tween_property(_rotor_player, "volume_db", volume_db, duration)
+	if on_done.is_valid():
+		_rotor_tween.tween_callback(on_done)
 
 
 func _play_explosion() -> void:

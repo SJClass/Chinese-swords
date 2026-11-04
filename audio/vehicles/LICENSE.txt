@@ -45,3 +45,17 @@ heli_missile_rotor_loop.wav
   License: Pixabay Content License (as above)
   Edits:   resampled to 44.1 kHz, MP3 padding trimmed, 0.63 s looped on the
            rotor rhythm with a 68 ms equal-power crossfade, levelled.
+
+heli_gunship_rotor_loop.wav
+  Source:  "Helicopter Sound Effect" by 11325622, Pixabay
+           https://pixabay.com/sound-effects/city-helicopter-sound-effect-241421/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, the steady 2.0-14.8 s part levelled, looped with a
+           0.6 s equal-power crossfade, normalised.
+
+tiltrotor_rotor_loop.wav
+  Source:  "Helicopter Sound 2" by DRAGON-STUDIO, Pixabay
+           https://pixabay.com/sound-effects/film-special-effects-helicopter-sound-2-372458/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, MP3 padding trimmed, 0.85 s looped on the rotor
+           rhythm with a 57 ms equal-power crossfade, levelled.

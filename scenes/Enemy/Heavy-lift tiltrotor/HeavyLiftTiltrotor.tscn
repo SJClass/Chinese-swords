@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dg8yoywdbm2wi" path="res://Scripts/Enemy/HeavyLiftTiltrotor/heavy_lift_tiltrotor.gd" id="1_wrxvk"]
 [ext_resource type="Texture2D" uid="uid://c3podyql0lrld" path="res://assets/Enemy/Heavy lift tiltrotor/tiltrotor.png" id="2_wrxvk"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="AudioStream" uid="uid://crnb1886gbfi4" path="res://audio/vehicles/tiltrotor_rotor_loop.wav" id="5_rotor"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -105,6 +106,7 @@ scale = Vector2(0.26, 0.26)
 script = ExtResource("1_wrxvk")
 flying_speed = 310.0
 health_bar = NodePath("ProgressBar")
+rotor_sound = ExtResource("5_rotor")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=2040586020]
 modulate = Color(0, 0, 0, 0.3)

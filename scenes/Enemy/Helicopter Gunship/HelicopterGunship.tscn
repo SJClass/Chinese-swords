@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://d2qgfp3hr38g6" path="res://Scripts/Enemy/Helicopter Gunship/progress_bar.gd" id="4_y1fad"]
 [ext_resource type="Script" uid="uid://b612pbn022smc" path="res://Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd" id="5_heli"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="6_hurtbox"]
+[ext_resource type="AudioStream" uid="uid://d14g2v1xg8rpg" path="res://audio/vehicles/heli_gunship_rotor_loop.wav" id="7_rotor"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
 blend_mode = 1
@@ -101,6 +102,8 @@ firing_range = 380.0
 bullet_damage = 3.0
 max_health = 280.0
 health_bar = NodePath("ProgressBar")
+rotor_sound = ExtResource("7_rotor")
+rotor_volume_db = -6.0
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=1334259043]
 modulate = Color(1, 1, 1, 0.469)
