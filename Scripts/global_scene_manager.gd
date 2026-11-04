@@ -59,6 +59,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().scene_changed.connect(_on_tree_scene_changed)
 	_create_fade_overlay()
+	# The menus' background music lives here too, so it survives every scene change.
+	var music: Node = preload("res://Scripts/Audio/background_music.gd").new()
+	music.name = "BackgroundMusic"
+	add_child(music)
 	# The startup scene isn't in the tree yet while autoloads are readied.
 	_detect_initial_scene.call_deferred()
 
