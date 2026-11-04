@@ -10,3 +10,10 @@ ifv_engine_loop.wav
            https://pixabay.com/service/license-summary/
   Edits:   mixed to mono, one 39.9 s period cut out of the 2 min recording and
            looped with an 80 ms crossfade at the seam, normalised.
+
+heavy_tank_engine_loop.wav
+  Source:  "tracked vehicle" by freesound_community, Pixabay
+           https://pixabay.com/sound-effects/city-tracked-vehicle-91010/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled from 24 kHz to 44.1 kHz, 0.1-9.25 s looped
+           with a 0.4 s equal-power crossfade, normalised.

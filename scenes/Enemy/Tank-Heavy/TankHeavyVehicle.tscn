@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn" id="5_rocket"]
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_heavy_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
+[ext_resource type="AudioStream" uid="uid://cxo8qy6lr175u" path="res://audio/vehicles/heavy_tank_engine_loop.wav" id="snd_heavy_engine"]
 
 [sub_resource type="Animation" id="Animation_3tkvp"]
 length = 0.001
@@ -137,6 +138,8 @@ max_health = 800.0
 fire_sound_effect = ExtResource("fx_heavy_fire")
 fire_volume_db = 2.0
 destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
+engine_sound = ExtResource("snd_heavy_engine")
+engine_volume_db = -5.0
 recoil_distance = 14.0
 recoil_duration = 0.6
 muzzle_flash_duration = 0.22
