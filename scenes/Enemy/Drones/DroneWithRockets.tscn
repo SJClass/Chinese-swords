@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cmd25j71ff8fd" path="res://assets/Enemy/Drones/gun_drone_sheet.png" id="2_i5y3e"]
 [ext_resource type="Texture2D" uid="uid://bq6jcs8riqub6" path="res://assets/Defenders/Tower/AntiAirCraftMissile/scud_loaded.png" id="3_vl0ro"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="AudioStream" uid="uid://b4wngcfe7y3th" path="res://audio/vehicles/drone_with_gun_flight_loop.wav" id="5_rotor"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.2901961, 0.31764707, 0.20392157, 1)
@@ -99,6 +100,7 @@ rocket_damage = 35.0
 flying_speed = 80.0
 max_health = 110.0
 health_bar = NodePath("ProgressBar")
+rotor_sound = ExtResource("5_rotor")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=1297007701]
 modulate = Color(0, 0, 0, 0.213)

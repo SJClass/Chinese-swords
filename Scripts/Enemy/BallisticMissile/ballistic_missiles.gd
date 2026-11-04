@@ -94,6 +94,12 @@ const TARGET_SCRIPTS: Array[String] = [
 @export var launch_sound_effect: SoundEffect = preload("res://audio/effects/launcher_launch.tres")
 @export var explosion_sound_effect: SoundEffect = preload("res://audio/effects/vehicle_explosion.tres")
 @export var destroyed_sound_effect: SoundEffect = preload("res://audio/effects/vehicle_explosion.tres")
+## Engine loop heard while the launcher drives (none = silent).
+@export var engine_sound: AudioStream = preload("res://audio/vehicles/ballistic_launcher_engine_loop.wav")
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var engine_volume_db := -6.0
+## Distance (world pixels) at which the engine can no longer be heard.
+@export_range(100.0, 10000.0, 10.0, "suffix:px") var engine_max_distance := 1400.0
+@export_range(0.0, 3.0, 0.05, "suffix:s") var engine_fade_time := 0.4
 
 @export_category("Effects")
 @export var hit_flash_color := Color(1.0, 0.6, 0.5)
@@ -129,6 +135,11 @@ var _ignition_tween: Tween
 ## Animation names resolved against the AnimationPlayer (case-insensitively).
 var _anims := {}
 var death_processed := false
+var _engine_player: AudioStreamPlayer2D
+var _engine_tween: Tween
+var _engine_running := false
+
+const SILENT_DB := -60.0
 
 
 func _ready() -> void:
@@ -150,6 +161,7 @@ func _ready() -> void:
 	current_health = max_health
 	_update_health_bar()
 	_create_obstacle_cast()
+	_create_engine_player()
 	_start_moving()
 	# Tile layers must be ready before the battlefield bounds can be measured.
 	await get_tree().process_frame
@@ -160,6 +172,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if life_state != LifeState.ALIVE:
 		return
+	_update_engine_sound()
 	if _missiles_ready.is_empty():
 		_reload_left -= delta
 		if _reload_left <= 0.0:
@@ -213,6 +226,42 @@ func _stop_moving() -> void:
 	velocity = Vector2.ZERO
 	if animation_player.current_animation == _anims.get(&"forward", &""):
 		animation_player.pause()
+
+
+# --- Engine sound ------------------------------------------------------------------
+
+func _create_engine_player() -> void:
+	if engine_sound == null:
+		return
+	_engine_player = AudioStreamPlayer2D.new()
+	_engine_player.name = "EngineSound"
+	_engine_player.stream = engine_sound
+	_engine_player.max_distance = engine_max_distance
+	_engine_player.volume_db = SILENT_DB
+	# Every launcher sounds a little different and none run in step with another.
+	_engine_player.pitch_scale = randf_range(0.95, 1.07)
+	add_child(_engine_player)
+
+
+## The engine is heard while the launcher drives: fades in on moving, out when it
+## stops for an attack (deploy, launch, retract), is held (blocked path, tank trap)
+## or is destroyed.
+func _update_engine_sound() -> void:
+	if _engine_player == null:
+		return
+	var running := life_state == LifeState.ALIVE and attack_state == AttackState.MOVING \
+		and move_state == MoveState.MOVING and get_speed_multiplier() > 0.0
+	if running == _engine_running:
+		return
+	_engine_running = running
+	if running and not _engine_player.playing:
+		_engine_player.play(randf() * engine_sound.get_length())
+	if _engine_tween:
+		_engine_tween.kill()
+	_engine_tween = create_tween()
+	_engine_tween.tween_property(_engine_player, "volume_db", engine_volume_db if running else SILENT_DB, maxf(engine_fade_time, 0.01))
+	if not running:
+		_engine_tween.tween_callback(_engine_player.stop)
 
 
 ## Applies (or updates) the slow-down of one source, e.g. a TankTrap's instance id.
@@ -526,6 +575,7 @@ func _destroy_vehicle() -> void:
 		return
 	life_state = LifeState.DYING
 	_stop_everything()
+	_update_engine_sound()
 	destroyed.emit(self)
 	if not death_processed:
 		death_processed = true

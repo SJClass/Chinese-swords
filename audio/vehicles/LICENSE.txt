@@ -25,12 +25,42 @@ light_drone_flight_loop.wav
   Edits:   mixed to mono, resampled to 44.1 kHz, the steady 34.75-44.75 s part
            levelled, looped with a 0.5 s equal-power crossfade, normalised.
 
+heavy_drone_flight_loop.wav
+  Source:  "UAS Drone Flying 01" by freesound_community, Pixabay
+           https://pixabay.com/sound-effects/technology-uas-drone-flying-01-30987/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled from 24 kHz to 44.1 kHz, 120 Hz high-pass
+           (background hum removed), the two loudest passes (4.2-6.2 s and
+           11.9-13.5 s) levelled and joined into a 3.1 s loop with 0.25 s
+           equal-power crossfades, normalised.
+
 stealth_bomber_flight_loop.wav
   Source:  "Plane Sound From Distance HQ" by tanweraman, Pixabay
            https://pixabay.com/sound-effects/film-special-effects-plane-sound-from-distance-hq-247602/
   License: Pixabay Content License (as above)
   Edits:   mixed to mono, resampled to 44.1 kHz, the steady 0.5-16 s part
            levelled, looped with a 0.6 s equal-power crossfade, normalised.
+
+rocket_truck_engine_loop.wav
+  Source:  "Diesel Truck Idling Front.wav" by freesound_community, Pixabay
+           https://pixabay.com/sound-effects/city-diesel-truck-idling-frontwav-14418/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled from 24 kHz to 44.1 kHz, 0.5-16.1 s looped
+           with a 0.6 s equal-power crossfade, normalised.
+
+rail_bot_drive_loop.wav
+  Source:  "Sci-Fi Sound Effect - Designed Circuits - Hum 24" by gregorquendel, Pixabay
+           https://pixabay.com/sound-effects/film-special-effects-sci-fi-sound-effect-designed-circuits-hum-24-200825/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled to 44.1 kHz, the steady 2.4-4.15 s hum
+           levelled and looped forwards then backwards, normalised.
+
+jet_fighter_flight_loop.wav
+  Source:  "Fighter Jet Powerful Low Flyby SFX" by mightuser, Pixabay
+           https://pixabay.com/sound-effects/film-special-effects-fighter-jet-powerful-low-flyby-sfx-337205/
+  License: Pixabay Content License (as above)
+  Edits:   resampled to 44.1 kHz, the loud 3.0-6.4 s part of the fly-by
+           levelled and looped forwards then backwards, normalised.
 
 jet_bomber_flight_loop.wav
   Source:  "Airplane_In_Air_04" by freesound_community, Pixabay
@@ -59,3 +89,31 @@ tiltrotor_rotor_loop.wav
   License: Pixabay Content License (as above)
   Edits:   mixed to mono, MP3 padding trimmed, 0.85 s looped on the rotor
            rhythm with a 57 ms equal-power crossfade, levelled.
+
+drone_with_gun_flight_loop.wav
+  Source:  "FXLM drone quadrocopter flying close T02 xy" by freesound_community, Pixabay
+           https://pixabay.com/sound-effects/technology-fxlm-drone-quadrocopter-flying-close-t02-xy-22570/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled from 24 kHz to 44.1 kHz, the steady 8-28 s
+           part levelled, looped with a 0.6 s equal-power crossfade, normalised.
+
+ballistic_launcher_engine_loop.wav
+  Source:  "Big Truck engine" by freesound_community, Pixabay
+           https://pixabay.com/sound-effects/city-big-truck-engine-64992/
+  License: Pixabay Content License (as above)
+  Edits:   the steady 1-21 s part looped with a 0.6 s equal-power crossfade,
+           normalised.
+
+air_drop_flight_loop.wav
+  Source:  "Big Plane Sound Effect" by TanwerAman, Pixabay
+           https://pixabay.com/sound-effects/film-special-effects-big-plane-sound-effect-247601/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled from 48 kHz to 44.1 kHz, the 1-17 s part
+           levelled, looped with a 0.8 s equal-power crossfade, normalised.
+
+a10_flight_loop.wav
+  Source:  "Lockheed Electra turboprop flyover" by freesound_community, Pixabay
+           https://pixabay.com/sound-effects/city-lockheed-electra-turboprop-flyover-68245/
+  License: Pixabay Content License (as above)
+  Edits:   mixed to mono, resampled from 24 kHz to 44.1 kHz, the loud 3-10 s part
+           of the fly-over levelled and looped forwards then backwards, normalised.

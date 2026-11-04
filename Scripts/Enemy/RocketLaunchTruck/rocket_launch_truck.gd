@@ -101,6 +101,12 @@ const TUBE_ROWS := 5
 @export_range(-30.0, 12.0, 0.5, "suffix:dB") var fire_volume_db := -6.0
 @export var rocket_explosion_sound_effect: SoundEffect = preload("res://audio/effects/rocket_explosion.tres")
 @export var destroyed_sound_effect: SoundEffect = preload("res://audio/effects/vehicle_explosion.tres")
+## Diesel engine loop, heard only while the truck actually drives (none = silent).
+@export var engine_sound: AudioStream = preload("res://audio/vehicles/rocket_truck_engine_loop.wav")
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var engine_volume_db := -6.0
+## Distance (world pixels) at which the engine fades out completely.
+@export_range(100.0, 10000.0, 10.0, "suffix:px") var engine_max_distance := 1400.0
+@export_range(0.0, 3.0, 0.05, "suffix:s") var engine_fade_time := 0.4
 
 @export_category("Effects")
 @export var hit_flash_color := Color(1.0, 0.6, 0.5)
@@ -131,6 +137,11 @@ var _lane_target := NAN
 var _lane_check := 0.0
 var _hit_tween: Tween
 var _destroy_tween: Tween
+var _engine_player: AudioStreamPlayer2D
+var _engine_tween: Tween
+var _engine_running := false
+
+const SILENT_DB := -60.0
 ## Tube positions (in Sprite2D's space), in firing order.
 var _tubes: Array[Vector2] = []
 var death_processed := false
@@ -162,6 +173,7 @@ func _ready() -> void:
 	current_health = max_health
 	_update_health_bar()
 	_create_obstacle_cast()
+	_create_engine_player()
 	_update_animation()
 	await get_tree().process_frame
 	if is_instance_valid(self) and life_state == LifeState.ALIVE:
@@ -183,6 +195,7 @@ func _physics_process(delta: float) -> void:
 		CombatState.FIRING:
 			_update_salvo(delta)
 	_update_animation()
+	_update_engine_sound()
 
 
 # --- Movement (never stops) --------------------------------------------------------
@@ -330,6 +343,40 @@ func _compute_battlefield_bounds() -> Rect2:
 # --- Animation ---------------------------------------------------------------------
 
 ## The animation for the current state; firing and reloading run to their end.
+# --- Engine sound ------------------------------------------------------------------
+
+func _create_engine_player() -> void:
+	if engine_sound == null:
+		return
+	_engine_player = AudioStreamPlayer2D.new()
+	_engine_player.name = "EngineSound"
+	_engine_player.stream = engine_sound
+	_engine_player.max_distance = engine_max_distance
+	_engine_player.volume_db = SILENT_DB
+	# Every truck sounds a little different and none run in step with another.
+	_engine_player.pitch_scale = randf_range(0.95, 1.07)
+	add_child(_engine_player)
+
+
+## The engine is heard while the truck drives: fades in on moving, out when it is held
+## (tank trap, stuck behind a stopped vehicle) or destroyed.
+func _update_engine_sound() -> void:
+	if _engine_player == null:
+		return
+	var running := is_moving() and life_state == LifeState.ALIVE
+	if running == _engine_running:
+		return
+	_engine_running = running
+	if running and not _engine_player.playing:
+		_engine_player.play(randf() * engine_sound.get_length())
+	if _engine_tween:
+		_engine_tween.kill()
+	_engine_tween = create_tween()
+	_engine_tween.tween_property(_engine_player, "volume_db", engine_volume_db if running else SILENT_DB, maxf(engine_fade_time, 0.01))
+	if not running:
+		_engine_tween.tween_callback(_engine_player.stop)
+
+
 func _update_animation() -> void:
 	var wanted: StringName
 	match combat_state:
@@ -549,6 +596,7 @@ func _destroy_vehicle() -> void:
 	target = null
 	if _hit_tween:
 		_hit_tween.kill()
+	_update_engine_sound()
 	animation_player.pause()
 	if health_bar:
 		health_bar.hide()

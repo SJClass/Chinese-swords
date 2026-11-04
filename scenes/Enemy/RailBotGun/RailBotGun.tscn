@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://drnsao7n3ohsi" path="res://Scripts/Enemy/RailBotGun/rail_bot_gun.gd" id="3_script"]
 [ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="4_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="5_explosion"]
+[ext_resource type="AudioStream" uid="uid://bwotgf4p4ldjq" path="res://audio/vehicles/rail_bot_drive_loop.wav" id="6_engine"]
 
 [sub_resource type="Animation" id="Animation_6pjg8"]
 length = 0.001
@@ -135,6 +136,8 @@ max_health = 600.0
 fire_sound_effect = ExtResource("4_fire")
 fire_volume_db = 2.0
 destroyed_sound_effect = ExtResource("5_explosion")
+engine_sound = ExtResource("6_engine")
+engine_volume_db = 2.5
 recoil_distance = 6.0
 recoil_duration = 0.5
 

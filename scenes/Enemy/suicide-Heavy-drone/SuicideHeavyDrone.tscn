@@ -85,6 +85,7 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.35, 0.35)
 script = ExtResource("1_script")
+flight_volume_db = -10.5
 health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=478368089]

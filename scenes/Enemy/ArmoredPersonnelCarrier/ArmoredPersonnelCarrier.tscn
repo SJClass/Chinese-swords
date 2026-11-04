@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bbasaqwshbln3" path="res://assets/Enemy/ArmoredPersonnelCarrier/carrier_turret_fire_sheet.png" id="2_cf6ve"]
 [ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="3_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="4_explosion"]
+[ext_resource type="AudioStream" uid="uid://dulpsi2xfs86a" path="res://audio/vehicles/ballistic_launcher_engine_loop.wav" id="5_engine"]
 
 [sub_resource type="Animation" id="Animation_f21i8"]
 length = 0.001
@@ -124,6 +125,8 @@ damage = 8.0
 max_health = 320.0
 fire_sound_effect = ExtResource("3_fire")
 destroyed_sound_effect = ExtResource("4_explosion")
+engine_sound = ExtResource("5_engine")
+engine_volume_db = -6.0
 
 [node name="Sprite2D_vehicle" type="Sprite2D" parent="." unique_id=1163915852]
 texture = ExtResource("1_f21i8")
