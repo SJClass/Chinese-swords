@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://cx3upmgox8efb" path="res://scenes/Defenders/Tower/ArtilleryGunSystem/ArtilleryGunSystem.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Resource_artillery_gun_system_rules"]
+script = ExtResource("1_rules")
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"artillery_gun_system"
+weapon_name = "Artillery Gun System"
+weapon_scene = ExtResource("3_scene")
+placement_rules = SubResource("Resource_artillery_gun_system_rules")
