@@ -75,7 +75,7 @@ Read-only view of the whole JSON (templates `VBoxContainer_Level` → `VBoxConta
 
 ### Defenders / enemies / projectiles
 - `scenes/Defenders/Tower/MG/MG.tscn`, `.../ShortGun/SGun.tscn`, `.../Rocket Launcher/RocketLauncher.tscn`, `scenes/Defenders/MineAndTrap/Mine/Mine.tscn`
-- `scenes/Enemy/Soldier/Soldier.tscn`, `scenes/Enemy/SoldierWithRocket/SoldierWithRocket.tscn`, `scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn`, `scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn`
+- `scenes/Enemy/Soldier/Soldier.tscn`, `scenes/Enemy/SoldierWithRocket/SoldierWithRocket.tscn`, `scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn`, `scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn`, `scenes/Enemy/HowitzerGunTanker/HowitzerGunTanker.tscn`
 - Projectiles: `scenes/Defenders/Tower/MG/mg_bullet.tscn`, `scenes/Enemy/Soldier/rifle_bullet.tscn`, `scenes/Enemy/Tank-InfantryFightingVehicle/tank_shell.tscn` (all `mg_bullet.gd`); `scenes/Defenders/Tower/Rocket Launcher/rocket.tscn`, `scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn` (both `rocket.gd`)
 - UI: `scenes/UI/weapon_menu_item.tscn`, `scenes/UI/CommonBGTiles.tscn`
 
@@ -112,6 +112,7 @@ Read-only view of the whole JSON (templates `VBoxContainer_Level` → `VBoxConta
 | `Scripts/Defenders/Tower/LaserGun/laser_gun.gd`, `laser_beam.gd` | LaserGun (extends `mg.gd`: same detection/target/aim) with a continuous beam (`Laser.tscn`) instead of bullets; states IDLE/AIMING/FIRING drive `Idle`/`ActiveBase` (AnimationPlayer) and `idle_gun`/`ActiveGun` (AnimationPlayer_Gun); damage_per_second in 0.1 s ticks. Inspector aiming: `aiming_speed` (°/s, default 180), `firing_angle_threshold` (5°), `target_switch_delay` (0.1 s) drive MG's `rotation_speed_degrees` / `max_aim_error_degrees` (hidden on LaserGun). In the weapon menu (`data/weapons/laser_gun.tres`). |
 | `Scripts/Enemy/Soldier/Soldier.gd`, `SoldierWithRocket/soldier_with_rocket.gd` (extends Soldier by path) | Infantry. |
 | `Scripts/Enemy/Tank-InfantryFightingVehicle/tank_infantry_fighting_vehicle.gd`, `Tank-Heavy/tank_heavy_vehicle.gd` (extends IFV by path) | Vehicles. |
+| `Scripts/Enemy/HowitzerGunTanker/howitzer_gun_tanker.gd` (extends `tank_heavy_vehicle.gd` by path) | Howitzer (EnemiesId 220, rank 4): heavy-tank behaviour and stats; no barrel node (`_find_barrel` returns null), recoil = gun sheet "fire" (`AnimationPlayer_Gun`) + hull "fire_rock", `Sprite2D_RWS` sweeps on its own. |
 | `Scripts/Weapons/weapon_placement_manager.gd` | Drag & drop placement, tile highlight, validation rules, menu card lifecycle. The menu (HBoxContainer_wepons, `weapon_menu_item.tscn` cards) lists GameLevels.json `Defenders` entries with `isEnabled` and `isSelected` both true (real booleans), in JSON order, labelled with `WeaponName`; `SceneName` picks the catalog WeaponData whose `weapon_scene` file name matches (`GameManager.get_defenders()`). Each card's preparation time is the entry's `creationTime` (seconds, 0 = ready at once) passed to `WeaponMenuItem.setup()`; the card's `creation_time` is a runtime value (not exported), defender scenes and WeaponData have no ready-time setting. Missing/invalid `creationTime` → warning naming the defender, card keeps its 5 s fallback. |
 | `Scripts/Weapons/weapon_menu_item.gd`, `weapon_data.gd`, `weapon_catalog.gd`, `weapon_placement_rules.gd`, `weapon_visuals.gd`, `tile_highlight.gd`, `Scripts/UI/progress_border.gd` | Weapon menu system. |
 | `Scripts/Audio/battle_audio.gd`, `audio_pool.gd`, `sound_effect.gd` | `BattleAudio.play(effect, context, pos, vol)`; one pool of 32 AudioStreamPlayer2D per viewport. |
@@ -159,7 +160,7 @@ File: **`res://GameLevels.json`** (project root, not `data/`). Included in expor
 
 ## 8. Enemy spawning architecture
 - **Only source of enemies: WaveDirector** → `war_ground.spawn_wave_enemy(scene)` → `_get_enemy_spawn_position()` (X = 0, random visible row, ≥72 px from other enemies; returns null when crowded → retried) → `_spawn_enemy(scene, pos, planned=true)` (rotation `spawn_facing_degrees` 90 = facing right) → `enemy_spawned` signal.
-- Scene resolution: `GameLevelData.ENEMY_SCENE_PATHS` (`Soldier.tscn`, `SoldierWithRocket.tscn`, `TankInfantryFightingVehicle.tscn`, `TankHeavyVehicle.tscn`). Unknown names → validation error + `[Waves]` error, skipped.
+- Scene resolution: `GameLevelData.ENEMY_SCENE_PATHS` (`Soldier.tscn`, `SoldierWithRocket.tscn`, `TankInfantryFightingVehicle.tscn`, `TankHeavyVehicle.tscn`, `HowitzerGunTanker.tscn`, …). Unknown names → validation error + `[Waves]` error, skipped.
 - Legacy random streams (`ENEMY_TYPES`, `_stream_config`, `start_enemy_spawn`, `heavy_tank_spawn_*` exports…) still exist in `war_ground.gd` but are off (`auto_start_streams = false`).
 - Enemy movement: walk along local −Y (`rotation` 90 → right); soldiers `MOTION_MODE_FLOATING` (set in code — grounded mode caused upward drift), wrap X at battlefield edge, clamp Y inside `_bounds` (`_keep_inside_battlefield()`); vehicles clamp too.
 
@@ -194,7 +195,7 @@ File: **`res://GameLevels.json`** (project root, not `data/`). Included in expor
 
 ## 10d. TankTrap (10-11)
 - `scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn` + `Scripts/Defenders/MineAndTrap/TankTrap/tank_trap.gd`; catalog `data/weapons/tank_trap.tres` (allow_on_path); JSON DefenderId 109, creationTime 3, isEnabled false. Rank 1.5, max_health 600 → creation cost 1200.
-- Like the Mine: area on no physics layer (mask 1) — not targetable, not a tank obstacle. Affects only `affected_enemy_types` (IFV, heavy) by scene file name: slow via the tank's `set_speed_modifier(trap id, mult)` (tank script keeps a per-source dictionary; strongest applies; `movement_speed` never changed), damage per second applied every `damage_tick` through `take_damage(…, trap)`, trap drain `trap_health_drain_per_second` × type multiplier. Normal: x0.5, 8/s, drain x1.0 (25/s); heavy: x0.6, 12/s, drain x1.6 (40/s). Destroyed at 0: releases all tanks, wreck fades. Moves itself to the first child of its parent so it draws under vehicles.
+- Like the Mine: area on no physics layer (mask 1) — not targetable, not a tank obstacle. Affects only `affected_enemy_types` (IFV, heavy, howitzer; `heavy_enemy_types`: heavy, howitzer) by scene file name: slow via the tank's `set_speed_modifier(trap id, mult)` (tank script keeps a per-source dictionary; strongest applies; `movement_speed` never changed), damage per second applied every `damage_tick` through `take_damage(…, trap)`, trap drain `trap_health_drain_per_second` × type multiplier. Normal: x0.5, 8/s, drain x1.0 (25/s); heavy: x0.6, 12/s, drain x1.6 (40/s). Destroyed at 0: releases all tanks, wreck fades. Moves itself to the first child of its parent so it draws under vehicles.
 
 ## 10e. Screen fit — any aspect ratio (10-15)
 - `project.godot` stays 1920x1080, `canvas_items` + aspect `expand`: other screen shapes get MORE canvas (iPhone ~2338x1080, iPad 1920x1440), so every screen is laid out to fill it.

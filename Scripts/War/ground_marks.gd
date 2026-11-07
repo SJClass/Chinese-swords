@@ -23,6 +23,7 @@ const AIR_GROUP := &"air_enemy"
 const STYLE_BY_SCENE := {
 	"TankInfantryFightingVehicle.tscn": Style.TRACKS,
 	"TankHeavyVehicle.tscn": Style.TRACKS,
+	"HowitzerGunTanker.tscn": Style.TRACKS,
 	"RailBotGun.tscn": Style.TRACKS,
 	"ArmoredPersonnelCarrier.tscn": Style.TYRES,
 	"RocketLaunchTruck.tscn": Style.TYRES,

@@ -26,6 +26,7 @@ const UNIT_DISPLAY_NAMES := {
 	"SoldierWithRocket.tscn": "Soldiers with rocket",
 	"TankInfantryFightingVehicle.tscn": "Tank",
 	"TankHeavyVehicle.tscn": "Heavy Tank",
+	"HowitzerGunTanker.tscn": "Howitzer",
 }
 
 @onready var level_list: VBoxContainer = $UI/Panel/ScrollContainer/VBoxContainer

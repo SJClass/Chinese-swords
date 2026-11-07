@@ -19,6 +19,7 @@ const DEFAULT_SHELL := preload("res://scenes/Defenders/Tower/ArtilleryGunSystem/
 @export var target_scenes: PackedStringArray = [
 	"TankInfantryFightingVehicle.tscn",
 	"TankHeavyVehicle.tscn",
+	"HowitzerGunTanker.tscn",
 	"RocketLaunchTruck.tscn",
 	"RailBotGun.tscn",
 	"BallisticMissiles.tscn",

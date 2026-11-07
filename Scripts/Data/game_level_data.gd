@@ -80,6 +80,7 @@ const ENEMY_SCENE_PATHS := {
 	"HeavyLiftTiltrotor.tscn": "res://scenes/Enemy/Heavy-lift tiltrotor/HeavyLiftTiltrotor.tscn",
 	"ArmoredPersonnelCarrier.tscn": "res://scenes/Enemy/ArmoredPersonnelCarrier/ArmoredPersonnelCarrier.tscn",
 	"RailBotGun.tscn": "res://scenes/Enemy/RailBotGun/RailBotGun.tscn",
+	"HowitzerGunTanker.tscn": "res://scenes/Enemy/HowitzerGunTanker/HowitzerGunTanker.tscn",
 }
 
 static var _shared: GameLevelData

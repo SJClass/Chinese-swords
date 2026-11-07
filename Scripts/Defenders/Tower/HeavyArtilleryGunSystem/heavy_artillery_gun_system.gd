@@ -11,6 +11,7 @@ func _init() -> void:
 	target_scenes = [
 		"TankInfantryFightingVehicle.tscn",
 		"TankHeavyVehicle.tscn",
+		"HowitzerGunTanker.tscn",
 		"RocketLaunchTruck.tscn",
 		"RailBotGun.tscn",
 		"BallisticMissiles.tscn",
