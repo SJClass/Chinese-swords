@@ -6381,23 +6381,23 @@
 								},
 								{
 									"Name": "DroneWithGun.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "DroneWithRockets.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "HelicopterGunship.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "HelicopterMissileLauncher.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "JetFighter.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "JetBomber.tscn",
@@ -6409,11 +6409,11 @@
 								},
 								{
 									"Name": "AirDropFlight.tscn",
-									"Count": 2
+									"Count": 1
 								},
 								{
 									"Name": "ArmoredPersonnelCarrier.tscn",
-									"Count": 3
+									"Count": 1
 								}
 							]
 						},
@@ -6423,7 +6423,7 @@
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 0
+									"Count": 2
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
@@ -6435,15 +6435,15 @@
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
-									"Count": 3
+									"Count": 2
 								},
 								{
 									"Name": "DroneWithGun.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "DroneWithRockets.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "HelicopterGunship.tscn",
@@ -6451,15 +6451,15 @@
 								},
 								{
 									"Name": "HelicopterMissileLauncher.tscn",
-									"Count": 0
+									"Count": 1
 								},
 								{
 									"Name": "JetFighter.tscn",
-									"Count": 2
+									"Count": 1
 								},
 								{
 									"Name": "JetBomber.tscn",
-									"Count": 2
+									"Count": 1
 								},
 								{
 									"Name": "BallisticMissiles.tscn",
@@ -6467,11 +6467,11 @@
 								},
 								{
 									"Name": "AirDropFlight.tscn",
-									"Count": 3
+									"Count": 2
 								},
 								{
 									"Name": "ArmoredPersonnelCarrier.tscn",
-									"Count": 3
+									"Count": 2
 								}
 							]
 						},
@@ -6481,19 +6481,19 @@
 							"Enemy": [
 								{
 									"Name": "Soldier.tscn",
-									"Count": 1
+									"Count": 3
 								},
 								{
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 0
+									"Count": 3
 								},
 								{
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 1
+									"Count": 3
 								},
 								{
 									"Name": "TankHeavyVehicle.tscn",
-									"Count": 2
+									"Count": 3
 								},
 								{
 									"Name": "DroneWithGun.tscn",
@@ -6505,31 +6505,31 @@
 								},
 								{
 									"Name": "HelicopterGunship.tscn",
-									"Count": 3
+									"Count": 2
 								},
 								{
 									"Name": "HelicopterMissileLauncher.tscn",
-									"Count": 3
+									"Count": 2
 								},
 								{
 									"Name": "JetFighter.tscn",
-									"Count": 3
+									"Count": 2
 								},
 								{
 									"Name": "JetBomber.tscn",
-									"Count": 3
+									"Count": 2
 								},
 								{
 									"Name": "BallisticMissiles.tscn",
-									"Count": 3
+									"Count": 2
 								},
 								{
 									"Name": "AirDropFlight.tscn",
-									"Count": 3
+									"Count": 2
 								},
 								{
 									"Name": "ArmoredPersonnelCarrier.tscn",
-									"Count": 4
+									"Count": 2
 								}
 							]
 						},
@@ -7872,6 +7872,25 @@
 		},
 		{
 			"DefenderId": 101,
+			"SceneName": "ShortGunHeavy.tscn",
+			"WeaponName": "Sentry heavy Gun",
+			"type": "Ground",
+			"imageName": "SGunHeavy.png",
+			"Description": "A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.",
+			"perks": [
+				"• Health: 150",
+				"• Attacks: ground enemies inside its arc",
+				"• Damage: 6 per bullet, 3 shots per second (about 18 damage per second)",
+				"• Range: 5.3 tiles (340 px) in a 120-degree arc",
+				"• Cost: 300 budget; ready time 4 seconds",
+				"• Best against: soldiers; too weak alone against vehicles"
+			],
+			"creationTime": 5,
+			"isEnabled": false,
+			"isSelected": false
+		},
+		{
+			"DefenderId": 102,
 			"SceneName": "MG.tscn",
 			"WeaponName": "MG Nest",
 			"type": "Ground",
@@ -7890,7 +7909,45 @@
 			"isSelected": true
 		},
 		{
-			"DefenderId": 102,
+			"DefenderId": 103,
+			"SceneName": "MG-Power.tscn",
+			"WeaponName": "MG Nest power",
+			"type": "Ground",
+			"imageName": "MG-Power.png",
+			"Description": "The dependable workhorse. The machine gun turns all the way round and keeps up steady fire on the nearest ground enemy, aiming ahead of moving targets.",
+			"perks": [
+				"• Health: 220",
+				"• Attacks: ground enemies in every direction",
+				"• Damage: 5 per bullet, 5 shots per second (about 25 damage per second)",
+				"• Range: 5 tiles (320 px), all around",
+				"• Cost: 440 budget; ready time 8 seconds",
+				"• Best against: soldiers and light vehicles; the Heavy Tank out-ranges it"
+			],
+			"creationTime": 10,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 104,
+			"SceneName": "MG-heavy-artillery.tscn",
+			"WeaponName": "MG Nest heavy artillery",
+			"type": "Ground",
+			"imageName": "MG-heavy-artillery.png",
+			"Description": "The dependable workhorse. The machine gun turns all the way round and keeps up steady fire on the nearest ground enemy, aiming ahead of moving targets.",
+			"perks": [
+				"• Health: 220",
+				"• Attacks: ground enemies in every direction",
+				"• Damage: 5 per bullet, 5 shots per second (about 25 damage per second)",
+				"• Range: 5 tiles (320 px), all around",
+				"• Cost: 440 budget; ready time 8 seconds",
+				"• Best against: soldiers and light vehicles; the Heavy Tank out-ranges it"
+			],
+			"creationTime": 10,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 105,
 			"SceneName": "Mine.tscn",
 			"WeaponName": "AT Mine",
 			"type": "Ground",
@@ -7909,7 +7966,7 @@
 			"isSelected": false
 		},
 		{
-			"DefenderId": 103,
+			"DefenderId": 106,
 			"SceneName": "RocketLauncher.tscn",
 			"WeaponName": "SSM Rocket",
 			"type": "Ground",
@@ -7928,7 +7985,46 @@
 			"isSelected": true
 		},
 		{
-			"DefenderId": 104,
+			"DefenderId": 107,
+			"SceneName": "RocketLauncherHeavy.tscn",
+			"WeaponName": "SSM Rocket heavy",
+			"type": "Ground",
+			"imageName": "RocketLauncherHeavy.png",
+			"Description": "A twin rocket launcher with the longest reach of any ground defender. It fires one heavy rocket every 2 seconds, alternating between its two tubes, each reloading in 3 seconds. Enemies that get too close are under its minimum range, so protect it with other guns.",
+			"perks": [
+				"• Health: 240",
+				"• Attacks: ground enemies between its minimum and maximum range",
+				"• Damage: 75 per rocket, one rocket every 2 seconds",
+				"• Range: 3.1 to 9.4 tiles (200 to 600 px), all around; cannot hit closer enemies",
+				"• Cost: 480 budget; ready time 10 seconds",
+				"• Best against: Heavy Tanks and Infantry Fighting Vehicles, which it can hit long before they reach it"
+			],
+			"creationTime": 12,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 120,
+			"SceneName": "RocketLauncherMk2.tscn",
+			"WeaponName": "Rocket Launcher Mk II",
+			"type": "Ground",
+			"imageName": "RocketLauncherMk2.png",
+			"Description": "An upgraded rocket launcher with twelve tubes. When an enemy is in range it turns and fires all twelve rockets in a rapid salvo, each one hitting what it strikes and splashing anything close by, then needs 4 seconds to reload. Enemies that get too close are under its minimum range, so protect it with other guns.",
+			"perks": [
+				"• Health: 250",
+				"• Attacks: ground enemies between its minimum and maximum range",
+				"• Damage: a salvo of 12 rockets, 20 damage each plus 6 splash to enemies within 0.5 tiles (30 px); up to 240 per salvo",
+				"• Rate: the whole salvo leaves in 1.3 seconds, then a 4-second reload (one salvo about every 5.3 seconds)",
+				"• Range: 3.1 to 9.4 tiles (200 to 600 px), all around; cannot hit closer enemies",
+				"• Cost: 500 budget; ready time 14 seconds",
+				"• Best against: groups of soldiers and slow armour such as Heavy Tanks and Howitzers, which it can hit long before they reach it"
+			],
+			"creationTime": 14,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 108,
 			"SceneName": "LaserGun.tscn",
 			"WeaponName": "Laser Gun",
 			"type": "Ground",
@@ -7943,11 +8039,31 @@
 				"• Best against: rocket soldiers and vehicles that come close; the Heavy Tank out-ranges it"
 			],
 			"creationTime": 11,
-			"isEnabled": false,
+			"isEnabled": true,
 			"isSelected": false
 		},
 		{
-			"DefenderId": 105,
+			"DefenderId": 119,
+			"SceneName": "LaserDefenseTower.tscn",
+			"WeaponName": "Laser Defense Tower",
+			"type": "Ground",
+			"imageName": "LaserDefenseTower.png",
+			"Description": "A targeting tower that paints one enemy at a time with a red laser, then fires a blue rail shot at it: every ground enemy, and also drones and helicopter gunships in the air. Each shot hits instantly (nothing to dodge once it is locked), but its reach is short and it needs a moment to lock on to each new target.",
+			"perks": [
+				"• Health: 230",
+				"• Attacks: one enemy at a time, the closest first: any ground enemy, or a Drone with Gun, Drone with Rockets, Helicopter Gunship or Suicide Drone; never jets, bombers or transport aircraft",
+				"• Damage: 45 per rail shot, one shot about every 1.4 seconds (about 32 damage per second)",
+				"• Firing: a red laser locks on for 0.6 s, the rails charge for 0.4 s, then the blue rail shot hits at once",
+				"• Range: 4.7 tiles (300 px), all around",
+				"• Cost: 460 budget; ready time 11 seconds",
+				"• Best against: drones, helicopter gunships and rocket soldiers that come close; the Heavy Tank out-ranges it"
+			],
+			"creationTime": 11,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 109,
 			"SceneName": "DronCatcher.tscn",
 			"WeaponName": "Drone Catcher",
 			"type": "Air",
@@ -7966,7 +8082,7 @@
 			"isSelected": true
 		},
 		{
-			"DefenderId": 106,
+			"DefenderId": 110,
 			"SceneName": "AntiAirCraftGun.tscn",
 			"WeaponName": "Flak Gun",
 			"type": "Air",
@@ -7982,10 +8098,10 @@
 			],
 			"creationTime": 7,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
 		},
 		{
-			"DefenderId": 107,
+			"DefenderId": 111,
 			"SceneName": "AntiAirCraftMissile.tscn",
 			"WeaponName": "Scud Missile",
 			"type": "Air",
@@ -8001,10 +8117,10 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
 		},
 		{
-			"DefenderId": 108,
+			"DefenderId": 112,
 			"SceneName": "AntiAirDefenceSystem.tscn",
 			"WeaponName": "SAM System",
 			"type": "Air",
@@ -8020,10 +8136,30 @@
 			],
 			"creationTime": 15,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
 		},
 		{
-			"DefenderId": 109,
+			"DefenderId": 122,
+			"SceneName": "MLRStruck.tscn",
+			"WeaponName": "MLRS Truck",
+			"type": "Air",
+			"imageName": "MLRStruck.png",
+			"Description": "A heavy rocket-launcher truck that takes two tiles. After setting up its stabiliser legs it locks up to four targets and fires its twelve guided missiles one after another; each one swings out in a wide curve and closes in on its target, leaving a smoke trail. Then it reloads all twelve, one by one, in 6 seconds. It only engages jets, bombers, transport aircraft and Ballistic Missile launchers.",
+			"perks": [
+				"• Health: 900",
+				"• Takes 2 tiles; sets up (stabilisers out) before it can fire",
+				"• Attacks: A-10, Jet Bomber, Jet Fighter, Stealth Bomber, Air Drop plane, Heavy Lift Tiltrotor and Ballistic Missile launchers, up to 4 at a time; never drones, helicopters or soldiers",
+				"• Damage: 45 per missile, 12 missiles 0.3 seconds apart (540 per salvo), then a 6-second reload",
+				"• Detection range: 10 tiles (640 px); firing range: 9.4 tiles (600 px)",
+				"• Cost: 1800 budget; ready time 18 seconds",
+				"• Best against: bomber and jet raids, and Ballistic Missile launchers before they get close"
+			],
+			"creationTime": 18,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 113,
 			"SceneName": "TankTrap.tscn",
 			"WeaponName": "Tank Trap",
 			"type": "ground",
@@ -8037,7 +8173,27 @@
 			"isSelected": true
 		},
 		{
-			"DefenderId": 110,
+			"DefenderId": 121,
+			"SceneName": "SandBagWall.tscn",
+			"WeaponName": "Sand Bag Wall",
+			"type": "Ground",
+			"imageName": "SandBagWall.png",
+			"Description": "A two-tile barricade of sand bags laid across the road. Vehicles cannot get past it until they have shot it down; any vehicle held up at it also wears it down. Soldiers ignore it: they jump to a free row beside it and march on.",
+			"perks": [
+				"• Health: 1000",
+				"• Takes 2 tiles, placed across the road (allowed on path tiles)",
+				"• Blocks every ground vehicle until destroyed; each vehicle held up at it also costs it 6 health per second",
+				"• Soldiers and rocket soldiers never attack it; they jump to a free tile beside it, or wait until that tile is free",
+				"• No weapon of its own",
+				"• Cost: 2000 budget; ready time 6 seconds",
+				"• Best with: Rocket Launchers and MGs behind it, firing at the vehicles it holds up"
+			],
+			"creationTime": 6,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 114,
 			"SceneName": "GroundMissile.tscn",
 			"WeaponName": "Missile Strike",
 			"type": "Ground",
@@ -8051,10 +8207,10 @@
 			],
 			"creationTime": 20,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
 		},
 		{
-			"DefenderId": 111,
+			"DefenderId": 115,
 			"SceneName": "GroundMissileHeavy.tscn",
 			"WeaponName": "Heavy Missile Strike",
 			"type": "Ground",
@@ -8068,10 +8224,10 @@
 			],
 			"creationTime": 30,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
 		},
 		{
-			"DefenderId": 112,
+			"DefenderId": 116,
 			"SceneName": "ElectromagneticRailgun.tscn",
 			"WeaponName": "Railgun",
 			"type": "Ground",
@@ -8087,7 +8243,45 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": true
+		},
+		{
+			"DefenderId": 117,
+			"SceneName": "ArtilleryGunSystem.tscn",
+			"WeaponName": "Artillery Gun System",
+			"type": "Ground",
+			"imageName": "ArtilleryGunSystem.png",
+			"Description": "",
+			"perks": [
+				"• need ponts",
+				"• ---",
+				"• ----",
+				"• ----",
+				"• ----",
+				"• -----"
+			],
+			"creationTime": 14,
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"DefenderId": 118,
+			"SceneName": "HeavyArtilleryGunSystem.tscn",
+			"WeaponName": "Heavy Artillery Gun System",
+			"type": "Ground",
+			"imageName": "HeavyArtilleryGunSystem.png",
+			"Description": "",
+			"perks": [
+				"• need ponts",
+				"• ---",
+				"• ----",
+				"• ----",
+				"• ----",
+				"• -----"
+			],
+			"creationTime": 14,
+			"isEnabled": true,
+			"isSelected": true
 		}
 	],
 	"enemies": [
@@ -8141,6 +8335,24 @@
 				"• Attack range: 4.1 tiles (260 px), forward arc only",
 				"• Movement: drives at 0.7 tiles per second (45 px/s) and keeps moving while firing",
 				"• Countered by: Rocket Launcher, several guns together, Tank Trap (slows it to half speed)"
+			],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 222,
+			"SceneName": "ParaTank.tscn",
+			"WeaponName": "Para Tank",
+			"type": "Ground",
+			"imageName": "ParaTank.png",
+			"Description": "An air-droppable light tank, delivered to the battlefield by the heavy-lift tiltrotor. It keeps rolling while it fires its turret cannon, swinging the turret within a 120-degree arc ahead of it. It takes sustained fire to stop.",
+			"perks": [
+				"• Health: 320",
+				"• Attacks: ground defenders and your sector",
+				"• Weapon: cannon, 8 damage per shell, 2 shells per second (about 16 damage per second)",
+				"• Attack range: 4.1 tiles (260 px), forward arc only",
+				"• Movement: drives at 0.7 tiles per second (45 px/s) and keeps moving while firing",
+				"• Countered by: Rocket Launcher, several guns together, Tank Trap (slows it to under a third of its speed)"
 			],
 			"isEnabled": true,
 			"isSelected": true
@@ -8284,17 +8496,6 @@
 		},
 		{
 			"EnemiesId": 211,
-			"SceneName": "RocketLaunchTruck.tscn",
-			"WeaponName": "Rocket launch Truck",
-			"type": "Ground",
-			"imageName": "rocket_truck_icon.png",
-			"Description": "Need to add proper text",
-			"perks": [],
-			"isEnabled": true,
-			"isSelected": true
-		},
-		{
-			"EnemiesId": 211,
 			"SceneName": "ArmoredPersonnelCarrier.tscn",
 			"WeaponName": "Armored Personnel Carrier",
 			"type": "Ground",
@@ -8312,6 +8513,120 @@
 			"imageName": "rail_bot_icon.png",
 			"Description": "Need to add proper text",
 			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 213,
+			"SceneName": "A10JetBomber.tscn",
+			"WeaponName": "A10 JetBomber",
+			"type": "Air",
+			"imageName": "a10_jet_icon_512.png",
+			"Description": "Need to add proper text",
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 214,
+			"SceneName": "AirDropFlight.tscn",
+			"WeaponName": "Air Drop Flight",
+			"type": "Air",
+			"imageName": "airdrop_plane_icon_512.png",
+			"Description": "Need to add proper text",
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 215,
+			"SceneName": "HeavyLiftTiltrotor.tscn",
+			"WeaponName": "Heavy Lift Tiltrotor",
+			"type": "Air",
+			"imageName": "tiltrotor_icon_512.png",
+			"Description": "Need to add proper text",
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 216,
+			"SceneName": "RocketLaunchTruck.tscn",
+			"WeaponName": "Rocket Launch Truck",
+			"type": "Ground",
+			"imageName": "rocket_truck_icon.png",
+			"Description": "Need to add proper text",
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 217,
+			"SceneName": "StealthBomber.tscn",
+			"WeaponName": "Stealth Bomber",
+			"type": "Air",
+			"imageName": "stealth_bomber_icon_512.png",
+			"Description": "Need to add proper text",
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 218,
+			"SceneName": "SuicideHeavyDrone.tscn",
+			"WeaponName": "Suicide Heavy Drone",
+			"type": "Air",
+			"imageName": "drone_fly_sheet.png",
+			"Description": "Need to add proper text",
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 219,
+			"SceneName": "SuicideLightDrone.tscn",
+			"WeaponName": "Suicide Light Drone",
+			"type": "Air",
+			"imageName": "SuicideLightDrone.png",
+			"Description": "Need to add proper text",
+			"perks": [],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 220,
+			"SceneName": "HowitzerGunTanker.tscn",
+			"WeaponName": "Howitzer",
+			"type": "Ground",
+			"imageName": "HowitzerGunTanker.png",
+			"Description": "A tracked self-propelled howitzer, a slow giant like the Heavy Tank. Its long gun turns all the way round and fires a guided shell that hits very hard, then needs 4 seconds before the next shot. It out-ranges most of your guns, so place a Rocket Launcher or several defenders to bring it down.",
+			"perks": [
+				"• Health: 800",
+				"• Attacks: ground defenders and your sector",
+				"• Weapon: guided shell, 100 damage per hit, one shot every 4 seconds",
+				"• Attack range: 7.1 tiles (450 px), in every direction",
+				"• Movement: drives at 0.5 tiles per second (30 px/s) and stops while fighting",
+				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
+			],
+			"isEnabled": true,
+			"isSelected": true
+		},
+		{
+			"EnemiesId": 221,
+			"SceneName": "WheeledHowitzer.tscn",
+			"WeaponName": "Wheeled Howitzer",
+			"type": "Ground",
+			"imageName": "WheeledHowitzer.png",
+			"Description": "An 8x8 armoured truck carrying a heavy howitzer, as slow and tough as the tracked Howitzer. Its long gun turns all the way round and fires a guided shell that hits very hard, then needs 4 seconds before the next shot. The big gun can't hit defenders right next to it, so a small roof gun keeps chipping away at anything blocking the road. It out-ranges most of your guns, so place a Rocket Launcher or several defenders to bring it down.",
+			"perks": [
+				"• Health: 800",
+				"• Attacks: ground defenders and your sector",
+				"• Main gun: guided shell, 100 damage per hit, one shot every 4 seconds",
+				"• Main gun range: 2.4 to 7.1 tiles (150 to 450 px), in every direction; your sector can be hit even up close",
+				"• Roof gun: 2 damage per bullet, 4 bullets per second, reaches about 1.7 tiles (110 px); shoots defenders blocking its path first, never your sector",
+				"• Movement: drives at 0.5 tiles per second (30 px/s) and stops while fighting",
+				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
+			],
 			"isEnabled": true,
 			"isSelected": true
 		}
