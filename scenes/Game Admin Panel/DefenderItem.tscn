@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://k0cacedpt8yw"]
+
+[ext_resource type="Texture2D" uid="uid://ctjw4l12kettu" path="res://assets/Icons-weapons/MG.png" id="1_7uk21"]
+
+[node name="DefenderItem" type="Node2D" unique_id=2090052385]
+
+[node name="Panel" type="Panel" parent="." unique_id=1251349020]
+offset_right = 1921.0
+offset_bottom = 346.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2083941559]
+custom_minimum_size = Vector2(195, 400)
+offset_right = 288.0
+offset_bottom = 390.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=467875599]
+layout_mode = 2
+
+[node name="Label_title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=708239993]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
+theme_override_font_sizes/font_size = 20
+text = "A fixed gun that guards one direction."
+text_overrun_behavior = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=958473386]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=796321351]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("1_7uk21")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=289771174]
+layout_mode = 2
+alignment = 1
+
+[node name="Label-Rank" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=781666993]
+layout_mode = 2
+text = "RANK - "
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1004978774]
+layout_mode = 2
+
+[node name="Label-health" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=66147962]
+layout_mode = 2
+text = "Health -"
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=667894915]
+layout_mode = 2
+
+[node name="Label_creation_time" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1518196716]
+layout_mode = 2
+text = "Creation Time -"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=268054716]
+layout_mode = 2
+
+[node name="LabelCreation_health" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=830270401]
+layout_mode = 2
+text = "Creation health-"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1735216151]
+layout_mode = 2
+alignment = 1
+
+[node name="Value-Rank" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=154733908]
+layout_mode = 2
+text = "03"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1800867084]
+layout_mode = 2
+
+[node name="Value-health" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1281568034]
+layout_mode = 2
+text = "250"
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=953710188]
+layout_mode = 2
+
+[node name="Value_creation_time" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1860641778]
+layout_mode = 2
+text = "2"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1337196546]
+layout_mode = 2
+
+[node name="Value_creation_health" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1628224119]
+layout_mode = 2
+text = "150"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1775414233]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 50
+
+[node name="VBoxContainer_ProgressBar" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1076931879]
+custom_minimum_size = Vector2(450, 0)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+
+[node name="ProgressBar_rank" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=1858985833]
+layout_mode = 2
+
+[node name="Label_space" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=581143921]
+layout_mode = 2
+
+[node name="ProgressBar_health" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=402021400]
+layout_mode = 2
+
+[node name="Label_space2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=601440482]
+layout_mode = 2
+
+[node name="ProgressBar_time" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=1582899255]
+layout_mode = 2
+
+[node name="Label_space3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=1950695556]
+layout_mode = 2
+
+[node name="ProgressBar_creation-health" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=832196069]
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2125555717]
+layout_mode = 2
+alignment = 1
+
+[node name="Label-Firing-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=565259063]
+layout_mode = 2
+text = "Firing Damage-"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=359246483]
+layout_mode = 2
+
+[node name="Label-Minimum-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=311638976]
+layout_mode = 2
+text = "Minimum range-"
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1521081694]
+layout_mode = 2
+
+[node name="Label_Maximum-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1462148080]
+layout_mode = 2
+text = "Maximum Range"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1950224237]
+layout_mode = 2
+
+[node name="Label_target" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=603921884]
+layout_mode = 2
+text = "Target"
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=798316346]
+layout_mode = 2
+alignment = 1
+
+[node name="Value-Firing-damage" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1203591829]
+layout_mode = 2
+text = "350"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1190499907]
+layout_mode = 2
+
+[node name="Value-Minimum-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1700430648]
+layout_mode = 2
+text = "150"
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=881161065]
+layout_mode = 2
+
+[node name="Value-maximum-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=2076593931]
+layout_mode = 2
+text = "400"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=337671471]
+layout_mode = 2
+
+[node name="Value_target" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1920938344]
+layout_mode = 2
+text = "Air, Ground"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=202355560]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 50
+
+[node name="VBoxContainer_ProgressBar" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=2075894046]
+custom_minimum_size = Vector2(450, 0)
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+
+[node name="ProgressBar_damage" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=489951272]
+layout_mode = 2
+
+[node name="Label_space" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=499677770]
+layout_mode = 2
+
+[node name="ProgressBar_minimum_range" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=257231529]
+layout_mode = 2
+
+[node name="Label_space2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=1233069394]
+layout_mode = 2
+
+[node name="ProgressBar_maximum-range" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=1606768850]
+layout_mode = 2
+
+[node name="Label_space3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=597570838]
+layout_mode = 2
+
+[node name="ProgressBar_creation-health" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=946673174]
+layout_mode = 2
+
+[node name="Label_description" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1723665686]
+custom_minimum_size = Vector2(1650, 0)
+custom_maximum_size = Vector2(1650, -1)
+layout_mode = 2
+text = "A fast strike jet that hunts your anti-air defences and your sector. It streaks across the sky, fires a salvo of four guided missiles at targets ahead of it, and re-arms over 8 seconds. It is in range for only a few seconds per pass, so you need strong air defence ready."
+autowrap_mode = 1

@@ -18,6 +18,12 @@ extends Node2D
 ## global SceneManager (LandingPage when there is none). The list itself is the
 ## ScrollContainer below the header; both are found by name, so the layout around
 ## them can change.
+##
+## Tabs (HBoxContainer2/Panel): Panel_Defender, Panel_Enemy and Panel_levels work as
+## one tab group. Clicking (or tapping) a tab makes it the active one (tab_active_*
+## look) and the others inactive (tab_inactive_* look), and shows only its page in
+## the ScrollContainer: VBoxContainer_defenders, VBoxContainer_enemy or
+## VBoxContainer_levels. The tab that starts active is default_tab.
 
 const LEVEL_BLOCK := "VBoxContainer_Level"
 const SUB_LEVEL_BLOCK := "MarginContainer/VBoxContainer/VBoxContainer_subLevel"
@@ -27,6 +33,22 @@ const PROPERTY_ROW := "MarginContainer/VBoxContainer2/HBoxContainer3"
 const INDENT := "      "
 ## Where to go when there is no previous page (e.g. this scene was run on its own).
 const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
+## Tab panel -> the page (in ScrollContainer/VBoxContainer) it shows.
+const TAB_PAGES := {
+	&"Panel_Defender": &"VBoxContainer_defenders",
+	&"Panel_Enemy": &"VBoxContainer_enemy",
+	&"Panel_levels": &"VBoxContainer_levels",
+}
+
+@export_category("Tabs")
+## The tab that is active when the panel opens.
+@export_enum("Panel_Defender", "Panel_Enemy", "Panel_levels") var default_tab := "Panel_Defender"
+@export var tab_active_color := Color("e89a09")
+@export_range(0, 20) var tab_active_border_width := 0
+@export var tab_active_border_color := Color("cccccc")
+@export var tab_inactive_color := Color("1c170a")
+@export_range(0, 20) var tab_inactive_border_width := 2
+@export var tab_inactive_border_color := Color("778c8f92")
 
 ## Friendly unit names (as the design labels them); others fall back to the file name.
 const UNIT_DISPLAY_NAMES := {
@@ -39,7 +61,9 @@ const UNIT_DISPLAY_NAMES := {
 	"WheeledHowitzer.tscn": "Wheeled Howitzer",
 }
 
-@onready var level_list: VBoxContainer = (find_child("ScrollContainer", true, false) as ScrollContainer).get_child(0) as VBoxContainer
+@onready var scroll_container: ScrollContainer = find_child("ScrollContainer", true, false)
+## The levels page; the level blocks are built in it.
+@onready var level_list: VBoxContainer = find_child("VBoxContainer_levels", true, false)
 @onready var panel_menu: Control = find_child("Panel_Menu", true, false)
 
 var level_data: GameLevelData
@@ -50,12 +74,76 @@ var _wave_template: Control
 var _unit_row_template: Control
 var _property_row_template: Control
 var _status_label: Label
+## Tab panel name -> [panel, page].
+var _tabs := {}
+var _active_tab := &""
+var _tab_active_style: StyleBoxFlat
+var _tab_inactive_style: StyleBoxFlat
 
 
 func _ready() -> void:
 	_setup_menu_button()
+	_setup_tabs()
 	_capture_templates()
 	load_game_levels()
+
+
+# --- Tabs ------------------------------------------------------------------------
+
+func _setup_tabs() -> void:
+	for tab_name in TAB_PAGES:
+		var panel := find_child(tab_name, true, false) as Panel
+		var page := find_child(TAB_PAGES[tab_name], true, false) as Control
+		if panel == null or page == null:
+			push_warning("GameAdminPanel: tab %s or its page %s is missing." % [tab_name, TAB_PAGES[tab_name]])
+			continue
+		_tabs[tab_name] = [panel, page]
+		panel.mouse_filter = Control.MOUSE_FILTER_STOP
+		panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		panel.gui_input.connect(_on_tab_gui_input.bind(tab_name))
+	if _tabs.is_empty():
+		return
+	# Both looks keep the designed shape (corner radius etc.) of the tabs' style.
+	var base := (_tabs.values()[0][0] as Panel).get_theme_stylebox(&"panel") as StyleBoxFlat
+	_tab_active_style = _make_tab_style(base, tab_active_color, tab_active_border_width, tab_active_border_color)
+	_tab_inactive_style = _make_tab_style(base, tab_inactive_color, tab_inactive_border_width, tab_inactive_border_color)
+	select_tab(StringName(default_tab) if _tabs.has(StringName(default_tab)) else _tabs.keys()[0])
+
+
+func _make_tab_style(base: StyleBoxFlat, color: Color, border_width: int, border_color: Color) -> StyleBoxFlat:
+	var style := base.duplicate() as StyleBoxFlat if base else StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_border_width_all(border_width)
+	style.border_color = border_color
+	return style
+
+
+func _on_tab_gui_input(event: InputEvent, tab_name: StringName) -> void:
+	var mouse_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
+	var touch: bool = event is InputEventScreenTouch and event.pressed \
+			and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
+	if mouse_click or touch:
+		(_tabs[tab_name][0] as Control).accept_event()
+		select_tab(tab_name)
+
+
+## Makes `tab_name` the active tab: its look and its page; the others inactive and hidden.
+func select_tab(tab_name: StringName) -> void:
+	if not _tabs.has(tab_name):
+		return
+	_active_tab = tab_name
+	for tab in _tabs:
+		var panel: Panel = _tabs[tab][0]
+		var page: Control = _tabs[tab][1]
+		var active: bool = tab == tab_name
+		panel.add_theme_stylebox_override(&"panel", _tab_active_style if active else _tab_inactive_style)
+		page.visible = active
+	if scroll_container:
+		scroll_container.scroll_vertical = 0
+
+
+func get_active_tab() -> StringName:
+	return _active_tab
 
 
 # --- Back navigation -----------------------------------------------------------
@@ -151,6 +239,7 @@ func populate_level_list(levels: Array[Dictionary]) -> void:
 	for i in levels.size():
 		var item := _level_template.duplicate() as Control
 		item.name = "VBoxContainer_Level%d" % (i + 1)
+		item.show()  # the designed example may be hidden in the editor
 		level_list.add_child(item)
 		populate_level_item(item, levels[i])
 
