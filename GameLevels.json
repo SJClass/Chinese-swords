@@ -7868,7 +7868,14 @@
 			],
 			"creationTime": 5,
 			"isEnabled": false,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 150,
+			"Rank": 2,
+			"CreationHealth": 300,
+			"firingDamage": 6,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 340,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 101,
@@ -7887,7 +7894,14 @@
 			],
 			"creationTime": 5,
 			"isEnabled": false,
-			"isSelected": false
+			"isSelected": false,
+			"Health": 220,
+			"Rank": 0,
+			"CreationHealth": 440,
+			"firingDamage": 16,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 480,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 102,
@@ -7906,7 +7920,14 @@
 			],
 			"creationTime": 10,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 220,
+			"Rank": 4,
+			"CreationHealth": 440,
+			"firingDamage": 5,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 320,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 103,
@@ -7925,7 +7946,14 @@
 			],
 			"creationTime": 10,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 220,
+			"Rank": 0,
+			"CreationHealth": 440,
+			"firingDamage": 5,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 320,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 104,
@@ -7944,7 +7972,14 @@
 			],
 			"creationTime": 10,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 220,
+			"Rank": 0,
+			"CreationHealth": 440,
+			"firingDamage": 5,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 320,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 105,
@@ -7963,7 +7998,14 @@
 			],
 			"creationTime": 2,
 			"isEnabled": false,
-			"isSelected": false
+			"isSelected": false,
+			"Health": 50,
+			"Rank": 1,
+			"CreationHealth": 100,
+			"firingDamage": 200,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 102,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 106,
@@ -7982,7 +8024,14 @@
 			],
 			"creationTime": 12,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 250,
+			"Rank": 5,
+			"CreationHealth": 500,
+			"firingDamage": 75,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 600,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 107,
@@ -8001,7 +8050,14 @@
 			],
 			"creationTime": 12,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 400,
+			"Rank": 0,
+			"CreationHealth": 800,
+			"firingDamage": 75,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 650,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 120,
@@ -8021,7 +8077,14 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 250,
+			"Rank": 5.5,
+			"CreationHealth": 500,
+			"firingDamage": 20,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 600,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 108,
@@ -8040,7 +8103,14 @@
 			],
 			"creationTime": 11,
 			"isEnabled": true,
-			"isSelected": false
+			"isSelected": false,
+			"Health": 230,
+			"Rank": 4.5,
+			"CreationHealth": 460,
+			"firingDamage": 3,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 300,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 119,
@@ -8060,7 +8130,14 @@
 			],
 			"creationTime": 11,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 230,
+			"Rank": 4.5,
+			"CreationHealth": 460,
+			"firingDamage": 45,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 300,
+			"target": "both"
 		},
 		{
 			"DefenderId": 109,
@@ -8079,7 +8156,14 @@
 			],
 			"creationTime": 5.5,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 160,
+			"Rank": 2.2,
+			"CreationHealth": 320,
+			"firingDamage": 0,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 300,
+			"target": "air"
 		},
 		{
 			"DefenderId": 110,
@@ -8098,7 +8182,14 @@
 			],
 			"creationTime": 7,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 180,
+			"Rank": 3,
+			"CreationHealth": 360,
+			"firingDamage": 8,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 450,
+			"target": "air"
 		},
 		{
 			"DefenderId": 111,
@@ -8117,7 +8208,14 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 250,
+			"Rank": 5.5,
+			"CreationHealth": 500,
+			"firingDamage": 70,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 490,
+			"target": "air"
 		},
 		{
 			"DefenderId": 112,
@@ -8136,7 +8234,14 @@
 			],
 			"creationTime": 15,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 320,
+			"Rank": 6,
+			"CreationHealth": 640,
+			"firingDamage": 80,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 500,
+			"target": "air"
 		},
 		{
 			"DefenderId": 122,
@@ -8156,7 +8261,14 @@
 			],
 			"creationTime": 18,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 900,
+			"Rank": 0,
+			"CreationHealth": 1800,
+			"firingDamage": 45,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 600,
+			"target": "both"
 		},
 		{
 			"DefenderId": 113,
@@ -8170,7 +8282,14 @@
 			],
 			"creationTime": 3,
 			"isEnabled": false,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 50,
+			"Rank": 1.5,
+			"CreationHealth": 100,
+			"firingDamage": 5,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 36,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 121,
@@ -8190,7 +8309,14 @@
 			],
 			"creationTime": 6,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 1000,
+			"Rank": 3,
+			"CreationHealth": 2000,
+			"firingDamage": 0,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 0,
+			"target": "none"
 		},
 		{
 			"DefenderId": 114,
@@ -8207,7 +8333,14 @@
 			],
 			"creationTime": 20,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 0,
+			"Rank": 0,
+			"CreationHealth": 400,
+			"firingDamage": 250,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 0,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 115,
@@ -8224,7 +8357,14 @@
 			],
 			"creationTime": 30,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 0,
+			"Rank": 0,
+			"CreationHealth": 900,
+			"firingDamage": 750,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 0,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 116,
@@ -8243,7 +8383,14 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 350,
+			"Rank": 0,
+			"CreationHealth": 700,
+			"firingDamage": 150,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 420,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 117,
@@ -8262,7 +8409,14 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 250,
+			"Rank": 0,
+			"CreationHealth": 500,
+			"firingDamage": 75,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 600,
+			"target": "ground"
 		},
 		{
 			"DefenderId": 118,
@@ -8281,7 +8435,14 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 250,
+			"Rank": 0,
+			"CreationHealth": 500,
+			"firingDamage": 200,
+			"minimum-firing-range": 400,
+			"maximum-firing-range": 1000,
+			"target": "both"
 		}
 	],
 	"enemies": [
@@ -8301,7 +8462,14 @@
 				"• Countered by: MG Nest, Sentry Gun, Laser Gun and Mines"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 100,
+			"Rank": 1,
+			"CreationHealth": 0,
+			"firingDamage": 4,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 225,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 201,
@@ -8319,7 +8487,14 @@
 				"• Countered by: MG Nest and Laser Gun, which reach him first or kill him between rockets"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 140,
+			"Rank": 2,
+			"CreationHealth": 0,
+			"firingDamage": 35,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 300,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 202,
@@ -8337,7 +8512,14 @@
 				"• Countered by: Rocket Launcher, several guns together, Tank Trap (slows it to half speed)"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 320,
+			"Rank": 3,
+			"CreationHealth": 0,
+			"firingDamage": 8,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 260,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 222,
@@ -8355,7 +8537,14 @@
 				"• Countered by: Rocket Launcher, several guns together, Tank Trap (slows it to under a third of its speed)"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 320,
+			"Rank": 3,
+			"CreationHealth": 0,
+			"firingDamage": 8,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 260,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 203,
@@ -8373,7 +8562,14 @@
 				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 800,
+			"Rank": 4,
+			"CreationHealth": 0,
+			"firingDamage": 100,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 450,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 204,
@@ -8391,7 +8587,14 @@
 				"• Countered by: Flak Gun, Drone Catcher, Scud Missile, SAM System"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 90,
+			"Rank": 1.5,
+			"CreationHealth": 0,
+			"firingDamage": 6,
+			"minimum-firing-range": 170,
+			"maximum-firing-range": 300,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 205,
@@ -8409,7 +8612,14 @@
 				"• Countered by: Flak Gun, Drone Catcher, Scud Missile, SAM System; keep defenders spread out against splash"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 110,
+			"Rank": 2.5,
+			"CreationHealth": 0,
+			"firingDamage": 35,
+			"minimum-firing-range": 170,
+			"maximum-firing-range": 300,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 206,
@@ -8427,7 +8637,14 @@
 				"• Countered by: Flak Gun, Scud Missile, SAM System"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 280,
+			"Rank": 3,
+			"CreationHealth": 0,
+			"firingDamage": 3,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 380,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 207,
@@ -8445,7 +8662,14 @@
 				"• Countered by: SAM System (also intercepts its missiles), Scud Missile"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 480,
+			"Rank": 4.5,
+			"CreationHealth": 0,
+			"firingDamage": 60,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 550,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 208,
@@ -8463,7 +8687,14 @@
 				"• Countered by: SAM System and Scud Missile placed close together"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 380,
+			"Rank": 5,
+			"CreationHealth": 0,
+			"firingDamage": 50,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 600,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 209,
@@ -8481,7 +8712,14 @@
 				"• Countered by: SAM System and Scud Missile; spread your defenders out"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 450,
+			"Rank": 5.5,
+			"CreationHealth": 0,
+			"firingDamage": 50,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 300,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 210,
@@ -8492,7 +8730,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 1000,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 260,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 950,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 211,
@@ -8503,7 +8748,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 320,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 8,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 260,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 212,
@@ -8514,7 +8766,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 600,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 70,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 380,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 213,
@@ -8525,7 +8784,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 450,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 50,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 0,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 214,
@@ -8536,7 +8802,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 420,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 0,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 0,
+			"target": "none"
 		},
 		{
 			"EnemiesId": 215,
@@ -8547,7 +8820,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 420,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 0,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 0,
+			"target": "none"
 		},
 		{
 			"EnemiesId": 216,
@@ -8558,7 +8838,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 300,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 12,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 340,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 217,
@@ -8569,7 +8856,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 450,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 50,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 300,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 218,
@@ -8580,7 +8874,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 220,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 160,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 380,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 219,
@@ -8591,7 +8892,14 @@
 			"Description": "Need to add proper text",
 			"perks": [],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 120,
+			"Rank": 0,
+			"CreationHealth": 0,
+			"firingDamage": 90,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 340,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 220,
@@ -8609,7 +8917,14 @@
 				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 800,
+			"Rank": 4,
+			"CreationHealth": 0,
+			"firingDamage": 100,
+			"minimum-firing-range": 150,
+			"maximum-firing-range": 450,
+			"target": "ground"
 		},
 		{
 			"EnemiesId": 221,
@@ -8628,7 +8943,14 @@
 				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
 			],
 			"isEnabled": true,
-			"isSelected": true
+			"isSelected": true,
+			"Health": 800,
+			"Rank": 4,
+			"CreationHealth": 0,
+			"firingDamage": 100,
+			"minimum-firing-range": 150,
+			"maximum-firing-range": 450,
+			"target": "ground"
 		}
 	]
 }
