@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cdgua47pxcfop"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://bgyr0bys7o8t6" path="res://scenes/Defenders/Multiple Launch Rocket System truck/MLRStruck.tscn" id="3_mlrs"]
+
+[sub_resource type="Resource" id="Resource_mlrs_rules"]
+script = ExtResource("1_rules")
+footprint = Vector2i(1, 2)
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"mlrs_truck"
+weapon_name = "MLRS Truck"
+weapon_scene = ExtResource("3_mlrs")
+placement_rules = SubResource("Resource_mlrs_rules")

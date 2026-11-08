@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://rpk5ccrl4nqj"]
+
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/AntiAirCraftMissile/AAMissile.tscn" id="1_aa_missile"]
+[ext_resource type="Script" uid="uid://cbpw7se1nlhn6" path="res://Scripts/Defenders/MLRStruck/mlrs_missile.gd" id="2_mlrs_missile"]
+
+[node name="MLRSMissile" instance=ExtResource("1_aa_missile")]
+collision_mask = 5
+script = ExtResource("2_mlrs_missile")
+proximity_radius = 24.0
+guidance_delay = 0.2

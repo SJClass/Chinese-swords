@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://bgyr0bys7o8t6"]
+
+[ext_resource type="Texture2D" uid="uid://yk3j8okn65dy" path="res://assets/Defenders/Multiple Launch Rocket System truck/mlrs_chassis_sheet.png" id="1_4118o"]
+[ext_resource type="Script" uid="uid://fyumthqa18s2" path="res://Scripts/Defenders/MLRStruck/mlr_struck.gd" id="1_moo43"]
+[ext_resource type="Texture2D" uid="uid://blsm7b7b14nkm" path="res://assets/Defenders/Multiple Launch Rocket System truck/mlrs_launcher.png" id="2_moo43"]
+[ext_resource type="Texture2D" uid="uid://p73mkvvkmgit" path="res://assets/Defenders/Multiple Launch Rocket System truck/MTRS_rocket.png" id="3_xaty0"]
+[ext_resource type="PackedScene" uid="uid://rpk5ccrl4nqj" path="res://scenes/Defenders/Multiple Launch Rocket System truck/MLRSMissile.tscn" id="4_missile"]
+[ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="5_fire"]
+[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="6_destroyed"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(450, 200)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 2285.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="Animation" id="Animation_moo43"]
+resource_name = "InitialSetUp"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_xaty0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_is5ln"]
+_data = {
+&"InitialSetUp": SubResource("Animation_moo43"),
+&"RESET": SubResource("Animation_xaty0")
+}
+
+[node name="MLRStruck" type="Area2D" unique_id=1616406558 node_paths=PackedStringArray("truck_animation_player", "health_bar")]
+rotation = 1.5707964
+scale = Vector2(0.28, 0.28)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_moo43")
+truck_animation_player = NodePath("AnimationPlayer_truck")
+missile_scene = ExtResource("4_missile")
+fire_sound_effect = ExtResource("5_fire")
+fire_volume_db = -4.0
+destroyed_sound_effect = ExtResource("6_destroyed")
+recoil_amount = 1.0
+recoil_kick_degrees = 0.0
+health_bar = NodePath("ProgressBar")
+
+[node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=1895776572]
+texture = ExtResource("1_4118o")
+hframes = 4
+vframes = 3
+
+[node name="Sprite2D_launch" type="Sprite2D" parent="Sprite2D_base" unique_id=95776934]
+position = Vector2(-41, 0)
+rotation = 1.5707964
+texture = ExtResource("2_moo43")
+
+[node name="Sprite2D_rocket_1" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=1204112168]
+position = Vector2(122.000015, -88)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_2" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=1207163793]
+position = Vector2(122.00001, -73.00001)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_3" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=701342283]
+position = Vector2(122.00002, -59)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_4" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=1494117416]
+position = Vector2(122.00002, -44)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_5" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=575593281]
+position = Vector2(122.00002, -29)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_6" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=535060447]
+position = Vector2(122.00002, -14)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_7" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=1424293803]
+position = Vector2(122.00003, 14)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_8" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=1516292792]
+position = Vector2(122.000015, 28.999985)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_9" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=1247647905]
+position = Vector2(122.00002, 43)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_10" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=189028173]
+position = Vector2(122.00002, 58)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_11" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=955963]
+position = Vector2(122.000015, 73)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="Sprite2D_rocket_12" type="Sprite2D" parent="Sprite2D_base/Sprite2D_launch" unique_id=185283252]
+position = Vector2(122.000015, 88)
+rotation = 1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_xaty0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, -10)
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 5
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=883402440]
+offset_left = 238.0
+offset_top = -58.000008
+offset_right = 251.60548
+offset_bottom = 58.302895
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="AnimationPlayer_truck" type="AnimationPlayer" parent="." unique_id=874941181]
+libraries/ = SubResource("AnimationLibrary_is5ln")
