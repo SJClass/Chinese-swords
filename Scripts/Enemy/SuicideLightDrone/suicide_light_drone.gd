@@ -58,6 +58,7 @@ const ART_ROTATION := -PI * 0.5
 @export var target_scenes: Array[String] = [
 	"AntiAirDefenceSystem.tscn",
 	"RocketLauncher.tscn",
+	"RocketLauncherMk2.tscn",
 	"HeavyArtilleryGunSystem.tscn",
 	"MG-heavy-artillery.tscn",
 	"MG-Power.tscn",
