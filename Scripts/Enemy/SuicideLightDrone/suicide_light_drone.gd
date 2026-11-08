@@ -63,6 +63,7 @@ const ART_ROTATION := -PI * 0.5
 	"MG-Power.tscn",
 	"MG.tscn",
 	"LaserGun.tscn",
+	"LaserDefenseTower.tscn",
 	"ElectromagneticRailgun.tscn",
 	"DronCatcher.tscn",
 	"ArtilleryGunSystem.tscn",

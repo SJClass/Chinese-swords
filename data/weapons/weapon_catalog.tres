@@ -14,13 +14,14 @@
 [ext_resource type="Resource" uid="uid://7j7uk4shqc7w" path="res://data/weapons/tank_trap.tres" id="12_trap"]
 [ext_resource type="Resource" uid="uid://cnakyirtbgrtl" path="res://data/weapons/ground_missile.tres" id="13_ground_missile"]
 [ext_resource type="Resource" uid="uid://gk57285ydbsx" path="res://data/weapons/ground_missile_heavy.tres" id="14_ground_missile_heavy"]
-[ext_resource type="Resource" path="res://data/weapons/electromagnetic_railgun.tres" id="15_railgun"]
-[ext_resource type="Resource" path="res://data/weapons/mg_power.tres" id="16_mg_power"]
-[ext_resource type="Resource" path="res://data/weapons/mg_heavy_artillery.tres" id="17_mg_heavy_artillery"]
-[ext_resource type="Resource" path="res://data/weapons/rocket_launcher_heavy.tres" id="18_rocket_launcher_heavy"]
-[ext_resource type="Resource" path="res://data/weapons/artillery_gun_system.tres" id="19_artillery_gun_system"]
-[ext_resource type="Resource" path="res://data/weapons/heavy_artillery_gun_system.tres" id="20_heavy_artillery_gun_system"]
+[ext_resource type="Resource" uid="uid://ddffx2tj1k1e5" path="res://data/weapons/electromagnetic_railgun.tres" id="15_railgun"]
+[ext_resource type="Resource" uid="uid://dw1bwe1p1q5j3" path="res://data/weapons/mg_power.tres" id="16_mg_power"]
+[ext_resource type="Resource" uid="uid://3du1p4rmraqp" path="res://data/weapons/mg_heavy_artillery.tres" id="17_mg_heavy_artillery"]
+[ext_resource type="Resource" uid="uid://d278tjp0wtebl" path="res://data/weapons/rocket_launcher_heavy.tres" id="18_rocket_launcher_heavy"]
+[ext_resource type="Resource" uid="uid://devb664p8n2k7" path="res://data/weapons/artillery_gun_system.tres" id="19_artillery_gun_system"]
+[ext_resource type="Resource" uid="uid://ycsxnag83vxu" path="res://data/weapons/heavy_artillery_gun_system.tres" id="20_heavy_artillery_gun_system"]
+[ext_resource type="Resource" uid="uid://dool5a8l84wc0" path="res://data/weapons/laser_defense_tower.tres" id="21_laser_defense_tower"]
 
 [resource]
 script = ExtResource("1_vb5tc")
-weapons = Array[ExtResource("2_6hbgv")]([ExtResource("3_stsgd"), ExtResource("4_topkj"), ExtResource("5_6hbgv"), ExtResource("6_mine"), ExtResource("7_laser"), ExtResource("8_aa"), ExtResource("9_sam"), ExtResource("10_ads"), ExtResource("11_catcher"), ExtResource("12_trap"), ExtResource("13_ground_missile"), ExtResource("14_ground_missile_heavy"), ExtResource("15_railgun"), ExtResource("16_mg_power"), ExtResource("17_mg_heavy_artillery"), ExtResource("18_rocket_launcher_heavy"), ExtResource("19_artillery_gun_system"), ExtResource("20_heavy_artillery_gun_system")])
+weapons = Array[ExtResource("2_6hbgv")]([ExtResource("3_stsgd"), ExtResource("4_topkj"), ExtResource("5_6hbgv"), ExtResource("6_mine"), ExtResource("7_laser"), ExtResource("8_aa"), ExtResource("9_sam"), ExtResource("10_ads"), ExtResource("11_catcher"), ExtResource("12_trap"), ExtResource("13_ground_missile"), ExtResource("14_ground_missile_heavy"), ExtResource("15_railgun"), ExtResource("16_mg_power"), ExtResource("17_mg_heavy_artillery"), ExtResource("18_rocket_launcher_heavy"), ExtResource("19_artillery_gun_system"), ExtResource("20_heavy_artillery_gun_system"), ExtResource("21_laser_defense_tower")])

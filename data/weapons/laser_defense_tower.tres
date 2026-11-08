@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dool5a8l84wc0"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://dfxvvf1l8c003" path="res://scenes/Defenders/Tower/Laser defense tower/LaserDefenseTower.tscn" id="3_laser_tower"]
+
+[sub_resource type="Resource" id="Resource_laser_tower_rules"]
+script = ExtResource("1_rules")
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"laser_defense_tower"
+weapon_name = "Laser Defense Tower"
+weapon_scene = ExtResource("3_laser_tower")
+placement_rules = SubResource("Resource_laser_tower_rules")
