@@ -71,7 +71,7 @@ Design-time example cards/tiles are removed at runtime and rebuilt from JSON.
 - `scenes/GameLevels/ItemSubLevel.tscn` (Panel, `Scripts/GameLevels/item_sub_level.gd`): `Panel_SubLevel_1` (gradient) / `VBoxContainer` / `Label` (status), `Label2` (number "1-1"), `Panel` / `Label3` (hidden track), `Label_Stars` (hidden; replaced by star icons).
 
 ### `scenes/Game Admin Panel/GameAdminPanel.tscn` — `Scripts/Game Admin Panel/game_admin_panel.gd`
-Read-only view of the whole JSON (templates `VBoxContainer_Level` → `VBoxContainer_subLevel` → `PanelContainer_Wave` → unit row `HBoxContainer4`). **Not reachable from the menus** (run the scene directly).
+Read-only view of the whole JSON. `UI/Panel/MarginContainer` (full-rect) / `VBoxContainer`: header `HBoxContainer2` (`Panel_Menu` "‹ MENU" → SceneManager back, LandingPage fallback; `Label_title` "Stages and Levels"; `Panel/Panel_Defender`, `Panel/Panel_Enemy` tabs, not wired yet) and `ScrollContainer/VBoxContainer` (templates `VBoxContainer_Level` → `VBoxContainer_subLevel` → `PanelContainer_Wave` → unit row `HBoxContainer4`; found by name). **Not reachable from the menus** (run the scene directly).
 
 ### Defenders / enemies / projectiles
 - `scenes/Defenders/Tower/MG/MG.tscn`, `.../ShortGun/SGun.tscn`, `.../Rocket Launcher/RocketLauncher.tscn`, `.../Rocket Launcher Mk II/RocketLauncherMk2.tscn` (folder name has spaces), `scenes/Defenders/MineAndTrap/Mine/Mine.tscn`

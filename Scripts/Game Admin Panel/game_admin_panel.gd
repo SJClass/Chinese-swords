@@ -12,6 +12,12 @@ extends Node2D
 ##   HBoxContainer4 (unit row)    one per unit entry   (unit name, count)
 ## Fields without a dedicated label (anything new in the JSON) are shown with the
 ## designed "label : value" row, nested for objects and lists.
+##
+## Header (MarginContainer/VBoxContainer/HBoxContainer2): clicking (or tapping)
+## Panel_Menu ("‹ MENU") goes back to the page that opened this one through the
+## global SceneManager (LandingPage when there is none). The list itself is the
+## ScrollContainer below the header; both are found by name, so the layout around
+## them can change.
 
 const LEVEL_BLOCK := "VBoxContainer_Level"
 const SUB_LEVEL_BLOCK := "MarginContainer/VBoxContainer/VBoxContainer_subLevel"
@@ -19,6 +25,8 @@ const WAVE_BLOCK := "PanelContainer_Wave"
 const UNIT_ROW := "MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer4"
 const PROPERTY_ROW := "MarginContainer/VBoxContainer2/HBoxContainer3"
 const INDENT := "      "
+## Where to go when there is no previous page (e.g. this scene was run on its own).
+const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
 
 ## Friendly unit names (as the design labels them); others fall back to the file name.
 const UNIT_DISPLAY_NAMES := {
@@ -31,7 +39,8 @@ const UNIT_DISPLAY_NAMES := {
 	"WheeledHowitzer.tscn": "Wheeled Howitzer",
 }
 
-@onready var level_list: VBoxContainer = $UI/Panel/ScrollContainer/VBoxContainer
+@onready var level_list: VBoxContainer = (find_child("ScrollContainer", true, false) as ScrollContainer).get_child(0) as VBoxContainer
+@onready var panel_menu: Control = find_child("Panel_Menu", true, false)
 
 var level_data: GameLevelData
 
@@ -44,8 +53,39 @@ var _status_label: Label
 
 
 func _ready() -> void:
+	_setup_menu_button()
 	_capture_templates()
 	load_game_levels()
+
+
+# --- Back navigation -----------------------------------------------------------
+
+func _setup_menu_button() -> void:
+	if panel_menu == null:
+		push_warning("GameAdminPanel: no Panel_Menu node found; back navigation is unavailable.")
+		return
+	# Only the menu panel reacts; its label lets clicks through to it.
+	panel_menu.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel_menu.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	panel_menu.gui_input.connect(_on_panel_menu_gui_input)
+
+
+func _on_panel_menu_gui_input(event: InputEvent) -> void:
+	# Touch arrives as an emulated left click (input_devices/pointing/emulate_mouse_from_touch);
+	# raw touch is handled only when that emulation is off, so a tap triggers once.
+	var mouse_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
+	var touch: bool = event is InputEventScreenTouch and event.pressed \
+			and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
+	if mouse_click or touch:
+		panel_menu.accept_event()
+		go_back()
+
+
+func go_back() -> void:
+	if SceneManager.can_go_back():
+		SceneManager.go_back()
+	else:
+		SceneManager.change_scene(FALLBACK_SCENE)
 
 
 ## (Re)loads GameLevels.json and rebuilds the panel. Safe to call again at any time.
