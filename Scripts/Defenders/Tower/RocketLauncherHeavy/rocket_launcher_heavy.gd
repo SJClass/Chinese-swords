@@ -52,6 +52,7 @@ const ROCKET_FLIGHT_TEXTURE := preload("res://assets/Defenders/Tower/Rocket Laun
 	"RocketLaunchTruck.tscn",
 	"TankHeavyVehicle.tscn",
 	"HowitzerGunTanker.tscn",
+	"WheeledHowitzer.tscn",
 ]
 ## Engaged only while no priority-one enemy is in range (scene file names).
 @export var priority_two_scenes: PackedStringArray = [

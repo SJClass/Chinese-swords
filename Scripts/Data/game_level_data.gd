@@ -81,6 +81,7 @@ const ENEMY_SCENE_PATHS := {
 	"ArmoredPersonnelCarrier.tscn": "res://scenes/Enemy/ArmoredPersonnelCarrier/ArmoredPersonnelCarrier.tscn",
 	"RailBotGun.tscn": "res://scenes/Enemy/RailBotGun/RailBotGun.tscn",
 	"HowitzerGunTanker.tscn": "res://scenes/Enemy/HowitzerGunTanker/HowitzerGunTanker.tscn",
+	"WheeledHowitzer.tscn": "res://scenes/Enemy/Wheeled Howitzer Gun tanker/WheeledHowitzer.tscn",
 }
 
 static var _shared: GameLevelData
