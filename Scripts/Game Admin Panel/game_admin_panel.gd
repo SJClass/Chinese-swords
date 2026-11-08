@@ -25,6 +25,7 @@ const UNIT_DISPLAY_NAMES := {
 	"Soldier.tscn": "Soldiers",
 	"SoldierWithRocket.tscn": "Soldiers with rocket",
 	"TankInfantryFightingVehicle.tscn": "Tank",
+	"ParaTank.tscn": "Para Tank",
 	"TankHeavyVehicle.tscn": "Heavy Tank",
 	"HowitzerGunTanker.tscn": "Howitzer",
 	"WheeledHowitzer.tscn": "Wheeled Howitzer",

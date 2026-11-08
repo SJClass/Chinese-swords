@@ -63,6 +63,7 @@ const ENEMY_SCENE_PATHS := {
 	"Soldier.tscn": "res://scenes/Enemy/Soldier/Soldier.tscn",
 	"SoldierWithRocket.tscn": "res://scenes/Enemy/SoldierWithRocket/SoldierWithRocket.tscn",
 	"TankInfantryFightingVehicle.tscn": "res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn",
+	"ParaTank.tscn": "res://scenes/Enemy/Para Tank/ParaTank.tscn",
 	"TankHeavyVehicle.tscn": "res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn",
 	"HelicopterGunship.tscn": "res://scenes/Enemy/Helicopter Gunship/HelicopterGunship.tscn",
 	"HelicopterMissileLauncher.tscn": "res://scenes/Enemy/Helicopter Missile launcher/HelicopterMissileLauncher.tscn",

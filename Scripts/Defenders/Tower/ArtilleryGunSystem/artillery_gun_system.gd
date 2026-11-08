@@ -18,6 +18,7 @@ const DEFAULT_SHELL := preload("res://scenes/Defenders/Tower/ArtilleryGunSystem/
 ## Enemy scenes (file names) this gun fires at; every other enemy is ignored.
 @export var target_scenes: PackedStringArray = [
 	"TankInfantryFightingVehicle.tscn",
+	"ParaTank.tscn",
 	"TankHeavyVehicle.tscn",
 	"HowitzerGunTanker.tscn",
 	"WheeledHowitzer.tscn",

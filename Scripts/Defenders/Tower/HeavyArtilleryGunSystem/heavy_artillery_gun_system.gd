@@ -10,6 +10,7 @@ extends "res://Scripts/Defenders/Tower/ArtilleryGunSystem/artillery_gun_system.g
 func _init() -> void:
 	target_scenes = [
 		"TankInfantryFightingVehicle.tscn",
+		"ParaTank.tscn",
 		"TankHeavyVehicle.tscn",
 		"HowitzerGunTanker.tscn",
 		"WheeledHowitzer.tscn",

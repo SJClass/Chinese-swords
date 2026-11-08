@@ -22,6 +22,7 @@ const AIR_GROUP := &"air_enemy"
 ## Scene file name -> mark style.
 const STYLE_BY_SCENE := {
 	"TankInfantryFightingVehicle.tscn": Style.TRACKS,
+	"ParaTank.tscn": Style.TRACKS,
 	"TankHeavyVehicle.tscn": Style.TRACKS,
 	"HowitzerGunTanker.tscn": Style.TRACKS,
 	"WheeledHowitzer.tscn": Style.TYRES,

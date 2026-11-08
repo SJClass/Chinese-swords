@@ -42,7 +42,7 @@ const ENEMY_LAYER_MASK := 1
 
 @export_category("Targets")
 ## Scene file names of the enemies it affects.
-@export var affected_enemy_types: PackedStringArray = ["TankInfantryFightingVehicle.tscn", "TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn"]
+@export var affected_enemy_types: PackedStringArray = ["TankInfantryFightingVehicle.tscn", "ParaTank.tscn", "TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn"]
 @export var heavy_enemy_types: PackedStringArray = ["TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn"]
 ## Radius of the trap's area (world px). A tank is inside while its body overlaps it.
 @export_range(4.0, 400.0, 1.0, "suffix:px") var effect_radius := 36.0
