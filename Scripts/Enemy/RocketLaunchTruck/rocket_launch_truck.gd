@@ -45,6 +45,9 @@ const ENEMY_GROUP := &"player"
 const VEHICLE_GROUP := &"vehicle"
 const DEFENDER_GROUP := &"defender"
 const DEFAULT_ROCKET := preload("res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn")
+## Ground obstacles (e.g. the SandBagWall, on the defenders' layer 2): the truck stops
+## in front of one until it is destroyed (it never steers round one).
+const GROUND_OBSTACLE_GROUP := &"ground_obstacle"
 const TUBE_COLUMNS := 4
 const TUBE_ROWS := 5
 
@@ -215,6 +218,11 @@ func _update_movement() -> void:
 	var across := forward.orthogonal()
 	var speed := movement_speed * get_speed_multiplier()
 	obstacle_cast.force_shapecast_update()
+	if _ground_obstacle_ahead():
+		# A wall across the road: stand until it is gone (its salvos break it down).
+		velocity = Vector2.ZERO
+		_lane_target = NAN
+		return
 	var blocker := _vehicle_ahead()
 	if is_nan(_lane_target) and blocker:
 		_lane_check -= delta
@@ -254,6 +262,15 @@ func get_speed_multiplier() -> float:
 	for value in _speed_modifiers.values():
 		multiplier = minf(multiplier, value)
 	return multiplier
+
+
+## A live ground obstacle (group GROUND_OBSTACLE_GROUP) in the path check.
+func _ground_obstacle_ahead() -> bool:
+	for i in obstacle_cast.get_collision_count():
+		var other := obstacle_cast.get_collider(i) as Node
+		if other and other.is_in_group(GROUND_OBSTACLE_GROUP) and (not other.has_method("is_alive") or other.is_alive()):
+			return true
+	return false
 
 
 ## The nearest ground vehicle (another enemy vehicle) in the path check, or null.
@@ -309,7 +326,9 @@ func _create_obstacle_cast() -> void:
 	obstacle_cast.shape = shape
 	obstacle_cast.position = Vector2(0.0, -hull_front_offset)
 	obstacle_cast.target_position = Vector2(0.0, -obstacle_detection_distance)
-	obstacle_cast.collision_mask = 1
+	# Ground units (1) and, for walls only, the defenders' layer (2).
+	obstacle_cast.collision_mask = 1 | 2
+	obstacle_cast.collide_with_areas = true
 	obstacle_cast.add_exception(self)
 	add_child(obstacle_cast)
 

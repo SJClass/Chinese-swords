@@ -82,6 +82,17 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 ## Rows to either side the soldier may move to.
 @export_range(1, 6, 1) var lane_change_max_rows := 3
 
+@export_group("Walls")
+## Ground obstacles (group "ground_obstacle", e.g. the SandBagWall) are never attacked
+## and don't stop a soldier: walking into one, it jumps sideways into the nearest free
+## row beside it (up to wall_bypass_max_rows away) and marches on; while that tile is
+## taken (a unit, a defender) it waits and checks again every wall_check_interval.
+@export_range(0.0, 64.0, 1.0, "suffix:px") var wall_lookahead := 8.0
+@export_range(1, 4, 1) var wall_bypass_max_rows := 2
+@export_range(0.05, 2.0, 0.05, "suffix:s") var wall_check_interval := 0.2
+## How much bigger the soldier looks at the top of its jump.
+@export_range(0.0, 1.0, 0.05) var wall_jump_hop := 0.25
+
 @export_group("Health")
 @export_range(1.0, 1000.0, 1.0) var max_health := 100.0
 @export var health_bar: ProgressBar
@@ -122,6 +133,7 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var sprite_base_pos := sprite.position
+@onready var _sprite_rest_scale := sprite.scale
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animation_player: AnimationPlayer = _find_animation_player()
 ## Optional: scenes that still blend run/firing with an AnimationTree (SoldierWithRocket).
@@ -162,6 +174,11 @@ var _lane_target: Variant = null
 var _bumped_vehicle: Node2D
 var _make_way_check := 0.0
 var _make_way_cooldown := 0.0
+## Walls: the next check for a free row beside the wall, and the jump's hop.
+var _wall_check := 0.0
+var _hop_tween: Tween
+## Soldiers neither attack nor stop at members of this group; they jump round them.
+const GROUND_OBSTACLE_GROUP := &"ground_obstacle"
 ## Vehicles only start checking their path this far behind the soldier.
 const MAKE_WAY_LOOK_BEHIND := 200.0
 const MAKE_WAY_CHECK_INTERVAL := 0.1
@@ -223,6 +240,11 @@ func _move_forward() -> void:
 	# The soldier sprite faces up (-Y), so forward is the node's local up axis.
 	# Rotate the Player node in the scene to choose which way it walks.
 	var forward := -global_transform.y.normalized()
+	if _is_wall_at(global_position, forward):
+		# A wall ahead: jump round it, or wait for the tile beside it.
+		velocity = Vector2.ZERO
+		_try_wall_jump(forward)
+		return
 	velocity = forward * walk_speed
 	move_and_slide()
 	_bumped_vehicle = null
@@ -233,6 +255,111 @@ func _move_forward() -> void:
 
 	if loop_across_screen and _bounds.has_area():
 		_wrap_around_screen(forward)
+
+
+# --- Walls (ground obstacles) -------------------------------------------------
+
+## A live ground obstacle where the soldier would be wall_lookahead further on from
+## `point`.
+func _is_wall_at(point: Vector2, forward: Vector2) -> bool:
+	for hit in _areas_at(point + forward * wall_lookahead):
+		var node: Node = hit.collider
+		if node and node.is_in_group(GROUND_OBSTACLE_GROUP) and (not node.has_method("is_alive") or node.is_alive()):
+			return true
+	return false
+
+
+## Defender-layer areas (layer 2) the soldier's body would overlap at `point`.
+func _areas_at(point: Vector2) -> Array[Dictionary]:
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = collision_shape.shape
+	query.transform = collision_shape.global_transform
+	query.transform.origin += point - global_position
+	query.collision_mask = 2
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	return get_world_2d().direct_space_state.intersect_shape(query, 8)
+
+
+func _try_wall_jump(forward: Vector2) -> void:
+	_wall_check -= get_physics_process_delta_time()
+	if _lane_target != null or _wall_check > 0.0:
+		return
+	_wall_check = wall_check_interval
+	var point: Variant = _find_wall_bypass(forward)
+	if point != null:
+		_lane_target = point
+		_make_way_cooldown = lane_change_cooldown
+		_play_jump_hop((point as Vector2).distance_to(global_position) / maxf(lane_change_speed, 1.0))
+
+
+## The centre of the nearest row beside the wall (either side, the nearer wall edge
+## first) that is clear of the wall, on the battlefield and free; null = wait. If the
+## first wall-free row on a side is taken, that side waits rather than looking further.
+func _find_wall_bypass(forward: Vector2) -> Variant:
+	var ground := get_parent() as TileMapLayer
+	if ground == null or ground.tile_set == null:
+		return null
+	var horizontal := absf(forward.x) >= absf(forward.y)
+	var across := Vector2(0, 1) if horizontal else Vector2(1, 0)
+	var row_step := Vector2i(0, 1) if horizontal else Vector2i(1, 0)
+	var cell := ground.local_to_map(ground.to_local(global_position))
+	var first := 1 if _wall_edge_side(forward, across) >= 0.0 else -1
+	for side in [first, -first]:
+		for distance in range(1, wall_bypass_max_rows + 1):
+			var centre := ground.to_global(ground.map_to_local(cell + row_step * distance * side))
+			var point := global_position + across * (centre - global_position).dot(across)
+			if _is_wall_at(point, forward):
+				continue  # still in front of the wall: one row further out
+			if _is_free_row_point(point, across, forward) and _is_bypass_clear(point, forward, ground):
+				return point
+			break  # the tile beside the wall is taken: wait on this side
+	return null
+
+
+## The stretch of the row beside the wall the soldier has to walk through (from `point`
+## to one tile past the wall's front): nothing on it, no unit (layer 1) and no defender
+## (layer 2) - so it doesn't jump into a tile someone is standing in.
+func _is_bypass_clear(point: Vector2, forward: Vector2, ground: TileMapLayer) -> bool:
+	var tile := Vector2(ground.tile_set.tile_size) * ground.global_scale.abs()
+	var span := (tile.x if absf(forward.x) >= absf(forward.y) else tile.y) + wall_lookahead * 2.0
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = collision_shape.shape
+	query.collision_mask = 1 | 2
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	query.exclude = [get_rid()]
+	for k in 5:
+		query.transform = collision_shape.global_transform
+		query.transform.origin += point - global_position + forward * span * (k / 4.0)
+		for hit in get_world_2d().direct_space_state.intersect_shape(query, 4):
+			var other := hit.collider as CollisionObject2D
+			if other and other != self and other.collision_layer & (1 | 2) != 0:
+				return false
+	return true
+
+
+## Which way across (+1 / -1) the soldier is from the centre of the wall in front of it.
+func _wall_edge_side(forward: Vector2, across: Vector2) -> float:
+	for hit in _areas_at(global_position + forward * wall_lookahead):
+		var node := hit.collider as Node2D
+		if node and node.is_in_group(GROUND_OBSTACLE_GROUP):
+			var offset := (global_position - node.global_position).dot(across)
+			return 1.0 if offset > 0.0 else (-1.0 if offset < 0.0 else (1.0 if randf() < 0.5 else -1.0))
+	return 1.0
+
+
+## The sidestep looks like a jump: the soldier grows a little and lands again.
+func _play_jump_hop(duration: float) -> void:
+	if wall_jump_hop <= 0.0 or sprite == null:
+		return
+	if _hop_tween:
+		_hop_tween.kill()
+	var base := _sprite_rest_scale
+	_hop_tween = create_tween()
+	var half := maxf(duration, 0.1) * 0.5
+	_hop_tween.tween_property(sprite, "scale", base * (1.0 + wall_jump_hop), half).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_hop_tween.tween_property(sprite, "scale", base, half).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 # --- Making way for vehicles ------------------------------------------------
@@ -486,8 +613,9 @@ func _find_target() -> Node2D:
 	return best
 
 
+## Ground obstacles (the SandBagWall) are never attacked: soldiers jump round them.
 func _is_valid_target(node: Variant) -> bool:
-	return is_instance_valid(node) and node.is_in_group(target_group)
+	return is_instance_valid(node) and node.is_in_group(target_group) and not node.is_in_group(GROUND_OBSTACLE_GROUP)
 
 
 ## Design check: soldiers should be out-ranged by the defences they attack.

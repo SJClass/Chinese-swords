@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://b7m4x5k3wa788"]
+
+[ext_resource type="Texture2D" uid="uid://stb1tdodxqfs" path="res://assets/Defenders/MineAndTraps/SandBagWall/sandbag_barricade_sheet.png" id="1_m74oq"]
+[ext_resource type="Script" uid="uid://c1jtsr8crd7jg" path="res://Scripts/Defenders/MineAndTrap/SandBagWall/sand_bag_wall.gd" id="1_r5md3"]
+[ext_resource type="Texture2D" uid="uid://dtahou2llqhvx" path="res://assets/Defenders/MineAndTraps/SandBagWall/sandbag_destroy_fx.png" id="2_r5md3"]
+
+[sub_resource type="Animation" id="Animation_qcq5n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_breaking_1:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D_breaking_2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
+[sub_resource type="Animation" id="Animation_pboj0"]
+resource_name = "breaking"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_breaking_1:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_gj4qd"]
+resource_name = "breaking_2"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_breaking_2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3yg4x"]
+_data = {
+&"RESET": SubResource("Animation_qcq5n"),
+&"breaking_1": SubResource("Animation_pboj0"),
+&"breaking_2": SubResource("Animation_gj4qd")
+}
+
+[sub_resource type="Animation" id="Animation_n86cf"]
+resource_name = "breaking_1"
+length = 0.19999999999999998
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_wall:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_x63rk"]
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_wall:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_h7ier"]
+resource_name = "breaking_2"
+length = 0.19999999999999998
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_wall:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_wmouk"]
+resource_name = "breaking_3"
+length = 1.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_wall:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qcq5n"]
+_data = {
+&"breaking_1": SubResource("Animation_n86cf"),
+&"RESET": SubResource("Animation_x63rk"),
+&"breaking_2": SubResource("Animation_h7ier"),
+&"breaking_3": SubResource("Animation_wmouk")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
+size = Vector2(374, 144)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
+[node name="SandBagWall" type="Area2D" unique_id=1826766823 node_paths=PackedStringArray("health_bar", "breaking_animation_player", "wall_animation_player")]
+rotation = -1.5707964
+scale = Vector2(0.3, 0.3)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_r5md3")
+health_bar = NodePath("ProgressBar")
+breaking_animation_player = NodePath("Sprite2D_wall/AnimationPlayer_breaking")
+wall_animation_player = NodePath("AnimationPlayer_wall")
+
+[node name="Sprite2D_wall" type="Sprite2D" parent="." unique_id=1511846710]
+texture = ExtResource("1_m74oq")
+hframes = 5
+vframes = 3
+
+[node name="Sprite2D_breaking_1" type="Sprite2D" parent="Sprite2D_wall" unique_id=1236618375]
+position = Vector2(-98, 13)
+scale = Vector2(0.4178794, 0.4178794)
+texture = ExtResource("2_r5md3")
+hframes = 8
+frame = 7
+
+[node name="Sprite2D_breaking_2" type="Sprite2D" parent="Sprite2D_wall" unique_id=1238946322]
+position = Vector2(90, 28)
+scale = Vector2(0.4178794, 0.4178794)
+texture = ExtResource("2_r5md3")
+hframes = 8
+frame = 7
+
+[node name="AnimationPlayer_breaking" type="AnimationPlayer" parent="Sprite2D_wall" unique_id=628790019]
+libraries/ = SubResource("AnimationLibrary_3yg4x")
+
+[node name="AnimationPlayer_wall" type="AnimationPlayer" parent="." unique_id=310875909]
+libraries/ = SubResource("AnimationLibrary_qcq5n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=887403326]
+position = Vector2(2, 19)
+shape = SubResource("RectangleShape2D_8nddg")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=661551584]
+offset_left = -250.0
+offset_top = -90.0
+offset_right = -226.0
+offset_bottom = 90.0
+theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
+fill_mode = 2
+show_percentage = false

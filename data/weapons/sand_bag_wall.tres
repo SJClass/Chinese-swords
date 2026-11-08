@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c75c6mmsij1di"]
+
+[ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://b7m4x5k3wa788" path="res://scenes/Defenders/MineAndTrap/SandBagWall/SandBagWall.tscn" id="3_wall"]
+
+[sub_resource type="Resource" id="Resource_wall_rules"]
+script = ExtResource("1_rules")
+footprint = Vector2i(1, 2)
+allow_on_path = true
+
+[resource]
+script = ExtResource("2_data")
+weapon_id = &"sand_bag_wall"
+weapon_name = "Sand Bag Wall"
+weapon_scene = ExtResource("3_wall")
+placement_rules = SubResource("Resource_wall_rules")
