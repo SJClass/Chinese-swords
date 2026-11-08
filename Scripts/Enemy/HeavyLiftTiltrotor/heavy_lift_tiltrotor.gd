@@ -39,6 +39,7 @@ signal departure_started(side: int)
 const CARGO_SCRIPT := preload("res://Scripts/Enemy/HeavyLiftTiltrotor/heavy_lift_cargo.gd")
 const VEHICLE_SCENES: Array[PackedScene] = [
 	preload("res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn"),
+	preload("res://scenes/Enemy/Para Tank/ParaTank.tscn"),
 	preload("res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn"),
 	preload("res://scenes/Enemy/RocketLaunchTruck/RocketLaunchTruck.tscn"),
 	preload("res://scenes/Enemy/RailBotGun/RailBotGun.tscn"),
