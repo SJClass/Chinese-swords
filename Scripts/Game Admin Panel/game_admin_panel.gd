@@ -16,9 +16,10 @@ extends Node2D
 ##
 ## Levels page: one StageItem card per entry of the JSON "Levels" array, in file
 ## order, in HBoxContainer_stages (stage_item.gd binds LevelName and levelIcon).
-## Clicking a stage card selects it (the first one at start; the others are dimmed)
+## Clicking a stage card zooms it, selects it (bordered; the first one at start)
 ## and lists its "SubLevel" entries, one LevelsItem each (levels_item.gd binds
-## StartingBudget and totalEneny), in the VBoxContainer_levels inside the scroll
+## StartingBudget, totalEneny and each of its Waves: WaveName, numberOfEnemy), in
+## the VBoxContainer_levels inside the scroll
 ## area. The scene has two VBoxContainer_levels (the stage strip above the scroll
 ## area and that list); the Levels tab shows and hides both. Design-time example
 ## cards are removed first.
