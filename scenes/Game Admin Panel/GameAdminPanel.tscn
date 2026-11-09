@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_kflqo"]
 [ext_resource type="PackedScene" uid="uid://k0cacedpt8yw" path="res://scenes/Game Admin Panel/DefenderItem.tscn" id="3_fdk64"]
 [ext_resource type="PackedScene" uid="uid://5mbevfwwkl88" path="res://scenes/Game Admin Panel/StageItem.tscn" id="3_hiq3w"]
-[ext_resource type="Texture2D" uid="uid://c46owch6t7we" path="res://assets/Defenders/Tower/ShortGunHeavy/sentry_mk2_base.png" id="5_hiq3w"]
+[ext_resource type="PackedScene" uid="uid://dfm0tykl4w7ix" path="res://scenes/Game Admin Panel/LevelsItem.tscn" id="5_hiq3w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdk64"]
 bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
@@ -178,16 +178,20 @@ theme_override_constants/margin_left = 30
 theme_override_constants/margin_right = 30
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels/MarginContainer" unique_id=824673864]
-custom_minimum_size = Vector2(0, 100)
-custom_maximum_size = Vector2(-1, 100)
+custom_minimum_size = Vector2(0, 120)
+custom_maximum_size = Vector2(-1, 120)
 layout_mode = 2
 
 [node name="HBoxContainer_stages" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels/MarginContainer/ScrollContainer" unique_id=1450753989]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="StageItem" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels/MarginContainer/ScrollContainer/HBoxContainer_stages" unique_id=1011374637 instance=ExtResource("3_hiq3w")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels" unique_id=1610703721]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=192855001]
@@ -215,61 +219,5 @@ theme_override_constants/separation = 20
 [node name="VBoxContainer_levels" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=892286904]
 layout_mode = 2
 
-[node name="FoldableContainer" type="FoldableContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels" unique_id=1601166333]
+[node name="LevelsItem" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels" unique_id=250194612 instance=ExtResource("5_hiq3w")]
 layout_mode = 2
-title = "Level1"
-
-[node name="HFlowContainer" type="HFlowContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer" unique_id=143866210]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/HFlowContainer" unique_id=1285009697]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/HFlowContainer/PanelContainer" unique_id=272398448]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/HFlowContainer/PanelContainer/HBoxContainer" unique_id=1592678146]
-layout_mode = 2
-texture = ExtResource("5_hiq3w")
-expand_mode = 2
-stretch_mode = 4
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/HFlowContainer/PanelContainer/HBoxContainer" unique_id=1956548481]
-custom_minimum_size = Vector2(500, 150)
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer" unique_id=1158283521]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/PanelContainer" unique_id=1211234844]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 30
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/PanelContainer/MarginContainer" unique_id=2107996817]
-layout_mode = 2
-theme_override_constants/separation = 100
-
-[node name="HBoxContainer_budget" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=2137791796]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer_budget" unique_id=1939412675]
-layout_mode = 2
-text = "StartingBudget :"
-
-[node name="LabelStartingBudget" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer_budget" unique_id=771050894]
-layout_mode = 2
-text = "1500"
-
-[node name="HBoxContainer_enemy" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=750760789]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer_enemy" unique_id=1194319250]
-layout_mode = 2
-text = "Total number of Enemies :"
-
-[node name="LabelStartingBudget" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels/FoldableContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer_enemy" unique_id=608974240]
-layout_mode = 2
-text = "1500"

@@ -15,8 +15,13 @@ extends Node2D
 ## VBoxContainer_levels. The tab that starts active is default_tab.
 ##
 ## Levels page: one StageItem card per entry of the JSON "Levels" array, in file
-## order, in HBoxContainer_stages (stage_item.gd binds LevelName and levelIcon). The
-## design-time example card is removed first.
+## order, in HBoxContainer_stages (stage_item.gd binds LevelName and levelIcon).
+## Clicking a stage card selects it (the first one at start; the others are dimmed)
+## and lists its "SubLevel" entries, one LevelsItem each (levels_item.gd binds
+## StartingBudget and totalEneny), in the VBoxContainer_levels inside the scroll
+## area. The scene has two VBoxContainer_levels (the stage strip above the scroll
+## area and that list); the Levels tab shows and hides both. Design-time example
+## cards are removed first.
 ##
 ## Defender / Enemy pages: one DefenderItem card per entry of the JSON "Defenders"
 ## (VBoxContainer_defenders) and "enemies" (VBoxContainer_enemy) arrays, in file
@@ -34,6 +39,9 @@ const KEY_ENEMIES := "enemies"
 const STAGE_ITEM_SCENE := preload("res://scenes/Game Admin Panel/StageItem.tscn")
 const STAGE_LIST := &"HBoxContainer_stages"
 const KEY_LEVELS := "Levels"
+const SUB_LEVEL_ITEM_SCENE := preload("res://scenes/Game Admin Panel/LevelsItem.tscn")
+const LEVELS_PAGE := &"VBoxContainer_levels"
+const KEY_SUB_LEVELS := "SubLevel"
 ## Tab panel -> the page (in ScrollContainer/VBoxContainer) it shows.
 const TAB_PAGES := {
 	&"Panel_Defender": &"VBoxContainer_defenders",
@@ -51,16 +59,18 @@ const TAB_PAGES := {
 @export_range(0, 20) var tab_inactive_border_width := 2
 @export var tab_inactive_border_color := Color("778c8f92")
 
-@onready var scroll_container: ScrollContainer = find_child("ScrollContainer", true, false)
+## The scroll area holding the pages (the one around VBoxContainer_defenders).
+@onready var scroll_container: ScrollContainer = _find_page_scroll()
 @onready var panel_menu: Control = find_child("Panel_Menu", true, false)
 
 var level_data: GameLevelData
 
-## Tab panel name -> [panel, page].
+## Tab panel name -> [panel, pages].
 var _tabs := {}
 var _active_tab := &""
 var _tab_active_style: StyleBoxFlat
 var _tab_inactive_style: StyleBoxFlat
+var _selected_stage: Control
 
 
 func _ready() -> void:
@@ -74,11 +84,12 @@ func _ready() -> void:
 func _setup_tabs() -> void:
 	for tab_name in TAB_PAGES:
 		var panel := find_child(tab_name, true, false) as Panel
-		var page := find_child(TAB_PAGES[tab_name], true, false) as Control
-		if panel == null or page == null:
+		# Every node with the page's name (the levels page has two parts).
+		var pages := find_children(TAB_PAGES[tab_name], "Control", true, false)
+		if panel == null or pages.is_empty():
 			push_warning("GameAdminPanel: tab %s or its page %s is missing." % [tab_name, TAB_PAGES[tab_name]])
 			continue
-		_tabs[tab_name] = [panel, page]
+		_tabs[tab_name] = [panel, pages]
 		panel.mouse_filter = Control.MOUSE_FILTER_STOP
 		panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		panel.gui_input.connect(_on_tab_gui_input.bind(tab_name))
@@ -115,12 +126,19 @@ func select_tab(tab_name: StringName) -> void:
 	_active_tab = tab_name
 	for tab in _tabs:
 		var panel: Panel = _tabs[tab][0]
-		var page: Control = _tabs[tab][1]
 		var active: bool = tab == tab_name
 		panel.add_theme_stylebox_override(&"panel", _tab_active_style if active else _tab_inactive_style)
-		page.visible = active
+		for page: Control in _tabs[tab][1]:
+			page.visible = active
 	if scroll_container:
 		scroll_container.scroll_vertical = 0
+
+
+func _find_page_scroll() -> ScrollContainer:
+	var node := find_child(DEFENDER_PAGE, true, false)
+	while node and not node is ScrollContainer:
+		node = node.get_parent()
+	return node as ScrollContainer
 
 
 func get_active_tab() -> StringName:
@@ -220,6 +238,50 @@ func populate_stage_list(list: Node, levels: Variant) -> void:
 		item.name = "StageItem_%d" % int(level.get("LevelId", list.get_child_count() + 1))
 		list.add_child(item)
 		item.setup(level)
+		item.pressed.connect(select_stage)
+	select_stage(list.get_child(0) if list.get_child_count() > 0 else null)
+
+
+## Makes `item` (a StageItem card) the selected stage and lists its sub-levels.
+func select_stage(item: Control) -> void:
+	_selected_stage = item
+	var list := item.get_parent() if item else find_child(STAGE_LIST, true, false)
+	if list:
+		for card in list.get_children():
+			if card.has_method("set_selected"):
+				card.set_selected(card == item)
+	var sub_levels: Variant = item.data.get(KEY_SUB_LEVELS, []) if item else []
+	populate_sub_level_list(_find_sub_level_list(), sub_levels)
+	if scroll_container and _active_tab == &"Panel_levels":
+		scroll_container.scroll_vertical = 0
+
+
+func get_selected_stage() -> Control:
+	return _selected_stage
+
+
+## The VBoxContainer_levels inside the scroll area (not the stage strip above it).
+func _find_sub_level_list() -> Node:
+	return scroll_container.find_child(LEVELS_PAGE, true, false) if scroll_container else null
+
+
+## Rebuilds `list` with one LevelsItem per entry of `sub_levels`.
+func populate_sub_level_list(list: Node, sub_levels: Variant) -> void:
+	if list == null:
+		push_warning("GameAdminPanel: no %s in the scroll area; the sub-levels are not listed." % LEVELS_PAGE)
+		return
+	for child in list.get_children():
+		list.remove_child(child)
+		child.queue_free()
+	if not sub_levels is Array:
+		return
+	for i in sub_levels.size():
+		if not sub_levels[i] is Dictionary:
+			continue
+		var item := SUB_LEVEL_ITEM_SCENE.instantiate()
+		item.name = "LevelsItem_%d" % int(sub_levels[i].get("SublevelId", i + 1))
+		list.add_child(item)
+		item.setup(sub_levels[i], i)
 
 
 # --- Errors -------------------------------------------------------------------
