@@ -276,13 +276,25 @@ func populate_sub_level_list(list: Node, sub_levels: Variant) -> void:
 		child.queue_free()
 	if not sub_levels is Array:
 		return
+	var enemies_by_id := _enemies_by_id()
 	for i in sub_levels.size():
 		if not sub_levels[i] is Dictionary:
 			continue
 		var item := SUB_LEVEL_ITEM_SCENE.instantiate()
 		item.name = "LevelsItem_%d" % int(sub_levels[i].get("SublevelId", i + 1))
 		list.add_child(item)
-		item.setup(sub_levels[i], i)
+		item.setup(sub_levels[i], i, enemies_by_id)
+
+
+## EnemiesId (int) -> entry of the JSON "enemies" list.
+func _enemies_by_id() -> Dictionary:
+	var by_id := {}
+	var enemies: Variant = _document().get(KEY_ENEMIES, [])
+	if enemies is Array:
+		for enemy in enemies:
+			if enemy is Dictionary and (enemy.get("EnemiesId") is int or enemy.get("EnemiesId") is float):
+				by_id[int(enemy.EnemiesId)] = enemy
+	return by_id
 
 
 # --- Errors -------------------------------------------------------------------

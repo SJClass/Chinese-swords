@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://cug77w1k10cid"]
+
+[ext_resource type="Script" uid="uid://dbutxcti0rwiv" path="res://Scripts/Game Admin Panel/enemy_item.gd" id="2_enemy"]
+[ext_resource type="Texture2D" uid="uid://c46owch6t7we" path="res://assets/Defenders/Tower/ShortGunHeavy/sentry_mk2_base.png" id="1_a2i2t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
+bg_color = Color(0.46666667, 0.54901963, 0.56078434, 0.57254905)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
+bg_color = Color(0.7607843, 0.65882355, 0.41960785, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
+corner_detail = 1
+
+[node name="EnemyItem" type="PanelContainer" unique_id=1548404080]
+script = ExtResource("2_enemy")
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=614880749]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=888389197]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=771219547]
+layout_mode = 2
+texture = ExtResource("1_a2i2t")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=531321038]
+custom_minimum_size = Vector2(400, 150)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1965723450]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1813404216]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Name :"
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=974184512]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Type (Target) :"
+
+[node name="Label3" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=730575647]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rank :"
+
+[node name="Label4" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=875130544]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Creation Health :"
+
+[node name="Label5" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1003842260]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Firing Damage :"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1800206207]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LabelName" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2" unique_id=766150419]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Name :"
+
+[node name="LabelTarget" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2" unique_id=973549568]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Type (Target) :"
+
+[node name="LabelRank" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1333424925]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rank :"
+
+[node name="LabelCreationTime" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2" unique_id=393947311]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Creation Time :"
+
+[node name="LabelFiringdamage" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1363377828]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Firing Damage :"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=27394787]
+layout_mode = 2
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=695959080]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qo26i")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer" unique_id=607934413]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1776512063]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=800174446]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Count"
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=682420799]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
