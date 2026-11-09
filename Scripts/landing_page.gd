@@ -2,10 +2,11 @@ extends Node2D
 ## Landing page menu. Clicking (or tapping) a menu entry opens its scene through the
 ## global SceneManager, which animates the change and ignores repeated clicks
 ## during the transition. New Game opens the mission selection (Game Levels), which
-## leads on to the weapon selector and then the game.
+## leads on to the weapon selector and then the game. Units & Towers opens the Game
+## Admin Panel.
 
 const LEVELS_SCENE := "res://scenes/GameLevels/GameLevels.tscn"
-const UNITS_SCENE := "res://scenes/UnitsList/UnitsList.tscn"
+const UNITS_SCENE := "res://scenes/Game Admin Panel/GameAdminPanel.tscn"
 
 @onready var label_new_game: Label = $UI/Panel/VBoxContainer/HBoxContainer/Label_NewGame
 @onready var label_levels: Label = $UI/Panel/VBoxContainer/HBoxContainer3/Label2

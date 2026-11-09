@@ -14,7 +14,7 @@ const NEXT_SCENE := "res://scenes/LandingPage.tscn"
 ## as Scripts/landing_page.gd.
 const MENU := [
 	["UI/Panel/VBoxContainer/HBoxContainer/Label_NewGame", "res://scenes/GameLevels/GameLevels.tscn"],
-	["UI/Panel/VBoxContainer/HBoxContainer2/Label2_Unit&Towers", "res://scenes/UnitsList/UnitsList.tscn"],
+	["UI/Panel/VBoxContainer/HBoxContainer2/Label2_Unit&Towers", "res://scenes/Game Admin Panel/GameAdminPanel.tscn"],
 	["UI/Panel/VBoxContainer/HBoxContainer3/Label2", "res://scenes/GameLevels/GameLevels.tscn"],
 ]
 const TEASER_SCENE := preload("res://scenes/Teaser/Teaser.tscn")
