@@ -182,7 +182,7 @@ func _update_aim(delta: float) -> void:
 
 ## One rocket at its planned target (or another live locked one): an MLRS missile on a
 ## curved path, the tube emptied.
-func _launch_slot(index: int, planned: Node2D) -> void:
+func _launch_slot(index: int, planned: Variant) -> void:
 	var aim_at: Node2D = planned if _is_valid_target(planned) else null
 	if aim_at == null and allow_multiple_missiles_per_target:
 		for node in locked_targets:

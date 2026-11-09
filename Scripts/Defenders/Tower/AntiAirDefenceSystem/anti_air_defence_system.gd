@@ -283,7 +283,7 @@ func _has_interceptor_on(node: Node2D) -> bool:
 
 ## Fires slot `index` at its planned target. A target that is gone by then is
 ## replaced by another live locked one when allowed; otherwise the slot stays loaded.
-func _launch_slot(index: int, planned: Node2D) -> void:
+func _launch_slot(index: int, planned: Variant) -> void:
 	var aim_at: Node2D = planned if _is_valid_target(planned) else null
 	if aim_at == null and allow_multiple_missiles_per_target:
 		for node in locked_targets:
