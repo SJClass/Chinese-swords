@@ -20,12 +20,11 @@ extends RefCounted
 ##           Name string (enemy scene file, e.g. "Soldier.tscn"), Count int
 ##
 ## Every object becomes a dictionary with its known fields under fixed names, a
-## "valid" flag, "extra" (every other key, untouched, so new JSON fields are never
-## lost) and "raw" (the original object):
-##   level     {id, name, sub_levels, valid, extra, raw}
-##   sub-level {id, level_id, total_enemies, is_completed, stars, waves, valid, extra, raw}
-##   wave      {name, number_of_enemies, units, extra, raw}
-##   unit      {scene, scene_path, count, extra, raw}
+## "valid" flag and "raw" (the original object, so new JSON fields are never lost):
+##   level     {id, name, sub_levels, valid, raw}
+##   sub-level {id, level_id, total_enemies, is_completed, stars, waves, valid, raw}
+##   wave      {name, number_of_enemies, units, raw}
+##   unit      {scene, scene_path, count, raw}
 ##
 ## Problems are collected, never thrown:
 ##   errors             the file can't be used at all (missing, invalid JSON, no Levels)
@@ -175,15 +174,15 @@ func parse(text: String) -> void:
 
 
 ## Sends the problems to the debugger: every error on its own line (each one makes
-## something unusable), the softer warnings as one summary (the full list is in the
-## admin panel and in verbose output).
+## something unusable), the softer warnings as one summary (the full list is in
+## verbose output).
 func report_problems() -> void:
 	for message in errors:
 		push_error("GameLevels.json: %s" % message)
 	for message in validation_errors:
 		push_error("GameLevels.json validation error: %s" % message)
 	if not warnings.is_empty():
-		push_warning("GameLevels.json: %d data warning%s, e.g. %s (full list: Game Admin Panel)" \
+		push_warning("GameLevels.json: %d data warning%s, e.g. %s (full list: run with --verbose)" \
 			% [warnings.size(), "" if warnings.size() == 1 else "s", warnings[0]])
 		for message in warnings:
 			print_verbose("GameLevels.json warning: ", message)
@@ -293,7 +292,6 @@ static func get_active_sub_level() -> Dictionary:
 # --- Normalisation and validation ------------------------------------------------
 
 func _normalize_level(source: Dictionary, where: String) -> Dictionary:
-	var used := []
 	var level := {"raw": source, "valid": true, "sub_levels": [] as Array[Dictionary]}
 	level.id = _require_int(source, KEY_LEVEL_ID, where, level)
 	where = "%s (%s %s)" % [where, KEY_LEVEL_ID, level.id] if level.id != null else where
@@ -304,9 +302,7 @@ func _normalize_level(source: Dictionary, where: String) -> Dictionary:
 	level.name = _require(source, KEY_LEVEL_NAME, TYPE_STRING, where, level, "")
 	if source.get(KEY_LEVEL_NAME) is String and level.name.strip_edges() == "":
 		_invalid(where, "%s is empty" % KEY_LEVEL_NAME, level)
-	used.append(KEY_LEVEL_NAME)
 	var subs: Variant = _require(source, KEY_SUB_LEVELS, TYPE_ARRAY, where, level, [])
-	used.append(KEY_SUB_LEVELS)
 	for i in subs.size():
 		var sub_where := "%s, Sub Level %d" % [where, i + 1]
 		if subs[i] is Dictionary:
@@ -315,13 +311,10 @@ func _normalize_level(source: Dictionary, where: String) -> Dictionary:
 			_invalid(sub_where, "is not an object", level)
 	if level.id == null:
 		level.id = -1
-	# LevelId stays in "extra" as well, so generic views show it as written.
-	level.extra = _extra(source, used)
 	return level
 
 
 func _normalize_sub_level(source: Dictionary, where: String, level_id: Variant) -> Dictionary:
-	var used := []
 	var sub := {"raw": source, "valid": true, "level_id": level_id if level_id != null else -1, "waves": [] as Array[Dictionary]}
 	sub.id = _require_int(source, KEY_SUB_LEVEL_ID, where, sub)
 	if sub.id != null:
@@ -355,7 +348,6 @@ func _normalize_sub_level(source: Dictionary, where: String, level_id: Variant) 
 		else:
 			warnings.append("%s: %s should be a number >= 0, found %s; no bonus is added." % [where, KEY_BONUS, JSON.stringify(bonus)])
 	var waves: Variant = _require(source, KEY_WAVES, TYPE_ARRAY, where, sub, [])
-	used.append_array([KEY_TOTAL_ENEMIES, KEY_WAVES])
 	var wave_sum := 0
 	for i in waves.size():
 		var wave_where := "%s, Wave %d" % [where, i + 1]
@@ -369,13 +361,10 @@ func _normalize_sub_level(source: Dictionary, where: String, level_id: Variant) 
 		_invalid(where, "has no waves", sub)
 	if sub.valid and wave_sum != int(sub.total_enemies):
 		warnings.append("%s: waves add up to %d enemies, %s is %d." % [where, wave_sum, KEY_TOTAL_ENEMIES, sub.total_enemies])
-	# Ids and progress stay in "extra" as well, so generic views show them as written.
-	sub.extra = _extra(source, used)
 	return sub
 
 
 func _normalize_wave(source: Dictionary, where: String, owner_sub: Dictionary) -> Dictionary:
-	var used := [KEY_WAVE_NAME, KEY_WAVE_ENEMIES, KEY_UNITS]
 	var wave := {"raw": source, "units": [] as Array[Dictionary]}
 	wave.name = _require(source, KEY_WAVE_NAME, TYPE_STRING, where, owner_sub, "")
 	wave.number_of_enemies = _require_int(source, KEY_WAVE_ENEMIES, where, owner_sub, 0)
@@ -394,7 +383,6 @@ func _normalize_wave(source: Dictionary, where: String, owner_sub: Dictionary) -
 			_invalid(unit_where, "is not an object", owner_sub)
 	if not wave.units.is_empty() and unit_sum != int(wave.number_of_enemies):
 		warnings.append("%s: units add up to %d, %s is %d." % [where, unit_sum, KEY_WAVE_ENEMIES, wave.number_of_enemies])
-	wave.extra = _extra(source, used)
 	return wave
 
 
@@ -407,7 +395,6 @@ func _normalize_unit(source: Dictionary, where: String, owner_sub: Dictionary) -
 	unit.scene_path = resolve_enemy_scene_path(unit.scene)
 	if unit.scene != "" and unit.scene_path == "":
 		_invalid(where, "unknown enemy scene \"%s\" (known: %s)" % [unit.scene, ", ".join(ENEMY_SCENE_PATHS.keys())], owner_sub)
-	unit.extra = _extra(source, [KEY_UNIT_NAME, KEY_UNIT_COUNT])
 	return unit
 
 
@@ -446,12 +433,3 @@ func _invalid(where: String, problem: String, owner: Dictionary = {}) -> void:
 	validation_errors.append("%s: %s" % [where, problem])
 	if not owner.is_empty():
 		owner.valid = false
-
-
-## Every key not consumed as a known field, kept as-is.
-static func _extra(source: Dictionary, used: Array) -> Dictionary:
-	var extra := {}
-	for key in source:
-		if key not in used:
-			extra[key] = source[key]
-	return extra

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://k0cacedpt8yw"]
 
 [ext_resource type="Texture2D" uid="uid://ctjw4l12kettu" path="res://assets/Icons-weapons/MG.png" id="1_7uk21"]
+[ext_resource type="Script" uid="uid://cbwshr0idpl35" path="res://Scripts/Game Admin Panel/defender_item.gd" id="2_item"]
 
 [node name="DefenderItem" type="Node2D" unique_id=2090052385]
+script = ExtResource("2_item")
 
 [node name="Panel" type="Panel" parent="." unique_id=1251349020]
 offset_right = 1921.0
@@ -131,7 +133,6 @@ layout_mode = 2
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2125555717]
 layout_mode = 2
-alignment = 1
 
 [node name="Label-Firing-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=565259063]
 layout_mode = 2
@@ -160,7 +161,6 @@ text = "Target"
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=798316346]
 layout_mode = 2
-alignment = 1
 
 [node name="Value-Firing-damage" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1203591829]
 layout_mode = 2
@@ -199,12 +199,17 @@ layout_mode = 2
 
 [node name="ProgressBar_damage" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=489951272]
 layout_mode = 2
+max_value = 1000.0
+step = 1.0
+value = 500.0
+show_percentage = false
 
 [node name="Label_space" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=499677770]
 layout_mode = 2
 
 [node name="ProgressBar_minimum_range" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=257231529]
 layout_mode = 2
+max_value = 1000.0
 
 [node name="Label_space2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=1233069394]
 layout_mode = 2
