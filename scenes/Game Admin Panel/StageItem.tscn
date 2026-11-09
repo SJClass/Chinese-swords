@@ -1,16 +1,25 @@
 [gd_scene format=3 uid="uid://5mbevfwwkl88"]
 
 [ext_resource type="Texture2D" uid="uid://ctf0y4lt5ix66" path="res://assets/Icons-stages/stage_02_dustline.png" id="1_tl45l"]
+[ext_resource type="Script" uid="uid://g703pkqq67c0" path="res://Scripts/Game Admin Panel/stage_item.gd" id="2_stage"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ef7et"]
-bg_color = Color(0.43056422, 0.5029483, 0.26007688, 1)
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43137255, 0.5019608, 0.25882354, 1)
 corner_radius_top_left = 20
 corner_radius_bottom_right = 20
 corner_detail = 1
 
 [node name="StageItem" type="MarginContainer" unique_id=1239687947]
+offset_right = 215.0
+offset_bottom = 80.0
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
+script = ExtResource("2_stage")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=289416161]
 layout_mode = 2
@@ -24,13 +33,13 @@ theme_override_constants/margin_right = 20
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1976262783]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=728119908]
+[node name="TextureRect_image" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=728119908]
 layout_mode = 2
 texture = ExtResource("1_tl45l")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1649716495]
+[node name="Label_titile" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1649716495]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "aaaaaaa"

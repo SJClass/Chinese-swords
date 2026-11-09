@@ -12,8 +12,11 @@ extends Node2D
 ## one tab group. Clicking (or tapping) a tab makes it the active one (tab_active_*
 ## look) and the others inactive (tab_inactive_* look), and shows only its page in
 ## the ScrollContainer: VBoxContainer_defenders, VBoxContainer_enemy or
-## VBoxContainer_levels. The tab that starts active is default_tab. The levels page
-## is shown as designed in the scene; this script fills nothing in it.
+## VBoxContainer_levels. The tab that starts active is default_tab.
+##
+## Levels page: one StageItem card per entry of the JSON "Levels" array, in file
+## order, in HBoxContainer_stages (stage_item.gd binds LevelName and levelIcon). The
+## design-time example card is removed first.
 ##
 ## Defender / Enemy pages: one DefenderItem card per entry of the JSON "Defenders"
 ## (VBoxContainer_defenders) and "enemies" (VBoxContainer_enemy) arrays, in file
@@ -28,6 +31,9 @@ const DEFENDER_PAGE := &"VBoxContainer_defenders"
 const ENEMY_PAGE := &"VBoxContainer_enemy"
 const KEY_DEFENDERS := "Defenders"
 const KEY_ENEMIES := "enemies"
+const STAGE_ITEM_SCENE := preload("res://scenes/Game Admin Panel/StageItem.tscn")
+const STAGE_LIST := &"HBoxContainer_stages"
+const KEY_LEVELS := "Levels"
 ## Tab panel -> the page (in ScrollContainer/VBoxContainer) it shows.
 const TAB_PAGES := {
 	&"Panel_Defender": &"VBoxContainer_defenders",
@@ -157,12 +163,17 @@ func load_game_levels(reload := true) -> void:
 	if not level_data.ok:
 		handle_json_error(level_data.errors)
 	_populate_unit_pages()
+	populate_stage_list(find_child(STAGE_LIST, true, false), _document().get(KEY_LEVELS, []))
 
 
 # --- Defender / Enemy pages ---------------------------------------------------
 
+func _document() -> Dictionary:
+	return level_data.raw if level_data and level_data.raw is Dictionary else {}
+
+
 func _populate_unit_pages() -> void:
-	var document: Dictionary = level_data.raw if level_data and level_data.raw is Dictionary else {}
+	var document := _document()
 	populate_unit_page(find_child(DEFENDER_PAGE, true, false), document.get(KEY_DEFENDERS, []))
 	populate_unit_page(find_child(ENEMY_PAGE, true, false), document.get(KEY_ENEMIES, []))
 
@@ -188,6 +199,27 @@ func populate_unit_page(page: Node, entries: Variant) -> void:
 		# Height only: a card a few pixels wider than the page is clipped, not scrolled.
 		item.content_size_changed.connect(func(size: Vector2) -> void: holder.custom_minimum_size = Vector2(0.0, size.y))
 		item.setup(entry)
+
+
+# --- Levels page ----------------------------------------------------------------
+
+## Rebuilds `list` with one StageItem card per entry of `levels`.
+func populate_stage_list(list: Node, levels: Variant) -> void:
+	if list == null:
+		push_warning("GameAdminPanel: no %s node found; the levels are not listed." % STAGE_LIST)
+		return
+	for child in list.get_children():
+		list.remove_child(child)
+		child.queue_free()
+	if not levels is Array:
+		return
+	for level in levels:
+		if not level is Dictionary:
+			continue
+		var item := STAGE_ITEM_SCENE.instantiate()
+		item.name = "StageItem_%d" % int(level.get("LevelId", list.get_child_count() + 1))
+		list.add_child(item)
+		item.setup(level)
 
 
 # --- Errors -------------------------------------------------------------------
