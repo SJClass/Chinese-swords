@@ -75,9 +75,6 @@ var _unlock_closing := false
 ##   ProgressBar_DeathCount  enemies destroyed so far / the SubLevel's total
 @onready var progress_bar_enemy: ProgressBar = find_child("ProgressBar_Enemy", true, false)
 @onready var progress_bar_death_count: ProgressBar = find_child("ProgressBar_DeathCount", true, false)
-## The wave labels laid over the bars (the HBoxContainer next to them, one Label per
-## wave). Each is named after a wave of the mission and as wide as that wave's share
-## of the bar, so a wave's segment fills while that wave is being sent.
 ## BottomMenu's "Defence Budget" value: WarScene.Total_destroyed_enemy_health, kept
 ## up to date (found by name, so it may sit in either side container).
 @onready var label_budget_value: Label = find_child("Label_budget_value", true, false) as Label
@@ -85,8 +82,13 @@ var _unlock_closing := false
 @onready var panel_unlock: Control = get_node_or_null("Screen/Panel_unlock")
 @onready var unlock_image: Sprite2D = panel_unlock.find_child("Sprite2D_defenderImage", true, false) as Sprite2D if panel_unlock else null
 @onready var unlock_name: Label = panel_unlock.find_child("Label2_defenderName", true, false) as Label if panel_unlock else null
-@onready var wave_segments: HBoxContainer = progress_bar_enemy.get_parent().get_node_or_null("HBoxContainer") as HBoxContainer \
-	if progress_bar_enemy else null
+## The wave labels laid over the bars (HBoxContainer_progressBar: Label_EarlyWave,
+## Label_MidWave, LabelLateWave, LabelBossWave, in that order). The container's width
+## is 100% = the SubLevel's totalEneny; each label is as wide as its wave's share
+## (numberOfEnemy / totalEneny), so the four add up to the full width.
+@onready var wave_segments: HBoxContainer = find_child("HBoxContainer_progressBar", true, false) as HBoxContainer
+## Subtracted from every wave label's width: the labels' 2 px right border.
+const WAVE_LABEL_BORDER_WIDTH := 2.0
 
 
 func _ready() -> void:
@@ -159,38 +161,55 @@ func _connect_enemy_progress() -> void:
 	_layout_wave_segments(director.total_enemy)
 
 
-## Sizes and names the wave labels from the mission's waves (GameLevels.json): label i
-## shows wave i's name over the part of the bar its enemies fill (its enemy count /
-## the SubLevel's total, the bars' denominator). Labels without a wave are hidden.
+## Sizes the wave labels from the mission's waves (GameLevels.json): label i gets
+## container width * wave i's numberOfEnemy / the SubLevel's totalEneny. If the waves
+## add up to more than totalEneny, their sum is used instead, so the labels never
+## overflow the bar. Rounding leftovers go to the last label, so the shares always
+## add up to the container's width; each label is then WAVE_LABEL_BORDER_WIDTH (2 px,
+## its border) narrower than its share. Labels without a wave are hidden; the labels'
+## text is left as designed.
 func _layout_wave_segments(total_enemy: int) -> void:
-	if wave_segments == null or level_config.is_empty():
+	if wave_segments == null:
+		push_warning("Game: no HBoxContainer_progressBar; the wave labels are not sized.")
+		return
+	if level_config.is_empty():
 		return
 	var waves: Array = level_config.get("waves", [])
 	var counts: Array[int] = []
 	var wave_sum := 0
 	for wave in waves:
-		var count := 0
-		for unit in wave.get("units", []):
-			count += int(unit.count)
-		if count == 0:
-			count = int(wave.get("number_of_enemies", 0))
+		var count := maxi(int(wave.get("number_of_enemies", 0)), 0)
 		counts.append(count)
 		wave_sum += count
-	var denominator := maxi(maxi(total_enemy, wave_sum), 1)
-	var bar_width: float = wave_segments.get_parent().size.x
+	var total := maxi(total_enemy, int(level_config.get("total_enemies", 0)))
+	if wave_sum > total:
+		push_warning("Game: the waves add up to %d enemies, more than totalEneny %d; the wave labels use %d as 100%%." % [wave_sum, total, wave_sum])
+	var denominator := maxi(maxi(total, wave_sum), 1)
+	# The container's designed width (its offsets in game.tscn). Its current size can
+	# be wider: unclipped label text grows it past the design before this runs.
+	var bar_width: float = wave_segments.offset_right - wave_segments.offset_left
+	if bar_width <= 0.0:
+		bar_width = wave_segments.size.x
 	var labels := wave_segments.get_children().filter(func(child): return child is Label)
 	if labels.size() < waves.size():
 		push_warning("Game: the mission has %d waves but the progress bar has %d wave labels." % [waves.size(), labels.size()])
+	var shown := mini(labels.size(), waves.size())
+	var used := 0.0
 	for i in labels.size():
 		var label: Label = labels[i]
-		label.visible = i < waves.size()
+		label.visible = i < shown
 		if not label.visible:
 			continue
 		var width := floorf(bar_width * counts[i] / denominator)
-		label.text = "  " + str(waves[i].name)
+		# The last label takes the rounding leftover only when the waves fill the bar.
+		if i == shown - 1 and wave_sum >= total:
+			width = bar_width - used
+		used += width
+		width = maxf(width - WAVE_LABEL_BORDER_WIDTH, 0.0)
 		label.clip_text = true
 		label.custom_minimum_size.x = width
 		label.custom_maximum_size.x = width
+	wave_segments.size.x = bar_width
 
 
 ## Both bars use the SubLevel's total enemy count as the denominator.

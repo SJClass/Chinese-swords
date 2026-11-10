@@ -41,7 +41,7 @@ TileMapLayers `background`, `blocks`, `vehicles`, `Warfield` (2 decorative Rocke
 Game
 ├─ SubViewportContainer (y 64..896) / SubViewport / WarScene (instance of scenes/WarScene.tscn)
 ├─ TopMenu / SubViewport / CanvasLayer / PanelContainer …  wave labels + ProgressBar (design text
-│     static scene UI; game.gd only sets ProgressBar_Enemy / ProgressBar_DeathCount values)
+│     static scene UI; game.gd sets ProgressBar_Enemy / ProgressBar_DeathCount values and the wave label widths)
 ├─ BottomMenu / SubViewport / CanvasLayer / PanelContainer / MarginContainer / HBoxContainer_wepons (weapon cards)
 ├─ WeaponPlacementManager (Node, Scripts/Weapons/weapon_placement_manager.gd)
 ├─ Label_close ("X" — pause button, top-right)
@@ -90,7 +90,7 @@ Read-only view of the JSON's Defenders, enemies, Levels and SubLevels. `UI/Panel
 | `Scripts/War/wave_director.gd` | Wave runner (new 10-06): per-wave queue/timers/tracking, 60 s limit, `WaveState`. |
 | `Scripts/War/war_ground.gd` | Battlefield TileMapLayer: spawn positions (`_get_enemy_spawn_position`, `_visible_rows`, `spawn_clearance` 72 px), `spawn_wave_enemy(scene)`, `get_battlefield_rect()`, legacy random streams (`auto_start_streams = false`). Signal `enemy_spawned(enemy, planned)`. |
 | `Scripts/War/sector.gd` | HQ `Area2D_sector`: `sector_damage` / `sector_max_damage` (100), ProgressBar = damage %, group `defender`, `get_aim_point_for()`. Signals `sector_damaged`, `sector_destroyed`. |
-| `Scripts/Game/game.gd` (enemy bars) | Static `ProgressBar_Enemy` / `ProgressBar_DeathCount` in game.tscn; `update_enemy_progress_bars()` sets only `.value`: added / SubLevel `totalEneny` and dead / `totalEneny` (whole SubLevel, never reset between waves). Counts: `WaveDirector.total_enemy / added_enemy_count / dead_enemy_count`, signals `sublevel_started`, `enemy_added`, `enemy_died`. Wave labels are static scene text. |
+| `Scripts/Game/game.gd` (enemy bars) | Static `ProgressBar_Enemy` / `ProgressBar_DeathCount` in game.tscn; `update_enemy_progress_bars()` sets only `.value`: added / SubLevel `totalEneny` and dead / `totalEneny` (whole SubLevel, never reset between waves). Counts: `WaveDirector.total_enemy / added_enemy_count / dead_enemy_count`, signals `sublevel_started`, `enemy_added`, `enemy_died`. Wave labels (`HBoxContainer_progressBar`: Label_EarlyWave, Label_MidWave, LabelLateWave, LabelBossWave; text as designed) are sized once by `_layout_wave_segments()`: the container's designed width (offsets, 1000 px) = 100% = `totalEneny`, label i = width × wave i `numberOfEnemy` / `totalEneny` (the waves' sum if larger, with a warning), clip_text on, rounding leftover to the last label so the shares add up to the full width, then every label minus 2 px (`WAVE_LABEL_BORDER_WIDTH`, its border). |
 | `Scripts/Game/game.gd` | Shows `Panel_result` (BBCode `VICTORY_TEXT` / `DEFEAT_TEXT`, result sound), pause menu (`pause_game/resume_game/restart_game/navigate_back`), `level_config` (resolved mission, informational). |
 | `Scripts/game_levels.gd` | Mission select page: builds cards/tiles, progression states, selection, GO (`start_game()` → `GameLevelData.set_active_sub_level` → `SceneManager.change_scene(game)`), Panel_Menu back. |
 | `Scripts/GameLevels/item_stage_or_level.gd` | Stage card: `set_stage()`, `set_state(State {COMPLETED,CURRENT,LOCKED})`, `set_selected()`, segments, badge, connector, pointer, glow, `deny()`. |
