@@ -9,64 +9,14 @@
 					"totalEneny": 30,
 					"SublevelId": 1001,
 					"bonus": 0,
-					"StartingBudget": 1500,
-					"Waves": [
-						{
-							"WaveName": "Early Wave",
-							"numberOfEnemy": 3,
-							"Enemy": [
-								{
-									"Name": "Soldier.tscn",
-									"Count": 3
-								}
-							]
-						},
-						{
-							"WaveName": "Mid Wave",
-							"numberOfEnemy": 6,
-							"Enemy": [
-								{
-									"Name": "Soldier.tscn",
-									"Count": 6
-								}
-							]
-						},
-						{
-							"WaveName": "Late Wave",
-							"numberOfEnemy": 9,
-							"Enemy": [
-								{
-									"Name": "Soldier.tscn",
-									"Count": 9
-								}
-							]
-						},
-						{
-							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 12,
-							"Enemy": [
-								{
-									"Name": "Soldier.tscn",
-									"Count": 12
-								}
-							]
-						}
-					],
-					"IsCompleted": true,
-					"Starts": 0,
-					"UnlockDefenderId": null
-				},
-				{
-					"totalEneny": 50,
-					"SublevelId": 1002,
-					"bonus": 0,
-					"StartingBudget": 1500,
+					"StartingBudget": 1000,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
 							"numberOfEnemy": 5,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
 									"Count": 5
 								}
@@ -74,93 +24,33 @@
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 10,
-							"Enemy": [
-								{
-									"Name": "Soldier.tscn",
-									"Count": 10
-								}
-							]
-						},
-						{
-							"WaveName": "Late Wave",
-							"numberOfEnemy": 15,
-							"Enemy": [
-								{
-									"Name": "Soldier.tscn",
-									"Count": 15
-								}
-							]
-						},
-						{
-							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 20,
-							"Enemy": [
-								{
-									"Name": "Soldier.tscn",
-									"Count": 20
-								}
-							]
-						}
-					],
-					"IsCompleted": true,
-					"Starts": 0,
-					"UnlockDefenderId": null
-				},
-				{
-					"totalEneny": 50,
-					"SublevelId": 1003,
-					"bonus": 0,
-					"StartingBudget": 1500,
-					"Waves": [
-						{
-							"WaveName": "Early Wave",
 							"numberOfEnemy": 5,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
 									"Count": 5
-								}
-							]
-						},
-						{
-							"WaveName": "Mid Wave",
-							"numberOfEnemy": 10,
-							"Enemy": [
-								{
-									"Name": "Soldier.tscn",
-									"Count": 8
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 2
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 15,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
 									"Count": 10
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 5
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 20,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 10
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
 									"Count": 10
 								}
 							]
@@ -171,195 +61,122 @@
 					"UnlockDefenderId": 101
 				},
 				{
-					"totalEneny": 70,
-					"SublevelId": 1004,
+					"totalEneny": 50,
+					"SublevelId": 1002,
 					"bonus": 0,
-					"StartingBudget": 1500,
+					"StartingBudget": 1200,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
-							"numberOfEnemy": 7,
+							"numberOfEnemy": 5,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 6
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 1
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 5
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 14,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 9
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 5
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 10
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 21,
+							"numberOfEnemy": 15,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 11
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 10
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 15
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 28,
+							"numberOfEnemy": 20,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 13
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 15
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 20
 								}
 							]
 						}
 					],
 					"IsCompleted": true,
 					"Starts": 0,
-					"UnlockDefenderId": 105
+					"UnlockDefenderId": null
 				},
 				{
-					"totalEneny": 70,
-					"SublevelId": 1005,
+					"totalEneny": 80,
+					"SublevelId": 1003,
 					"bonus": 0,
-					"StartingBudget": 2000,
+					"StartingBudget": 1400,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
-							"numberOfEnemy": 7,
+							"numberOfEnemy": 15,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 6
-								},
-								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 1
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 15
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 14,
+							"numberOfEnemy": 15,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 11
+									"Count": 10
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 3
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 5
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 21,
+							"numberOfEnemy": 20,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 19
+									"Count": 13
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 5
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 7
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 28,
+							"numberOfEnemy": 30,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 23
+									"Count": 20
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 5
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 0
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 10
 								}
 							]
 						}
@@ -370,39 +187,39 @@
 				},
 				{
 					"totalEneny": 100,
-					"SublevelId": 1006,
+					"SublevelId": 1004,
 					"bonus": 0,
-					"StartingBudget": 2000,
+					"StartingBudget": 1500,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
-							"numberOfEnemy": 10,
+							"numberOfEnemy": 15,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 8
+									"Count": 10
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 2
+									"Count": 5
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 20,
+							"numberOfEnemy": 15,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 13
+									"Count": 9
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 5
-								},
-								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 2
+									"Count": 6
 								}
 							]
 						},
@@ -411,16 +228,14 @@
 							"numberOfEnemy": 30,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
 									"Count": 15
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 10
-								},
-								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 5
+									"Count": 15
 								}
 							]
 						},
@@ -429,16 +244,14 @@
 							"numberOfEnemy": 40,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
 									"Count": 20
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 10
-								},
-								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 10
+									"Count": 20
 								}
 							]
 						}
@@ -448,95 +261,86 @@
 					"UnlockDefenderId": null
 				},
 				{
-					"totalEneny": 100,
-					"SublevelId": 1007,
+					"totalEneny": 60,
+					"SublevelId": 1005,
 					"bonus": 0,
-					"StartingBudget": 1800,
+					"StartingBudget": 2000,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
 							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
 									"Count": 5
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 3
-								},
-								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 2
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"Count": 5
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 20,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 10
+									"Count": 2
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 5
+									"Count": 7
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 5
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 15,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 18
+									"Count": 10
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 6
+									"Count": 2
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 6
-								},
-								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 40,
+							"numberOfEnemy": 25,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 9
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 10
+									"Count": 8
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 2
-								},
-								{
-									"Name": "DroneWithGun.tscn",
 									"Count": 8
 								}
 							]
@@ -547,96 +351,322 @@
 					"UnlockDefenderId": 103
 				},
 				{
-					"totalEneny": 100,
-					"SublevelId": 1008,
+					"totalEneny": 70,
+					"SublevelId": 1006,
 					"bonus": 0,
-					"StartingBudget": 1900,
+					"StartingBudget": 2000,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
 							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 5
+									"Count": 6
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
 									"Count": 2
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 1
-								},
-								{
-									"Name": "DroneWithGun.tscn",
 									"Count": 2
 								}
 							]
 						},
 						{
 							"WaveName": "Mid Wave",
-							"numberOfEnemy": 20,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 9
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 5
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
 									"Count": 2
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 4
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 5
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 30,
+							"numberOfEnemy": 20,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 15
+									"Count": 10
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 7
+									"Count": 5
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 3
-								},
-								{
-									"Name": "DroneWithGun.tscn",
 									"Count": 5
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 40,
+							"numberOfEnemy": 30,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 20
+									"Count": 10
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
 									"Count": 10
 								},
 								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 10
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"Starts": 0,
+					"UnlockDefenderId": 104
+				},
+				{
+					"totalEneny": 75,
+					"SublevelId": 1007,
+					"bonus": 0,
+					"StartingBudget": 2500,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"EnemiesId": 200,
+									"Name": "Soldier.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 15,
+							"Enemy": [
+								{
+									"EnemiesId": 200,
+									"Name": "Soldier.tscn",
+									"Count": 4
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 4
+								},
+								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
 									"Count": 4
 								},
 								{
-									"Name": "DroneWithGun.tscn",
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 25,
+							"Enemy": [
+								{
+									"EnemiesId": 200,
+									"Name": "Soldier.tscn",
+									"Count": 9
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 8
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 25,
+							"Enemy": [
+								{
+									"EnemiesId": 200,
+									"Name": "Soldier.tscn",
+									"Count": 8
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 8
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 2
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
+								}
+							]
+						}
+					],
+					"IsCompleted": true,
+					"Starts": 0,
+					"UnlockDefenderId": 106
+				},
+				{
+					"totalEneny": 70,
+					"SublevelId": 1008,
+					"bonus": 0,
+					"StartingBudget": 2500,
+					"Waves": [
+						{
+							"WaveName": "Early Wave",
+							"numberOfEnemy": 10,
+							"Enemy": [
+								{
+									"EnemiesId": 200,
+									"Name": "Soldier.tscn",
+									"Count": 2
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 2
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 5
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 1
+								}
+							]
+						},
+						{
+							"WaveName": "Mid Wave",
+							"numberOfEnemy": 15,
+							"Enemy": [
+								{
+									"EnemiesId": 200,
+									"Name": "Soldier.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 4
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
 									"Count": 6
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "Late Wave",
+							"numberOfEnemy": 20,
+							"Enemy": [
+								{
+									"EnemiesId": 200,
+									"Name": "Soldier.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 12
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 2
+								}
+							]
+						},
+						{
+							"WaveName": "BOSS Wave",
+							"numberOfEnemy": 25,
+							"Enemy": [
+								{
+									"EnemiesId": 200,
+									"Name": "Soldier.tscn",
+									"Count": 5
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 7
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 10
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
 								}
 							]
 						}
@@ -649,27 +679,31 @@
 					"totalEneny": 100,
 					"SublevelId": 1009,
 					"bonus": 0,
-					"StartingBudget": 2000,
+					"StartingBudget": 2500,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
 							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 0
+									"Count": 8
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 7
+									"Count": 8
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 3
+									"Count": 8
 								},
 								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 6
 								}
 							]
 						},
@@ -678,20 +712,24 @@
 							"numberOfEnemy": 20,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 0
+									"Count": 8
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 10
+									"Count": 8
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 10
+									"Count": 8
 								},
 								{
-									"Name": "TankHeavyVehicle.tscn",
-									"Count": 0
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 6
 								}
 							]
 						},
@@ -700,20 +738,24 @@
 							"numberOfEnemy": 30,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 5
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 10
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 7
-								},
-								{
-									"Name": "DroneWithGun.tscn",
 									"Count": 8
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 8
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 8
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 6
 								}
 							]
 						},
@@ -722,53 +764,61 @@
 							"numberOfEnemy": 40,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 10
+									"Count": 13
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
-									"Count": 10
+									"Count": 13
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 10
+									"Count": 8
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 10
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 6
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
-					"UnlockDefenderId": 104
+					"UnlockDefenderId": null
 				},
 				{
-					"totalEneny": 150,
+					"totalEneny": 100,
 					"SublevelId": 1010,
 					"bonus": 0,
-					"StartingBudget": 3100,
+					"StartingBudget": 2600,
 					"Waves": [
 						{
 							"WaveName": "Early Wave",
-							"numberOfEnemy": 15,
+							"numberOfEnemy": 10,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 6
-								},
-								{
-									"Name": "SoldierWithRocket.tscn",
-									"Count": 4
-								},
-								{
-									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 4
-								},
-								{
-									"Name": "DroneWithGun.tscn",
 									"Count": 1
+								},
+								{
+									"EnemiesId": 201,
+									"Name": "SoldierWithRocket.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 202,
+									"Name": "TankInfantryFightingVehicle.tscn",
+									"Count": 3
+								},
+								{
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
 								}
 							]
 						},
@@ -777,69 +827,81 @@
 							"numberOfEnemy": 30,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
 									"Count": 10
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
 									"Count": 10
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
 									"Count": 5
 								},
 								{
-									"Name": "DroneWithGun.tscn",
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
 									"Count": 5
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 45,
+							"numberOfEnemy": 40,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 15
+									"Count": 17
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
 									"Count": 15
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
-									"Count": 8
+									"Count": 5
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 7
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 3
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 60,
+							"numberOfEnemy": 50,
 							"Enemy": [
 								{
+									"EnemiesId": 200,
 									"Name": "Soldier.tscn",
-									"Count": 25
+									"Count": 20
 								},
 								{
+									"EnemiesId": 201,
 									"Name": "SoldierWithRocket.tscn",
 									"Count": 15
 								},
 								{
+									"EnemiesId": 202,
 									"Name": "TankInfantryFightingVehicle.tscn",
 									"Count": 10
 								},
 								{
-									"Name": "DroneWithGun.tscn",
-									"Count": 10
+									"EnemiesId": 211,
+									"Name": "ArmoredPersonnelCarrier.tscn",
+									"Count": 5
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": 106
 				}
@@ -945,7 +1007,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 1,
 					"UnlockDefenderId": null
 				},
@@ -1044,7 +1106,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -1107,7 +1169,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -1206,7 +1268,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": 106
 				},
@@ -1321,7 +1383,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -1436,7 +1498,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": 103
 				},
@@ -1559,7 +1621,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -1690,7 +1752,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -1821,7 +1883,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -1956,7 +2018,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": 107
 				}
@@ -2110,7 +2172,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -2257,7 +2319,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -2404,7 +2466,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -2551,7 +2613,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -2698,7 +2760,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -2853,7 +2915,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -3012,7 +3074,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -3171,7 +3233,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -3338,7 +3400,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": null
 				},
@@ -3505,7 +3567,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0,
 					"UnlockDefenderId": 108
 				}
@@ -3691,7 +3753,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -3871,7 +3933,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Starts": 0
 				},
 				{
@@ -4057,7 +4119,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -4244,7 +4306,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -4439,7 +4501,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": 110,
 					"Starts": 0
 				},
@@ -4638,7 +4700,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -4841,7 +4903,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -5060,7 +5122,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -5279,7 +5341,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -5506,7 +5568,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": 111,
 					"Starts": 0
 				}
@@ -5704,7 +5766,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -5895,7 +5957,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -6110,7 +6172,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -6349,7 +6411,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": 112,
 					"Starts": 0
 				},
@@ -6588,7 +6650,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -6839,7 +6901,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -7090,7 +7152,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -7341,7 +7403,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -7592,7 +7654,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				},
@@ -7843,7 +7905,7 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"UnlockDefenderId": null,
 					"Starts": 0
 				}
@@ -7867,10 +7929,10 @@
 				"• Best against: soldiers; too weak alone against vehicles"
 			],
 			"creationTime": 5,
-			"isEnabled": false,
+			"isEnabled": true,
 			"isSelected": true,
 			"Health": 150,
-			"Rank": 2,
+			"Rank": 1,
 			"CreationHealth": 300,
 			"firingDamage": 6,
 			"minimum-firing-range": 0,
@@ -7879,32 +7941,6 @@
 		},
 		{
 			"DefenderId": 101,
-			"SceneName": "ShortGunHeavy.tscn",
-			"WeaponName": "Sentry heavy Gun",
-			"type": "Ground",
-			"imageName": "SGunHeavy.png",
-			"Description": "A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.",
-			"perks": [
-				"• Health: 150",
-				"• Attacks: ground enemies inside its arc",
-				"• Damage: 6 per bullet, 3 shots per second (about 18 damage per second)",
-				"• Range: 5.3 tiles (340 px) in a 120-degree arc",
-				"• Cost: 300 budget; ready time 4 seconds",
-				"• Best against: soldiers; too weak alone against vehicles"
-			],
-			"creationTime": 5,
-			"isEnabled": false,
-			"isSelected": false,
-			"Health": 220,
-			"Rank": 0,
-			"CreationHealth": 440,
-			"firingDamage": 16,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 480,
-			"target": "ground"
-		},
-		{
-			"DefenderId": 102,
 			"SceneName": "MG.tscn",
 			"WeaponName": "MG Nest",
 			"type": "Ground",
@@ -7918,11 +7954,11 @@
 				"• Cost: 440 budget; ready time 8 seconds",
 				"• Best against: soldiers and light vehicles; the Heavy Tank out-ranges it"
 			],
-			"creationTime": 10,
+			"creationTime": 6,
 			"isEnabled": true,
 			"isSelected": true,
 			"Health": 220,
-			"Rank": 4,
+			"Rank": 1,
 			"CreationHealth": 440,
 			"firingDamage": 5,
 			"minimum-firing-range": 0,
@@ -7930,59 +7966,7 @@
 			"target": "ground"
 		},
 		{
-			"DefenderId": 103,
-			"SceneName": "MG-Power.tscn",
-			"WeaponName": "MG Nest power",
-			"type": "Ground",
-			"imageName": "MG-Power.png",
-			"Description": "The dependable workhorse. The machine gun turns all the way round and keeps up steady fire on the nearest ground enemy, aiming ahead of moving targets.",
-			"perks": [
-				"• Health: 220",
-				"• Attacks: ground enemies in every direction",
-				"• Damage: 5 per bullet, 5 shots per second (about 25 damage per second)",
-				"• Range: 5 tiles (320 px), all around",
-				"• Cost: 440 budget; ready time 8 seconds",
-				"• Best against: soldiers and light vehicles; the Heavy Tank out-ranges it"
-			],
-			"creationTime": 10,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 220,
-			"Rank": 0,
-			"CreationHealth": 440,
-			"firingDamage": 5,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 320,
-			"target": "ground"
-		},
-		{
-			"DefenderId": 104,
-			"SceneName": "MG-heavy-artillery.tscn",
-			"WeaponName": "MG Nest heavy artillery",
-			"type": "Ground",
-			"imageName": "MG-heavy-artillery.png",
-			"Description": "The dependable workhorse. The machine gun turns all the way round and keeps up steady fire on the nearest ground enemy, aiming ahead of moving targets.",
-			"perks": [
-				"• Health: 220",
-				"• Attacks: ground enemies in every direction",
-				"• Damage: 5 per bullet, 5 shots per second (about 25 damage per second)",
-				"• Range: 5 tiles (320 px), all around",
-				"• Cost: 440 budget; ready time 8 seconds",
-				"• Best against: soldiers and light vehicles; the Heavy Tank out-ranges it"
-			],
-			"creationTime": 10,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 220,
-			"Rank": 0,
-			"CreationHealth": 440,
-			"firingDamage": 5,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 320,
-			"target": "ground"
-		},
-		{
-			"DefenderId": 105,
+			"DefenderId": 102,
 			"SceneName": "Mine.tscn",
 			"WeaponName": "AT Mine",
 			"type": "Ground",
@@ -7997,8 +7981,8 @@
 				"• Best against: groups of soldiers on the road"
 			],
 			"creationTime": 2,
-			"isEnabled": false,
-			"isSelected": false,
+			"isEnabled": true,
+			"isSelected": true,
 			"Health": 50,
 			"Rank": 1,
 			"CreationHealth": 100,
@@ -8008,7 +7992,132 @@
 			"target": "ground"
 		},
 		{
+			"DefenderId": 103,
+			"SceneName": "LaserGun.tscn",
+			"WeaponName": "Laser Gun",
+			"type": "Ground",
+			"imageName": "LaserGun.png",
+			"Description": "A focused energy beam that burns one enemy at a time. Damage is continuous and instant (no bullets to miss), but its reach is short and it must turn to its next target.",
+			"perks": [
+				"• Health: 230",
+				"• Attacks: one ground enemy at a time",
+				"• Damage: 30 per second while the beam is on target",
+				"• Range: 4.7 tiles (300 px), all around",
+				"• Cost: 460 budget; ready time 9 seconds",
+				"• Best against: rocket soldiers and vehicles that come close; the Heavy Tank out-ranges it"
+			],
+			"creationTime": 8,
+			"isEnabled": true,
+			"isSelected": true,
+			"Health": 230,
+			"Rank": 1,
+			"CreationHealth": 460,
+			"firingDamage": 30,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 300,
+			"target": "ground"
+		},
+		{
+			"DefenderId": 104,
+			"SceneName": "TankTrap.tscn",
+			"WeaponName": "Tank Trap",
+			"type": "ground",
+			"imageName": "TankTrap.png",
+			"Description": "",
+			"perks": [
+				"• Health: 320"
+			],
+			"creationTime": 3,
+			"isEnabled": true,
+			"isSelected": true,
+			"Health": 50,
+			"Rank": 1,
+			"CreationHealth": 100,
+			"firingDamage": 5,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 36,
+			"target": "ground"
+		},
+		{
+			"DefenderId": 105,
+			"SceneName": "DronCatcher.tscn",
+			"WeaponName": "Drone Catcher",
+			"type": "Air",
+			"imageName": "DronCatcher.png",
+			"Description": "A specialist launcher that fires a catching net instead of bullets. The net flies at a drone, opens around it, and drags it down to the ground where it is destroyed. It only works on drones, but against them it is the most efficient answer.",
+			"perks": [
+				"• Health: 160",
+				"• Attacks: Drone with Gun and Drone with Rockets only",
+				"• Effect: each net catches one drone outright (no damage needed); one net every 2.5 seconds",
+				"• Range: 4.7 tiles (300 px), all around",
+				"• Net speed: 5.5 tiles per second (350 px/s)",
+				"• Cost: 320 budget; ready time 4.5 seconds"
+			],
+			"creationTime": 2,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 160,
+			"Rank": 2.2,
+			"CreationHealth": 320,
+			"firingDamage": 0,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 300,
+			"target": "air"
+		},
+		{
 			"DefenderId": 106,
+			"SceneName": "ShortGunHeavy.tscn",
+			"WeaponName": "Sentry heavy Gun",
+			"type": "Ground",
+			"imageName": "SGunHeavy.png",
+			"Description": "A fixed gun that guards one direction. It sweeps across a 120-degree arc in front of it and fires accurate bursts at the nearest enemy there, but cannot see behind or beside it. Point it down the road enemies use.",
+			"perks": [
+				"• Health: 150",
+				"• Attacks: ground enemies inside its arc",
+				"• Damage: 6 per bullet, 3 shots per second (about 18 damage per second)",
+				"• Range: 5.3 tiles (340 px) in a 120-degree arc",
+				"• Cost: 300 budget; ready time 4 seconds",
+				"• Best against: soldiers; too weak alone against vehicles"
+			],
+			"creationTime": 5,
+			"isEnabled": true,
+			"isSelected": true,
+			"Health": 220,
+			"Rank": 2,
+			"CreationHealth": 440,
+			"firingDamage": 16,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 480,
+			"target": "ground"
+		},
+		{
+			"DefenderId": 107,
+			"SceneName": "MG-Power.tscn",
+			"WeaponName": "MG Nest power",
+			"type": "Ground",
+			"imageName": "MG-Power.png",
+			"Description": "The dependable workhorse. The machine gun turns all the way round and keeps up steady fire on the nearest ground enemy, aiming ahead of moving targets.",
+			"perks": [
+				"• Health: 220",
+				"• Attacks: ground enemies in every direction",
+				"• Damage: 5 per bullet, 5 shots per second (about 25 damage per second)",
+				"• Range: 5 tiles (320 px), all around",
+				"• Cost: 440 budget; ready time 8 seconds",
+				"• Best against: soldiers and light vehicles; the Heavy Tank out-ranges it"
+			],
+			"creationTime": 10,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 220,
+			"Rank": 2,
+			"CreationHealth": 440,
+			"firingDamage": 5,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 320,
+			"target": "ground"
+		},
+		{
+			"DefenderId": 108,
 			"SceneName": "RocketLauncher.tscn",
 			"WeaponName": "SSM Rocket",
 			"type": "Ground",
@@ -8023,97 +8132,70 @@
 				"• Best against: Heavy Tanks and Infantry Fighting Vehicles, which it can hit long before they reach it"
 			],
 			"creationTime": 12,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 250,
-			"Rank": 5,
-			"CreationHealth": 500,
-			"firingDamage": 75,
-			"minimum-firing-range": 200,
-			"maximum-firing-range": 600,
-			"target": "ground"
-		},
-		{
-			"DefenderId": 107,
-			"SceneName": "RocketLauncherHeavy.tscn",
-			"WeaponName": "SSM Rocket heavy",
-			"type": "Ground",
-			"imageName": "RocketLauncherHeavy.png",
-			"Description": "A twin rocket launcher with the longest reach of any ground defender. It fires one heavy rocket every 2 seconds, alternating between its two tubes, each reloading in 3 seconds. Enemies that get too close are under its minimum range, so protect it with other guns.",
-			"perks": [
-				"• Health: 240",
-				"• Attacks: ground enemies between its minimum and maximum range",
-				"• Damage: 75 per rocket, one rocket every 2 seconds",
-				"• Range: 3.1 to 9.4 tiles (200 to 600 px), all around; cannot hit closer enemies",
-				"• Cost: 480 budget; ready time 10 seconds",
-				"• Best against: Heavy Tanks and Infantry Fighting Vehicles, which it can hit long before they reach it"
-			],
-			"creationTime": 12,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 400,
-			"Rank": 0,
-			"CreationHealth": 800,
-			"firingDamage": 75,
-			"minimum-firing-range": 200,
-			"maximum-firing-range": 650,
-			"target": "ground"
-		},
-		{
-			"DefenderId": 120,
-			"SceneName": "RocketLauncherMk2.tscn",
-			"WeaponName": "Rocket Launcher Mk II",
-			"type": "Ground",
-			"imageName": "RocketLauncherMk2.png",
-			"Description": "An upgraded rocket launcher with twelve tubes. When an enemy is in range it turns and fires all twelve rockets in a rapid salvo, each one hitting what it strikes and splashing anything close by, then needs 4 seconds to reload. Enemies that get too close are under its minimum range, so protect it with other guns.",
-			"perks": [
-				"• Health: 250",
-				"• Attacks: ground enemies between its minimum and maximum range",
-				"• Damage: a salvo of 12 rockets, 20 damage each plus 6 splash to enemies within 0.5 tiles (30 px); up to 240 per salvo",
-				"• Rate: the whole salvo leaves in 1.3 seconds, then a 4-second reload (one salvo about every 5.3 seconds)",
-				"• Range: 3.1 to 9.4 tiles (200 to 600 px), all around; cannot hit closer enemies",
-				"• Cost: 500 budget; ready time 14 seconds",
-				"• Best against: groups of soldiers and slow armour such as Heavy Tanks and Howitzers, which it can hit long before they reach it"
-			],
-			"creationTime": 14,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 250,
-			"Rank": 5.5,
-			"CreationHealth": 500,
-			"firingDamage": 20,
-			"minimum-firing-range": 200,
-			"maximum-firing-range": 600,
-			"target": "ground"
-		},
-		{
-			"DefenderId": 108,
-			"SceneName": "LaserGun.tscn",
-			"WeaponName": "Laser Gun",
-			"type": "Ground",
-			"imageName": "LaserGun.png",
-			"Description": "A focused energy beam that burns one enemy at a time. Damage is continuous and instant (no bullets to miss), but its reach is short and it must turn to its next target.",
-			"perks": [
-				"• Health: 230",
-				"• Attacks: one ground enemy at a time",
-				"• Damage: 30 per second while the beam is on target",
-				"• Range: 4.7 tiles (300 px), all around",
-				"• Cost: 460 budget; ready time 9 seconds",
-				"• Best against: rocket soldiers and vehicles that come close; the Heavy Tank out-ranges it"
-			],
-			"creationTime": 11,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
-			"Health": 230,
-			"Rank": 4.5,
-			"CreationHealth": 460,
-			"firingDamage": 3,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 300,
+			"Health": 250,
+			"Rank": 2,
+			"CreationHealth": 500,
+			"firingDamage": 75,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 600,
 			"target": "ground"
 		},
 		{
-			"DefenderId": 119,
+			"DefenderId": 109,
+			"SceneName": "AntiAirCraftGun.tscn",
+			"WeaponName": "Flak Gun",
+			"type": "Air",
+			"imageName": "AntiAirCraftGun.png",
+			"Description": "A twin-barrelled anti-aircraft gun. It tracks aircraft, aims ahead of them and fills the sky with rapid fire from alternating barrels. Reliable against every aircraft, especially drones and helicopters.",
+			"perks": [
+				"• Health: 180",
+				"• Attacks: all aircraft",
+				"• Damage: 8 per bullet, 4 shots per second (about 32 damage per second)",
+				"• Detection range: 7.8 tiles (500 px); firing range: 7 tiles (450 px)",
+				"• Cost: 360 budget; ready time 5 seconds",
+				"• Best against: drones and helicopters; jets pass through its range quickly"
+			],
+			"creationTime": 7,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 180,
+			"Rank": 2,
+			"CreationHealth": 360,
+			"firingDamage": 8,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 450,
+			"target": "air"
+		},
+		{
+			"DefenderId": 110,
+			"SceneName": "MG-heavy-artillery.tscn",
+			"WeaponName": "MG Nest heavy artillery",
+			"type": "Ground",
+			"imageName": "MG-heavy-artillery.png",
+			"Description": "The dependable workhorse. The machine gun turns all the way round and keeps up steady fire on the nearest ground enemy, aiming ahead of moving targets.",
+			"perks": [
+				"• Health: 220",
+				"• Attacks: ground enemies in every direction",
+				"• Damage: 5 per bullet, 5 shots per second (about 25 damage per second)",
+				"• Range: 5 tiles (320 px), all around",
+				"• Cost: 440 budget; ready time 8 seconds",
+				"• Best against: soldiers and light vehicles; the Heavy Tank out-ranges it"
+			],
+			"creationTime": 10,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 220,
+			"Rank": 3,
+			"CreationHealth": 440,
+			"firingDamage": 5,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 320,
+			"target": "ground"
+		},
+		{
+			"DefenderId": 111,
 			"SceneName": "LaserDefenseTower.tscn",
 			"WeaponName": "Laser Defense Tower",
 			"type": "Ground",
@@ -8129,10 +8211,10 @@
 				"• Best against: drones, helicopter gunships and rocket soldiers that come close; the Heavy Tank out-ranges it"
 			],
 			"creationTime": 11,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 230,
-			"Rank": 4.5,
+			"Rank": 3,
 			"CreationHealth": 460,
 			"firingDamage": 45,
 			"minimum-firing-range": 0,
@@ -8140,59 +8222,7 @@
 			"target": "both"
 		},
 		{
-			"DefenderId": 109,
-			"SceneName": "DronCatcher.tscn",
-			"WeaponName": "Drone Catcher",
-			"type": "Air",
-			"imageName": "DronCatcher.png",
-			"Description": "A specialist launcher that fires a catching net instead of bullets. The net flies at a drone, opens around it, and drags it down to the ground where it is destroyed. It only works on drones, but against them it is the most efficient answer.",
-			"perks": [
-				"• Health: 160",
-				"• Attacks: Drone with Gun and Drone with Rockets only",
-				"• Effect: each net catches one drone outright (no damage needed); one net every 2.5 seconds",
-				"• Range: 4.7 tiles (300 px), all around",
-				"• Net speed: 5.5 tiles per second (350 px/s)",
-				"• Cost: 320 budget; ready time 4.5 seconds"
-			],
-			"creationTime": 5.5,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 160,
-			"Rank": 2.2,
-			"CreationHealth": 320,
-			"firingDamage": 0,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 300,
-			"target": "air"
-		},
-		{
-			"DefenderId": 110,
-			"SceneName": "AntiAirCraftGun.tscn",
-			"WeaponName": "Flak Gun",
-			"type": "Air",
-			"imageName": "AntiAirCraftGun.png",
-			"Description": "A twin-barrelled anti-aircraft gun. It tracks aircraft, aims ahead of them and fills the sky with rapid fire from alternating barrels. Reliable against every aircraft, especially drones and helicopters.",
-			"perks": [
-				"• Health: 180",
-				"• Attacks: all aircraft",
-				"• Damage: 8 per bullet, 4 shots per second (about 32 damage per second)",
-				"• Detection range: 7.8 tiles (500 px); firing range: 7 tiles (450 px)",
-				"• Cost: 360 budget; ready time 5 seconds",
-				"• Best against: drones and helicopters; jets pass through its range quickly"
-			],
-			"creationTime": 7,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 180,
-			"Rank": 3,
-			"CreationHealth": 360,
-			"firingDamage": 8,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 450,
-			"target": "air"
-		},
-		{
-			"DefenderId": 111,
+			"DefenderId": 112,
 			"SceneName": "AntiAirCraftMissile.tscn",
 			"WeaponName": "Scud Missile",
 			"type": "Air",
@@ -8207,10 +8237,10 @@
 				"• Best against: helicopters and jets"
 			],
 			"creationTime": 14,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 250,
-			"Rank": 5.5,
+			"Rank": 3,
 			"CreationHealth": 500,
 			"firingDamage": 70,
 			"minimum-firing-range": 0,
@@ -8218,81 +8248,33 @@
 			"target": "air"
 		},
 		{
-			"DefenderId": 112,
-			"SceneName": "AntiAirDefenceSystem.tscn",
-			"WeaponName": "SAM System",
-			"type": "Air",
-			"imageName": "AntiAirDefenceSystem.png",
-			"Description": "The strongest air defence. It locks up to four aircraft and launches four interceptor missiles in quick succession, one per target. It shoots down incoming enemy missiles first, protecting nearby defenders. After all four are fired it reloads for 3.5 seconds.",
-			"perks": [
-				"• Health: 320",
-				"• Attacks: all aircraft and enemy missiles, up to 4 at a time",
-				"• Damage: 60 per missile, 4 missiles fired 0.2 seconds apart, then a 3.5-second reload",
-				"• Detection range: 8.75 tiles (560 px); firing range: 7.8 tiles (500 px)",
-				"• Cost: 640 budget; ready time 12 seconds",
-				"• Best against: Missile Helicopters, Jet Fighters and Jet Bombers"
-			],
-			"creationTime": 15,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 320,
-			"Rank": 6,
-			"CreationHealth": 640,
-			"firingDamage": 80,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 500,
-			"target": "air"
-		},
-		{
-			"DefenderId": 122,
-			"SceneName": "MLRStruck.tscn",
-			"WeaponName": "MLRS Truck",
-			"type": "Air",
-			"imageName": "MLRStruck.png",
-			"Description": "A heavy rocket-launcher truck that takes two tiles. After setting up its stabiliser legs it locks up to four targets and fires its twelve guided missiles one after another; each one swings out in a wide curve and closes in on its target, leaving a smoke trail. Then it reloads all twelve, one by one, in 6 seconds. It only engages jets, bombers, transport aircraft and Ballistic Missile launchers.",
-			"perks": [
-				"• Health: 900",
-				"• Takes 2 tiles; sets up (stabilisers out) before it can fire",
-				"• Attacks: A-10, Jet Bomber, Jet Fighter, Stealth Bomber, Air Drop plane, Heavy Lift Tiltrotor and Ballistic Missile launchers, up to 4 at a time; never drones, helicopters or soldiers",
-				"• Damage: 45 per missile, 12 missiles 0.3 seconds apart (540 per salvo), then a 6-second reload",
-				"• Detection range: 10 tiles (640 px); firing range: 9.4 tiles (600 px)",
-				"• Cost: 1800 budget; ready time 18 seconds",
-				"• Best against: bomber and jet raids, and Ballistic Missile launchers before they get close"
-			],
-			"creationTime": 18,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 900,
-			"Rank": 0,
-			"CreationHealth": 1800,
-			"firingDamage": 45,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 600,
-			"target": "both"
-		},
-		{
 			"DefenderId": 113,
-			"SceneName": "TankTrap.tscn",
-			"WeaponName": "Tank Trap",
-			"type": "ground",
-			"imageName": "TankTrap.png",
-			"Description": "",
+			"SceneName": "ElectromagneticRailgun.tscn",
+			"WeaponName": "Railgun",
+			"type": "Ground",
+			"imageName": "hover_rail_icon.png",
+			"Description": "An electromagnetic railgun: it charges its rails, then fires one hypersonic slug with a flash of energy along the line of fire. Slow, but each shot hits hard and reaches far.",
 			"perks": [
-				"• Health: 320"
+				"• Health: 260",
+				"• Attacks: ground enemies in every direction, one heavy shot at a time",
+				"• Damage: 90 per shot, about one shot every 2.8 seconds",
+				"• Range: 6.5 tiles (420 px), all around",
+				"• Cost: 520 budget",
+				"• Best against: vehicles and tough targets at range"
 			],
-			"creationTime": 3,
+			"creationTime": 14,
 			"isEnabled": false,
-			"isSelected": true,
-			"Health": 50,
-			"Rank": 1.5,
-			"CreationHealth": 100,
-			"firingDamage": 5,
+			"isSelected": false,
+			"Health": 350,
+			"Rank": 3,
+			"CreationHealth": 700,
+			"firingDamage": 150,
 			"minimum-firing-range": 0,
-			"maximum-firing-range": 36,
+			"maximum-firing-range": 420,
 			"target": "ground"
 		},
 		{
-			"DefenderId": 121,
+			"DefenderId": 114,
 			"SceneName": "SandBagWall.tscn",
 			"WeaponName": "Sand Bag Wall",
 			"type": "Ground",
@@ -8308,8 +8290,8 @@
 				"• Best with: Rocket Launchers and MGs behind it, firing at the vehicles it holds up"
 			],
 			"creationTime": 6,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 1000,
 			"Rank": 3,
 			"CreationHealth": 2000,
@@ -8319,7 +8301,33 @@
 			"target": "none"
 		},
 		{
-			"DefenderId": 114,
+			"DefenderId": 115,
+			"SceneName": "RocketLauncherHeavy.tscn",
+			"WeaponName": "SSM Rocket heavy",
+			"type": "Ground",
+			"imageName": "RocketLauncherHeavy.png",
+			"Description": "A twin rocket launcher with the longest reach of any ground defender. It fires one heavy rocket every 2 seconds, alternating between its two tubes, each reloading in 3 seconds. Enemies that get too close are under its minimum range, so protect it with other guns.",
+			"perks": [
+				"• Health: 240",
+				"• Attacks: ground enemies between its minimum and maximum range",
+				"• Damage: 75 per rocket, one rocket every 2 seconds",
+				"• Range: 3.1 to 9.4 tiles (200 to 600 px), all around; cannot hit closer enemies",
+				"• Cost: 480 budget; ready time 10 seconds",
+				"• Best against: Heavy Tanks and Infantry Fighting Vehicles, which it can hit long before they reach it"
+			],
+			"creationTime": 12,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 400,
+			"Rank": 4,
+			"CreationHealth": 800,
+			"firingDamage": 75,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 650,
+			"target": "ground"
+		},
+		{
+			"DefenderId": 116,
 			"SceneName": "GroundMissile.tscn",
 			"WeaponName": "Missile Strike",
 			"type": "Ground",
@@ -8332,64 +8340,14 @@
 				"• Placement: any battlefield tile, never blocks a tile"
 			],
 			"creationTime": 20,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 0,
-			"Rank": 0,
+			"Rank": 4,
 			"CreationHealth": 400,
 			"firingDamage": 250,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 0,
-			"target": "ground"
-		},
-		{
-			"DefenderId": 115,
-			"SceneName": "GroundMissileHeavy.tscn",
-			"WeaponName": "Heavy Missile Strike",
-			"type": "Ground",
-			"imageName": "Missile_heavy.png",
-			"Description": "Three ballistic missiles from behind your sector, one after another on the same track. Drop the target marker on any tile and the column pounds the spot three times over.",
-			"perks": [
-				"• Missiles: 3, each 320 damage at the centre, down to 25% at the edge",
-				"• Blast radius: 2.7 tiles (170 px) per missile",
-				"• Hits: ground enemies only (soldiers and vehicles)",
-				"• Placement: any battlefield tile, never blocks a tile"
-			],
-			"creationTime": 30,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 0,
-			"Rank": 0,
-			"CreationHealth": 900,
-			"firingDamage": 750,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 0,
-			"target": "ground"
-		},
-		{
-			"DefenderId": 116,
-			"SceneName": "ElectromagneticRailgun.tscn",
-			"WeaponName": "Railgun",
-			"type": "Ground",
-			"imageName": "hover_rail_icon.png",
-			"Description": "An electromagnetic railgun: it charges its rails, then fires one hypersonic slug with a flash of energy along the line of fire. Slow, but each shot hits hard and reaches far.",
-			"perks": [
-				"• Health: 260",
-				"• Attacks: ground enemies in every direction, one heavy shot at a time",
-				"• Damage: 90 per shot, about one shot every 2.8 seconds",
-				"• Range: 6.5 tiles (420 px), all around",
-				"• Cost: 520 budget",
-				"• Best against: vehicles and tough targets at range"
-			],
-			"creationTime": 14,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 350,
-			"Rank": 0,
-			"CreationHealth": 700,
-			"firingDamage": 150,
-			"minimum-firing-range": 0,
-			"maximum-firing-range": 420,
 			"target": "ground"
 		},
 		{
@@ -8408,10 +8366,10 @@
 				"• -----"
 			],
 			"creationTime": 14,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 250,
-			"Rank": 0,
+			"Rank": 4,
 			"CreationHealth": 500,
 			"firingDamage": 75,
 			"minimum-firing-range": 200,
@@ -8420,6 +8378,110 @@
 		},
 		{
 			"DefenderId": 118,
+			"SceneName": "RocketLauncherMk2.tscn",
+			"WeaponName": "Rocket Launcher Mk II",
+			"type": "Ground",
+			"imageName": "RocketLauncherMk2.png",
+			"Description": "An upgraded rocket launcher with twelve tubes. When an enemy is in range it turns and fires all twelve rockets in a rapid salvo, each one hitting what it strikes and splashing anything close by, then needs 4 seconds to reload. Enemies that get too close are under its minimum range, so protect it with other guns.",
+			"perks": [
+				"• Health: 250",
+				"• Attacks: ground enemies between its minimum and maximum range",
+				"• Damage: a salvo of 12 rockets, 20 damage each plus 6 splash to enemies within 0.5 tiles (30 px); up to 240 per salvo",
+				"• Rate: the whole salvo leaves in 1.3 seconds, then a 4-second reload (one salvo about every 5.3 seconds)",
+				"• Range: 3.1 to 9.4 tiles (200 to 600 px), all around; cannot hit closer enemies",
+				"• Cost: 500 budget; ready time 14 seconds",
+				"• Best against: groups of soldiers and slow armour such as Heavy Tanks and Howitzers, which it can hit long before they reach it"
+			],
+			"creationTime": 14,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 250,
+			"Rank": 4,
+			"CreationHealth": 500,
+			"firingDamage": 20,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 600,
+			"target": "ground"
+		},
+		{
+			"DefenderId": 119,
+			"SceneName": "AntiAirDefenceSystem.tscn",
+			"WeaponName": "SAM System",
+			"type": "Air",
+			"imageName": "AntiAirDefenceSystem.png",
+			"Description": "The strongest air defence. It locks up to four aircraft and launches four interceptor missiles in quick succession, one per target. It shoots down incoming enemy missiles first, protecting nearby defenders. After all four are fired it reloads for 3.5 seconds.",
+			"perks": [
+				"• Health: 320",
+				"• Attacks: all aircraft and enemy missiles, up to 4 at a time",
+				"• Damage: 60 per missile, 4 missiles fired 0.2 seconds apart, then a 3.5-second reload",
+				"• Detection range: 8.75 tiles (560 px); firing range: 7.8 tiles (500 px)",
+				"• Cost: 640 budget; ready time 12 seconds",
+				"• Best against: Missile Helicopters, Jet Fighters and Jet Bombers"
+			],
+			"creationTime": 15,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 320,
+			"Rank": 5,
+			"CreationHealth": 640,
+			"firingDamage": 80,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 500,
+			"target": "air"
+		},
+		{
+			"DefenderId": 120,
+			"SceneName": "MLRStruck.tscn",
+			"WeaponName": "MLRS Truck",
+			"type": "Air",
+			"imageName": "MLRStruck.png",
+			"Description": "A heavy rocket-launcher truck that takes two tiles. After setting up its stabiliser legs it locks up to four targets and fires its twelve guided missiles one after another; each one swings out in a wide curve and closes in on its target, leaving a smoke trail. Then it reloads all twelve, one by one, in 6 seconds. It only engages jets, bombers, transport aircraft and Ballistic Missile launchers.",
+			"perks": [
+				"• Health: 900",
+				"• Takes 2 tiles; sets up (stabilisers out) before it can fire",
+				"• Attacks: A-10, Jet Bomber, Jet Fighter, Stealth Bomber, Air Drop plane, Heavy Lift Tiltrotor and Ballistic Missile launchers, up to 4 at a time; never drones, helicopters or soldiers",
+				"• Damage: 45 per missile, 12 missiles 0.3 seconds apart (540 per salvo), then a 6-second reload",
+				"• Detection range: 10 tiles (640 px); firing range: 9.4 tiles (600 px)",
+				"• Cost: 1800 budget; ready time 18 seconds",
+				"• Best against: bomber and jet raids, and Ballistic Missile launchers before they get close"
+			],
+			"creationTime": 18,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 900,
+			"Rank": 5,
+			"CreationHealth": 1800,
+			"firingDamage": 45,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 600,
+			"target": "both"
+		},
+		{
+			"DefenderId": 121,
+			"SceneName": "GroundMissileHeavy.tscn",
+			"WeaponName": "Heavy Missile Strike",
+			"type": "Ground",
+			"imageName": "Missile_heavy.png",
+			"Description": "Three ballistic missiles from behind your sector, one after another on the same track. Drop the target marker on any tile and the column pounds the spot three times over.",
+			"perks": [
+				"• Missiles: 3, each 320 damage at the centre, down to 25% at the edge",
+				"• Blast radius: 2.7 tiles (170 px) per missile",
+				"• Hits: ground enemies only (soldiers and vehicles)",
+				"• Placement: any battlefield tile, never blocks a tile"
+			],
+			"creationTime": 30,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 0,
+			"Rank": 5,
+			"CreationHealth": 900,
+			"firingDamage": 750,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 0,
+			"target": "ground"
+		},
+		{
+			"DefenderId": 122,
 			"SceneName": "HeavyArtilleryGunSystem.tscn",
 			"WeaponName": "Heavy Artillery Gun System",
 			"type": "Ground",
@@ -8434,10 +8496,10 @@
 				"• -----"
 			],
 			"creationTime": 14,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 250,
-			"Rank": 0,
+			"Rank": 5,
 			"CreationHealth": 500,
 			"firingDamage": 200,
 			"minimum-firing-range": 400,
@@ -8461,9 +8523,9 @@
 				"• Movement: walks at 0.6 tiles per second (40 px/s) and stops to shoot",
 				"• Countered by: MG Nest, Sentry Gun, Laser Gun and Mines"
 			],
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 100,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 50,
 			"Rank": 1,
 			"CreationHealth": 0,
 			"firingDamage": 4,
@@ -8486,10 +8548,10 @@
 				"• Movement: walks at 0.6 tiles per second (40 px/s) and stands still while aiming and reloading",
 				"• Countered by: MG Nest and Laser Gun, which reach him first or kill him between rockets"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 140,
-			"Rank": 2,
+			"Rank": 1,
 			"CreationHealth": 0,
 			"firingDamage": 35,
 			"minimum-firing-range": 0,
@@ -8511,10 +8573,10 @@
 				"• Movement: drives at 0.7 tiles per second (45 px/s) and keeps moving while firing",
 				"• Countered by: Rocket Launcher, several guns together, Tank Trap (slows it to half speed)"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 320,
-			"Rank": 3,
+			"Rank": 1,
 			"CreationHealth": 0,
 			"firingDamage": 8,
 			"minimum-firing-range": 0,
@@ -8536,10 +8598,10 @@
 				"• Movement: drives at 0.7 tiles per second (45 px/s) and keeps moving while firing",
 				"• Countered by: Rocket Launcher, several guns together, Tank Trap (slows it to under a third of its speed)"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 320,
-			"Rank": 3,
+			"Rank": 2,
 			"CreationHealth": 0,
 			"firingDamage": 8,
 			"minimum-firing-range": 0,
@@ -8561,8 +8623,8 @@
 				"• Movement: drives at 0.3 tiles per second (22 px/s) and stops while fighting",
 				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 800,
 			"Rank": 4,
 			"CreationHealth": 0,
@@ -8586,10 +8648,10 @@
 				"• Movement: flies at 1.1 tiles per second (70 px/s), slowing to 0.4 tiles per second while attacking",
 				"• Countered by: Flak Gun, Drone Catcher, Scud Missile, SAM System"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 90,
-			"Rank": 1.5,
+			"Rank": 2,
 			"CreationHealth": 0,
 			"firingDamage": 6,
 			"minimum-firing-range": 170,
@@ -8611,10 +8673,10 @@
 				"• Movement: flies at 1.1 tiles per second (70 px/s), slowing to 0.4 tiles per second while attacking",
 				"• Countered by: Flak Gun, Drone Catcher, Scud Missile, SAM System; keep defenders spread out against splash"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 110,
-			"Rank": 2.5,
+			"Rank": 2,
 			"CreationHealth": 0,
 			"firingDamage": 35,
 			"minimum-firing-range": 170,
@@ -8636,10 +8698,10 @@
 				"• Movement: flies at 1.7 tiles per second (110 px/s), slowing to 0.4 tiles per second while attacking",
 				"• Countered by: Flak Gun, Scud Missile, SAM System"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 280,
-			"Rank": 3,
+			"Rank": 2,
 			"CreationHealth": 0,
 			"firingDamage": 3,
 			"minimum-firing-range": 0,
@@ -8661,10 +8723,10 @@
 				"• Movement: flies at 1.7 tiles per second (110 px/s) without slowing down",
 				"• Countered by: SAM System (also intercepts its missiles), Scud Missile"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 480,
-			"Rank": 4.5,
+			"Rank": 3,
 			"CreationHealth": 0,
 			"firingDamage": 60,
 			"minimum-firing-range": 0,
@@ -8686,10 +8748,10 @@
 				"• Movement: flies at 3.6 tiles per second (230 px/s), always at full speed",
 				"• Countered by: SAM System and Scud Missile placed close together"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 380,
-			"Rank": 5,
+			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 50,
 			"minimum-firing-range": 200,
@@ -8711,10 +8773,10 @@
 				"• Movement: flies straight at 2.7 tiles per second (170 px/s)",
 				"• Countered by: SAM System and Scud Missile; spread your defenders out"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 450,
-			"Rank": 5.5,
+			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 50,
 			"minimum-firing-range": 0,
@@ -8729,10 +8791,10 @@
 			"imageName": "BallisticMissile.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 1000,
-			"Rank": 0,
+			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 260,
 			"minimum-firing-range": 0,
@@ -8747,10 +8809,10 @@
 			"imageName": "carrier_icon.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 320,
-			"Rank": 0,
+			"Rank": 1,
 			"CreationHealth": 0,
 			"firingDamage": 8,
 			"minimum-firing-range": 0,
@@ -8765,10 +8827,10 @@
 			"imageName": "rail_bot_icon.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 600,
-			"Rank": 0,
+			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 70,
 			"minimum-firing-range": 0,
@@ -8783,10 +8845,10 @@
 			"imageName": "a10_jet_icon_512.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 450,
-			"Rank": 0,
+			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 50,
 			"minimum-firing-range": 0,
@@ -8801,10 +8863,10 @@
 			"imageName": "airdrop_plane_icon_512.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 420,
-			"Rank": 0,
+			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 0,
 			"minimum-firing-range": 0,
@@ -8819,10 +8881,10 @@
 			"imageName": "tiltrotor_icon_512.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 420,
-			"Rank": 0,
+			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 0,
 			"minimum-firing-range": 0,
@@ -8837,10 +8899,10 @@
 			"imageName": "rocket_truck_icon.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 300,
-			"Rank": 0,
+			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 12,
 			"minimum-firing-range": 0,
@@ -8855,10 +8917,10 @@
 			"imageName": "stealth_bomber_icon_512.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 450,
-			"Rank": 0,
+			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 50,
 			"minimum-firing-range": 0,
@@ -8873,10 +8935,10 @@
 			"imageName": "drone_fly_sheet.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 220,
-			"Rank": 0,
+			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 160,
 			"minimum-firing-range": 0,
@@ -8891,10 +8953,10 @@
 			"imageName": "SuicideLightDrone.png",
 			"Description": "Need to add proper text",
 			"perks": [],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 120,
-			"Rank": 0,
+			"Rank": 3,
 			"CreationHealth": 0,
 			"firingDamage": 90,
 			"minimum-firing-range": 0,
@@ -8916,10 +8978,10 @@
 				"• Movement: drives at 0.5 tiles per second (30 px/s) and stops while fighting",
 				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 800,
-			"Rank": 4,
+			"Rank": 3,
 			"CreationHealth": 0,
 			"firingDamage": 100,
 			"minimum-firing-range": 150,
@@ -8942,8 +9004,8 @@
 				"• Movement: drives at 0.5 tiles per second (30 px/s) and stops while fighting",
 				"• Countered by: Rocket Launcher (reaches 9.4 tiles), Tank Trap, several defenders focusing fire"
 			],
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 800,
 			"Rank": 4,
 			"CreationHealth": 0,
