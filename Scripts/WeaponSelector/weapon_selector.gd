@@ -26,6 +26,14 @@ extends Node2D
 ## going back from the game returns to Game Levels, not here; Panel_Menu goes back to
 ## the previous page (Game Levels when there is none).
 ##
+## Badges: Label_defender_count shows how many Defenders are selected (isSelected
+## true), kept up to date as cards are toggled; Label_Enemy_count shows the number of
+## items in the Enemy array of the last wave of the chosen mission (the Levels entry and
+## SubLevel picked on the Game Levels page: Levels -> SubLevel -> Waves[last] -> Enemy).
+## At most MAX_SELECTED_DEFENDERS (8) can be selected: selecting one more is undone and
+## DialogBoxOfWeponSelector.tscn explains why (GO is refused the same way if the file
+## already has more selected).
+##
 ## Screens of another shape (stretch aspect "expand", e.g. wider phones): the page's
 ## 1920x1080 layout (VBoxContainer2) stays centred and its dark backdrop (Panel) covers
 ## the whole screen (ScreenFit).
@@ -50,6 +58,9 @@ const TAP_SLOP := 14.0
 const GAME_SCENE := "res://scenes/game.tscn"
 ## Where Panel_Menu goes when there is no previous page (scene run on its own).
 const FALLBACK_SCENE := "res://scenes/GameLevels/GameLevels.tscn"
+const DIALOG_SCENE := preload("res://scenes/WeaponSelector/DialogBoxOfWeponSelector.tscn")
+const MAX_SELECTED_DEFENDERS := 8
+const TOO_MANY_DEFENDERS_MESSAGE := "You can select a maximum of %d defenders.\nDeselect one before choosing another."
 
 @onready var defender_list: Container = find_child("HFlowContainer_defenders", true, false) as Container
 ## The details panel's parts (looked up inside it: the page header has a Label_title too).
@@ -61,6 +72,8 @@ const FALLBACK_SCENE := "res://scenes/GameLevels/GameLevels.tscn"
 @onready var enemy_tab: Panel = find_child("Panel_Enemy", true, false) as Panel
 @onready var panel_menu: Control = find_child("Panel_Menu", true, false) as Control
 @onready var panel_go: Control = find_child("Panel_Go_btn", true, false) as Control
+@onready var defender_count_label: Label = find_child("Label_defender_count", true, false) as Label
+@onready var enemy_count_label: Label = find_child("Label_Enemy_count", true, false) as Label
 ## The dark backdrop and the page layout (direct children of this node).
 @onready var backdrop: Control = get_node_or_null("Panel") as Control
 @onready var layout: Control = get_node_or_null("VBoxContainer2") as Control
@@ -70,6 +83,8 @@ var current_tab := Tab.DEFENDERS
 var _tab_styles := {}
 var _tab_tweens := {}
 var _tab_press_at := {}
+## The open message dialog, if any.
+var _dialog: Node
 
 
 func _ready() -> void:
@@ -92,6 +107,7 @@ func _ready() -> void:
 	_style_tabs(false)
 	_make_button(panel_menu, go_back, "Panel_Menu")
 	_make_button(panel_go, start_game, "Panel_Go_btn")
+	update_counts()
 	if defender_list == null:
 		push_warning("WeaponSelector: HFlowContainer_defenders is missing; no weapons are listed.")
 		return
@@ -131,6 +147,8 @@ func _populate() -> void:
 		var item := ITEM_SCENE.instantiate()
 		item.setup(entry, not enemies)
 		item.tapped.connect(_on_item_tapped)
+		if not enemies:
+			item.selection_toggled.connect(_on_selection_toggled.bind(item))
 		defender_list.add_child(item)
 		if first.is_empty():
 			first = entry
@@ -144,6 +162,60 @@ func _populate() -> void:
 
 func _on_item_tapped(item: Control) -> void:
 	show_details(item.get_entry())
+
+
+# --- Counts and the selection limit ----------------------------------------------
+
+## A card's isSelected changed: one more than the limit is undone, with the dialog.
+func _on_selection_toggled(_entry: Dictionary, selected: bool, item: Control) -> void:
+	if selected and selected_defender_count() > MAX_SELECTED_DEFENDERS:
+		item.toggle_selection()  # back to unselected; this comes back here with false
+		show_message(TOO_MANY_DEFENDERS_MESSAGE % MAX_SELECTED_DEFENDERS)
+		return
+	update_counts()
+
+
+## Number of Defenders entries with isSelected true.
+func selected_defender_count() -> int:
+	var count := 0
+	for entry in GameManager.get_defenders():
+		if entry is Dictionary and entry.get("isSelected") == true:
+			count += 1
+	return count
+
+
+## Number of items in the Enemy array of the chosen mission's last wave (the
+## SubLevel picked on the Game Levels page, as written in GameLevels.json). 0 when
+## it has no waves.
+func mission_enemy_count() -> int:
+	var mission := GameLevelData.get_active_sub_level()
+	var raw: Variant = mission.get("raw")
+	if raw is Dictionary:
+		var waves: Variant = raw.get("Waves")
+		if not waves is Array or waves.is_empty() or not waves[-1] is Dictionary:
+			return 0
+		var enemies: Variant = waves[-1].get("Enemy")
+		return enemies.size() if enemies is Array else 0
+	# No raw entry: the normalised waves hold the same Enemy items as "units".
+	var normalised: Array = mission.get("waves", [])
+	return normalised[-1].get("units", []).size() if not normalised.is_empty() else 0
+
+
+## Refreshes both badges.
+func update_counts() -> void:
+	if defender_count_label:
+		defender_count_label.text = str(selected_defender_count())
+	if enemy_count_label:
+		enemy_count_label.text = str(mission_enemy_count())
+
+
+## Opens DialogBoxOfWeponSelector with `text` (replacing one already open).
+func show_message(text: String) -> void:
+	if is_instance_valid(_dialog):
+		_dialog.queue_free()
+	_dialog = DIALOG_SCENE.instantiate()
+	add_child(_dialog)
+	_dialog.show_message(text)
 
 
 ## Fills the details panel with one Defenders / enemies entry.
@@ -255,6 +327,9 @@ func start_game() -> void:
 		return
 	if panel_go:
 		_play_press_pulse(panel_go)
+	if selected_defender_count() > MAX_SELECTED_DEFENDERS:
+		show_message(TOO_MANY_DEFENDERS_MESSAGE % MAX_SELECTED_DEFENDERS)
+		return
 	GameManager.save_weapon_selection()  # failures are reported; the game still starts
 	SceneManager.replace_scene(GAME_SCENE)
 

@@ -17,6 +17,18 @@ bg_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
 corner_radius_top_right = 30
 corner_detail = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mccs8"]
+bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yxu1i"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 border_width_left = 2
@@ -69,6 +81,8 @@ script = ExtResource("4_script")
 [node name="Panel" type="Panel" parent="." unique_id=429329245]
 offset_right = 1920.0
 offset_bottom = 1080.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1lk4")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=647343390]
@@ -152,6 +166,24 @@ text = "Defender"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Panel_badge" type="Panel" parent="VBoxContainer2/HBoxContainer2/Panel/Panel_Defender" unique_id=1696050586]
+layout_mode = 0
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mccs8")
+
+[node name="Label_defender_count" type="Label" parent="VBoxContainer2/HBoxContainer2/Panel/Panel_Defender/Panel_badge" unique_id=1046407821]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 30.0
+offset_bottom = 30.0
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Panel_Enemy" type="Panel" parent="VBoxContainer2/HBoxContainer2/Panel" unique_id=258112208]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 0
@@ -167,6 +199,24 @@ offset_right = 200.0
 offset_bottom = 79.0
 theme_override_font_sizes/font_size = 25
 text = "Enemy"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel_badge" type="Panel" parent="VBoxContainer2/HBoxContainer2/Panel/Panel_Enemy" unique_id=48013996]
+layout_mode = 0
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mccs8")
+
+[node name="Label_Enemy_count" type="Label" parent="VBoxContainer2/HBoxContainer2/Panel/Panel_Enemy/Panel_badge" unique_id=1957833206]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 30.0
+offset_bottom = 30.0
+text = "8"
 horizontal_alignment = 1
 vertical_alignment = 1
 
