@@ -9,8 +9,10 @@ extends Node2D
 ##   Panel_Defender   "Defenders" (GameManager.get_defenders())
 ##   Panel_Enemy      "enemies"   (GameManager.get_enemies())
 ## Defender cards show lock / tick status from isEnabled / isSelected, and a tap on an
-## enabled one toggles its isSelected (in memory). Enemy cards can't be selected to play:
-## they always show TextureRect-tick and taps only show their details.
+## enabled one toggles its isSelected (in memory). Enemy cards can't be selected to play
+## (taps only show their details): they show TextureRect-tick when the chosen
+## sub-level's Waves contain that enemy (an Enemy item with its EnemiesId, or with its
+## SceneName as Name), otherwise TextureRect-tick-unselect.
 ## The page opens on Defenders.
 ##
 ## Details: the panel in ScrollContainer_details shows the weapon last tapped (the
@@ -140,12 +142,13 @@ func _populate() -> void:
 		child.queue_free()
 	var enemies := current_tab == Tab.ENEMIES
 	var first: Dictionary = {}
+	var mission := mission_enemies() if enemies else {}
 	for entry in (GameManager.get_enemies() if enemies else GameManager.get_defenders()):
 		if not entry is Dictionary:
 			push_warning("WeaponSelector: a list entry isn't an object; skipped.")
 			continue
 		var item := ITEM_SCENE.instantiate()
-		item.setup(entry, not enemies)
+		item.setup(entry, not enemies, _is_in_mission(entry, mission) if enemies else true)
 		item.tapped.connect(_on_item_tapped)
 		if not enemies:
 			item.selection_toggled.connect(_on_selection_toggled.bind(item))
@@ -199,6 +202,38 @@ func mission_enemy_count() -> int:
 	# No raw entry: the normalised waves hold the same Enemy items as "units".
 	var normalised: Array = mission.get("waves", [])
 	return normalised[-1].get("units", []).size() if not normalised.is_empty() else 0
+
+
+## The enemies the chosen mission's waves send: {"ids": EnemiesId values, "names":
+## Name scene files}, from every Enemy item of every wave of its SubLevel (many items
+## only have a Name).
+func mission_enemies() -> Dictionary:
+	var ids := {}
+	var names := {}
+	var raw: Variant = GameLevelData.get_active_sub_level().get("raw")
+	var waves: Variant = raw.get("Waves") if raw is Dictionary else null
+	if waves is Array:
+		for wave in waves:
+			var items: Variant = wave.get("Enemy") if wave is Dictionary else null
+			if not items is Array:
+				continue
+			for item in items:
+				if not item is Dictionary:
+					continue
+				var id: Variant = item.get("EnemiesId")
+				if id is int or id is float:
+					ids[int(id)] = true
+				if item.get("Name") is String:
+					names[item.Name] = true
+	return {"ids": ids, "names": names}
+
+
+## Whether an "enemies" entry is one of `mission`'s enemies (see mission_enemies()).
+func _is_in_mission(entry: Dictionary, mission: Dictionary) -> bool:
+	var id: Variant = entry.get("EnemiesId")
+	if (id is int or id is float) and mission.get("ids", {}).has(int(id)):
+		return true
+	return mission.get("names", {}).has(entry.get("SceneName"))
 
 
 ## Refreshes both badges.

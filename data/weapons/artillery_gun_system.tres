@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WeaponData" format=3]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://devb664p8n2k7"]
 
 [ext_resource type="Script" uid="uid://csghe3ihtk0ku" path="res://Scripts/Weapons/weapon_placement_rules.gd" id="1_rules"]
 [ext_resource type="Script" uid="uid://b3opv0a2lrerh" path="res://Scripts/Weapons/weapon_data.gd" id="2_data"]

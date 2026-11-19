@@ -1,19 +1,17 @@
-[gd_resource type="Resource" script_class="SoundEffect" format=3]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://bip0k58x68ghr"]
 
-[ext_resource type="Script" path="res://Scripts/Audio/sound_effect.gd" id="1_fs"]
-[ext_resource type="AudioStream" path="res://audio/foley/boot_step_1.wav" id="2_bs1"]
-[ext_resource type="AudioStream" path="res://audio/foley/boot_step_2.wav" id="3_bs2"]
-[ext_resource type="AudioStream" path="res://audio/foley/boot_step_3.wav" id="4_bs3"]
-[ext_resource type="AudioStream" path="res://audio/foley/boot_step_4.wav" id="5_bs4"]
-[ext_resource type="AudioStream" path="res://audio/foley/boot_step_5.wav" id="6_bs5"]
-[ext_resource type="AudioStream" path="res://audio/foley/boot_step_6.wav" id="7_bs6"]
+[ext_resource type="Script" uid="uid://cnjmwnvfpnfh0" path="res://Scripts/Audio/sound_effect.gd" id="1_fs"]
+[ext_resource type="AudioStream" uid="uid://chf6uolar5wna" path="res://audio/foley/boot_step_1.wav" id="2_bs1"]
+[ext_resource type="AudioStream" uid="uid://b70l7rr31ecfr" path="res://audio/foley/boot_step_2.wav" id="3_bs2"]
+[ext_resource type="AudioStream" uid="uid://8iwhrenp47v5" path="res://audio/foley/boot_step_3.wav" id="4_bs3"]
+[ext_resource type="AudioStream" uid="uid://cg34au8ds0t5l" path="res://audio/foley/boot_step_4.wav" id="5_bs4"]
+[ext_resource type="AudioStream" uid="uid://c7aooiqh8swbo" path="res://audio/foley/boot_step_5.wav" id="6_bs5"]
+[ext_resource type="AudioStream" uid="uid://bfahdgr4l012d" path="res://audio/foley/boot_step_6.wav" id="7_bs6"]
 
 [resource]
 script = ExtResource("1_fs")
 streams = Array[AudioStream]([ExtResource("2_bs1"), ExtResource("3_bs2"), ExtResource("4_bs3"), ExtResource("5_bs4"), ExtResource("6_bs5"), ExtResource("7_bs6")])
-volume_db = -15.0
-volume_jitter_db = 2.0
+volume_db = -10.2
 pitch_min = 0.9
 pitch_max = 1.1
-max_instances = 6
 max_distance = 2200.0

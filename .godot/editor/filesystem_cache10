@@ -1,28 +1,36 @@
 9cad1ddce9e5a63143ba340c9520626b
-::res://::1793211361
-export_presets.cfg::TextFile::-1::1792573157::0::1::::<><><>0<>0<><>::
-GameLevels.json::JSON::-1::1793203013::0::1::::<><><>0<>0<><>::
+::res://::1794998234
+export_presets.cfg::TextFile::-1::1793470961::0::1::::<><><>0<>0<><>::
+GameLevels.json::JSON::-1::1794998147::0::1::::<><><>0<>0<><>::
 Game_theme.tres::Theme::6895254221424901200::1790768925::0::1::::<><><>0<>0<><>::uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf
 icon.svg::CompressedTexture2D::2830273956703233290::1790159868::1790159879::1::::<><><>0<>0<>b890b04bc95cc4144b2d476170212add<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-PROJECT_CONTEXT.md::TextFile::-1::1792056546::0::1::::<><><>0<>0<><>::
+PROJECT_CONTEXT.md::TextFile::-1::1794416798::0::1::::<><><>0<>0<><>::
 ::res://addons/::1790751654
 ::res://addons/finalwar_web_export/::1790751708
 plugin.cfg::TextFile::-1::1790751672::0::1::::<><><>0<>0<><>::
 plugin.gd::GDScript::7775553721443562762::1790751672::0::1::::<>EditorPlugin<><>0<>1<><>::
 web_export_optimizer.gd::GDScript::8692524315245276760::1790751680::0::1::::<>EditorExportPlugin<><>0<>1<><>::
+::res://android/::1793344749
 ::res://assets/::1793035699
-::res://assets/Defenders/::1792871116
+::res://assets/Defenders/::1794123644
 ::res://assets/Defenders/GroundMissile/::1792909855
 GroundMissileLocater.png::CompressedTexture2D::297957909372280215::1792871468::1792871528::1::::<><><>0<>0<>eb3094d1adf220b91fbc4ea76da0ad44<>res://.godot/imported/GroundMissileLocater.png-89b801e2c8ee659bd97487ba75e02058.ctex::
 Missile.png::CompressedTexture2D::1008843100241038370::1792909208::1792909662::1::::<><><>0<>0<>e37175836091ff7678a0181706a49472<>res://.godot/imported/Missile.png-5774727fc434395268aefa53f1b940dc.ctex::
 Missile_heavy.png::CompressedTexture2D::2403768801256374548::1792909855::1792909855::1::::<><><>0<>0<>fba2c25e7dea0c75ef663188488c1294<>res://.godot/imported/Missile_heavy.png-e684a8b9aa87e401aa2428a035fbf19a.ctex::
-::res://assets/Defenders/MineAndTraps/::1791740738
+::res://assets/Defenders/MineAndTraps/::1793887612
 explosion_sheet.png::CompressedTexture2D::5210119439246933204::1790855706::1790856624::1::::<><><>0<>0<>24f6b8b304d3200b8501f6666cf04979<>res://.godot/imported/explosion_sheet.png-4cd33a959dc934f3aa4a480890505048.ctex::
 ::res://assets/Defenders/MineAndTraps/Mine/::1790856093
 mine_armed_sheet.png::CompressedTexture2D::6381386834110095673::1790855246::1790856093::1::::<><><>0<>0<>90b771802751e5ceb18a6eadcc51fa27<>res://.godot/imported/mine_armed_sheet.png-e8091db1573ddbf30b691bb559fd01ac.ctex::
+::res://assets/Defenders/MineAndTraps/SandBagWall/::1793887649
+sandbag_barricade_sheet.png::CompressedTexture2D::1302730513665106020::1793887622::1793887623::1::::<><><>0<>0<>7dbbca0a8c2e8a007be33f0a874f99fa<>res://.godot/imported/sandbag_barricade_sheet.png-6ae6d30f0a85831006444f593c5f756b.ctex::
+sandbag_destroy_fx.png::CompressedTexture2D::8493301192957801421::1793887649::1793887649::1::::<><><>0<>0<>6e6b428f3029c1726055644eced02acf<>res://.godot/imported/sandbag_destroy_fx.png-e94fd31bcb08acc9ce14e51bd962b293.ctex::
 ::res://assets/Defenders/MineAndTraps/Tank Trap/::1791740820
 fortified_tank_trap.png::CompressedTexture2D::825865134190430845::1791740605::1791740820::1::::<><><>0<>0<>99caddbe144b6bce612a2bad03994030<>res://.godot/imported/fortified_tank_trap.png-560b490802745a31b85ce69162024d43.ctex::
-::res://assets/Defenders/Tower/::1792950562
+::res://assets/Defenders/Multiple Launch Rocket System truck/::1793887123
+mlrs_chassis_sheet.png::CompressedTexture2D::1706893928166776446::1793883561::1793883561::1::::<><><>0<>0<>e2622a6f0424414e42f34963bad6a478<>res://.godot/imported/mlrs_chassis_sheet.png-0f13a890b72298cc4bdec137f15f9569.ctex::
+mlrs_launcher.png::CompressedTexture2D::3196442614641114300::1793883561::1793883561::1::::<><><>0<>0<>2ec560359fa9b6171f5d23e2a2894c0f<>res://.godot/imported/mlrs_launcher.png-0f6fc9dafa9b5df581326937f5b72a5d.ctex::
+MTRS_rocket.png::CompressedTexture2D::1120614806667098651::1793887123::1793887123::1::::<><><>0<>0<>7b55fb05345df5beeb92266f5d88b607<>res://.godot/imported/MTRS_rocket.png-57b96650f1b3516641b77f6e187b4ab8.ctex::
+::res://assets/Defenders/Tower/::1794117446
 ::res://assets/Defenders/Tower/AntiAirCraftGun/::1791382621
 flak_barrel.png::CompressedTexture2D::8671515486877624881::1791382484::1791382621::1::::<><><>0<>0<>9d48f1449e04e6fa1f70c6c62bf0bb36<>res://.godot/imported/flak_barrel.png-1580ca61f537285a0fa819f3493f5d5d.ctex::
 flak_base.png::CompressedTexture2D::8476749445861805654::1791382484::1791382621::1::::<><><>0<>0<>8498544f65c95091d0a441fb3a87d1a3<>res://.godot/imported/flak_base.png-b8c57af2c6280ff613da8eefda095c42.ctex::
@@ -37,6 +45,9 @@ sam_base_sheet.png::CompressedTexture2D::7948494750135048708::1791396266::179143
 sam_launcher_sheet.png::CompressedTexture2D::5365788822265027133::1791396266::1791435674::1::::<><><>0<>0<>20c643a197c91a6ba1f13ecef56525a1<>res://.godot/imported/sam_launcher_sheet.png-1549717b1fee19289435886d0dc46afa.ctex::
 sam_missile.png::CompressedTexture2D::1315329115787941024::1791396266::1791435674::1::::<><><>0<>0<>cd8c160c4a4ae76dfa6bcb39e5957096<>res://.godot/imported/sam_missile.png-07da174da5fd4f140a4cd4fca3aa522a.ctex::
 sam_reload_sheet.png::CompressedTexture2D::3943344264869994799::1791396266::1791435674::1::::<><><>0<>0<>da8e82e1750594660eb7fbd5116d237c<>res://.godot/imported/sam_reload_sheet.png-3ee7a7249837e723c5f9c415313cbc05.ctex::
+::res://assets/Defenders/Tower/ArtilleryGunSystem/::1793355167
+howitzer_base_fire_sheet.png::CompressedTexture2D::3616828949262223302::1793355152::1793355152::1::::<><><>0<>0<>e5745338043e8d68d5b8e4dc9378874a<>res://.godot/imported/howitzer_base_fire_sheet.png-18bf442c902f9580e932d9650200e2fa.ctex::
+howitzer_gun_fire_sheet.png::CompressedTexture2D::7933711668593728318::1793355166::1793355167::1::::<><><>0<>0<>c83ee11d7845e53c6537c3b652d31fb8<>res://.godot/imported/howitzer_gun_fire_sheet.png-123ea4b638b8859db3cd524d3f6786f2.ctex::
 ::res://assets/Defenders/Tower/DroneCatcher/::1791535643
 catcher_base.png::CompressedTexture2D::1354283195499917434::1791535640::1791535643::1::::<><><>0<>0<>1ab7c0f1e5fd30f8802bc4980c97f9e9<>res://.godot/imported/catcher_base.png-074bb4f75d21b6d9300b3145fa553311.ctex::
 catcher_net_open.png::CompressedTexture2D::4591013963959492753::1791479270::1791535282::1::::<><><>0<>0<>f4001e10237d56dbee4d80eff323f5d9<>res://.godot/imported/catcher_net_open.png-b6ffc5adc05590e2e771ed014112933a.ctex::
@@ -44,21 +55,47 @@ catcher_turret_sheet.png::CompressedTexture2D::5080200085599220328::1791479270::
 ::res://assets/Defenders/Tower/Electromagnetic railgun/::1792950635
 hover_rail_hull_sheet.png::CompressedTexture2D::5756122381842952345::1792950635::1792950635::1::::<><><>0<>0<>acc97a9b80d3cecae34bffbff952b48a<>res://.godot/imported/hover_rail_hull_sheet.png-d6b1594021f699903cb51228d2eb3207.ctex::
 hover_rail_turret_fire_sheet.png::CompressedTexture2D::2704335585404235348::1792950635::1792950635::1::::<><><>0<>0<>74692a2d579a2b1b7aed739ae240d0ba<>res://.godot/imported/hover_rail_turret_fire_sheet.png-df877552c11bbe38638cb409c53a1333.ctex::
+::res://assets/Defenders/Tower/HeavyArtilleryGunSystem/::1793362043
+heavy_gun_base_fire_sheet.png::CompressedTexture2D::1233331365831868784::1793361917::1793361962::1::::<><><>0<>0<>10a80579fa8c8d0089c6dff603d1ca9e<>res://.godot/imported/heavy_gun_base_fire_sheet.png-ec0c5369bef18cbe99d76f29c7bc6c2a.ctex::
+heavy_gun_recoil_sheet.png::CompressedTexture2D::7743579519487866791::1793362039::1793362043::1::::<><><>0<>0<>b87a1d03a95cfed6782a5705fdf95370<>res://.godot/imported/heavy_gun_recoil_sheet.png-26ecbdde90b5e262ab29d8b25f1ba452.ctex::
+::res://assets/Defenders/Tower/Laser defense tower/::1794115213
+laser_tower_base_sheet.png::CompressedTexture2D::8266603689850517961::1794115213::1794115213::1::::<><><>0<>0<>123d53b0230c651a6399f12b4c06ac8b<>res://.godot/imported/laser_tower_base_sheet.png-b3f1fda0ec3dd09971abc89bb899230b.ctex::
+laser_tower_gun_sheet.png::CompressedTexture2D::5829970545829620796::1794115213::1794115213::1::::<><><>0<>0<>fa19c7eda774b73dfe4a0d9a4c3c1c7d<>res://.godot/imported/laser_tower_gun_sheet.png-7d5de2304033da338a60f67c45f91c84.ctex::
 ::res://assets/Defenders/Tower/LaserGun/::1791358189
 laser_base_sheet.png::CompressedTexture2D::6676277599723830645::1790924483::1791358189::1::::<><><>0<>0<>ba6e9f7e8f74ea5a6bec00f77f4324b3<>res://.godot/imported/laser_base_sheet.png-bea8b115c079ae5555731b37006a3bb9.ctex::
 laser_gun_sheet.png::CompressedTexture2D::1357455688847819215::1790924483::1791358189::1::::<><><>0<>0<>93a8e3f29c3625d6dc4fd3bb493f74e6<>res://.godot/imported/laser_gun_sheet.png-4b68599a8449fbc97dd56b10231c8fb6.ctex::
 ::res://assets/Defenders/Tower/MG/::1790575129
 mg_nest_base.png::CompressedTexture2D::724763005254493280::1790088329::1790575129::1::::<><><>0<>0<>d6b1d58d800302691a124e5668b6269c<>res://.godot/imported/mg_nest_base.png-a145e047f03913ed9ee3686ea062a94c.ctex::
 mg_nest_gun.png::CompressedTexture2D::6662134076099698381::1790088329::1790575129::1::::<><><>0<>0<>dda2138fe5011b92d465121a2de79519<>res://.godot/imported/mg_nest_gun.png-4a1a816c0cea880cd3f7196fc80144f9.ctex::
+::res://assets/Defenders/Tower/MG-heavy-artillery/::1793297212
+artillery_base.png::CompressedTexture2D::4261009800366132956::1793297212::1793297212::1::::<><><>0<>0<>87a100b9d57cb1ad9b4cff56aaca016a<>res://.godot/imported/artillery_base.png-45e6952517461fe2609e4847ead2355c.ctex::
+artillery_gun_fire_sheet.png::CompressedTexture2D::7559714060370795406::1793297212::1793297212::1::::<><><>0<>0<>186cb723b90ad1922c8c24b86085f7c8<>res://.godot/imported/artillery_gun_fire_sheet.png-0db4e6768e4b7d2efce430708a7852fe.ctex::
+::res://assets/Defenders/Tower/MG-Power/::1793296774
+artillery_base.png::CompressedTexture2D::1693346118823028748::1793296773::1793296774::1::::<><><>0<>0<>3e36c0253a855d6ca2e7683e5e1b0fe3<>res://.godot/imported/artillery_base.png-6aba1b30b7ff874c1265620592fc8fed.ctex::
+artillery_gun_fire_sheet.png::CompressedTexture2D::3904264505676349627::1793296773::1793296774::1::::<><><>0<>0<>c504923622c1587f2375948a8007f0b2<>res://.godot/imported/artillery_gun_fire_sheet.png-1ae659368e4845cb9894a116b8f561d9.ctex::
 ::res://assets/Defenders/Tower/Rocket Launcher/::1790675312
 rocket.png::CompressedTexture2D::9081542071105520461::1790615185::1790675312::1::::<><><>0<>0<>7c69343e944f859b710055f30e4c5920<>res://.godot/imported/rocket.png-ead704ed26641ad5499ccbcaa9846f1b.ctex::
 rocket_fire.png::CompressedTexture2D::2953258615186051757::1790615185::1790675312::1::::<><><>0<>0<>c7bc0629ded11a1afbb7c18c36f2a1ad<>res://.godot/imported/rocket_fire.png-b48bc1696501a6778168644b8f52a33c.ctex::
 rocket_launcher_arm_empty.png::CompressedTexture2D::4998185320820065653::1790615185::1790675312::1::::<><><>0<>0<>5e86ebd755763d1b57c70e7684721e29<>res://.godot/imported/rocket_launcher_arm_empty.png-d0467c870d335d6bfe9d46e75edb6af2.ctex::
 rocket_launcher_base.png::CompressedTexture2D::8294245683069401048::1790615185::1790675312::1::::<><><>0<>0<>e448c1001f932f5763289c7dd3f09026<>res://.godot/imported/rocket_launcher_base.png-89abd283956fefe32057fe5d6de172ba.ctex::
+::res://assets/Defenders/Tower/Rocket Launcher Mk II/::1794117902
+rocket_launcher_mk2_base.png::CompressedTexture2D::1940308534966868333::1794117902::1794117902::1::::<><><>0<>0<>f70a2bd676c3116242621c6c2d4073b4<>res://.godot/imported/rocket_launcher_mk2_base.png-520ed15d691713f35f62aec3cb508ffa.ctex::
+rocket_launcher_mk2_launcher_sheet.png::CompressedTexture2D::5839667117632663815::1794117902::1794117902::1::::<><><>0<>0<>9276b9b4aa670e45c680692071c38d78<>res://.godot/imported/rocket_launcher_mk2_launcher_sheet.png-b6a7e04507676df43dd5caceba5cf774.ctex::
+rocket_mk2.png::CompressedTexture2D::1205676066313019521::1794117902::1794117902::1::::<><><>0<>0<>0a2b22a25fce90b4a28defcd895a3784<>res://.godot/imported/rocket_mk2.png-aff98a2661a1d64bde50bff7355ea007.ctex::
+::res://assets/Defenders/Tower/RocketLauncherHeavy/::1793663868
+RocketLauncherHeavy.png::CompressedTexture2D::2347866389539205170::1793663868::1793663868::1::::<><><>0<>0<>d277c1f58b9179dc72fb30c80bb62a12<>res://.godot/imported/RocketLauncherHeavy.png-d841dabc7d181f18af7d8c61219f78c9.ctex::
+RocketLauncherHeavyBase.png::CompressedTexture2D::919907160202047379::1793663868::1793663868::1::::<><><>0<>0<>778a49689b95cb145235c49bd5833a41<>res://.godot/imported/RocketLauncherHeavyBase.png-1bba4b1d423eeaca1c71de523b012b4f.ctex::
 ::res://assets/Defenders/Tower/ShortGun/::1790594223
 SG_base.png::CompressedTexture2D::7098598220864147140::1790594127::1790594223::1::::<><><>0<>0<>1c72620f44aa194bcda766dc68fd1feb<>res://.godot/imported/SG_base.png-249ba7d6d5a94496d855af3cfb91e96d.ctex::
 SG_Gun.png::CompressedTexture2D::3321284542987049900::1790593840::1790594223::1::::<><><>0<>0<>b1779621151e821145672e56ca252706<>res://.godot/imported/SG_Gun.png-1d26482fa9d3912cfca8c35047b4bcd3.ctex::
-::res://assets/Enemy/::1792954170
+::res://assets/Defenders/Tower/ShortGunHeavy/::1794115227
+LaserDefenseTower.png::CompressedTexture2D::919642235753460600::1794115227::1794115227::1::::<><><>0<>0<>c324ed3b6b9cbca52aae21bbb5041ea0<>res://.godot/imported/LaserDefenseTower.png-98b47c5dba31b997dbbaddbafade4a10.ctex::
+sentry_mk2_base.png::CompressedTexture2D::202153028997798104::1793688773::1793688773::1::::<><><>0<>0<>090a72d8c778f09e62095766ade86a70<>res://.godot/imported/sentry_mk2_base.png-1d0a5eb4dedfe416c9c41b6adf6b3979.ctex::
+sentry_mk2_gun_sheet.png::CompressedTexture2D::1212348997446575752::1793688773::1793688773::1::::<><><>0<>0<>05289ce5f3e9e4f5370e76de54ac36cf<>res://.godot/imported/sentry_mk2_gun_sheet.png-dc2743167180d6e14df001a13d498854.ctex::
+::res://assets/Enemy/::1794112555
+::res://assets/Enemy/A-10 Jet bomber/::1793604414
+a10_clean.png::CompressedTexture2D::7683385560603473170::1793604403::1793604404::1::::<><><>0<>0<>d72fa4f07119c321aa0c1b027d81de78<>res://.godot/imported/a10_clean.png-404b3c875a910e5cc7042bed3c306819.ctex::
+a10_shadow.png::CompressedTexture2D::7568585238862111791::1793604414::1793604414::1::::<><><>0<>0<>6fd59c64089c7a28895e809c2702643b<>res://.godot/imported/a10_shadow.png-0d5cf30655493a0bd5dcff3105cf5950.ctex::
 ::res://assets/Enemy/AirDropFlight/::1792904661
 paratrooper_sheet.png::CompressedTexture2D::6601870354972673936::1792904545::1792904654::1::::<><><>0<>0<>ae47514f92a5fddd7a9803beedba75fb<>res://.godot/imported/paratrooper_sheet.png-6713ac92895c9c33913cbc0f7dc1c9c3.ctex::
 transport_plane_shadow.png::CompressedTexture2D::1379890991130003307::1792868255::1792868255::1::::<><><>0<>0<>af149f8f5a11569b9d0a59fe2b6b6311<>res://.godot/imported/transport_plane_shadow.png-3181716e00af7552797250b9809e540e.ctex::
@@ -71,6 +108,9 @@ carrier_turret_fire_sheet.png::CompressedTexture2D::2457703308387473722::1792945
 Ballistic_missiles.png::CompressedTexture2D::610642697516927501::1792861870::1792861918::1::::<><><>0<>0<>71f7fe86672cf2e61570dc8e3ee4c5e7<>res://.godot/imported/Ballistic_missiles.png-26ed8a3ea9f4a703777541da68e81c98.ctex::
 ::res://assets/Enemy/Drones/::1791457542
 gun_drone_sheet.png::CompressedTexture2D::5622994080258741609::1791452346::1791457542::1::::<><><>0<>0<>dc79947d02c7ad3497fff681bd682aee<>res://.godot/imported/gun_drone_sheet.png-a41c420af15653d8c16cbcd4ad936769.ctex::
+::res://assets/Enemy/Heavy lift tiltrotor/::1793617210
+tiltrotor.png::CompressedTexture2D::6769951336653375237::1793617202::1793617210::1::::<><><>0<>0<>402b8a8157433356801efa1747e286e2<>res://.godot/imported/tiltrotor.png-89273641f0f96cc2fcec3a2cb1194326.ctex::
+tiltrotor_shadow_cruise.png::CompressedTexture2D::8304902918214688012::1793616840::1793616840::1::::<><><>0<>0<>b686fa25906726d0fd2ac8cc421cb21e<>res://.godot/imported/tiltrotor_shadow_cruise.png-339473b05cf0ab8717b2077c53914008.ctex::
 ::res://assets/Enemy/Helicopter Gunship/::1791363431
 gunship_gun.png::CompressedTexture2D::3656708173479274710::1791362249::1791363431::1::::<><><>0<>0<>ce3e68cf140bdb340f6646a5a0cff246<>res://.godot/imported/gunship_gun.png-8f69775d2e078b52429c1f87d9355f34.ctex::
 gunship_shadow.png::CompressedTexture2D::2456926480966638630::1791362249::1791363431::1::::<><><>0<>0<>d0be646ea153248db3870e09bba3f0e6<>res://.godot/imported/gunship_shadow.png-3c78ca8fd878f4220d3e792a71cf9800.ctex::
@@ -80,6 +120,10 @@ missile_flight.png::CompressedTexture2D::3282698466927875044::1791390103::179139
 Missile_lock_reticle.png::CompressedTexture2D::7360822880159244518::1791390103::1791391308::1::::<><><>0<>0<>b9a5ae3f02463b679550c73c3eea0727<>res://.godot/imported/Missile_lock_reticle.png-cf0efef0b1a8a940410d2d0246b3cf94.ctex::
 missile_pylon.png::CompressedTexture2D::6926016973666209536::1791390103::1791390319::1::::<><><>0<>0<>8a35975f3f1e02f982005fc70eecfac0<>res://.godot/imported/missile_pylon.png-fec4faedfbb395dfd6fb80793fa744d0.ctex::
 strike_heli_sheet.png::CompressedTexture2D::3027779025218594101::1791390103::1791390319::1::::<><><>0<>0<>b72988c643a702a92ccf3644081be639<>res://.godot/imported/strike_heli_sheet.png-e3c36568415c696c2d90db7c7a765489.ctex::
+::res://assets/Enemy/HowitzerGunTanker/::1793971283
+sp_howitzer_gun_sheet.png::CompressedTexture2D::3038714665433739802::1793971282::1793971283::1::::<><><>0<>0<>c7efd8ecb64e83a18f6fbd7f01531156<>res://.godot/imported/sp_howitzer_gun_sheet.png-016efe7fc575a39bc95fa029dbb2c892.ctex::
+sp_howitzer_rws.png::CompressedTexture2D::944399496247887696::1793971282::1793971283::1::::<><><>0<>0<>972e6b6c891c09956d46a80a2d663258<>res://.godot/imported/sp_howitzer_rws.png-309a6010b5c9b2f6cd06b14e7be55bd7.ctex::
+sp_howitzer_vehicle_sheet.png::CompressedTexture2D::3383225676508008863::1793971282::1793971283::1::::<><><>0<>0<>175f30c70e5d89fa3b159583e90f2247<>res://.godot/imported/sp_howitzer_vehicle_sheet.png-319c89799519a7aa971d7b3c66629f53.ctex::
 ::res://assets/Enemy/JetBomber/::1791449651
 jet_bomb.png::CompressedTexture2D::2652419430660069930::1791442547::1791449650::1::::<><><>0<>0<>e1cca6fca1d658110e5cfcc18ab79e78<>res://.godot/imported/jet_bomb.png-f78d6bb6dcf12e1b148640781b14e625.ctex::
 jet_bomber_shadow.png::CompressedTexture2D::2167927910687757287::1791442547::1791449650::1::::<><><>0<>0<>3317449a61b4c2822b05a7b3d5984c0c<>res://.godot/imported/jet_bomber_shadow.png-aa1f40342c33a60ab350a7c4d22a2c7d.ctex::
@@ -87,18 +131,31 @@ jet_bomber_sheet.png::CompressedTexture2D::8698057169030709881::1791442547::1791
 ::res://assets/Enemy/JetFighter/::1791446997
 jet_fighter_shadow.png::CompressedTexture2D::2686151466533147428::1791442547::1791446997::1::::<><><>0<>0<>4a2655f6235d08e1b3114152e5b1c9f5<>res://.godot/imported/jet_fighter_shadow.png-08d4f86dd01b764d5d7c77080c716a72.ctex::
 jet_fighter_sheet.png::CompressedTexture2D::3663032997605263940::1791442547::1791446997::1::::<><><>0<>0<>26bcc8511c11caabebe9f1bc628043d5<>res://.godot/imported/jet_fighter_sheet.png-875254d527e3f826ed177567af66f119.ctex::
+::res://assets/Enemy/Para Tank/::1794112879
+para_tank_body_sheet.png::CompressedTexture2D::8879494449895750383::1794112879::1794112879::1::::<><><>0<>0<>7f4bfa75b8d8ebf1d4263515f12cb277<>res://.godot/imported/para_tank_body_sheet.png-25308053d74a4e24dd85380c69ec306a.ctex::
+para_tank_turret.png::CompressedTexture2D::1838520971973720572::1794112879::1794112879::1::::<><><>0<>0<>331a3bd9b68a00154a3dcc8925f0d4bc<>res://.godot/imported/para_tank_turret.png-11d4b91866f2ff26ae437b4d33a9914d.ctex::
 ::res://assets/Enemy/RailBotGun/::1792954328
 Rail_bot_gun_anima.png::CompressedTexture2D::8316903815611161524::1792954328::1792954328::1::::<><><>0<>0<>04a6364f320ec3b332b3417f5cf5930c<>res://.godot/imported/Rail_bot_gun_anima.png-8a84678f42bf85e09a343f8835a68d29.ctex::
 ::res://assets/Enemy/RocketLaunchTruck/::1792901087
 rocket_truck_sheet.png::CompressedTexture2D::3085083970145491494::1792900668::1792901087::1::::<><><>0<>0<>eb566ca3ac0675c7291ea72158e22033<>res://.godot/imported/rocket_truck_sheet.png-ddf8042a2a43224c335d49429da99337.ctex::
 TruckRocket.png::CompressedTexture2D::8708292317558102747::1792897812::1792897812::1::::<><><>0<>0<>d53c98578672d3e484f992d21bce1cad<>res://.godot/imported/TruckRocket.png-592d28d654edb95035193715bb91635f.ctex::
-::res://assets/Enemy/Soldier/::1790616292
+::res://assets/Enemy/Soldier/::1793690654
 infantry_walk_sheet.png::CompressedTexture2D::3835765616783397914::1790312931::1790616292::1::::<><><>0<>0<>817c437bc038cd5bd301566b0ffc7a67<>res://.godot/imported/infantry_walk_sheet.png-d565513cacb485decbfddbd50199e9bc.ctex::
 Soldier_Animation_sheet.png::CompressedTexture2D::3484002453037685859::1790320338::1790616292::1::::<><><>0<>0<>469fcd6ccde35c4c125892b0dc4874b0<>res://.godot/imported/Soldier_Animation_sheet.png-9b259dc035010db42df7e4c9e862c242.ctex::
+Soldier_infantry_sheet.png::CompressedTexture2D::5444065226270405592::1793690654::1793690654::1::::<><><>0<>0<>6c86dd3788abff5c50292b72ddf1b8a4<>res://.godot/imported/Soldier_infantry_sheet.png-e0d4080e57ae7bbf8dac4960010153c5.ctex::
 Soldier_walk_firing_die_sheet.png::CompressedTexture2D::2277507320017650791::1790584553::1790616292::1::::<><><>0<>0<>866be3e61622f5c2f549606ee16eb03d<>res://.godot/imported/Soldier_walk_firing_die_sheet.png-08079bdd15a20488fb263a09f04f659b.ctex::
-::res://assets/Enemy/SoldierWithRocket/::1790685021
+::res://assets/Enemy/SoldierWithRocket/::1793701568
 rpg_rocket_fire.png::CompressedTexture2D::5079655629828746476::1790684956::1790685021::1::::<><><>0<>0<>26021184dc7e97bf43d084cdb23feddf<>res://.godot/imported/rpg_rocket_fire.png-f8e242f3416e86d826a230d0512176a9.ctex::
-rpg_soldier_sheet.png::CompressedTexture2D::3355425872956180765::1790680095::1790681061::1::::<><><>0<>0<>46514b82d9050e6eda947763ad99eef6<>res://.godot/imported/rpg_soldier_sheet.png-3b3b08fe2def597941a4970946620a39.ctex::
+rpg_soldier_sheet.png::CompressedTexture2D::3355425872956180765::1793701567::1793701568::1::::<><><>0<>0<>46514b82d9050e6eda947763ad99eef6<>res://.godot/imported/rpg_soldier_sheet.png-3b3b08fe2def597941a4970946620a39.ctex::
+::res://assets/Enemy/StealthBomber/::1793468530
+stealth_bomber_fly_sheet.png::CompressedTexture2D::1938316980168661987::1793468529::1793468530::1::::<><><>0<>0<>9e29977206246e5ecd9bf573c28f675a<>res://.godot/imported/stealth_bomber_fly_sheet.png-049a14dfcdf232a11337f37ae079b674.ctex::
+stealth_bomber_shadow.png::CompressedTexture2D::8854817327076261900::1793468529::1793468529::1::::<><><>0<>0<>4f12a6b26eb086471568417244eb0aa1<>res://.godot/imported/stealth_bomber_shadow.png-313fbeb59949fc32b1c32afb0c41a5e5.ctex::
+::res://assets/Enemy/suicide-Heavy-drone/::1793626755
+drone_fly_sheet.png::CompressedTexture2D::8813871843416301500::1793626652::1793626653::1::::<><><>0<>0<>a3d31767042f01e429e2fe700f3ab8db<>res://.godot/imported/drone_fly_sheet.png-c188790f469eea704b5b7df8060cf1e1.ctex::
+drone_shadow.png::CompressedTexture2D::8376686211233121036::1793626755::1793626755::1::::<><><>0<>0<>a96d05a85d89de9d7bba13b6c7845b21<>res://.godot/imported/drone_shadow.png-8551dad200273600c9895ce514bdfb10.ctex::
+::res://assets/Enemy/suicide-light-drone/::1793628542
+delta_fly_sheet.png::CompressedTexture2D::3688183931289480959::1793628542::1793628542::1::::<><><>0<>0<>1c8dd4cf7147158949fb5a67f9b8b149<>res://.godot/imported/delta_fly_sheet.png-d0cb00c48eb7ffe67e5286219dc84028.ctex::
+delta_shadow.png::CompressedTexture2D::6926827847960350882::1793628542::1793628542::1::::<><><>0<>0<>037deec977fcfe5ea9102429cb88ca8d<>res://.godot/imported/delta_shadow.png-ca86fe2faa70eb6bfdd31ece4a8b8f26.ctex::
 ::res://assets/Enemy/Tank-Heavy/::1790876955
 howitzer_body_sheet.png::CompressedTexture2D::2950528288479977214::1790859226::1790873919::1::::<><><>0<>0<>3a3be8de76b0338fe1cd7690cd45afd9<>res://.godot/imported/howitzer_body_sheet.png-baecd00a8c2d34584013b43659bc5006.ctex::
 howitzer_gun.png::CompressedTexture2D::8994990704837293806::1790859226::1790873919::1::::<><><>0<>0<>491cd9873a6889c4a35981f3a866e49f<>res://.godot/imported/howitzer_gun.png-e274230f121bb6249abd372f0913dfbb.ctex::
@@ -108,6 +165,10 @@ laser_tower.png::CompressedTexture2D::3832795870137723303::1790876950::179087695
 apc_body.png::CompressedTexture2D::7828358909577826139::1790615664::1790616291::1::::<><><>0<>0<>82338825224b6bd89b74ff5b0632dcea<>res://.godot/imported/apc_body.png-d3f41ec7acf8305e66c6cce483991d81.ctex::
 apc_body_sheet.png::CompressedTexture2D::1224826468242968719::1790615664::1790616291::1::::<><><>0<>0<>e5631def1908c079d0a372cf4dca7ef9<>res://.godot/imported/apc_body_sheet.png-ce798849bfe91796a9aa52d03b27310e.ctex::
 apc_turret.png::CompressedTexture2D::6050434402866120746::1790615664::1790616291::1::::<><><>0<>0<>e281b84d80e6857f179b94a31152ed10<>res://.godot/imported/apc_turret.png-7ebe671aedea92ac20a4aab104f2d5c1.ctex::
+::res://assets/Enemy/Wheeled Howitzer Gun tanker/::1794074372
+wheeled_howitzer_gun_sheet.png::CompressedTexture2D::3447512709985389849::1794074371::1794074372::1::::<><><>0<>0<>43e30ed2592dcde4a6f2c4071ef26013<>res://.godot/imported/wheeled_howitzer_gun_sheet.png-cc977221238da031277abf7c5f490421.ctex::
+wheeled_howitzer_rws.png::CompressedTexture2D::4888740608621125784::1794074371::1794074371::1::::<><><>0<>0<>1facbaafccb5d13c2739b65f68ce1d41<>res://.godot/imported/wheeled_howitzer_rws.png-7c26c53b359b4c922f8a59d48c3358e1.ctex::
+wheeled_howitzer_vehicle_sheet.png::CompressedTexture2D::7931789547862438560::1794074371::1794074372::1::::<><><>0<>0<>80a75352630ae0a96d31bb4ebe39abec<>res://.godot/imported/wheeled_howitzer_vehicle_sheet.png-1f9625b1f1fc89483f2bc136d25aac51.ctex::
 ::res://assets/environment/::1792749334
 ::res://assets/environment/SectorDetails/::1792773248
 ::res://assets/environment/SectorDetails/Anttina/::1792767777
@@ -121,13 +182,17 @@ RadarAnimation.png::CompressedTexture2D::4003935585168987713::1792753343::179275
 ::res://assets/environment/SectorDetails/SmallFire/::1792773255
 small_fire_sheet.png::CompressedTexture2D::1967015599962212378::1792773255::1792773255::1::::<><><>0<>0<>32ed4c92d906a099ea2bfa25294c8a7d<>res://.godot/imported/small_fire_sheet.png-350ab3a2e3b6653614717a6d72bdfe3c.ctex::
 ::res://assets/environment/tiles/::1790920026
-::res://assets/environment/tiles/Background/::1793211212
+::res://assets/environment/tiles/Background/::1793294263
 Background_2_with_Strock.png::CompressedTexture2D::5084531314051164037::1790312350::1790312369::1::::<><><>0<>0<>2e4af676224ef369c0f24c02593cada7<>res://.godot/imported/Background_2_with_Strock.png-932e92d4f767a49c5205dd7ad82bc95e.ctex::
 Background_with_stroke(Dark).png::CompressedTexture2D::6268863362444209968::1790160406::1790920032::1::::<><><>0<>0<>506e28fffd7181d41bf694a5e3238a7a<>res://.godot/imported/Background_with_stroke(Dark).png-558caff7157c625a13db0e97a7de0f54.ctex::
 Background_with_stroke.png::CompressedTexture2D::4826422482783654047::1790919972::1790920032::1::::<><><>0<>0<>60c4bfd7d68e3e67a215f8eb09731132<>res://.godot/imported/Background_with_stroke.png-22e0c4e6c4a5bf952675df4ff978d62c.ctex::
+desert_atlas.png::CompressedTexture2D::9010580732546757155::1793294159::1793294263::1::::<><><>0<>0<>130e201648bab0c5063c1719ff4ef924<>res://.godot/imported/desert_atlas.png-b5f8bf0a83c2bd3b09e53598802fbe07.ctex::
 grass_mud_atlas.png::CompressedTexture2D::4586493095315014236::1793211180::1793211494::1::::<><><>0<>0<>3953f6788595cc4783dbaf9c40ed366e<>res://.godot/imported/grass_mud_atlas.png-dba3c7949c6e0bfd826a274b5c3f99da.ctex::
 Ground_items.png::CompressedTexture2D::1174047666506577424::1792738095::1792738095::1::::<><><>0<>0<>caacfaadcae3c26552bc0820cc5732e6<>res://.godot/imported/Ground_items.png-074b937746e37c3a6289979836526f20.ctex::
 road_atlas.png::CompressedTexture2D::6372876426521279523::1790151622::1790230570::1::::<><><>0<>0<>0645c96eb8d2ddd494cda6c50e98784f<>res://.godot/imported/road_atlas.png-17e9a9946d4494eb3570f5b37a72261e.ctex::
+snow_atlas.png::CompressedTexture2D::927524620357174335::1793294159::1793294263::1::::<><><>0<>0<>2d51889966ab0fb0efaf3581a3717f26<>res://.godot/imported/snow_atlas.png-6c8ed3da1c8a1866cda88a17b8b1f092.ctex::
+yellow_lawn_mud_atlas.png::CompressedTexture2D::1208405317190696221::1793294159::1793294263::1::::<><><>0<>0<>e9f55a9e3a7746ac66880d3896a73ae4<>res://.godot/imported/yellow_lawn_mud_atlas.png-16d6be61bb11d68b89cc99e50852a820.ctex::
+yellow_lawn_rocks_atlas.png::CompressedTexture2D::1658979962864614640::1793294159::1793294263::1::::<><><>0<>0<>d7cffa9439c059b4bbe0dcaec4d2f7dc<>res://.godot/imported/yellow_lawn_rocks_atlas.png-0368d59361c1f93de0e9507e4b8e2522.ctex::
 ::res://assets/Explosion/::1792750175
 explosion_sheet.png::CompressedTexture2D::7380640769837636160::1792750136::1792750175::1::::<><><>0<>0<>82d3ae1519d2dbc7d92e9c0c861d54b1<>res://.godot/imported/explosion_sheet.png-aec65fc5f2e898e4b1921ee529990efc.ctex::
 ::res://assets/Icons-stages/::1793122630
@@ -139,10 +204,13 @@ stage_03_ironwood.png::CompressedTexture2D::6418527907603132510::1793035710::179
 stage_04_frostpass.png::CompressedTexture2D::1577942641276988880::1793035710::1793035710::1::::<><><>0<>0<>d72de8309884557f431407b15ef2b1a1<>res://.godot/imported/stage_04_frostpass.png-56a4ac7eabfa1c8c735a3af7442fd78d.ctex::
 stage_05_last_stand.png::CompressedTexture2D::1027731304601202300::1793035710::1793035710::1::::<><><>0<>0<>0499255c7faf0521c36ea71b9c1a7b4e<>res://.godot/imported/stage_05_last_stand.png-7991ceb82eb985bcabcb1c8c9310afdc.ctex::
 unchecked.png::CompressedTexture2D::5729130584279820464::1793120406::1793122630::1::::<><><>0<>0<>97515373de1163d47a4f1d21ccbd4fb9<>res://.godot/imported/unchecked.png-01034368df0f333647544b0f607a888d.ctex::
-::res://assets/Icons-weapons/::1793035687
+::res://assets/Icons-weapons/::1794125665
+a10_jet_icon_512.png::CompressedTexture2D::6939713007367481994::1793877821::1793877822::1::::<><><>0<>0<>43d9042b2bee7e388d39944364bbfcc8<>res://.godot/imported/a10_jet_icon_512.png-79001870eeaa7506fc2ca68992568fee.ctex::
+airdrop_plane_icon_512.png::CompressedTexture2D::3350981551142951780::1793878037::1793878037::1::::<><><>0<>0<>0b8bed5a8d7bffdf16891b464c270500<>res://.godot/imported/airdrop_plane_icon_512.png-d4b334bf4a2b6003a6285a48c2df1c0b.ctex::
 AntiAirCraftGun.png::CompressedTexture2D::2767589599820028252::1792171210::1793035687::1::::<><><>0<>0<>5118df3027527409eca821aba24744a6<>res://.godot/imported/AntiAirCraftGun.png-69dd116da3925f1094487c92072b85f4.ctex::
 AntiAirCraftMissile.png::CompressedTexture2D::2360670177215047224::1792171210::1793035687::1::::<><><>0<>0<>2349df3c94e81981c9b27f99f1cd03bc<>res://.godot/imported/AntiAirCraftMissile.png-0372ea376820fccb2a46527b8bbcceb3.ctex::
 AntiAirDefenceSystem.png::CompressedTexture2D::8376518984315012249::1792171210::1793035687::1::::<><><>0<>0<>8ae4df94b8a74bc81b18378971b13013<>res://.godot/imported/AntiAirDefenceSystem.png-3851bb423d15de8768bec5539064adec.ctex::
+ArtilleryGunSystem.png::CompressedTexture2D::8673238737143156022::1793813771::1793813771::1::::<><><>0<>0<>6aab2b4a730162298a2d87830c9f3f23<>res://.godot/imported/ArtilleryGunSystem.png-48a839a98c6af5319c6842bf79431085.ctex::
 BallisticMissile.png::CompressedTexture2D::7325536762882889669::1792900843::1793035687::1::::<><><>0<>0<>7f5656caa536e4ff6fbb90e39f9b1173<>res://.godot/imported/BallisticMissile.png-6d6a49b20873bd0b53eb9d1c5d73add3.ctex::
 carrier_icon.png::CompressedTexture2D::652338882012127706::1792956938::1793035687::1::::<><><>0<>0<>59735fa22bcf626b534099d8b80a420c<>res://.godot/imported/carrier_icon.png-0cba377a9b3742ef365c9e639c978538.ctex::
 Clip path group-3.png::CompressedTexture2D::2728609766101500978::1792171210::1793035687::1::::<><><>0<>0<>c58a5ae905858eb192c7fc07e9dc2e0f<>res://.godot/imported/Clip path group-3.png-45238488b0c4a8e0f1f198eeec69c773.ctex::
@@ -150,42 +218,59 @@ Clip path group-18.png::CompressedTexture2D::1227797725575620193::1792171210::17
 DronCatcher.png::CompressedTexture2D::468721979682136729::1792171210::1793035687::1::::<><><>0<>0<>bc3c479544fa4f4e0b241010087b95d5<>res://.godot/imported/DronCatcher.png-5e2ed328faa858a7c4b68d48bd3d7d75.ctex::
 DroneWithGun.png::CompressedTexture2D::4497980382517800570::1792171210::1793035687::1::::<><><>0<>0<>7416fd88f23012a2b96b95d8743327b1<>res://.godot/imported/DroneWithGun.png-f5068727197b9633ef110a800c259b48.ctex::
 DroneWithRockets.png::CompressedTexture2D::5639132637227878741::1792171210::1793035687::1::::<><><>0<>0<>b89e2265a56268a03be58548fa8659a7<>res://.godot/imported/DroneWithRockets.png-962d0b299dfb40fb8c11f6fb43a915ba.ctex::
+drone_fly_sheet.png::CompressedTexture2D::419576208636237982::1793881380::1793881380::1::::<><><>0<>0<>b472329a73149c7da7107949376a4119<>res://.godot/imported/drone_fly_sheet.png-f36f559a2b556f968387a8207c19579b.ctex::
 GroundMissile.png::CompressedTexture2D::8940834428866803415::1792909208::1793035687::1::::<><><>0<>0<>b6c4c609e8dd8a508bb5951717a1ce90<>res://.godot/imported/GroundMissile.png-dab1e55b454d4eab020ce288a1d04698.ctex::
+HeavyArtilleryGunSystem.png::CompressedTexture2D::1204147699183754228::1793813398::1793813398::1::::<><><>0<>0<>123bec96131db5c52a3a68b3efbaa625<>res://.godot/imported/HeavyArtilleryGunSystem.png-51719339b1e69bf18456bb5e084e834b.ctex::
 HelicopterGunship.png::CompressedTexture2D::6285205596856251106::1792171210::1793035687::1::::<><><>0<>0<>6690e1cf16d996f7a8b3e3f603d768d3<>res://.godot/imported/HelicopterGunship.png-5c50d637af0c5bbd6d6326e4f95ae18d.ctex::
 HelicopterMissileLauncher.png::CompressedTexture2D::8296538917559708585::1792171210::1793035687::1::::<><><>0<>0<>7d51e63c25d6f23b6e67f378df851449<>res://.godot/imported/HelicopterMissileLauncher.png-ecd6a1f7a49fff68dd7ce9d16a20bdba.ctex::
 hover_rail_icon.png::CompressedTexture2D::7626526439913860124::1792952596::1793035687::1::::<><><>0<>0<>4ec120ee9a86952dc7916f4fbe153532<>res://.godot/imported/hover_rail_icon.png-886e55c77af139da6ed97a13ad7f06f2.ctex::
+HowitzerGunTanker.png::CompressedTexture2D::3455977505142934552::1793971473::1793974279::1::::<><><>0<>0<>b23c3c55cb2ac4cb9dd2447963a22b3f<>res://.godot/imported/HowitzerGunTanker.png-3148431be797dc365ea03eeea9687de7.ctex::
 JetBomber.png::CompressedTexture2D::5571203292410714828::1792171210::1793035687::1::::<><><>0<>0<>999c7862296fb632b45e531c923f3d9e<>res://.godot/imported/JetBomber.png-52e29add0c939d5418ee8c1cd9960627.ctex::
 JetFighter.png::CompressedTexture2D::6954982192405762456::1792171210::1793035687::1::::<><><>0<>0<>bd9ddcd0765ab4bd0008a73347edad17<>res://.godot/imported/JetFighter.png-a6491364f06efa0bc69c42abac7ffb1e.ctex::
+LaserDefenseTower.png::CompressedTexture2D::8792197584341428693::1794115711::1794115998::1::::<><><>0<>0<>ee418204a0f22209e08507eeb1b0f2f4<>res://.godot/imported/LaserDefenseTower.png-24c29f157075da462786d12a3e39b6fb.ctex::
 LaserGun.png::CompressedTexture2D::7753458485440030051::1792171210::1793035687::1::::<><><>0<>0<>51411383f8536301704893b649cab1ab<>res://.godot/imported/LaserGun.png-7046bd56219ba78d4b0287d12a24333f.ctex::
+MG-heavy-artillery.png::CompressedTexture2D::2458278237171641272::1793297232::1793297232::1::::<><><>0<>0<>b34a8dbc4b6553708db330fab1b35997<>res://.godot/imported/MG-heavy-artillery.png-9205ae53c721bd47e125246683c58347.ctex::
+MG-Power.png::CompressedTexture2D::8227589678569272438::1793296796::1793296807::1::::<><><>0<>0<>d0987b4ba481ed736ab874fea322ef51<>res://.godot/imported/MG-Power.png-a12c689745c2f50e525a98d97f5ec1cb.ctex::
 MG.png::CompressedTexture2D::6126396977321525638::1792171210::1793035687::1::::<><><>0<>0<>8ce961c883c0cac9e8a54f4af665a77e<>res://.godot/imported/MG.png-27090f1cae2500f47e9cb22b6b5606cb.ctex::
 Mine.png::CompressedTexture2D::9097696828903514713::1792171210::1793035687::1::::<><><>0<>0<>403d32147b26af665b35ea4ba44077b1<>res://.godot/imported/Mine.png-45ce69375688fdebd6e1e2615d59565d.ctex::
 Missile_heavy.png::CompressedTexture2D::3467102299159968559::1792909872::1793035687::1::::<><><>0<>0<>dc24b5e867e98ac910df089ec9be8a63<>res://.godot/imported/Missile_heavy.png-049914bb95fa2ab7cedbe0375ce2ad2a.ctex::
+MLRStruck.png::CompressedTexture2D::90271752660470961::1794125480::1794125665::1::::<><><>0<>0<>87e19c4e8bb2df43d623631a99762ae6<>res://.godot/imported/MLRStruck.png-a0a090aaad8d59d54f1bc04ee21cc60e.ctex::
+ParaTank.png::CompressedTexture2D::7927496099950272342::1794113054::1794113057::1::::<><><>0<>0<>079cf436e5196e21fe00275d01a17a9b<>res://.godot/imported/ParaTank.png-41ff6c00e7734e66fd56f150b92ae33e.ctex::
 rail_bot_icon.png::CompressedTexture2D::8201963432370166661::1792957088::1793035687::1::::<><><>0<>0<>1c49acb294c8916cdf00f99be2f70397<>res://.godot/imported/rail_bot_icon.png-e75ec5c20c1a6b416350fd882f207747.ctex::
 RocketLauncher.png::CompressedTexture2D::3899158508729962620::1792171210::1793035687::1::::<><><>0<>0<>c70b97c85fdc8e8f505b598fe2bc19d4<>res://.godot/imported/RocketLauncher.png-c50a2795024588a0b28dcc0fcb631a98.ctex::
+RocketLauncherHeavy.png::CompressedTexture2D::8337182173711988551::1793812773::1793812773::1::::<><><>0<>0<>20a4bd47cfffec1a216862f752d6ade6<>res://.godot/imported/RocketLauncherHeavy.png-643a4a85143ce76a58b714d90ba828d4.ctex::
+RocketLauncherMk2.png::CompressedTexture2D::6966139959866809113::1794118239::1794118240::1::::<><><>0<>0<>4f7b8941525d6a0815e254c1fb8ae323<>res://.godot/imported/RocketLauncherMk2.png-e86080b6ce6776f7567b6059a4397be6.ctex::
 rocket_truck_icon.png::CompressedTexture2D::306345984833670632::1792924624::1793035687::1::::<><><>0<>0<>a4fedf068b3dbbedb2b19b341ef91d6e<>res://.godot/imported/rocket_truck_icon.png-ee780feb7ea52258f1430e7a41068670.ctex::
+SandBagWall.png::CompressedTexture2D::8042672642231836061::1794122479::1794122754::1::::<><><>0<>0<>ba908cc257661a5864f58a9a20c49c9e<>res://.godot/imported/SandBagWall.png-e611a7c18915f8ef07b3e544988ab8fa.ctex::
 SGun.png::CompressedTexture2D::7294695394947878518::1792171210::1793035687::1::::<><><>0<>0<>3e09a4589c6a081b5cb9577fefca7f4e<>res://.godot/imported/SGun.png-df0109ca84181a3acd61d9c3cd1f81ab.ctex::
+SGunHeavy.png::CompressedTexture2D::8936080605380348244::1793812260::1793812289::1::::<><><>0<>0<>12ed62186fa92693750ac21400084f74<>res://.godot/imported/SGunHeavy.png-a31c38055b52c3b12c5e8e49c675eafa.ctex::
 Soldier.png::CompressedTexture2D::1051692746949755518::1792568758::1793035687::1::::<><><>0<>0<>00e47c0e89a0dacc0067e1e29154bf53<>res://.godot/imported/Soldier.png-4a9ac4de3699c73e7e2f0ca291769de2.ctex::
 SoldierWithRocket.png::CompressedTexture2D::7130909508018373246::1792568966::1793035687::1::::<><><>0<>0<>5fa8889ef7d124ef7f184f7e8714cf1a<>res://.godot/imported/SoldierWithRocket.png-b695766dc13c40be81eb1bcab3526f89.ctex::
+stealth_bomber_icon_512.png::CompressedTexture2D::6299686774056558647::1793878569::1793878569::1::::<><><>0<>0<>128d87198b6c3a98d9fab7c740573001<>res://.godot/imported/stealth_bomber_icon_512.png-94601cb937daa73a4894955c79df278c.ctex::
+SuicideLightDrone.png::CompressedTexture2D::3938881897165439546::1793881511::1793881511::1::::<><><>0<>0<>5cd277aff374313391605a75f5242667<>res://.godot/imported/SuicideLightDrone.png-c68808441c23405acf43babb6b02175d.ctex::
 TankHeavyVehicle.png::CompressedTexture2D::3388441469826876884::1792171210::1793035687::1::::<><><>0<>0<>89f241e54fb34c771b5a0a19510b9f07<>res://.godot/imported/TankHeavyVehicle.png-6424e8aa597e98fbb74bf09eec02d836.ctex::
 TankInfantryFightingVehicle.png::CompressedTexture2D::1197880112759832083::1792569086::1793035687::1::::<><><>0<>0<>fbf74112048b00bb0a62048fb9228b09<>res://.godot/imported/TankInfantryFightingVehicle.png-fccebeba9c48a88285b1afdf089a6280.ctex::
 TankTrap.png::CompressedTexture2D::976930951510036766::1792171210::1793035687::1::::<><><>0<>0<>244c255185e0a289f68ca9f031ac046d<>res://.godot/imported/TankTrap.png-1463642144f1b322515c738d2fee0c04.ctex::
+tiltrotor_icon_512.png::CompressedTexture2D::4228483736763136082::1793878218::1793878218::1::::<><><>0<>0<>7b9562a5db4f88277cc7df861bb2f56c<>res://.godot/imported/tiltrotor_icon_512.png-5561b2f4732d0e4f7ca9e0f2521f746b.ctex::
 Untitled.png::CompressedTexture2D::1912960816869418767::1792171210::1793035687::1::::<><><>0<>0<>980a064971f3d31c63f018f6a73df012<>res://.godot/imported/Untitled.png-b66d077b0d0d92bb05c571f498a5d506.ctex::
-::res://audio/::1792690044
+WheeledHowitzer.png::CompressedTexture2D::5633092698635572515::1794074617::1794075011::1::::<><><>0<>0<>f3e1eb4cb1bfeb764a1b19e0ae907376<>res://.godot/imported/WheeledHowitzer.png-d367bef53ee1877890c3d4bc215f7516.ctex::
+::res://audio/::1793726775
 LICENSE.txt::TextFile::-1::1790746708::0::1::::<><><>0<>0<><>::
-::res://audio/effects/::1790746739
+::res://audio/effects/::1793798958
 bullet_impact.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/impacts/bullet_impact_1.wav<>res://audio/impacts/bullet_impact_2.wav<>res://audio/impacts/bullet_impact_3.wav
 cannon_fire.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/weapons/cannon/cannon_shot_1.wav<>res://audio/weapons/cannon/cannon_shot_2.wav<>res://audio/weapons/cannon/cannon_shot_3.wav
 heavy_impact.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/impacts/heavy_impact_1.wav<>res://audio/impacts/heavy_impact_2.wav
 launcher_launch.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/weapons/rocket/launcher_launch_1.wav<>res://audio/weapons/rocket/launcher_launch_2.wav
 mg_fire.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/weapons/mg/mg_shot_1.wav<>res://audio/weapons/mg/mg_shot_2.wav<>res://audio/weapons/mg/mg_shot_3.wav
-rifle_fire.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/weapons/rifle/rifle_shot_1.wav<>res://audio/weapons/rifle/rifle_shot_2.wav<>res://audio/weapons/rifle/rifle_shot_3.wav
+rifle_fire.tres::Resource/SoundEffect::175991801500574169::1793704134::0::1::::<><><>0<>0<><>::uid://cnjmwnvfpnfh0::::res://Scripts/Audio/sound_effect.gd<>uid://y4n3acetjvqn::::res://audio/weapons/rifle/ak47_shot_1.wav<>uid://3dxx5xqmtuca::::res://audio/weapons/rifle/ak47_shot_2.wav<>uid://ch4s5ssey6w6w::::res://audio/weapons/rifle/ak47_shot_3.wav<>uid://bdbkiwbgb3y0c::::res://audio/weapons/rifle/ak47_shot_4.wav
 rocket_explosion.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/explosions/rocket_explosion_1.wav<>res://audio/explosions/rocket_explosion_2.wav
 rocket_flight.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/weapons/rocket/rocket_flight.wav
 rpg_launch.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/weapons/rocket/rpg_launch_1.wav<>res://audio/weapons/rocket/rpg_launch_2.wav
 sector_destroyed.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/explosions/sector_destroyed.wav
 sector_hit.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/impacts/sector_hit_1.wav<>res://audio/impacts/sector_hit_2.wav
 sg_fire.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/weapons/rifle/sg_shot_1.wav<>res://audio/weapons/rifle/sg_shot_2.wav<>res://audio/weapons/rifle/sg_shot_3.wav
-soldier_death.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/impacts/soldier_death_1.wav<>res://audio/impacts/soldier_death_2.wav
+soldier_death.tres::Resource/SoundEffect::920566849753655447::1793773939::0::1::::<><><>0<>0<><>::uid://cnjmwnvfpnfh0::::res://Scripts/Audio/sound_effect.gd<>uid://bhrgv7s8ntawx::::res://audio/impacts/soldier_death_1.wav<>uid://bcngdcuvuxai5::::res://audio/impacts/soldier_death_2.wav
+soldier_footstep.tres::Resource/SoundEffect::2980434509633262767::1793798958::0::1::::<><><>0<>0<><>::uid://cnjmwnvfpnfh0::::res://Scripts/Audio/sound_effect.gd<>uid://chf6uolar5wna::::res://audio/foley/boot_step_1.wav<>uid://b70l7rr31ecfr::::res://audio/foley/boot_step_2.wav<>uid://8iwhrenp47v5::::res://audio/foley/boot_step_3.wav<>uid://cg34au8ds0t5l::::res://audio/foley/boot_step_4.wav<>uid://c7aooiqh8swbo::::res://audio/foley/boot_step_5.wav<>uid://bfahdgr4l012d::::res://audio/foley/boot_step_6.wav
 turret_destroyed.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/explosions/turret_destroyed_1.wav<>res://audio/explosions/turret_destroyed_2.wav
 vehicle_explosion.tres::Resource/SoundEffect::-1::1790746739::0::1::::<><><>0<>0<><>::res://Scripts/Audio/sound_effect.gd<>res://audio/explosions/vehicle_explosion_1.wav<>res://audio/explosions/vehicle_explosion_2.wav
 ::res://audio/explosions/::1790746737
@@ -196,6 +281,13 @@ turret_destroyed_1.wav::AudioStreamWAV::8101880472394346837::1790746686::1790746
 turret_destroyed_2.wav::AudioStreamWAV::7910583220892650471::1790746686::1790746737::1::::<><><>0<>0<>6da48e104433d8bfca1e89d7b5219b80<>res://.godot/imported/turret_destroyed_2.wav-d2c9192cbbd3f4687d49074838a036d6.sample::
 vehicle_explosion_1.wav::AudioStreamWAV::1514968816977340942::1790746686::1790746737::1::::<><><>0<>0<>1d38c31f18a2033b077f445f330243be<>res://.godot/imported/vehicle_explosion_1.wav-e37e76e5124abadcf8bd8ce9a6ade793.sample::
 vehicle_explosion_2.wav::AudioStreamWAV::8532809953036428561::1790746686::1790746737::1::::<><><>0<>0<>e21577ac39a4e59b8728305b6957618e<>res://.godot/imported/vehicle_explosion_2.wav-6cdfd7b8d093990a38d7e9e4ea47ae1a.sample::
+::res://audio/foley/::1793642012
+boot_step_1.wav::AudioStreamWAV::5276403856620259282::1793641989::1793642012::1::::<><><>0<>0<>402c0758e141873e0825d1c6b585d5ee<>res://.godot/imported/boot_step_1.wav-3146c1dee5f27d7395c057beb672fcf8.sample::
+boot_step_2.wav::AudioStreamWAV::4684799076752743363::1793641989::1793642012::1::::<><><>0<>0<>3099d507843b72f3ac83014ad0845bb0<>res://.godot/imported/boot_step_2.wav-cd56898d13eb15b9d4acaa60e45179ac.sample::
+boot_step_3.wav::AudioStreamWAV::2334096036173796576::1793641989::1793642012::1::::<><><>0<>0<>e7f36c1cc235f83e5dc1c85906e74608<>res://.godot/imported/boot_step_3.wav-6470e49520fb142914251a09b8338d8a.sample::
+boot_step_4.wav::AudioStreamWAV::5253538900725212123::1793641989::1793642012::1::::<><><>0<>0<>34a3400b516eed34ad0433f982de5e65<>res://.godot/imported/boot_step_4.wav-f5f5ab07b8b5b795a0b20835d36a9bf1.sample::
+boot_step_5.wav::AudioStreamWAV::7019759848083189256::1793641989::1793642012::1::::<><><>0<>0<>40f9d2c93f1705cff2f7275ae0d4288c<>res://.godot/imported/boot_step_5.wav-40660de20c532618332a021b4233e7b6.sample::
+boot_step_6.wav::AudioStreamWAV::2737795620949459417::1793641989::1793642012::1::::<><><>0<>0<>968c1d012da6709736de212374ad505c<>res://.godot/imported/boot_step_6.wav-0f9a7d9da24c28a301b9723ddbfff9a5.sample::
 ::res://audio/impacts/::1790746737
 bullet_impact_1.wav::AudioStreamWAV::2421293077188525294::1790746686::1790746737::1::::<><><>0<>0<>c11b92df0df278ca3833215e815f35b5<>res://.godot/imported/bullet_impact_1.wav-e985cf8035d09997d2c01c9a7ebb27a0.sample::
 bullet_impact_2.wav::AudioStreamWAV::2810253918643268338::1790746686::1790746737::1::::<><><>0<>0<>80e0517656c1316ecc6207fbca6fc89f<>res://.godot/imported/bullet_impact_2.wav-237ab039e516cc96a298c130c888109a.sample::
@@ -206,6 +298,8 @@ sector_hit_1.wav::AudioStreamWAV::6807542118593519756::1790746686::1790746737::1
 sector_hit_2.wav::AudioStreamWAV::4470552672283265701::1790746686::1790746737::1::::<><><>0<>0<>0acaabcc08359c42b0cbc4c18f223383<>res://.godot/imported/sector_hit_2.wav-d88ad229b9c094791fd607fcc133be11.sample::
 soldier_death_1.wav::AudioStreamWAV::2913240524678118539::1790746686::1790746737::1::::<><><>0<>0<>b505a599b33f14d07419a61fa24cce75<>res://.godot/imported/soldier_death_1.wav-d8cff029f962598dca109dd9d1ab169e.sample::
 soldier_death_2.wav::AudioStreamWAV::2554005078034819910::1790746686::1790746737::1::::<><><>0<>0<>d5eea10c312936a3e3d86f602234e519<>res://.godot/imported/soldier_death_2.wav-26871dfd04ac6cea4c640eb0d6726eae.sample::
+::res://audio/music/::1793641127
+war_theme.wav::AudioStreamWAV::5000428761585378235::1793641116::1793641127::1::::<><><>0<>0<>6f2be98c637f9c2f2e234c1638637bf0<>res://.godot/imported/war_theme.wav-0a934203df3ff81476c50bd6252340d9.sample::
 ::res://audio/teaser/::1792741876
 heli.ogg::AudioStreamOggVorbis::2376817047479041253::1792741874::1792741876::1::::<><><>0<>0<>da2cae48433443344c0cf9c2bc5172f1<>res://.godot/imported/heli.ogg-daffaba78a69e9091e2fb32d66a6b00d.oggvorbisstr::
 hit.ogg::AudioStreamOggVorbis::1738939134006610156::1792691671::1792692121::1::::<><><>0<>0<>22111f9b11f2ab180cd88907a265bd41<>res://.godot/imported/hit.ogg-afc5990a858335612658b1fda835c99f.oggvorbisstr::
@@ -225,6 +319,24 @@ whoosh.ogg::AudioStreamOggVorbis::430410309950136967::1792691671::1792692121::1:
 ::res://audio/ui/::1790746737
 defeat.wav::AudioStreamWAV::4093745730827571040::1790746686::1790746737::1::::<><><>0<>0<>f3e89cf8770e907cd0371f37a816a20c<>res://.godot/imported/defeat.wav-44cdb2b9deb7d79e6ae5953472ab92b5.sample::
 victory.wav::AudioStreamWAV::3684616356715366264::1790746686::1790746737::1::::<><><>0<>0<>79d87fb0cb36a500cd1abf79b8535d54<>res://.godot/imported/victory.wav-b40e8ed2f9b34278ecc9c1c5138f3761.sample::
+::res://audio/vehicles/::1793800747
+a10_flight_loop.wav::AudioStreamWAV::8998904875665262662::1793800567::1793800747::1::::<><><>0<>0<>e03e73d3a810e4eec2226c907097c05c<>res://.godot/imported/a10_flight_loop.wav-bccd718cca7d1abb1eeb40eb7a813b8f.sample::
+air_drop_flight_loop.wav::AudioStreamWAV::1800154127722052786::1793800461::1793800522::1::::<><><>0<>0<>cf1451516e43cab43a6dd440af8d9b21<>res://.godot/imported/air_drop_flight_loop.wav-ccb811814a6d0b17c1ef2dd1f808495d.sample::
+ballistic_launcher_engine_loop.wav::AudioStreamWAV::8586690441265356962::1793799784::1793799845::1::::<><><>0<>0<>03e4c305f4b271bb4ae804059caa3bc9<>res://.godot/imported/ballistic_launcher_engine_loop.wav-cdf9b2be7ad604e8bb8fbf96f27c9276.sample::
+drone_with_gun_flight_loop.wav::AudioStreamWAV::4468113608450951805::1793799396::1793799460::1::::<><><>0<>0<>d64a766908c015467cac9d6fcbd4ee1b<>res://.godot/imported/drone_with_gun_flight_loop.wav-6bb8ac6b7b0bbb90e0d1baf385d28ec8.sample::
+heavy_drone_flight_loop.wav::AudioStreamWAV::6651611004258099097::1793769588::1793769706::1::::<><><>0<>0<>0603121176dd4bbeec309c394f631448<>res://.godot/imported/heavy_drone_flight_loop.wav-e6e61e378f44d7620b57c5add1578673.sample::
+heavy_tank_engine_loop.wav::AudioStreamWAV::6418119602054463120::1793767542::1793767590::1::::<><><>0<>0<>84434f4162a5fa1f982c34702c8c65cb<>res://.godot/imported/heavy_tank_engine_loop.wav-8b742b73b5e723e8633fc2f8f5323a23.sample::
+heli_gunship_rotor_loop.wav::AudioStreamWAV::9044452603137527440::1793797037::1793797105::1::::<><><>0<>0<>78f20007f65a6c648cf1bfbdcb37c6ed<>res://.godot/imported/heli_gunship_rotor_loop.wav-6c61891c8472cd7d64cbc7ac0e148b2c.sample::
+heli_missile_rotor_loop.wav::AudioStreamWAV::4714583414038805348::1793789466::1793789555::1::::<><><>0<>0<>d84810cfdd22cb5d536aad4a1dc562ff<>res://.godot/imported/heli_missile_rotor_loop.wav-4fd51c660ec6ca801b0af7f1b2bdbfdf.sample::
+ifv_engine_loop.wav::AudioStreamWAV::3745903297596454802::1793726775::1793726805::1::::<><><>0<>0<>1337e87e3710424b39de86a3feac59d3<>res://.godot/imported/ifv_engine_loop.wav-94eb3155d9519b6f1b91f041a3cbbdfe.sample::
+jet_bomber_flight_loop.wav::AudioStreamWAV::3929580279902122260::1793774793::1793774802::1::::<><><>0<>0<>a9f25039d6e43c054794f4e8b05b36b3<>res://.godot/imported/jet_bomber_flight_loop.wav-8befd8d64707d382a3a6c05497d900ce.sample::
+jet_fighter_flight_loop.wav::AudioStreamWAV::7045669063147810250::1793773590::1793773638::1::::<><><>0<>0<>a2cd50a85f053c65902259f7875f4cae<>res://.godot/imported/jet_fighter_flight_loop.wav-f7868b19e15e07648d31f389dfde7c4d.sample::
+LICENSE.txt::TextFile::-1::1793800592::0::1::::<><><>0<>0<><>::
+light_drone_flight_loop.wav::AudioStreamWAV::1185258130217688387::1793768651::1793768729::1::::<><><>0<>0<>198ec36d218762e5258aa2b242804771<>res://.godot/imported/light_drone_flight_loop.wav-5fa6855a56d8f4f4395a330f86fdc6c8.sample::
+rail_bot_drive_loop.wav::AudioStreamWAV::3960641178049442582::1793771773::1793771860::1::::<><><>0<>0<>6a6abff612895840032cc786bb94625e<>res://.godot/imported/rail_bot_drive_loop.wav-521d5237311366e3bec8f81ee38ef3f7.sample::
+rocket_truck_engine_loop.wav::AudioStreamWAV::201319743401992077::1793770949::1793771003::1::::<><><>0<>0<>269b75b19c499b3aa32d9f1ade29592b<>res://.godot/imported/rocket_truck_engine_loop.wav-72840727d66d6b6cd7169a5804afe255.sample::
+stealth_bomber_flight_loop.wav::AudioStreamWAV::8077931788648169618::1793770301::1793770348::1::::<><><>0<>0<>0612bdc8233d4950d9839e6c83090e59<>res://.godot/imported/stealth_bomber_flight_loop.wav-60d1a6c13a752bd74a3a1fc9a5c90979.sample::
+tiltrotor_rotor_loop.wav::AudioStreamWAV::5992997553335485513::1793798546::1793798547::1::::<><><>0<>0<>ede4a0edde454bbde9f2ae59d3a30208<>res://.godot/imported/tiltrotor_rotor_loop.wav-488eb189f1b8a5f1b5cb815fdde62067.sample::
 ::res://audio/weapons/::1790746685
 ::res://audio/weapons/cannon/::1790746737
 cannon_shot_1.wav::AudioStreamWAV::7732492984830851954::1790746686::1790746737::1::::<><><>0<>0<>193514480d0c74a707d52e4e5c0a88fa<>res://.godot/imported/cannon_shot_1.wav-66d94afae2d26f5180c89ca8f8f147dd.sample::
@@ -234,7 +346,11 @@ cannon_shot_3.wav::AudioStreamWAV::5146500258436018668::1790746686::1790746737::
 mg_shot_1.wav::AudioStreamWAV::5316301094889806861::1790746686::1790746737::1::::<><><>0<>0<>64729206f875a5f7e1ac3e5b6b9749d3<>res://.godot/imported/mg_shot_1.wav-8110fa2e2b4f1797a8606c5332166b8a.sample::
 mg_shot_2.wav::AudioStreamWAV::8698384680816869601::1790746686::1790746737::1::::<><><>0<>0<>6c5e62c00fa40529d4678bf045868069<>res://.godot/imported/mg_shot_2.wav-fbd98995cd13485fbff4f7e776813c35.sample::
 mg_shot_3.wav::AudioStreamWAV::6226477909418533751::1790746686::1790746737::1::::<><><>0<>0<>a73029dcdffd8b237c1d6cd573cf8b23<>res://.godot/imported/mg_shot_3.wav-da72c4c2e4cdeb949bea3d703b241510.sample::
-::res://audio/weapons/rifle/::1790746737
+::res://audio/weapons/rifle/::1793704026
+ak47_shot_1.wav::AudioStreamWAV::1745238528612931321::1793704020::1793704026::1::::<><><>0<>0<>73d549461280bf9675b53f2cfcebdf8f<>res://.godot/imported/ak47_shot_1.wav-9cc62941b391d9fcbcddf5cc5a79719a.sample::
+ak47_shot_2.wav::AudioStreamWAV::1972919931195306028::1793704020::1793704026::1::::<><><>0<>0<>44bf6cd72aba23484330af3d978e616f<>res://.godot/imported/ak47_shot_2.wav-afaa26c0c0235e793e3a414940d787fa.sample::
+ak47_shot_3.wav::AudioStreamWAV::5325177680848946308::1793704020::1793704026::1::::<><><>0<>0<>f938905d7b528de553b62db4a08aa22a<>res://.godot/imported/ak47_shot_3.wav-7eff579aa7a08a23033de4577524e87e.sample::
+ak47_shot_4.wav::AudioStreamWAV::2599674205973747364::1793704020::1793704026::1::::<><><>0<>0<>422e34a704bd0a3c0ae08a5546e1147c<>res://.godot/imported/ak47_shot_4.wav-8c686aae27eb684384eb36d385c2d16c.sample::
 rifle_shot_1.wav::AudioStreamWAV::2885854678990110189::1790746686::1790746737::1::::<><><>0<>0<>50dfe8df4840389c58ea1e33e023e3b4<>res://.godot/imported/rifle_shot_1.wav-b7fe6b69077dc915cb9769ab2fed5747.sample::
 rifle_shot_2.wav::AudioStreamWAV::496286332914571821::1790746686::1790746737::1::::<><><>0<>0<>53efa7d5e509c769d4c32829cb81ae6e<>res://.godot/imported/rifle_shot_2.wav-34900945855bf32c8917b4e36688dfd8.sample::
 rifle_shot_3.wav::AudioStreamWAV::5664372436626291911::1790746686::1790746737::1::::<><><>0<>0<>2a8b0bd15a0ff19a8a9c55e356c5bb27<>res://.godot/imported/rifle_shot_3.wav-b800c48eed7ff4d1785b0ec71204fab3.sample::
@@ -249,104 +365,157 @@ rpg_launch_1.wav::AudioStreamWAV::8717222893141244856::1790746686::1790746737::1
 rpg_launch_2.wav::AudioStreamWAV::2751163516472698727::1790746686::1790746737::1::::<><><>0<>0<>83ed9382374fe9ae5c5bce3ab01e0398<>res://.godot/imported/rpg_launch_2.wav-08da708e20ca56a572299484cb860865.sample::
 ::res://audio/weapons/shotgun/::1790746685
 ::res://data/::1792169042
-::res://data/weapons/::1792998346
-anti_aircraft_gun.tres::Resource/WeaponData::8143061040212191553::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cnsffb18tqf8s::::res://scenes/Defenders/Tower/AntiAirCraftGun/AntiAirCraftGun.tscn
-anti_aircraft_missile.tres::Resource/WeaponData::2257456324585101943::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cx2u0sdp0a4jb::::res://scenes/Defenders/Tower/AntiAirCraftMissile/AntiAirCraftMissile.tscn
-anti_air_defence_system.tres::Resource/WeaponData::6169243491939988816::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://b4e8vupxjo3c6::::res://scenes/Defenders/Tower/AntiAirDefenceSystem/AntiAirDefenceSystem.tscn
-drone_catcher.tres::Resource/WeaponData::1824101155193337341::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cbo6bhb5ivrs6::::res://scenes/Defenders/Tower/DroneCatcher/DronCatcher.tscn
-electromagnetic_railgun.tres::Resource/WeaponData::7380496576913168734::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://57e26tutmv0v::::res://scenes/Defenders/Tower/Electromagnetic railgun/ElectromagneticRailgun.tscn
-ground_missile.tres::Resource/WeaponData::5685946810975346997::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://88f1ih517v3l::::res://scenes/Defenders/GroundMissile/GroundMissile.tscn
-ground_missile_heavy.tres::Resource/WeaponData::443656965060996759::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cf36vvgdr7t3y::::res://scenes/Defenders/GroundMissile/GroundMissileHeavy.tscn
-laser_gun.tres::Resource/WeaponData::3981553445865328898::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dcuxydgt1t4tn::::res://scenes/Defenders/Tower/LaserGun/LaserGun.tscn
-mg.tres::Resource/WeaponData::4942552729234338060::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dlvbhduv2liog::::res://scenes/Defenders/Tower/MG/MG.tscn
-mine.tres::Resource/WeaponData::5928485264474700200::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dn3qa3d1l4j1v::::res://scenes/Defenders/MineAndTrap/Mine/Mine.tscn
-rocket_launcher.tres::Resource/WeaponData::996134265613065403::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://bqwecs4vkgcm7::::res://scenes/Defenders/Tower/Rocket Launcher/RocketLauncher.tscn
-sg.tres::Resource/WeaponData::442338724991350881::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://flr3gcvfirs6::::res://scenes/Defenders/Tower/ShortGun/SGun.tscn
-tank_trap.tres::Resource/WeaponData::2266601626710852814::1792998346::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://bsgrww8cv75rj::::res://scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn
-weapon_catalog.tres::Resource/WeaponCatalog::256987748419512668::1792952138::0::1::::<><><>0<>0<><>::uid://btixvbemvg8s3::::res://Scripts/Weapons/weapon_catalog.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://ccoheei6wnen1::::res://data/weapons/mg.tres<>uid://gkjiv3carfaf::::res://data/weapons/sg.tres<>uid://ogsgk2m044eh::::res://data/weapons/rocket_launcher.tres<>uid://cqp2jy1tw651e::::res://data/weapons/mine.tres<>uid://bwyxurxt1wpkc::::res://data/weapons/laser_gun.tres<>uid://doata4u23luld::::res://data/weapons/anti_aircraft_gun.tres<>uid://7fr8gcybjv7l::::res://data/weapons/anti_aircraft_missile.tres<>uid://ct5oslb4a2m8g::::res://data/weapons/anti_air_defence_system.tres<>uid://08uxdr6cnffx::::res://data/weapons/drone_catcher.tres<>uid://7j7uk4shqc7w::::res://data/weapons/tank_trap.tres<>uid://cnakyirtbgrtl::::res://data/weapons/ground_missile.tres<>uid://gk57285ydbsx::::res://data/weapons/ground_missile_heavy.tres<>res://data/weapons/electromagnetic_railgun.tres
+::res://data/weapons/::1794417303
+anti_aircraft_gun.tres::Resource/WeaponData::8143061040212191553::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cnsffb18tqf8s::::res://scenes/Defenders/Tower/AntiAirCraftGun/AntiAirCraftGun.tscn
+anti_aircraft_missile.tres::Resource/WeaponData::2257456324585101943::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cx2u0sdp0a4jb::::res://scenes/Defenders/Tower/AntiAirCraftMissile/AntiAirCraftMissile.tscn
+anti_air_defence_system.tres::Resource/WeaponData::6169243491939988816::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://b4e8vupxjo3c6::::res://scenes/Defenders/Tower/AntiAirDefenceSystem/AntiAirDefenceSystem.tscn
+artillery_gun_system.tres::Resource/WeaponData::7483487108819861752::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cx3upmgox8efb::::res://scenes/Defenders/Tower/ArtilleryGunSystem/ArtilleryGunSystem.tscn
+drone_catcher.tres::Resource/WeaponData::1824101155193337341::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cbo6bhb5ivrs6::::res://scenes/Defenders/Tower/DroneCatcher/DronCatcher.tscn
+electromagnetic_railgun.tres::Resource/WeaponData::7380496576913168734::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://57e26tutmv0v::::res://scenes/Defenders/Tower/Electromagnetic railgun/ElectromagneticRailgun.tscn
+ground_missile.tres::Resource/WeaponData::5685946810975346997::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://88f1ih517v3l::::res://scenes/Defenders/GroundMissile/GroundMissile.tscn
+ground_missile_heavy.tres::Resource/WeaponData::443656965060996759::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://cf36vvgdr7t3y::::res://scenes/Defenders/GroundMissile/GroundMissileHeavy.tscn
+heavy_artillery_gun_system.tres::Resource/WeaponData::1689795665071894822::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://de3ojlc7qfbo0::::res://scenes/Defenders/Tower/HeavyArtilleryGunSystem/HeavyArtilleryGunSystem.tscn
+laser_defense_tower.tres::Resource/WeaponData::8171528662829771213::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dfxvvf1l8c003::::res://scenes/Defenders/Tower/Laser defense tower/LaserDefenseTower.tscn
+laser_gun.tres::Resource/WeaponData::3981553445865328898::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dcuxydgt1t4tn::::res://scenes/Defenders/Tower/LaserGun/LaserGun.tscn
+mg.tres::Resource/WeaponData::4942552729234338060::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dlvbhduv2liog::::res://scenes/Defenders/Tower/MG/MG.tscn
+mg_heavy_artillery.tres::Resource/WeaponData::1972742359062629847::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://38ty4vaee77m::::res://scenes/Defenders/Tower/MG-heavy-artillery/MG-heavy-artillery.tscn
+mg_power.tres::Resource/WeaponData::8757190688155499334::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://bbo503l1yxued::::res://scenes/Defenders/Tower/MG-Power/MG-Power.tscn
+mine.tres::Resource/WeaponData::5928485264474700200::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dn3qa3d1l4j1v::::res://scenes/Defenders/MineAndTrap/Mine/Mine.tscn
+mlrs_truck.tres::Resource/WeaponData::4997010078003234655::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://bgyr0bys7o8t6::::res://scenes/Defenders/Multiple Launch Rocket System truck/MLRStruck.tscn
+rocket_launcher.tres::Resource/WeaponData::996134265613065403::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://bqwecs4vkgcm7::::res://scenes/Defenders/Tower/Rocket Launcher/RocketLauncher.tscn
+rocket_launcher_heavy.tres::Resource/WeaponData::9122459005329830677::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dhodkl3scp7ds::::res://scenes/Defenders/Tower/RocketLauncherHeavy/RocketLauncherHeavy.tscn
+rocket_launcher_mk2.tres::Resource/WeaponData::2360162518519673888::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://x306aw31xnme::::res://scenes/Defenders/Tower/Rocket Launcher Mk II/RocketLauncherMk2.tscn
+sand_bag_wall.tres::Resource/WeaponData::7080993139668383326::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://b7m4x5k3wa788::::res://scenes/Defenders/MineAndTrap/SandBagWall/SandBagWall.tscn
+sg.tres::Resource/WeaponData::442338724991350881::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://flr3gcvfirs6::::res://scenes/Defenders/Tower/ShortGun/SGun.tscn
+short_gun_heavy.tres::Resource/WeaponData::6457709345819821230::1794417303::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://dap3e26y2qy0s::::res://scenes/Defenders/Tower/ShortGunHeavy/ShortGunHeavy.tscn
+tank_trap.tres::Resource/WeaponData::2266601626710852814::1794302124::0::1::::<><><>0<>0<><>::uid://csghe3ihtk0ku::::res://Scripts/Weapons/weapon_placement_rules.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://bsgrww8cv75rj::::res://scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn
+weapon_catalog.tres::Resource/WeaponCatalog::256987748419512668::1794417303::0::1::::<><><>0<>0<><>::uid://btixvbemvg8s3::::res://Scripts/Weapons/weapon_catalog.gd<>uid://b3opv0a2lrerh::::res://Scripts/Weapons/weapon_data.gd<>uid://ccoheei6wnen1::::res://data/weapons/mg.tres<>uid://gkjiv3carfaf::::res://data/weapons/sg.tres<>uid://ogsgk2m044eh::::res://data/weapons/rocket_launcher.tres<>uid://cqp2jy1tw651e::::res://data/weapons/mine.tres<>uid://bwyxurxt1wpkc::::res://data/weapons/laser_gun.tres<>uid://doata4u23luld::::res://data/weapons/anti_aircraft_gun.tres<>uid://7fr8gcybjv7l::::res://data/weapons/anti_aircraft_missile.tres<>uid://ct5oslb4a2m8g::::res://data/weapons/anti_air_defence_system.tres<>uid://08uxdr6cnffx::::res://data/weapons/drone_catcher.tres<>uid://7j7uk4shqc7w::::res://data/weapons/tank_trap.tres<>uid://cnakyirtbgrtl::::res://data/weapons/ground_missile.tres<>uid://gk57285ydbsx::::res://data/weapons/ground_missile_heavy.tres<>uid://ddffx2tj1k1e5::::res://data/weapons/electromagnetic_railgun.tres<>uid://dw1bwe1p1q5j3::::res://data/weapons/mg_power.tres<>uid://3du1p4rmraqp::::res://data/weapons/mg_heavy_artillery.tres<>uid://d278tjp0wtebl::::res://data/weapons/rocket_launcher_heavy.tres<>uid://devb664p8n2k7::::res://data/weapons/artillery_gun_system.tres<>uid://ycsxnag83vxu::::res://data/weapons/heavy_artillery_gun_system.tres<>uid://dool5a8l84wc0::::res://data/weapons/laser_defense_tower.tres<>uid://8vjsc3cjbcfw::::res://data/weapons/rocket_launcher_mk2.tres<>uid://c75c6mmsij1di::::res://data/weapons/sand_bag_wall.tres<>uid://cdgua47pxcfop::::res://data/weapons/mlrs_truck.tres<>res://data/weapons/short_gun_heavy.tres
 ::res://Fonts/::1790763417
 BlackOpsOne-Regular.ttf::FontFile::7779136827700832170::1403472948::1790763417::1::::<><><>0<>0<>8fa17f3bba3a343ab3ae5faf92b390da<>res://.godot/imported/BlackOpsOne-Regular.ttf-14b28897d8225d17ec510ef5b4f24492.fontdata::
-::res://scenes/::1793205725
-game.tscn::PackedScene::8160438009626133686::1793205725::0::1::::<><><>0<>0<><>::uid://bv8ep4btkqo5c::::res://scenes/WarScene.tscn<>uid://c1fubcm2xhugc::::res://scenes/UI/CommonBGTiles.tscn<>uid://duexditimnraa::::res://Scripts/Weapons/weapon_placement_manager.gd<>uid://dwqsytsi86ke::::res://data/weapons/weapon_catalog.tres<>uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf<>uid://buuvt8y4fifkp::::res://assets/Enemy/Tank-Heavy/laser_tower.png<>uid://b1rw4oftxss17::::res://Scripts/Animation/RichTextAnimation.gd<>uid://dqi4u0esqi6sh::::res://Scripts/Game/game.gd
+::res://scenes/::1794736870
+game.tscn::PackedScene::8160438009626133686::1794736197::0::1::::<><><>0<>0<><>::uid://bv8ep4btkqo5c::::res://scenes/WarScene.tscn<>uid://c1fubcm2xhugc::::res://scenes/UI/CommonBGTiles.tscn<>uid://duexditimnraa::::res://Scripts/Weapons/weapon_placement_manager.gd<>uid://dwqsytsi86ke::::res://data/weapons/weapon_catalog.tres<>uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf<>uid://buuvt8y4fifkp::::res://assets/Enemy/Tank-Heavy/laser_tower.png<>uid://b1rw4oftxss17::::res://Scripts/Animation/RichTextAnimation.gd<>uid://dqi4u0esqi6sh::::res://Scripts/Game/game.gd
 LandingPage.tscn::PackedScene::4793937354016954242::1793205240::0::1::::<><><>0<>0<><>::uid://dxjfc652s0a5f::::res://Scripts/landing_page.gd<>uid://cxvbqtpkoih2w::::res://scenes/CommonBackground/CommonBackground.tscn<>uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf
-WarScene.tscn::PackedScene::3928782046454634102::1793024284::0::1::::<><><>0<>0<><>::uid://qyynm6tp0w77::::res://assets/environment/tiles/Background/Ground_items.png<>uid://cw2clxjb03xhj::::res://assets/environment/tiles/Background/road_atlas.png<>uid://jwjrn7fo2goe::::res://Scripts/War/war_ground.gd<>uid://bxbsh7vjrfsgv::::res://assets/environment/SectorDetails/RadarStation/RadarAnimation.png<>uid://pl3cjbgsglil::::res://assets/environment/SectorDetails/Anttina/Anttina_anim.png<>uid://caf4mi7q1hrkc::::res://assets/environment/SectorDetails/FuelTank/FuelTank.png<>uid://cpsia6emlyoq4::::res://assets/environment/SectorDetails/Barrecks/barracks_animations.png<>uid://cgh252jygc6ua::::res://assets/Defenders/MineAndTraps/explosion_sheet.png<>uid://3a3pvia6144m::::res://assets/environment/SectorDetails/SmallFire/small_fire_sheet.png<>res://audio/effects/sector_destroyed.tres<>res://audio/effects/sector_hit.tres<>uid://bnc0yar3m1tjg::::res://Scripts/War/sector.gd<>uid://cqxanmk65n7kt::::res://Scripts/War/war_scene.gd
+WarScene.tscn::PackedScene::3928782046454634102::1794736870::0::1::::<><><>0<>0<><>::uid://qyynm6tp0w77::::res://assets/environment/tiles/Background/Ground_items.png<>uid://cw2clxjb03xhj::::res://assets/environment/tiles/Background/road_atlas.png<>uid://jwjrn7fo2goe::::res://Scripts/War/war_ground.gd<>uid://bxbsh7vjrfsgv::::res://assets/environment/SectorDetails/RadarStation/RadarAnimation.png<>uid://pl3cjbgsglil::::res://assets/environment/SectorDetails/Anttina/Anttina_anim.png<>uid://caf4mi7q1hrkc::::res://assets/environment/SectorDetails/FuelTank/FuelTank.png<>uid://cpsia6emlyoq4::::res://assets/environment/SectorDetails/Barrecks/barracks_animations.png<>uid://cgh252jygc6ua::::res://assets/Defenders/MineAndTraps/explosion_sheet.png<>uid://3a3pvia6144m::::res://assets/environment/SectorDetails/SmallFire/small_fire_sheet.png<>res://audio/effects/sector_destroyed.tres<>res://audio/effects/sector_hit.tres<>uid://bnc0yar3m1tjg::::res://Scripts/War/sector.gd<>uid://cqxanmk65n7kt::::res://Scripts/War/war_scene.gd
 ::res://scenes/CommonBackground/::1792567464
 CommonBackground.tscn::PackedScene::6430627015180552424::1792574004::0::1::::<><><>0<>0<><>::uid://c1fubcm2xhugc::::res://scenes/UI/CommonBGTiles.tscn<>uid://bqwecs4vkgcm7::::res://scenes/Defenders/Tower/Rocket Launcher/RocketLauncher.tscn<>res://scenes/Defenders/Tower/MG/mg_bullet.tscn<>uid://ddpcfovgsan4w::::res://Scripts/UI/centered_content.gd
-::res://scenes/Defenders/::1792871141
+::res://scenes/Defenders/::1793884222
 ::res://scenes/Defenders/GroundMissile/::1793035687
 GroundMissile.tscn::PackedScene::2384706753943923383::1792911870::0::1::::<><><>0<>0<><>::uid://omxq7h0uh7va::::res://assets/Defenders/GroundMissile/Missile.png<>uid://dc4vxbc10n5uo::::res://assets/Enemy/Helicopter Missile launcher/Missile_lock_reticle.png<>uid://ddcgvbafujxa0::::res://Scripts/Defenders/GroundMissile/ground_missile.gd
 GroundMissileHeavy.tscn::PackedScene::5183509003557285132::1793035687::0::1::::<><><>0<>0<><>::uid://bpnqwytskn4ul::::res://assets/Icons-weapons/Missile_heavy.png<>uid://cesqlglqdjlwk::::res://scenes/Defenders/GroundMissile/ground_missile_heavy.gd<>uid://dc4vxbc10n5uo::::res://assets/Enemy/Helicopter Missile launcher/Missile_lock_reticle.png
 ground_missile_heavy.gd::GDScript::5091746989992917338::1792911257::0::1::::<>Node2D<><>0<>0<><>::
-::res://scenes/Defenders/MineAndTrap/::1791740839
+::res://scenes/Defenders/MineAndTrap/::1794119019
 ::res://scenes/Defenders/MineAndTrap/Mine/::1791602568
 Mine.tscn::PackedScene::8130492543857050437::1791602568::0::1::::<><><>0<>0<><>::uid://dcxxcr0a2xe3r::::res://Scripts/Defenders/MineAndTrap/Mine/mine.gd<>uid://cw6grkg43y1bp::::res://assets/Defenders/MineAndTraps/Mine/mine_armed_sheet.png<>uid://cgh252jygc6ua::::res://assets/Defenders/MineAndTraps/explosion_sheet.png
-::res://scenes/Defenders/MineAndTrap/Tank Trap/::1792598033
-TankTrap.tscn::PackedScene::3663278818657456019::1792598033::0::1::::<><><>0<>0<><>::uid://bb8cfalf8v57t::::res://Scripts/Defenders/MineAndTrap/TankTrap/tank_trap.gd<>uid://l1b44c3iwbrh::::res://assets/Defenders/MineAndTraps/Tank Trap/fortified_tank_trap.png
-::res://scenes/Defenders/Tower/::1792950661
-::res://scenes/Defenders/Tower/AntiAirCraftGun/::1792598169
-AntiAirCraftGun.tscn::PackedScene::5722767742400715992::1792598169::0::1::::<><><>0<>0<><>::uid://ds1g3bub6dj1w::::res://assets/Defenders/Tower/AntiAirCraftGun/flak_base.png<>uid://28k7gxl2xvr3::::res://Scripts/Defenders/Tower/AntiAirCraftGun/anti_air_craft_gun.gd<>uid://byors8timk6wf::::res://assets/Defenders/Tower/AntiAirCraftGun/flak_turret.png<>uid://dvssufw7qxd8l::::res://assets/Defenders/Tower/AntiAirCraftGun/flak_barrel.png<>res://audio/effects/mg_fire.tres<>res://audio/effects/turret_destroyed.tres
-::res://scenes/Defenders/Tower/AntiAirCraftMissile/::1792598344
+::res://scenes/Defenders/MineAndTrap/SandBagWall/::1794122133
+SandBagWall.tscn::PackedScene::4659039671659072611::1794122470::0::1::::<><><>0<>0<><>::uid://stb1tdodxqfs::::res://assets/Defenders/MineAndTraps/SandBagWall/sandbag_barricade_sheet.png<>uid://c1jtsr8crd7jg::::res://Scripts/Defenders/MineAndTrap/SandBagWall/sand_bag_wall.gd<>uid://dtahou2llqhvx::::res://assets/Defenders/MineAndTraps/SandBagWall/sandbag_destroy_fx.png
+::res://scenes/Defenders/MineAndTrap/Tank Trap/::1794408349
+TankTrap.tscn::PackedScene::3663278818657456019::1794408349::0::1::::<><><>0<>0<><>::uid://bb8cfalf8v57t::::res://Scripts/Defenders/MineAndTrap/TankTrap/tank_trap.gd<>uid://l1b44c3iwbrh::::res://assets/Defenders/MineAndTraps/Tank Trap/fortified_tank_trap.png
+::res://scenes/Defenders/Multiple Launch Rocket System truck/::1794125665
+MLRSMissile.tscn::PackedScene::1224836860826825109::1794125665::0::1::::<><><>0<>0<><>::res://scenes/Defenders/Tower/AntiAirCraftMissile/AAMissile.tscn<>uid://cbpw7se1nlhn6::::res://Scripts/Defenders/MLRStruck/mlrs_missile.gd
+MLRStruck.tscn::PackedScene::2858175735803227865::1794125454::0::1::::<><><>0<>0<><>::uid://yk3j8okn65dy::::res://assets/Defenders/Multiple Launch Rocket System truck/mlrs_chassis_sheet.png<>uid://fyumthqa18s2::::res://Scripts/Defenders/MLRStruck/mlr_struck.gd<>uid://blsm7b7b14nkm::::res://assets/Defenders/Multiple Launch Rocket System truck/mlrs_launcher.png<>uid://p73mkvvkmgit::::res://assets/Defenders/Multiple Launch Rocket System truck/MTRS_rocket.png<>uid://rpk5ccrl4nqj::::res://scenes/Defenders/Multiple Launch Rocket System truck/MLRSMissile.tscn<>res://audio/effects/launcher_launch.tres<>res://audio/effects/turret_destroyed.tres
+::res://scenes/Defenders/Tower/::1794117456
+::res://scenes/Defenders/Tower/AntiAirCraftGun/::1794914012
+AntiAirCraftGun.tscn::PackedScene::5722767742400715992::1794914012::0::1::::<><><>0<>0<><>::uid://ds1g3bub6dj1w::::res://assets/Defenders/Tower/AntiAirCraftGun/flak_base.png<>uid://28k7gxl2xvr3::::res://Scripts/Defenders/Tower/AntiAirCraftGun/anti_air_craft_gun.gd<>uid://byors8timk6wf::::res://assets/Defenders/Tower/AntiAirCraftGun/flak_turret.png<>uid://dvssufw7qxd8l::::res://assets/Defenders/Tower/AntiAirCraftGun/flak_barrel.png<>res://audio/effects/mg_fire.tres<>res://audio/effects/turret_destroyed.tres
+::res://scenes/Defenders/Tower/AntiAirCraftMissile/::1794737879
 AAMissile.tscn::PackedScene::-1::1791440110::0::1::::<><><>0<>0<><>::
-AntiAirCraftMissile.tscn::PackedScene::6444182905893202007::1792598344::0::1::::<><><>0<>0<><>::uid://6i70gklsojhc::::res://Scripts/Defenders/Tower/AntiAirCraftMissile/anti_air_craft_missile.gd<>uid://lxelvjwrnyl0::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_base_sheet.png<>uid://dxft6rxbg2nlh::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_launcher_sheet.png<>uid://bq6jcs8riqub6::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_loaded.png<>res://audio/effects/turret_destroyed.tres
+AntiAirCraftMissile.tscn::PackedScene::6444182905893202007::1794737879::0::1::::<><><>0<>0<><>::uid://6i70gklsojhc::::res://Scripts/Defenders/Tower/AntiAirCraftMissile/anti_air_craft_missile.gd<>uid://lxelvjwrnyl0::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_base_sheet.png<>uid://dxft6rxbg2nlh::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_launcher_sheet.png<>uid://bq6jcs8riqub6::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_loaded.png<>res://audio/effects/turret_destroyed.tres
 ::res://scenes/Defenders/Tower/AntiAirDefenceSystem/::1792897301
 AntiAirDefenceSystem.tscn::PackedScene::4432196897342269043::1792897301::0::1::::<><><>0<>0<><>::uid://co3a1xpayrlgt::::res://Scripts/Defenders/Tower/AntiAirDefenceSystem/anti_air_defence_system.gd<>uid://dliksuu6lra8k::::res://assets/Defenders/Tower/AntiAirDefenceSystem/sam_base_sheet.png<>res://scenes/Defenders/Tower/AntiAirDefenceSystem/InterceptorMissile.tscn<>uid://ciph01grny4a0::::res://assets/Defenders/Tower/AntiAirDefenceSystem/sam_launcher_sheet.png<>uid://bwggklk8l52d4::::res://assets/Defenders/Tower/AntiAirDefenceSystem/sam_reload_sheet.png<>res://audio/effects/turret_destroyed.tres
 InterceptorMissile.tscn::PackedScene::-1::1791445723::0::1::::<><><>0<>0<><>::
+::res://scenes/Defenders/Tower/ArtilleryGunSystem/::1793357167
+ArtilleryGunSystem.tscn::PackedScene::6446229115155685107::1793361456::0::1::::<><><>0<>0<><>::uid://dw7urwe3eby47::::res://Scripts/Defenders/Tower/ArtilleryGunSystem/artillery_gun_system.gd<>uid://brsav55jr6ba1::::res://assets/Defenders/Tower/ArtilleryGunSystem/howitzer_base_fire_sheet.png<>uid://dlbfcpj6vh8tm::::res://assets/Defenders/Tower/ArtilleryGunSystem/howitzer_gun_fire_sheet.png<>res://scenes/Defenders/Tower/ArtilleryGunSystem/artillery_shell.tscn<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres
+artillery_shell.tscn::PackedScene::-1::1793357189::0::1::::<><><>0<>0<><>::res://audio/effects/rocket_explosion.tres<>res://audio/effects/rocket_flight.tres<>res://Scripts/Defenders/Tower/ArtilleryGunSystem/artillery_shell.gd
 ::res://scenes/Defenders/Tower/DroneCatcher/::1792598683
 CaptureBlast.tscn::PackedScene::-1::1791538419::0::1::::<><><>0<>0<><>::
 CatcherNet.tscn::PackedScene::-1::1791537581::0::1::::<><><>0<>0<><>::
 DronCatcher.tscn::PackedScene::4873815882733591151::1792598683::0::1::::<><><>0<>0<><>::uid://tka31nug2p7g::::res://assets/Defenders/Tower/DroneCatcher/catcher_base.png<>uid://cem5fhcymcyqy::::res://assets/Defenders/Tower/DroneCatcher/catcher_turret_sheet.png<>uid://cm4oja0h7k7c1::::res://Scripts/Defenders/Tower/DroneCatcher/drone_catcher.gd<>res://audio/effects/turret_destroyed.tres
-::res://scenes/Defenders/Tower/Electromagnetic railgun/::1793012781
-ElectromagneticRailgun.tscn::PackedScene::2172018140187116427::1793012781::0::1::::<><><>0<>0<><>::uid://6e72g60h6nl::::res://Scripts/Electromagnetic Railgun/electromagnetic_railgun.gd<>uid://coakq22xgyecf::::res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_hull_sheet.png<>uid://besaan38vkym3::::res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_turret_fire_sheet.png<>res://audio/effects/cannon_fire.tres<>res://audio/effects/turret_destroyed.tres
+::res://scenes/Defenders/Tower/Electromagnetic railgun/::1793810885
+ElectromagneticRailgun.tscn::PackedScene::2172018140187116427::1793810885::0::1::::<><><>0<>0<><>::uid://6e72g60h6nl::::res://Scripts/Defenders/Tower/Electromagnetic Railgun/electromagnetic_railgun.gd<>uid://coakq22xgyecf::::res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_hull_sheet.png<>uid://besaan38vkym3::::res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_turret_fire_sheet.png<>res://audio/effects/cannon_fire.tres<>res://audio/effects/turret_destroyed.tres
+::res://scenes/Defenders/Tower/HeavyArtilleryGunSystem/::1793878055
+HeavyArtilleryGunSystem.tscn::PackedScene::7498686695110954529::1794113106::0::1::::<><><>0<>0<><>::uid://rto11idmbdq3::::res://assets/Defenders/Tower/HeavyArtilleryGunSystem/heavy_gun_base_fire_sheet.png<>uid://dilbvgts1xfyl::::res://assets/Defenders/Tower/HeavyArtilleryGunSystem/heavy_gun_recoil_sheet.png<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres<>uid://b30u7xikh0m3d::::res://Scripts/Defenders/Tower/HeavyArtilleryGunSystem/heavy_artillery_gun_system.gd<>res://scenes/Defenders/Tower/HeavyArtilleryGunSystem/heavy_artillery_shell.tscn
+heavy_artillery_shell.tscn::PackedScene::-1::1793362819::0::1::::<><><>0<>0<><>::
+::res://scenes/Defenders/Tower/Laser defense tower/::1794116067
+LaserDefenseTower.tscn::PackedScene::7558999819458601170::1794117285::0::1::::<><><>0<>0<><>::uid://dp1n0w10ujd18::::res://assets/Defenders/Tower/Laser defense tower/laser_tower_base_sheet.png<>uid://cpcc07fxlsifs::::res://assets/Defenders/Tower/Laser defense tower/laser_tower_gun_sheet.png<>uid://b6hcty86t8pkm::::res://Scripts/Defenders/Tower/Laser defense tower/laser_defense_tower.gd<>uid://bohegwq0v4dld::::res://scenes/Defenders/Tower/LaserGun/Laser.tscn<>res://audio/effects/turret_destroyed.tres<>res://audio/effects/cannon_fire.tres
 ::res://scenes/Defenders/Tower/LaserGun/::1792598783
 Laser.tscn::PackedScene::3383769903034134237::1791360530::0::1::::<><><>0<>0<><>::res://Scripts/Defenders/Tower/LaserGun/laser_beam.gd
 LaserGun.tscn::PackedScene::7342366811061585311::1792598783::0::1::::<><><>0<>0<><>::uid://c2ebk1bwinjdd::::res://assets/Defenders/Tower/LaserGun/laser_base_sheet.png<>uid://tltdj8k7ltql::::res://assets/Defenders/Tower/LaserGun/laser_gun_sheet.png<>uid://4eaeqtvtvdjv::::res://Scripts/Defenders/Tower/LaserGun/laser_gun.gd<>uid://bohegwq0v4dld::::res://scenes/Defenders/Tower/LaserGun/Laser.tscn<>res://audio/effects/turret_destroyed.tres
 ::res://scenes/Defenders/Tower/MG/::1792598869
 MG.tscn::PackedScene::7974764670939821226::1792598869::0::1::::<><><>0<>0<><>::uid://cm2kcmv4fnofo::::res://Scripts/Defenders/Tower/MG/mg.gd<>uid://klc0gmxrwe21::::res://assets/Defenders/Tower/MG/mg_nest_base.png<>uid://c16gm0mof4rar::::res://assets/Defenders/Tower/MG/mg_nest_gun.png<>res://audio/effects/mg_fire.tres<>res://audio/effects/turret_destroyed.tres
 mg_bullet.tscn::PackedScene::-1::1790746811::0::1::::<><><>0<>0<><>::res://audio/effects/bullet_impact.tres<>res://Scripts/Defenders/Tower/MG/mg_bullet.gd
+::res://scenes/Defenders/Tower/MG-heavy-artillery/::1794984987
+MG-heavy-artillery.tscn::PackedScene::2034610125288747244::1794984987::0::1::::<><><>0<>0<><>::uid://b1ychdpppe7x5::::res://assets/Defenders/Tower/MG-heavy-artillery/artillery_base.png<>uid://ci2fn83k8idow::::res://Scripts/Defenders/Tower/MgHeavyArtillery/mg_heavy_artillery.gd<>uid://dfx8neky76tnq::::res://assets/Defenders/Tower/MG-heavy-artillery/artillery_gun_fire_sheet.png<>res://audio/effects/mg_fire.tres<>res://audio/effects/turret_destroyed.tres
+::res://scenes/Defenders/Tower/MG-Power/::1794913565
+MG-Power.tscn::PackedScene::2487378459379559571::1794913565::0::1::::<><><>0<>0<><>::uid://yejfsvqbclaa::::res://assets/Defenders/Tower/MG-Power/artillery_base.png<>uid://46g12l4pisr3::::res://Scripts/Defenders/Tower/MG/mg_power.gd<>uid://bvviwv5afcyhn::::res://assets/Defenders/Tower/MG-Power/artillery_gun_fire_sheet.png<>res://audio/effects/mg_fire.tres<>res://audio/effects/turret_destroyed.tres
 ::res://scenes/Defenders/Tower/Rocket Launcher/::1792918494
 rocket.tscn::PackedScene::-1::1790746811::0::1::::<><><>0<>0<><>::res://audio/effects/rocket_explosion.tres<>res://audio/effects/rocket_flight.tres<>res://Scripts/Defenders/Tower/Rocket Launcher/rocket.gd
 RocketLauncher.tscn::PackedScene::3555105923237186416::1792918494::0::1::::<><><>0<>0<><>::uid://dqf2aq4w0rab5::::res://assets/Defenders/Tower/Rocket Launcher/rocket_launcher_base.png<>uid://bjyo7w2npt3qn::::res://Scripts/Defenders/Tower/Rocket Launcher/rocket_launcher.gd<>uid://cdhfm8ty3ygmf::::res://assets/Defenders/Tower/Rocket Launcher/rocket_launcher_arm_empty.png<>uid://d2nfw21f8euqn::::res://assets/Defenders/Tower/Rocket Launcher/rocket.png<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres
+::res://scenes/Defenders/Tower/Rocket Launcher Mk II/::1794810233
+RocketLauncherMk2.tscn::PackedScene::1673719300512185128::1794810233::0::1::::<><><>0<>0<><>::uid://2v5ulni5tphl::::res://assets/Defenders/Tower/Rocket Launcher Mk II/rocket_launcher_mk2_base.png<>uid://mb4ddtmh81o0::::res://Scripts/Defenders/Tower/Rocket Launcher Mk II/rocket_launcher_mk2.gd<>uid://cpg1p1wspk85h::::res://assets/Defenders/Tower/Rocket Launcher Mk II/rocket_launcher_mk2_launcher_sheet.png<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres
+::res://scenes/Defenders/Tower/RocketLauncherHeavy/::1793664480
+RocketLauncherHeavy.tscn::PackedScene::7679685875852227280::1793688418::0::1::::<><><>0<>0<><>::uid://dked1wbxsmyx2::::res://Scripts/Defenders/Tower/RocketLauncherHeavy/rocket_launcher_heavy.gd<>uid://ndu0borotwit::::res://assets/Defenders/Tower/RocketLauncherHeavy/RocketLauncherHeavyBase.png<>uid://8plas751ymgw::::res://assets/Defenders/Tower/RocketLauncherHeavy/RocketLauncherHeavy.png<>uid://d2nfw21f8euqn::::res://assets/Defenders/Tower/Rocket Launcher/rocket.png<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres
 ::res://scenes/Defenders/Tower/ShortGun/::1792598913
 SGun.tscn::PackedScene::374734883782056439::1792598913::0::1::::<><><>0<>0<><>::uid://c8eu41f1lxnmq::::res://assets/Defenders/Tower/ShortGun/SG_base.png<>uid://dbvtkwppu0gwv::::res://Scripts/Defenders/Tower/ShortGun/sg.gd<>uid://bnk4cojsyvn3y::::res://assets/Defenders/Tower/ShortGun/SG_Gun.png<>res://audio/effects/sg_fire.tres<>res://audio/effects/turret_destroyed.tres
-::res://scenes/Enemy/::1792954151
+::res://scenes/Defenders/Tower/ShortGunHeavy/::1794486427
+ShortGunHeavy.tscn::PackedScene::7191936403509859892::1794486427::0::1::::<><><>0<>0<><>::uid://c46owch6t7we::::res://assets/Defenders/Tower/ShortGunHeavy/sentry_mk2_base.png<>uid://iqhxs4vw8537::::res://Scripts/Defenders/Tower/ShortGunHeavy/short_gun_heavy.gd<>uid://rjjhf0x4p52s::::res://assets/Defenders/Tower/ShortGunHeavy/sentry_mk2_gun_sheet.png<>res://audio/effects/sg_fire.tres<>res://audio/effects/turret_destroyed.tres
+::res://scenes/Enemy/::1794112564
+::res://scenes/Enemy/A-10 Jet bomber/::1794850896
+A10JetBomber.tscn::PackedScene::3232679379183650593::1794850896::0::1::::<><><>0<>0<><>::uid://b2pb0h6t2fle2::::res://Scripts/Enemy/A10JetBomber/a_10_jet_bomber.gd<>uid://dhp5icxw1705s::::res://assets/Enemy/A-10 Jet bomber/a10_clean.png<>uid://bd137wlqirtpy::::res://assets/Enemy/JetBomber/jet_bomb.png<>uid://df3jq1a2f13jn::::res://assets/Enemy/A-10 Jet bomber/a10_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd<>uid://d1hewbypbfep7::::res://audio/vehicles/a10_flight_loop.wav
 ::res://scenes/Enemy/AirDropFlight/::1792924234
-AirDropFlight.tscn::PackedScene::3331119442960189259::1792924234::0::1::::<><><>0<>0<><>::uid://01hsegifsyli::::res://assets/Enemy/AirDropFlight/transport_plane_sheet.png<>uid://cpn25idcrqa4p::::res://Scripts/Enemy/AirDropFlight/air_drop_flight.gd<>uid://cq2tx0ksehrhh::::res://scenes/Enemy/AirDropFlight/AirDropParachute.tscn<>uid://twourdcohu5h::::res://assets/Enemy/AirDropFlight/transport_plane_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
+AirDropFlight.tscn::PackedScene::3331119442960189259::1793800485::0::1::::<><><>0<>0<><>::uid://01hsegifsyli::::res://assets/Enemy/AirDropFlight/transport_plane_sheet.png<>uid://cpn25idcrqa4p::::res://Scripts/Enemy/AirDropFlight/air_drop_flight.gd<>uid://cq2tx0ksehrhh::::res://scenes/Enemy/AirDropFlight/AirDropParachute.tscn<>uid://twourdcohu5h::::res://assets/Enemy/AirDropFlight/transport_plane_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
 AirDropParachute.tscn::PackedScene::5952797090431985393::1792922882::0::1::::<><><>0<>0<><>::uid://dw51mg60qvgta::::res://Scripts/Enemy/AirDropFlight/air_drop_parachute.gd<>uid://c1b83tji6365i::::res://assets/Enemy/AirDropFlight/paratrooper_sheet.png
-::res://scenes/Enemy/ArmoredPersonnelCarrier/::1792948164
-ArmoredPersonnelCarrier.tscn::PackedScene::357547714621032002::1792948164::0::1::::<><><>0<>0<><>::uid://c6gc2ky33p1gm::::res://Scripts/Enemy/ArmoredPersonnelCarrier/armored_personnel_carrier.gd<>uid://blehovr5eaaek::::res://assets/Enemy/ArmoredPersonnelCarrier/carrier_drive_sheet.png<>uid://bbasaqwshbln3::::res://assets/Enemy/ArmoredPersonnelCarrier/carrier_turret_fire_sheet.png<>res://audio/effects/cannon_fire.tres<>res://audio/effects/vehicle_explosion.tres
+::res://scenes/Enemy/ArmoredPersonnelCarrier/::1794839505
+ArmoredPersonnelCarrier.tscn::PackedScene::357547714621032002::1794839505::0::1::::<><><>0<>0<><>::uid://c6gc2ky33p1gm::::res://Scripts/Enemy/ArmoredPersonnelCarrier/armored_personnel_carrier.gd<>uid://blehovr5eaaek::::res://assets/Enemy/ArmoredPersonnelCarrier/carrier_drive_sheet.png<>uid://bbasaqwshbln3::::res://assets/Enemy/ArmoredPersonnelCarrier/carrier_turret_fire_sheet.png<>res://audio/effects/cannon_fire.tres<>res://audio/effects/vehicle_explosion.tres<>uid://dulpsi2xfs86a::::res://audio/vehicles/ballistic_launcher_engine_loop.wav
 ::res://scenes/Enemy/Ballistic missiles/::1792871088
 BallisticMissiles.tscn::PackedScene::2791699320526058575::1792871088::0::1::::<><><>0<>0<><>::uid://ix2gwucam542::::res://assets/Enemy/Ballistic missiles/Ballistic_missiles.png<>uid://bybb020xwjdli::::res://Scripts/Enemy/BallisticMissile/ballistic_missiles.gd<>uid://s0fjp14hs2au::::res://assets/Defenders/Tower/AntiAirDefenceSystem/sam_missile.png
-::res://scenes/Enemy/Drones/::1792897184
-DroneWithGun.tscn::PackedScene::1411837973587187264::1792861055::0::1::::<><><>0<>0<><>::uid://dirj2rqg2ou0y::::res://Scripts/Enemy/Drones/drone_with_gun.gd<>uid://cmd25j71ff8fd::::res://assets/Enemy/Drones/gun_drone_sheet.png<>uid://bnk4cojsyvn3y::::res://assets/Defenders/Tower/ShortGun/SG_Gun.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
-DroneWithRockets.tscn::PackedScene::7522728332469380155::1792897184::0::1::::<><><>0<>0<><>::uid://bqupl7eo8ksyy::::res://Scripts/Enemy/Drones/drone_with_rockets.gd<>uid://cmd25j71ff8fd::::res://assets/Enemy/Drones/gun_drone_sheet.png<>uid://bq6jcs8riqub6::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_loaded.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
-::res://scenes/Enemy/Helicopter Gunship/::1792861236
-HelicopterGunship.tscn::PackedScene::1583108881635362881::1792861236::0::1::::<><><>0<>0<><>::uid://bbafhqr7s2kyw::::res://assets/Enemy/Helicopter Gunship/gunship_shadow.png<>uid://cjyv2q3uhdino::::res://assets/Enemy/Helicopter Gunship/gunship_sheet.png<>uid://bsdlpjp4h5yyg::::res://assets/Enemy/Helicopter Gunship/gunship_gun.png<>uid://d2qgfp3hr38g6::::res://Scripts/Enemy/Helicopter Gunship/progress_bar.gd<>uid://b612pbn022smc::::res://Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
-::res://scenes/Enemy/Helicopter Missile launcher/::1792897262
-HelicopterMissileLauncher.tscn::PackedScene::4437263699923972096::1792897262::0::1::::<><><>0<>0<><>::uid://c5xaqtyxv4frs::::res://assets/Enemy/Helicopter Missile launcher/missile_pylon.png<>uid://c0wgprvcinn3l::::res://Scripts/Enemy/Helicopter Missile launcher/helicopter_missile_launcher.gd<>uid://bjexcwm3qpemv::::res://assets/Enemy/Helicopter Missile launcher/strike_heli_sheet.png<>uid://bbafhqr7s2kyw::::res://assets/Enemy/Helicopter Gunship/gunship_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
+::res://scenes/Enemy/Drones/::1794839682
+DroneWithGun.tscn::PackedScene::1411837973587187264::1794839614::0::1::::<><><>0<>0<><>::uid://dirj2rqg2ou0y::::res://Scripts/Enemy/Drones/drone_with_gun.gd<>uid://cmd25j71ff8fd::::res://assets/Enemy/Drones/gun_drone_sheet.png<>uid://bnk4cojsyvn3y::::res://assets/Defenders/Tower/ShortGun/SG_Gun.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd<>uid://b4wngcfe7y3th::::res://audio/vehicles/drone_with_gun_flight_loop.wav
+DroneWithRockets.tscn::PackedScene::7522728332469380155::1794839682::0::1::::<><><>0<>0<><>::uid://bqupl7eo8ksyy::::res://Scripts/Enemy/Drones/drone_with_rockets.gd<>uid://cmd25j71ff8fd::::res://assets/Enemy/Drones/gun_drone_sheet.png<>uid://bq6jcs8riqub6::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_loaded.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd<>uid://b4wngcfe7y3th::::res://audio/vehicles/drone_with_gun_flight_loop.wav
+::res://scenes/Enemy/Heavy-lift tiltrotor/::1794851828
+HeavyLiftTiltrotor.tscn::PackedScene::4891862644299442489::1794851828::0::1::::<><><>0<>0<><>::uid://dqk7sjt24m67a::::res://assets/Enemy/Heavy lift tiltrotor/tiltrotor_shadow_cruise.png<>uid://dg8yoywdbm2wi::::res://Scripts/Enemy/HeavyLiftTiltrotor/heavy_lift_tiltrotor.gd<>uid://c3podyql0lrld::::res://assets/Enemy/Heavy lift tiltrotor/tiltrotor.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd<>uid://crnb1886gbfi4::::res://audio/vehicles/tiltrotor_rotor_loop.wav
+::res://scenes/Enemy/Helicopter Gunship/::1794839774
+HelicopterGunship.tscn::PackedScene::1583108881635362881::1794839774::0::1::::<><><>0<>0<><>::uid://bbafhqr7s2kyw::::res://assets/Enemy/Helicopter Gunship/gunship_shadow.png<>uid://cjyv2q3uhdino::::res://assets/Enemy/Helicopter Gunship/gunship_sheet.png<>uid://bsdlpjp4h5yyg::::res://assets/Enemy/Helicopter Gunship/gunship_gun.png<>uid://d2qgfp3hr38g6::::res://Scripts/Enemy/Helicopter Gunship/progress_bar.gd<>uid://b612pbn022smc::::res://Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd<>uid://d14g2v1xg8rpg::::res://audio/vehicles/heli_gunship_rotor_loop.wav
+::res://scenes/Enemy/Helicopter Missile launcher/::1794840289
+HelicopterMissileLauncher.tscn::PackedScene::4437263699923972096::1794840289::0::1::::<><><>0<>0<><>::uid://c5xaqtyxv4frs::::res://assets/Enemy/Helicopter Missile launcher/missile_pylon.png<>uid://c0wgprvcinn3l::::res://Scripts/Enemy/Helicopter Missile launcher/helicopter_missile_launcher.gd<>uid://bjexcwm3qpemv::::res://assets/Enemy/Helicopter Missile launcher/strike_heli_sheet.png<>uid://bbafhqr7s2kyw::::res://assets/Enemy/Helicopter Gunship/gunship_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
 LockReticle.tscn::PackedScene::-1::1791393256::0::1::::<><><>0<>0<><>::
 Missile.tscn::PackedScene::-1::1791393246::0::1::::<><><>0<>0<><>::
+::res://scenes/Enemy/HowitzerGunTanker/::1794840470
+HowitzerGunTanker.tscn::PackedScene::4446046905338366268::1794840470::0::1::::<><><>0<>0<><>::uid://dlpfmnpgah3m3::::res://Scripts/Enemy/HowitzerGunTanker/howitzer_gun_tanker.gd<>uid://bog4h548iqll4::::res://assets/Enemy/HowitzerGunTanker/sp_howitzer_vehicle_sheet.png<>uid://bjj8glxi2ekgw::::res://assets/Enemy/HowitzerGunTanker/sp_howitzer_gun_sheet.png<>uid://npqeeyjd11u7::::res://assets/Enemy/HowitzerGunTanker/sp_howitzer_rws.png<>res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres<>uid://cxo8qy6lr175u::::res://audio/vehicles/heavy_tank_engine_loop.wav
 ::res://scenes/Enemy/JetBomber/::1792927394
 Bomb.tscn::PackedScene::-1::1791451582::0::1::::<><><>0<>0<><>::
 JetBomber.tscn::PackedScene::4621507557628585850::1792927394::0::1::::<><><>0<>0<><>::uid://dwlmohq6v8ilx::::res://Scripts/Enemy/JetBomber/jet_bomber.gd<>uid://dv6ny31i1giaj::::res://assets/Enemy/JetBomber/jet_bomber_sheet.png<>uid://bd137wlqirtpy::::res://assets/Enemy/JetBomber/jet_bomb.png<>uid://55fprcxpytlv::::res://assets/Enemy/JetBomber/jet_bomber_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
-::res://scenes/Enemy/JetFighter/::1792927336
-JetFighter.tscn::PackedScene::7769474427541792199::1792927336::0::1::::<><><>0<>0<><>::uid://bf5lhnscsp04o::::res://Scripts/Enemy/JetFighter/jet_fighter.gd<>uid://bsgnva0prw1ho::::res://assets/Enemy/JetFighter/jet_fighter_sheet.png<>uid://bq6jcs8riqub6::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_loaded.png<>uid://bejgr0wvstbf5::::res://assets/Enemy/JetFighter/jet_fighter_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
-::res://scenes/Enemy/RailBotGun/::1792957675
-RailBotGun.tscn::PackedScene::2461654193719130733::1792957675::0::1::::<><><>0<>0<><>::uid://dqq1gqqnbofpc::::res://assets/Enemy/RailBotGun/Rail_bot_gun_anima.png<>uid://besaan38vkym3::::res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_turret_fire_sheet.png<>uid://drnsao7n3ohsi::::res://Scripts/Enemy/RailBotGun/rail_bot_gun.gd<>res://audio/effects/cannon_fire.tres<>res://audio/effects/vehicle_explosion.tres
-::res://scenes/Enemy/RocketLaunchTruck/::1792998346
-RocketLaunchTruck.tscn::PackedScene::4605407737836003460::1792998346::0::1::::<><><>0<>0<><>::uid://bj7o485a7tovm::::res://assets/Enemy/RocketLaunchTruck/rocket_truck_sheet.png<>uid://dwcmkjkulc8tr::::res://assets/Enemy/RocketLaunchTruck/TruckRocket.png<>uid://cymg23bht20kn::::res://Scripts/Enemy/RocketLaunchTruck/rocket_launch_truck.gd
-::res://scenes/Enemy/Soldier/::1790683428
+::res://scenes/Enemy/JetFighter/::1794840574
+JetFighter.tscn::PackedScene::7769474427541792199::1794840574::0::1::::<><><>0<>0<><>::uid://bf5lhnscsp04o::::res://Scripts/Enemy/JetFighter/jet_fighter.gd<>uid://bsgnva0prw1ho::::res://assets/Enemy/JetFighter/jet_fighter_sheet.png<>uid://bq6jcs8riqub6::::res://assets/Defenders/Tower/AntiAirCraftMissile/scud_loaded.png<>uid://bejgr0wvstbf5::::res://assets/Enemy/JetFighter/jet_fighter_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
+::res://scenes/Enemy/Para Tank/::1794840016
+ParaTank.tscn::PackedScene::3195979189316449537::1794840016::0::1::::<><><>0<>0<><>::uid://cqjt3xjq24l8u::::res://Scripts/Enemy/Para Tank/para_tank.gd<>uid://dyrj8gtxk31sd::::res://assets/Enemy/Para Tank/para_tank_body_sheet.png<>uid://1guf3ukxrntk::::res://assets/Enemy/Para Tank/para_tank_turret.png<>res://audio/effects/cannon_fire.tres<>res://audio/effects/vehicle_explosion.tres<>uid://btmsqk6a26hpq::::res://audio/vehicles/ifv_engine_loop.wav
+::res://scenes/Enemy/RailBotGun/::1793772040
+RailBotGun.tscn::PackedScene::2461654193719130733::1793772040::0::1::::<><><>0<>0<><>::uid://dqq1gqqnbofpc::::res://assets/Enemy/RailBotGun/Rail_bot_gun_anima.png<>uid://besaan38vkym3::::res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_turret_fire_sheet.png<>uid://drnsao7n3ohsi::::res://Scripts/Enemy/RailBotGun/rail_bot_gun.gd<>res://audio/effects/cannon_fire.tres<>res://audio/effects/vehicle_explosion.tres<>uid://bwotgf4p4ldjq::::res://audio/vehicles/rail_bot_drive_loop.wav
+::res://scenes/Enemy/RocketLaunchTruck/::1794850536
+RocketLaunchTruck.tscn::PackedScene::4605407737836003460::1794850536::0::1::::<><><>0<>0<><>::uid://bj7o485a7tovm::::res://assets/Enemy/RocketLaunchTruck/rocket_truck_sheet.png<>uid://dwcmkjkulc8tr::::res://assets/Enemy/RocketLaunchTruck/TruckRocket.png<>uid://cymg23bht20kn::::res://Scripts/Enemy/RocketLaunchTruck/rocket_launch_truck.gd
+::res://scenes/Enemy/Soldier/::1794839030
 rifle_bullet.tscn::PackedScene::-1::1790746811::0::1::::<><><>0<>0<><>::res://audio/effects/bullet_impact.tres<>res://Scripts/Defenders/Tower/MG/mg_bullet.gd
-Soldier.tscn::PackedScene::5719402205228884968::1790746811::0::1::::<><><>0<>0<><>::res://audio/effects/rifle_fire.tres<>res://audio/effects/soldier_death.tres<>uid://y2evvmaq014s::::res://Scripts/Enemy/Soldier/Soldier.gd<>uid://7pihianjtog2::::res://assets/Enemy/Soldier/Soldier_walk_firing_die_sheet.png
-::res://scenes/Enemy/SoldierWithRocket/::1790694772
+Soldier.tscn::PackedScene::5719402205228884968::1794839030::0::1::::<><><>0<>0<><>::uid://y2evvmaq014s::::res://Scripts/Enemy/Soldier/Soldier.gd<>uid://cjte7uqfuy3u7::::res://assets/Enemy/Soldier/Soldier_infantry_sheet.png<>uid://critarct6l5j::::res://audio/effects/rifle_fire.tres<>uid://nd6upmdohbmd::::res://audio/effects/soldier_death.tres
+::res://scenes/Enemy/SoldierWithRocket/::1794839309
 rpg_rocket.tscn::PackedScene::-1::1790746811::0::1::::<><><>0<>0<><>::res://audio/effects/rocket_explosion.tres<>res://audio/effects/rocket_flight.tres<>res://Scripts/Defenders/Tower/Rocket Launcher/rocket.gd
-SoldierWithRocket.tscn::PackedScene::6752750322534792401::1791540125::0::1::::<><><>0<>0<><>::res://audio/effects/rpg_launch.tres<>res://audio/effects/soldier_death.tres<>uid://bn2nmyhrwj26l::::res://assets/Enemy/SoldierWithRocket/rpg_soldier_sheet.png<>uid://dagn14yjt44cl::::res://Scripts/Enemy/SoldierWithRocket/soldier_with_rocket.gd
-::res://scenes/Enemy/Tank-Heavy/::1792931447
-TankHeavyVehicle.tscn::PackedScene::2127658408686984959::1792931447::0::1::::<><><>0<>0<><>::uid://b8w2n4864soyb::::res://Scripts/Enemy/Tank-Heavy/tank_heavy_vehicle.gd<>uid://bibi1f6sp812i::::res://assets/Enemy/Tank-Heavy/howitzer_body_sheet.png<>uid://buuvt8y4fifkp::::res://assets/Enemy/Tank-Heavy/laser_tower.png<>uid://d1fighh11dt8i::::res://assets/Enemy/Tank-Heavy/howitzer_gun.png<>uid://doi7bpayab1th::::res://assets/Enemy/Tank-Heavy/howitzer_muzzle_flash.png<>res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres
-::res://scenes/Enemy/Tank-InfantryFightingVehicle/::1792600530
-TankInfantryFightingVehicle.tscn::PackedScene::8367927541464472778::1792600530::0::1::::<><><>0<>0<><>::uid://85v06s7ljdcl::::res://Scripts/Enemy/Tank-InfantryFightingVehicle/tank_infantry_fighting_vehicle.gd<>uid://rpkyihcjuuh8::::res://assets/Enemy/Tank-InfantryFightingVehicle/apc_body_sheet.png<>uid://csg41g4cgxapu::::res://assets/Enemy/Tank-InfantryFightingVehicle/apc_turret.png<>res://audio/effects/cannon_fire.tres<>res://audio/effects/vehicle_explosion.tres
+SoldierWithRocket.tscn::PackedScene::6752750322534792401::1794839309::0::1::::<><><>0<>0<><>::uid://bn2nmyhrwj26l::::res://assets/Enemy/SoldierWithRocket/rpg_soldier_sheet.png<>uid://dagn14yjt44cl::::res://Scripts/Enemy/SoldierWithRocket/soldier_with_rocket.gd<>res://audio/effects/rpg_launch.tres<>uid://nd6upmdohbmd::::res://audio/effects/soldier_death.tres
+::res://scenes/Enemy/StealthBomber/::1794851797
+StealthBomber.tscn::PackedScene::3992083820236606315::1794851797::0::1::::<><><>0<>0<><>::uid://btx4hkkbr3s6x::::res://Scripts/Enemy/StealthBomber/stealth_bomber.gd<>uid://2u62d43f4gvj::::res://assets/Enemy/StealthBomber/stealth_bomber_fly_sheet.png<>uid://bd137wlqirtpy::::res://assets/Enemy/JetBomber/jet_bomb.png<>uid://dyflsvdxy8lqy::::res://assets/Enemy/StealthBomber/stealth_bomber_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
+::res://scenes/Enemy/suicide-Heavy-drone/::1793769802
+SuicideHeavyDrone.tscn::PackedScene::1532664849316341852::1793769802::0::1::::<><><>0<>0<><>::uid://dxtrgf4gep253::::res://assets/Enemy/suicide-Heavy-drone/drone_fly_sheet.png<>uid://bhxx3y26hv85f::::res://Scripts/Enemy/SuicideHeavyDrone/suicide_heavy_drone.gd<>uid://drly2essy0i0s::::res://assets/Enemy/suicide-Heavy-drone/drone_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
+::res://scenes/Enemy/Suicide-light-drone/::1793628935
+SuicideLightDrone.tscn::PackedScene::4379105794319233868::1793629526::0::1::::<><><>0<>0<><>::uid://bsst36f78xg4f::::res://assets/Enemy/suicide-light-drone/delta_fly_sheet.png<>res://Scripts/Enemy/SuicideLightDrone/suicide_light_drone.gd<>uid://c5xn3wc40d54i::::res://assets/Enemy/suicide-light-drone/delta_shadow.png<>uid://c3i3jt6m6uqe3::::res://Scripts/War/hurtbox.gd
+::res://scenes/Enemy/Tank-Heavy/::1794839127
+TankHeavyVehicle.tscn::PackedScene::2127658408686984959::1794839127::0::1::::<><><>0<>0<><>::uid://b8w2n4864soyb::::res://Scripts/Enemy/Tank-Heavy/tank_heavy_vehicle.gd<>uid://bibi1f6sp812i::::res://assets/Enemy/Tank-Heavy/howitzer_body_sheet.png<>uid://buuvt8y4fifkp::::res://assets/Enemy/Tank-Heavy/laser_tower.png<>uid://d1fighh11dt8i::::res://assets/Enemy/Tank-Heavy/howitzer_gun.png<>uid://doi7bpayab1th::::res://assets/Enemy/Tank-Heavy/howitzer_muzzle_flash.png<>res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres<>uid://cxo8qy6lr175u::::res://audio/vehicles/heavy_tank_engine_loop.wav
+::res://scenes/Enemy/Tank-InfantryFightingVehicle/::1794839460
+TankInfantryFightingVehicle.tscn::PackedScene::8367927541464472778::1794839460::0::1::::<><><>0<>0<><>::uid://85v06s7ljdcl::::res://Scripts/Enemy/Tank-InfantryFightingVehicle/tank_infantry_fighting_vehicle.gd<>uid://rpkyihcjuuh8::::res://assets/Enemy/Tank-InfantryFightingVehicle/apc_body_sheet.png<>uid://csg41g4cgxapu::::res://assets/Enemy/Tank-InfantryFightingVehicle/apc_turret.png<>res://audio/effects/cannon_fire.tres<>res://audio/effects/vehicle_explosion.tres<>uid://btmsqk6a26hpq::::res://audio/vehicles/ifv_engine_loop.wav
 tank_shell.tscn::PackedScene::-1::1790746811::0::1::::<><><>0<>0<><>::res://audio/effects/heavy_impact.tres<>res://Scripts/Defenders/Tower/MG/mg_bullet.gd
-::res://scenes/Game Admin Panel/::1791136244
-GameAdminPanel.tscn::PackedScene::1663007439410606072::1792056121::0::1::::<><><>0<>0<><>::uid://ctoi13i4y3ka2::::res://Scripts/Game Admin Panel/game_admin_panel.gd
+::res://scenes/Enemy/Wheeled Howitzer Gun tanker/::1794850718
+WheeledHowitzer.tscn::PackedScene::307635419271020959::1794850718::0::1::::<><><>0<>0<><>::uid://bbs4hwo68f6wd::::res://Scripts/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer.gd<>uid://dlahod0licweq::::res://assets/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer_vehicle_sheet.png<>uid://bpeabboq0rdhh::::res://assets/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer_gun_sheet.png<>uid://cbwe3xfxa2s7y::::res://assets/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer_rws.png<>res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn<>res://audio/effects/launcher_launch.tres<>res://audio/effects/vehicle_explosion.tres<>uid://cxo8qy6lr175u::::res://audio/vehicles/heavy_tank_engine_loop.wav
+::res://scenes/Game Admin Panel/::1794241784
+DefenderItem.tscn::PackedScene::753619425600406194::1794141722::0::1::::<><><>0<>0<><>::uid://ctjw4l12kettu::::res://assets/Icons-weapons/MG.png<>uid://cbwshr0idpl35::::res://Scripts/Game Admin Panel/defender_item.gd
+EnemyItem.tscn::PackedScene::6191005792013394115::1794240858::0::1::::<><><>0<>0<><>::uid://dbutxcti0rwiv::::res://Scripts/Game Admin Panel/enemy_item.gd<>uid://c46owch6t7we::::res://assets/Defenders/Tower/ShortGunHeavy/sentry_mk2_base.png
+GameAdminPanel.tscn::PackedScene::1663007439410606072::1794228815::0::1::::<><><>0<>0<><>::uid://ctoi13i4y3ka2::::res://Scripts/Game Admin Panel/game_admin_panel.gd<>uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf<>uid://k0cacedpt8yw::::res://scenes/Game Admin Panel/DefenderItem.tscn<>uid://5mbevfwwkl88::::res://scenes/Game Admin Panel/StageItem.tscn<>uid://dfm0tykl4w7ix::::res://scenes/Game Admin Panel/LevelsItem.tscn
+LevelsItem.tscn::PackedScene::7536531933769430023::1794241784::0::1::::<><><>0<>0<><>::uid://cug77w1k10cid::::res://scenes/Game Admin Panel/EnemyItem.tscn<>uid://bvitjkj7r1ei3::::res://Scripts/Game Admin Panel/levels_item.gd
+StageItem.tscn::PackedScene::2130506814101835615::1794229058::0::1::::<><><>0<>0<><>::uid://ctf0y4lt5ix66::::res://assets/Icons-stages/stage_02_dustline.png<>uid://g703pkqq67c0::::res://Scripts/Game Admin Panel/stage_item.gd
 ::res://scenes/GameLevels/::1793036273
 GameLevels.tscn::PackedScene::731548015069209093::1793034436::0::1::::<><><>0<>0<><>::uid://bikb4v147230p::::res://Scripts/game_levels.gd<>uid://c1fubcm2xhugc::::res://scenes/UI/CommonBGTiles.tscn<>uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf<>uid://dqmvfjs41vdjt::::res://scenes/GameLevels/ItemStageOrLevel.tscn<>uid://ccc5dnrdjyhrs::::res://scenes/GameLevels/ItemSubLevel.tscn<>uid://ddpcfovgsan4w::::res://Scripts/UI/centered_content.gd
 ItemStageOrLevel.tscn::PackedScene::8308340570023990841::1793035871::0::1::::<><><>0<>0<><>::uid://c8eu41f1lxnmq::::res://assets/Defenders/Tower/ShortGun/SG_base.png<>uid://dht1clqts54ju::::res://Scripts/GameLevels/item_stage_or_level.gd
@@ -357,139 +526,192 @@ GameStages.tscn::PackedScene::969980402045502907::1793028119::0::1::::<><><>0<>0
 Splash.tscn::PackedScene::-1::1792609064::0::1::::<><><>0<>0<><>::res://Scripts/Splash/splash.gd
 ::res://scenes/Teaser/::1792608496
 Teaser.tscn::PackedScene::-1::1792608496::0::1::::<><><>0<>0<><>::res://Scripts/Teaser/teaser.gd
-::res://scenes/UI/::1792602717
-CommonBGTiles.tscn::PackedScene::6609289441236721062::1793211361::0::1::::<><><>0<>0<><>::uid://ca07qc7nc47wl::::res://assets/environment/tiles/Background/Background_with_stroke.png<>uid://qyynm6tp0w77::::res://assets/environment/tiles/Background/Ground_items.png<>uid://datrfkd0uhrry::::res://Scripts/UI/common_bg_tiles.gd
+::res://scenes/Trailer/::1794417374
+Trailer.tscn::PackedScene::-1::1794416172::0::1::::<><><>0<>0<><>::res://Scripts/Trailer/trailer.gd
+TrailerCapture.tscn::PackedScene::-1::1794417374::0::1::::<><><>0<>0<><>::res://Scripts/Trailer/trailer_capture.gd
+::res://scenes/UI/::1793294289
+CommonBGTiles.tscn::PackedScene::6609289441236721062::1793294289::0::1::::<><><>0<>0<><>::uid://b6ly4vdbvi5wi::::res://assets/environment/tiles/Background/grass_mud_atlas.png<>uid://qyynm6tp0w77::::res://assets/environment/tiles/Background/Ground_items.png<>uid://datrfkd0uhrry::::res://Scripts/UI/common_bg_tiles.gd<>uid://d1m17iefo3efj::::res://assets/environment/tiles/Background/desert_atlas.png<>uid://nhkgvnwpurkx::::res://assets/environment/tiles/Background/snow_atlas.png<>uid://rhmi2ow76mm4::::res://assets/environment/tiles/Background/yellow_lawn_mud_atlas.png<>uid://xvvfmgv0kr6o::::res://assets/environment/tiles/Background/yellow_lawn_rocks_atlas.png
 weapon_menu_item.tscn::PackedScene::70567336045513150::1792593124::0::1::::<><><>0<>0<><>::uid://ksrbb8a0wftt::::res://Scripts/Weapons/weapon_menu_item.gd<>uid://dnpc5gl2ef5x2::::res://Scripts/UI/progress_border.gd<>uid://c8eu41f1lxnmq::::res://assets/Defenders/Tower/ShortGun/SG_base.png
 ::res://scenes/UnitsList/::1792665049
 UnitListItems.tscn::PackedScene::137223040808104156::1792663431::0::1::::<><><>0<>0<><>::uid://c8eu41f1lxnmq::::res://assets/Defenders/Tower/ShortGun/SG_base.png<>uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf<>uid://ujorgmjkrs3l::::res://Scripts/UnitsList/unit_list_item.gd
 UnitsList.tscn::PackedScene::1397579697349107633::1792665049::0::1::::<><><>0<>0<><>::uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf<>uid://cxvbqtpkoih2w::::res://scenes/CommonBackground/CommonBackground.tscn<>uid://bk112y6m466dc::::res://Scripts/UnitsList/units_list.gd
-::res://scenes/WeaponSelector/::1793210260
-WeaponSelector.tscn::PackedScene::6162954811304641008::1793210260::0::1::::<><><>0<>0<><>::uid://cxvbqtpkoih2w::::res://scenes/CommonBackground/CommonBackground.tscn<>uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf<>uid://gkroi6rje6c1::::res://scenes/WeaponSelector/WeaponSelectorItem.tscn<>uid://ctjw4l12kettu::::res://assets/Icons-weapons/MG.png<>uid://bnt5ob8ulwua8::::res://Scripts/WeaponSelector/weapon_selector.gd
+::res://scenes/WeaponSelector/::1794998112
+DialogBoxOfWeponSelector.tscn::PackedScene::3080388597814416336::1794998112::0::1::::<><><>0<>0<><>::uid://k5crgeam6fy0::::res://Scripts/WeaponSelector/dialog_box_of_wepon_selector.gd
+WeaponSelector.tscn::PackedScene::6162954811304641008::1794994123::0::1::::<><><>0<>0<><>::uid://cxvbqtpkoih2w::::res://scenes/CommonBackground/CommonBackground.tscn<>uid://di3jinslfyleg::::res://Fonts/BlackOpsOne-Regular.ttf<>uid://gkroi6rje6c1::::res://scenes/WeaponSelector/WeaponSelectorItem.tscn<>uid://ctjw4l12kettu::::res://assets/Icons-weapons/MG.png<>uid://bnt5ob8ulwua8::::res://Scripts/WeaponSelector/weapon_selector.gd
 WeaponSelectorItem.tscn::PackedScene::442834498220850922::1793174792::0::1::::<><><>0<>0<><>::uid://d2x7404x8cewj::::res://Scripts/WeaponSelector/weapon_selector_item.gd<>uid://ctjw4l12kettu::::res://assets/Icons-weapons/MG.png<>uid://cnvh7c5womx7u::::res://assets/Icons-stages/unchecked.png<>uid://d0iv520tgy5cg::::res://assets/Icons-stages/lock.png<>uid://dqbjsy36ssup1::::res://assets/Icons-stages/checked.png
-::res://Scripts/::1793039062
+::res://Scripts/::1794379991
 game_levels.gd::GDScript::2968688859870718665::1793204877::0::1::::<>Node2D<><>0<>0<><>::
-global_scene_manager.gd::GDScript::3398454259145325346::1793205884::0::1::::<>Node<><>0<>0<><>::
-landing_page.gd::GDScript::8792493686912009161::1793204877::0::1::::<>Node2D<><>0<>0<><>::
+global_scene_manager.gd::GDScript::3398454259145325346::1793641125::0::1::::<>Node<><>0<>0<><>::
+landing_page.gd::GDScript::8792493686912009161::1794241648::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Scripts/Animation/::1790768995
 RichTextAnimation.gd::GDScript::4247813345910725500::1790768995::0::1::::RichTextGhost<>RichTextEffect<><>0<>0<><>::
-::res://Scripts/Audio/::1790746737
+::res://Scripts/Audio/::1793641166
 audio_pool.gd::GDScript::4528448447777102653::1790746708::0::1::::AudioPool<>Node2D<><>0<>0<><>::
+background_music.gd::GDScript::8602828775902174608::1793641166::0::1::::BackgroundMusic<>Node<><>0<>0<><>::
 battle_audio.gd::GDScript::2030314513716548062::1790746708::0::1::::BattleAudio<>RefCounted<><>0<>0<><>::
 sound_effect.gd::GDScript::5704644341338450131::1790746708::0::1::::SoundEffect<>Resource<><>0<>0<><>::
-::res://Scripts/Data/::1791282731
-game_level_data.gd::GDScript::7515719135578430999::1792956014::0::1::::GameLevelData<>RefCounted<><>0<>0<><>::
+::res://Scripts/Data/::1794416770
+game_level_data.gd::GDScript::7515719135578430999::1794221632::0::1::::GameLevelData<>RefCounted<><>0<>0<><>::
+unit_stats.gd::GDScript::6754841523866873590::1794416770::0::1::::UnitStats<>RefCounted<><>0<>0<><>::
 ::res://Scripts/Debug/::1792746132
 defender_debug_overlay.gd::GDScript::8487545506478292739::1792746894::0::1::::<>Node2D<><>0<>0<><>::
 war_area_debug_overlay.gd::GDScript::8486578411300266242::1792746927::0::1::::<>Node2D<><>0<>0<><>::
-::res://Scripts/Defenders/::1792917536
+::res://Scripts/Defenders/::1794123672
 ::res://Scripts/Defenders/GroundMissile/::1792873561
 ground_missile.gd::GDScript::7374359193907755805::1792911257::0::1::::<>Node2D<><>0<>0<><>::
-::res://Scripts/Defenders/MineAndTrap/::1791742487
+::res://Scripts/Defenders/MineAndTrap/::1794120628
 ::res://Scripts/Defenders/MineAndTrap/Mine/::1790860719
 mine.gd::GDScript::7348521420674234753::1791567554::0::1::::<>Node2D<><>0<>0<><>::
-::res://Scripts/Defenders/MineAndTrap/TankTrap/::1791742590
-tank_trap.gd::GDScript::2524864373435149411::1791742682::0::1::::<>Node2D<><>0<>0<><>::
-::res://Scripts/Defenders/Tower/::1791537516
+::res://Scripts/Defenders/MineAndTrap/SandBagWall/::1794122383
+sand_bag_wall.gd::GDScript::6617517412903674976::1794122635::0::1::::<>Area2D<><>0<>0<><>::
+::res://Scripts/Defenders/MineAndTrap/TankTrap/::1793970538
+tank_trap.gd::GDScript::2524864373435149411::1794113106::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Defenders/MLRStruck/::1794154667
+mlrs_missile.gd::GDScript::4875389749379604573::1794125378::0::1::::<>Area2D<><>0<>0<><>::
+mlr_struck.gd::GDScript::401726063155095699::1794154667::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/::1794117466
 turret.gd::GDScript::2560442124593561364::1791481436::0::1::::Turret<>Area2D<><>0<>1<><>::
 ::res://Scripts/Defenders/Tower/AntiAirCraftGun/::1791384248
 anti_air_craft_gun.gd::GDScript::1963887910650870330::1791439723::0::1::::<>Area2D<><>0<>1<><>::
 ::res://Scripts/Defenders/Tower/AntiAirCraftMissile/::1791439777
 anti_air_craft_missile.gd::GDScript::2194357094540180996::1791445679::0::1::::<>Area2D<><>0<>1<><>::
-::res://Scripts/Defenders/Tower/AntiAirDefenceSystem/::1791445723
-anti_air_defence_system.gd::GDScript::5813335417315729235::1791445877::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/AntiAirDefenceSystem/::1794154667
+anti_air_defence_system.gd::GDScript::5813335417315729235::1794154667::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/ArtilleryGunSystem/::1793357304
+artillery_gun_system.gd::GDScript::8770722560568167074::1794113106::0::1::::<>Area2D<><>0<>1<><>::
+artillery_shell.gd::GDScript::3093297725777163501::1793361456::0::1::::<>Area2D<><>0<>0<><>::
 ::res://Scripts/Defenders/Tower/DroneCatcher/::1791538481
 capture_blast.gd::GDScript::1363614110034048929::1791538419::0::1::::<>Node2D<><>0<>0<><>::
 catcher_net.gd::GDScript::2667327774732966055::1791538439::0::1::::<>Node2D<><>0<>0<><>::
 drone_catcher.gd::GDScript::5675840594935550030::1791538439::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/Electromagnetic Railgun/::1792951983
+electromagnetic_railgun.gd::GDScript::64297152593373929::1792955938::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/HeavyArtilleryGunSystem/::1793384129
+heavy_artillery_gun_system.gd::GDScript::4404590455529982819::1794113106::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/Laser defense tower/::1794117267
+laser_defense_tower.gd::GDScript::4576882157794401780::1794117267::0::1::::<>Area2D<><>0<>1<><>::
 ::res://Scripts/Defenders/Tower/LaserGun/::1791381864
 laser_beam.gd::GDScript::969058998810183945::1791360537::0::1::::<>Node2D<><>0<>0<><>::
 laser_gun.gd::GDScript::2043741990400047499::1791381864::0::1::::<>Area2D<><>0<>1<><>::
-::res://Scripts/Defenders/Tower/MG/::1790595495
+::res://Scripts/Defenders/Tower/MG/::1793342684
 mg.gd::GDScript::5671457095963609864::1790595495::0::1::::<>Area2D<><>0<>1<><>::
 mg_bullet.gd::GDScript::5312994765856693444::1790746784::0::1::::<>Area2D<><>0<>0<><>::
+mg_power.gd::GDScript::2099884344938228918::1793342440::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/MgHeavyArtillery/::1793343290
+mg_heavy_artillery.gd::GDScript::5390418893158521230::1793343290::0::1::::<>Area2D<><>0<>1<><>::
 ::res://Scripts/Defenders/Tower/Rocket Launcher/::1790701845
 rocket.gd::GDScript::5326925696478554968::1791458828::0::1::::<>Area2D<><>0<>0<><>::
 rocket_launcher.gd::GDScript::3068573723671421957::1792775327::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/Rocket Launcher Mk II/::1794118200
+rocket_launcher_mk2.gd::GDScript::846096839059631893::1794118200::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Defenders/Tower/RocketLauncherHeavy/::1793688389
+rocket_launcher_heavy.gd::GDScript::7869637738223769385::1794113106::0::1::::<>Area2D<><>0<>1<><>::
 ::res://Scripts/Defenders/Tower/ShortGun/::1790596852
 sg.gd::GDScript::7273975487749220417::1790596977::0::1::::<>Area2D<><>0<>1<><>::
-::res://Scripts/Electromagnetic Railgun/::1792951983
-electromagnetic_railgun.gd::GDScript::64297152593373929::1792955938::0::1::::<>Area2D<><>0<>1<><>::
-::res://Scripts/Enemy/::1792955992
+::res://Scripts/Defenders/Tower/ShortGunHeavy/::1793689935
+short_gun_heavy.gd::GDScript::595007876582899992::1793689935::0::1::::<>Area2D<><>0<>1<><>::
+::res://Scripts/Enemy/::1794112574
+::res://Scripts/Enemy/A10JetBomber/::1793616110
+a_10_jet_bomber.gd::GDScript::4312590906523212359::1793616110::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Scripts/Enemy/AirDropFlight/::1792923466
 air_drop_flight.gd::GDScript::5854204290316739193::1792923848::0::1::::<>Node2D<><>0<>0<><>::
 air_drop_parachute.gd::GDScript::8766948379263733414::1792923466::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Scripts/Enemy/ArmoredPersonnelCarrier/::1792947709
 armored_personnel_carrier.gd::GDScript::6961252000729566328::1792947728::0::1::::<>CharacterBody2D<><>0<>0<><>::
-::res://Scripts/Enemy/BallisticMissile/::1792866232
+::res://Scripts/Enemy/BallisticMissile/::1793799812
 ballistic_effects.gd::GDScript::9067190253930650069::1792873588::0::1::::BallisticEffects<>RefCounted<><>0<>0<><>::
-ballistic_missiles.gd::GDScript::4073124128425662930::1792866529::0::1::::<>CharacterBody2D<><>0<>0<><>::
+ballistic_missiles.gd::GDScript::4073124128425662930::1793799812::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ballistic_missile_flight.gd::GDScript::2215062288986770331::1792873468::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Scripts/Enemy/Drones/::1791537652
 drone_with_gun.gd::GDScript::7756462809295999770::1791538439::0::1::::<>Node2D<><>0<>0<><>::
 drone_with_rockets.gd::GDScript::3551661823214297520::1791458860::0::1::::<>Node2D<><>0<>0<><>::
-::res://Scripts/Enemy/Helicopter Gunship/::1792603831
-helicopter_gunship.gd::GDScript::4617614877569783754::1792603831::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Enemy/HeavyLiftTiltrotor/::1793623028
+heavy_lift_cargo.gd::GDScript::7848432451594177716::1793622828::0::1::::<>Node2D<><>0<>0<><>::
+heavy_lift_tiltrotor.gd::GDScript::7650003082416780592::1794115483::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Enemy/Helicopter Gunship/::1793797068
+helicopter_gunship.gd::GDScript::4617614877569783754::1793797068::0::1::::<>Node2D<><>0<>0<><>::
 progress_bar.gd::GDScript::9087764935743937599::1791368108::0::1::::<>ProgressBar<><>0<>0<><>::
-::res://Scripts/Enemy/Helicopter Missile launcher/::1791393336
-helicopter_missile_launcher.gd::GDScript::6573370783231432671::1791445679::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Enemy/Helicopter Missile launcher/::1793789503
+helicopter_missile_launcher.gd::GDScript::6573370783231432671::1793789503::0::1::::<>Node2D<><>0<>0<><>::
 lock_reticle.gd::GDScript::3678480531462063871::1791393261::0::1::::<>Node2D<><>0<>0<><>::
 missile.gd::GDScript::8678594599394183372::1791445679::0::1::::<>Area2D<><>0<>0<><>::
+::res://Scripts/Enemy/HowitzerGunTanker/::1793971325
+howitzer_gun_tanker.gd::GDScript::7962630718147785692::1794040206::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/Enemy/JetBomber/::1791451615
 bomb.gd::GDScript::3624230464613894131::1791451527::0::1::::<>Node2D<><>0<>0<><>::
-jet_bomber.gd::GDScript::8726878765256728805::1791451708::0::1::::<>Node2D<><>0<>0<><>::
+jet_bomber.gd::GDScript::8726878765256728805::1793774344::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Scripts/Enemy/JetFighter/::1791448999
-jet_fighter.gd::GDScript::2799977332708397348::1791449026::0::1::::<>Node2D<><>0<>0<><>::
+jet_fighter.gd::GDScript::2799977332708397348::1793773606::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Enemy/Para Tank/::1794112903
+para_tank.gd::GDScript::5915647113177652730::1794112903::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/Enemy/RailBotGun/::1792956015
 rail_bot_gun.gd::GDScript::8380402994987707352::1792955998::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/Enemy/RocketLaunchTruck/::1792926522
-rocket_launch_truck.gd::GDScript::6482560138682864877::1792926571::0::1::::<>CharacterBody2D<><>0<>0<><>::
-::res://Scripts/Enemy/Soldier/::1790615946
-Soldier.gd::GDScript::1740551937865860892::1792948113::0::1::::<>CharacterBody2D<><>0<>0<><>::
+rocket_launch_truck.gd::GDScript::6482560138682864877::1794122431::0::1::::<>CharacterBody2D<><>0<>0<><>::
+::res://Scripts/Enemy/Soldier/::1793725210
+Soldier.gd::GDScript::1740551937865860892::1794122635::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/Enemy/SoldierWithRocket/::1790922904
-soldier_with_rocket.gd::GDScript::7172485629839095931::1792858268::0::1::::<>CharacterBody2D<><>0<>0<><>::
+soldier_with_rocket.gd::GDScript::7172485629839095931::1793725367::0::1::::<>CharacterBody2D<><>0<>0<><>::
+::res://Scripts/Enemy/StealthBomber/::1793468871
+stealth_bomber.gd::GDScript::3769263235257474061::1793770318::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Enemy/SuicideHeavyDrone/::1793627789
+suicide_heavy_drone.gd::GDScript::2926671074254508093::1793769610::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Enemy/SuicideLightDrone/::1793629643
+suicide_light_drone.gd::GDScript::4105988807561714994::1794118264::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Scripts/Enemy/Tank-Heavy/::1790879988
 tank_heavy_vehicle.gd::GDScript::4749732984066619241::1792955950::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/Enemy/Tank-InfantryFightingVehicle/::1790664300
-tank_infantry_fighting_vehicle.gd::GDScript::2379484531871904595::1792947670::0::1::::<>CharacterBody2D<><>0<>0<><>::
+tank_infantry_fighting_vehicle.gd::GDScript::2379484531871904595::1793726791::0::1::::<>CharacterBody2D<><>0<>0<><>::
+::res://Scripts/Enemy/Wheeled Howitzer Gun tanker/::1794074409
+wheeled_howitzer.gd::GDScript::2495542798845566467::1794074409::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/Game/::1791284380
-game.gd::GDScript::8300596400091166055::1793036400::0::1::::<>Node2D<><>0<>0<><>::
-::res://Scripts/Game Admin Panel/::1791135382
-game_admin_panel.gd::GDScript::6135864336012364099::1792056121::0::1::::<>Node2D<><>0<>0<><>::
+game.gd::GDScript::8300596400091166055::1794303261::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Game Admin Panel/::1794240842
+defender_item.gd::GDScript::4889552859925838698::1794141722::0::1::::<>Node2D<><>0<>0<><>::
+enemy_item.gd::GDScript::7271933280716476373::1794240835::0::1::::<>PanelContainer<><>0<>0<><>::
+game_admin_panel.gd::GDScript::6135864336012364099::1794240835::0::1::::<>Node2D<><>0<>0<><>::
+levels_item.gd::GDScript::3878071657746385500::1794241001::0::1::::<>FoldableContainer<><>0<>0<><>::
+stage_item.gd::GDScript::488761881054505813::1794229577::0::1::::<>MarginContainer<><>0<>0<><>::
 ::res://Scripts/GameLevels/::1793036176
 item_stage_or_level.gd::GDScript::7691389950634665770::1793036400::0::1::::<>Panel<><>0<>0<><>::
 item_sub_level.gd::GDScript::2348897183239331266::1793035131::0::1::::<>Panel<><>0<>0<><>::
 level_icon.gd::GDScript::5799472967059845007::1791264689::0::1::::<>Control<><>0<>0<><>::
 ::res://Scripts/Managers/::1791282787
-GameManager.gd::GDScript::1927688828832368335::1792611079::0::1::::<>Node<><>0<>0<><>::
+GameManager.gd::GDScript::1927688828832368335::1794416697::0::1::::<>Node<><>0<>0<><>::
 ::res://Scripts/Platform/::1790751708
 web_quality.gd::GDScript::8846624456726752587::1790751680::0::1::::<>Node<><>0<>0<><>::
 ::res://Scripts/Splash/::1792691117
-splash.gd::GDScript::6838505490441946492::1793204877::0::1::::<>Node2D<><>0<>0<><>::
-::res://Scripts/Teaser/::1792741996
-teaser.gd::GDScript::5188108870828692041::1792958832::0::1::::<>Node2D<><>0<>0<><>::
-::res://Scripts/UI/::1793211203
+splash.gd::GDScript::6838505490441946492::1794241648::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Teaser/::1793296219
+teaser.gd::GDScript::5188108870828692041::1793296219::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/Trailer/::1794417763
+trailer.gd::GDScript::457820167523170793::1794419204::0::1::::<>Node2D<><>0<>0<><>::
+trailer_capture.gd::GDScript::7173214637536093353::1794420300::0::1::::<>Node<><>0<>0<><>::
+::res://Scripts/UI/::1793294212
 centered_content.gd::GDScript::7400925379323831748::1792055951::0::1::::<>Node2D<><>0<>0<><>::
-common_bg_tiles.gd::GDScript::7199526877283815670::1793211203::0::1::::<>Node2D<><>0<>1<><>::
+common_bg_tiles.gd::GDScript::7199526877283815670::1793294212::0::1::::<>Node2D<><>0<>1<><>::
 progress_border.gd::GDScript::8102858025852583849::1790614597::0::1::::ProgressBorder<>Control<><>0<>1<><>::
-screen_fit.gd::GDScript::1909840715833035988::1792055951::0::1::::ScreenFit<>RefCounted<><>0<>0<><>::
+screen_fit.gd::GDScript::1909840715833035988::1794305980::0::1::::ScreenFit<>RefCounted<><>0<>0<><>::
 ::res://Scripts/UnitsList/::1792695330
 units_list.gd::GDScript::3143611108960912876::1792611114::0::1::::<>Node2D<><>0<>0<><>::
 unit_list_item.gd::GDScript::1423237003043025363::1793036400::0::1::::<>HBoxContainer<><>0<>0<><>::
-::res://Scripts/War/::1792604123
+::res://Scripts/War/::1793349154
+ground_marks.gd::GDScript::877643987833715732::1794113106::0::1::::GroundMarks<>Node2D<><>0<>0<><>::
 hurtbox.gd::GDScript::6756361205646238004::1791384103::0::1::::<>Area2D<><>0<>0<><>::
 sector.gd::GDScript::3304565217919467860::1792852473::0::1::::<>Area2D<><>0<>0<><>::
-war_ground.gd::GDScript::677693447247135568::1792919906::0::1::::<>TileMapLayer<><>0<>0<><>::
-war_scene.gd::GDScript::5943367416436241167::1792935867::0::1::::<>Node2D<><>0<>0<><>::
+war_ground.gd::GDScript::677693447247135568::1793629526::0::1::::<>TileMapLayer<><>0<>0<><>::
+war_scene.gd::GDScript::5943367416436241167::1793349154::0::1::::<>Node2D<><>0<>0<><>::
 wave_director.gd::GDScript::8681730145506231153::1791356468::0::1::::<>Node<><>0<>0<><>::
-::res://Scripts/Weapons/::1792955940
+::res://Scripts/Weapons/::1793296219
 railgun_effects.gd::GDScript::2254679572579512662::1792955938::0::1::::RailgunEffects<>RefCounted<><>0<>0<><>::
 tile_highlight.gd::GDScript::1811604142055800419::1792604716::0::1::::TileHighlight<>Node2D<><>0<>0<><>::
 weapon_catalog.gd::GDScript::3737957786629956612::1790607263::0::1::::WeaponCatalog<>Resource<><>0<>0<><>::
 weapon_data.gd::GDScript::4381559165004227569::1792873477::0::1::::WeaponData<>Resource<><>0<>0<><>::
 weapon_menu_item.gd::GDScript::740081314160509997::1793036400::0::1::::WeaponMenuItem<>MarginContainer<><>0<>0<><>::
-weapon_placement_manager.gd::GDScript::8572698732989668396::1793036400::0::1::::WeaponPlacementManager<>Node<><>0<>0<><>::
+weapon_placement_manager.gd::GDScript::8572698732989668396::1794416697::0::1::::WeaponPlacementManager<>Node<><>0<>0<><>::
 weapon_placement_rules.gd::GDScript::6049060464876228524::1792873477::0::1::::WeaponPlacementRules<>Resource<><>0<>0<><>::
 weapon_visuals.gd::GDScript::2137466839317990792::1792603827::0::1::::WeaponVisuals<>RefCounted<><>0<>0<><>::
-::res://Scripts/WeaponSelector/::1793202432
-weapon_selector.gd::GDScript::3339945443638512145::1793205884::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scripts/WeaponSelector/::1794998239
+dialog_box_of_wepon_selector.gd::GDScript::763971882820612885::1794998239::0::1::::<>Node2D<><>0<>0<><>::
+weapon_selector.gd::GDScript::3339945443638512145::1794998129::0::1::::<>Node2D<><>0<>0<><>::
 weapon_selector_item.gd::GDScript::9103837608413600709::1793204069::0::1::::<>Panel<><>0<>0<><>::

@@ -131,18 +131,19 @@ states/Run/position = Vector2(405, 97.5)
 transitions = ["Start", "Run", SubResource("AnimationNodeStateMachineTransition_b34dh")]
 
 [node name="TankInfantryFightingVehicle" type="CharacterBody2D" unique_id=1365088427]
+rotation = 1.5707964
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_i8tnc")
-movement_speed = 45.0
+movement_speed = 35.0
 firing_range = 260.0
 firing_rate = 2.0
 damage = 8.0
-max_health = 320.0
+max_health = 150.0
 fire_sound_effect = ExtResource("fx_cannon_fire")
 destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
 engine_sound = ExtResource("snd_ifv_engine")
-engine_volume_db = -1.0
+engine_volume_db = -24.0
 
 [node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=1970517364]
 scale = Vector2(0.4, 0.4)

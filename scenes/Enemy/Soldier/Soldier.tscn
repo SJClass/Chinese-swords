@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://y2evvmaq014s" path="res://Scripts/Enemy/Soldier/Soldier.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://cjte7uqfuy3u7" path="res://assets/Enemy/Soldier/Soldier_infantry_sheet.png" id="4_mp5xj"]
 [ext_resource type="Resource" uid="uid://critarct6l5j" path="res://audio/effects/rifle_fire.tres" id="fx_rifle_fire"]
-[ext_resource type="Resource" path="res://audio/effects/soldier_death.tres" id="fx_soldier_death"]
+[ext_resource type="Resource" uid="uid://nd6upmdohbmd" path="res://audio/effects/soldier_death.tres" id="fx_soldier_death"]
 
 [sub_resource type="Gradient" id="Gradient_blood_pool"]
 offsets = PackedFloat32Array(0, 0.6, 0.85, 1)
@@ -55,7 +55,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_g2els"]
 resource_name = "Firing"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -145,16 +145,17 @@ radius = 251.00797
 
 [node name="Player" type="CharacterBody2D" unique_id=1891651089 node_paths=PackedStringArray("firing_point", "muzzle_flash", "health_bar", "hit_blood", "death_blood", "blood_pool")]
 script = ExtResource("1_g2els")
-walk_speed = 30.0
+walk_speed = 20.0
 fire_range = 225.0
 bullet_damage = 4.0
 firing_point = NodePath("Sprite2D/FiringPoint")
 muzzle_flash = NodePath("Sprite2D/FiringPoint/MuzzleFlash")
+max_health = 50.0
 health_bar = NodePath("ProgressBar")
 hit_blood = NodePath("HitBlood")
 fire_sound_effect = ExtResource("fx_rifle_fire")
 death_sound_effect = ExtResource("fx_soldier_death")
-footstep_volume_db = 1.0
+footstep_volume_db = -3.0
 death_blood = NodePath("DeathBlood")
 blood_pool = NodePath("BloodPool")
 blood_pool_grow_time = 0.4

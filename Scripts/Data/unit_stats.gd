@@ -1,0 +1,101 @@
+class_name UnitStats
+## Applies the combat stats of GameLevels.json to a Defender or enemy as it spawns,
+## so editing the JSON changes the game. GameManager calls apply() for every node
+## entering the tree whose scene file name is a "Defenders" / "enemies" SceneName;
+## that runs before the unit's _ready, so its own setup (health = max_health,
+## detection shapes, …) already uses the JSON values.
+##
+##   Health                -> max_health (when the unit has one and the value is > 0)
+##   firingDamage          -> the unit's damage property (FIELDS[scene].damage)
+##   minimum-firing-range  -> its minimum range property (FIELDS[scene].min)
+##   maximum-firing-range  -> its maximum range property (FIELDS[scene].max)
+##   CreationHealth        -> a defender's placement cost (WeaponPlacementManager)
+##   Rank, target          -> not applied: Rank has no gameplay effect, and what a
+##                            unit can shoot at is built into its script.
+## A unit missing from FIELDS only gets its Health. A key that is absent or not a
+## number is left at the scene value.
+
+const KEY_HEALTH := "Health"
+const KEY_DAMAGE := "firingDamage"
+const KEY_MIN_RANGE := "minimum-firing-range"
+const KEY_MAX_RANGE := "maximum-firing-range"
+
+## SceneName -> which property each JSON key sets. Only the properties the unit's
+## script really uses for that stat (several scripts also carry unused leftovers
+## such as bullet_damage on the rocket launchers).
+const FIELDS := {
+	# Defenders
+	"SGun.tscn": {"damage": "bullet_damage", "max": "detection_distance"},
+	"ShortGunHeavy.tscn": {"damage": "bullet_damage", "max": "detection_distance"},
+	"MG.tscn": {"damage": "bullet_damage", "max": "detection_radius"},
+	"MG-Power.tscn": {"damage": "bullet_damage", "max": "detection_radius"},
+	"MG-heavy-artillery.tscn": {"damage": "bullet_damage", "max": "detection_radius"},
+	"Mine.tscn": {"damage": "max_damage", "max": "blast_radius"},
+	"LaserGun.tscn": {"damage": "damage_per_second", "max": "detection_radius"},
+	"TankTrap.tscn": {"damage": "normal_tank_damage_per_second", "max": "effect_radius"},
+	"RocketLauncher.tscn": {"damage": "rocket_damage", "min": "minimum_firing_range", "max": "maximum_firing_range"},
+	"RocketLauncherHeavy.tscn": {"damage": "rocket_damage", "min": "minimum_firing_range", "max": "maximum_firing_range"},
+	"ArtilleryGunSystem.tscn": {"damage": "rocket_damage", "min": "minimum_firing_range", "max": "maximum_firing_range"},
+	"HeavyArtilleryGunSystem.tscn": {"damage": "rocket_damage", "min": "minimum_firing_range", "max": "maximum_firing_range"},
+	"RocketLauncherMk2.tscn": {"damage": "salvo_rocket_damage", "min": "minimum_firing_range", "max": "maximum_firing_range"},
+	"DronCatcher.tscn": {"max": "attack_range"},
+	"AntiAirCraftGun.tscn": {"damage": "damage", "max": "attack_range"},
+	"AntiAirCraftMissile.tscn": {"damage": "missile_damage", "max": "attack_range"},
+	"AntiAirDefenceSystem.tscn": {"damage": "missile_damage", "max": "attack_range"},
+	"MLRStruck.tscn": {"damage": "missile_damage", "max": "attack_range"},
+	"ElectromagneticRailgun.tscn": {"damage": "bullet_damage", "max": "detection_radius"},
+	"LaserDefenseTower.tscn": {"damage": "rail_damage", "max": "detection_radius"},
+	"GroundMissile.tscn": {"damage": "damage"},
+	"GroundMissileHeavy.tscn": {"damage": "damage"},
+	# Enemies
+	"Soldier.tscn": {"damage": "bullet_damage", "max": "fire_range"},
+	"SoldierWithRocket.tscn": {"damage": "rocket_damage", "max": "fire_range"},
+	"TankInfantryFightingVehicle.tscn": {"damage": "damage", "max": "firing_range"},
+	"ArmoredPersonnelCarrier.tscn": {"damage": "damage", "max": "firing_range"},
+	"ParaTank.tscn": {"damage": "damage", "max": "firing_range"},
+	"TankHeavyVehicle.tscn": {"damage": "damage", "max": "firing_range"},
+	"RailBotGun.tscn": {"damage": "damage", "max": "firing_range"},
+	"HowitzerGunTanker.tscn": {"damage": "damage", "min": "gun_min_range", "max": "firing_range"},
+	"WheeledHowitzer.tscn": {"damage": "damage", "min": "gun_min_range", "max": "firing_range"},
+	"RocketLaunchTruck.tscn": {"damage": "rocket_damage", "max": "firing_range"},
+	"BallisticMissiles.tscn": {"damage": "missile_damage", "max": "firing_range"},
+	"DroneWithGun.tscn": {"damage": "firing_damage", "max": "firing_range"},
+	"DroneWithRockets.tscn": {"damage": "rocket_damage", "max": "firing_range"},
+	"HelicopterGunship.tscn": {"damage": "bullet_damage", "max": "firing_range"},
+	"HelicopterMissileLauncher.tscn": {"damage": "missile_damage", "max": "attack_range"},
+	"JetFighter.tscn": {"damage": "missile_damage", "min": "min_attack_range", "max": "max_attack_range"},
+	"JetBomber.tscn": {"damage": "bomb_damage", "max": "bomb_attack_radius"},
+	"StealthBomber.tscn": {"damage": "bomb_damage", "max": "bomb_attack_radius"},
+	"A10JetBomber.tscn": {"damage": "bomb_damage"},
+	"SuicideLightDrone.tscn": {"damage": "blast_damage", "max": "dive_start_range"},
+	"SuicideHeavyDrone.tscn": {"damage": "blast_damage", "max": "dive_start_range"},
+}
+
+
+## Sets `unit`'s stats from its JSON entry (see the table above).
+static func apply(unit: Node, entry: Dictionary) -> void:
+	var scene_name := unit.scene_file_path.get_file()
+	var health: Variant = entry.get(KEY_HEALTH)
+	if _is_number(health) and float(health) > 0.0 and "max_health" in unit:
+		unit.set("max_health", float(health))
+		# Units that filled their health before entering the tree start full again.
+		for current in ["health", "current_health"]:
+			if current in unit and float(unit.get(current)) > 0.0:
+				unit.set(current, float(health))
+	var fields: Dictionary = FIELDS.get(scene_name, {})
+	_set_stat(unit, fields.get("damage", ""), entry.get(KEY_DAMAGE))
+	_set_stat(unit, fields.get("min", ""), entry.get(KEY_MIN_RANGE))
+	_set_stat(unit, fields.get("max", ""), entry.get(KEY_MAX_RANGE))
+
+
+static func _set_stat(unit: Node, property: String, value: Variant) -> void:
+	if property == "" or not _is_number(value):
+		return
+	if not property in unit:
+		push_warning("UnitStats: %s has no property %s; its JSON value is not applied." % [unit.scene_file_path.get_file(), property])
+		return
+	unit.set(property, value)
+
+
+static func _is_number(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value))

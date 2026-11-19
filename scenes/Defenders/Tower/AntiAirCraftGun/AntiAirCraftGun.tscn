@@ -33,7 +33,7 @@ size = Vector2(177.14291, 177.14294)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 1250.0
+radius = 1428.5714
 
 [node name="AntiAirCraftGun" type="Area2D" unique_id=1993519867 node_paths=PackedStringArray("firing_point", "health_bar", "muzzle_flash")]
 rotation = -1.5707964
@@ -43,7 +43,7 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("1_g4uih")
 detection_range = 500.0
-damage = 8.0
+damage = 25.0
 attack_range = 450.0
 target_domains = 2
 barrel_direction_degrees = -90.0

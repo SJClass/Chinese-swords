@@ -104,7 +104,8 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.26, 0.26)
 script = ExtResource("1_wrxvk")
-flying_speed = 310.0
+flying_speed = 250.0
+max_health = 480.0
 health_bar = NodePath("ProgressBar")
 rotor_sound = ExtResource("5_rotor")
 

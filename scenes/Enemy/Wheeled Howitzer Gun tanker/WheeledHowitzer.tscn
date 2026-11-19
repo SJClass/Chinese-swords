@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bj4wbnd2to2l1"]
+[gd_scene format=3 uid="uid://enayfh6rulqd"]
 
 [ext_resource type="Script" uid="uid://bbs4hwo68f6wd" path="res://Scripts/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer.gd" id="1_l6ba1"]
 [ext_resource type="Texture2D" uid="uid://dlahod0licweq" path="res://assets/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer_vehicle_sheet.png" id="1_lsmsw"]
@@ -23,6 +23,22 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+
+[sub_resource type="Animation" id="Anim_b_rock"]
+resource_name = "fire_rock"
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Base:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.5, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [5, 6, 7, 8, 0]
 }
 
 [sub_resource type="Animation" id="Anim_b_idle"]
@@ -61,23 +77,6 @@ tracks/0/keys = {
 "values": [1, 2, 3, 4]
 }
 
-[sub_resource type="Animation" id="Anim_b_rock"]
-resource_name = "fire_rock"
-length = 1
-step = 0.025
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D_Base:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.5, 0.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [5, 6, 7, 8, 0]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nujph"]
 _data = {
 &"RESET": SubResource("Anim_b_reset"),
@@ -86,26 +85,40 @@ _data = {
 &"run": SubResource("Anim_b_run")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rws_flash"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_rws_flash"]
+offsets = PackedFloat32Array(0, 0.3, 0.65, 1)
+colors = PackedColorArray(1, 1, 0.9, 1, 1, 0.88, 0.45, 1, 1, 0.55, 0.1, 0.55, 1, 0.35, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rws_flash"]
+gradient = SubResource("Gradient_rws_flash")
+width = 26
+height = 56
+fill = 1
+fill_from = Vector2(0.5, 0.65)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_gun_smoke"]
+_data = [Vector2(0, 0.5), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_gun_smoke"]
+offsets = PackedFloat32Array(0, 0.12, 1)
+colors = PackedColorArray(0.85, 0.83, 0.78, 0, 0.7, 0.68, 0.64, 0.7, 0.5, 0.48, 0.45, 0)
+
 [sub_resource type="Animation" id="Anim_g_reset"]
 length = 0.001
-step = 0.025
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D_Gun:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Anim_g_idle"]
-resource_name = "idle"
-length = 0.1
-loop_mode = 1
 step = 0.025
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -137,29 +150,30 @@ tracks/0/keys = {
 "values": [1, 2, 3, 4, 5, 6, 7, 0]
 }
 
+[sub_resource type="Animation" id="Anim_g_idle"]
+resource_name = "idle"
+length = 0.1
+loop_mode = 1
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gun"]
 _data = {
 &"RESET": SubResource("Anim_g_reset"),
 &"fire": SubResource("Anim_g_fire"),
 &"idle": SubResource("Anim_g_idle")
 }
-
-[sub_resource type="Gradient" id="Gradient_soft"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
-gradient = SubResource("Gradient_soft")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="Curve" id="Curve_gun_smoke"]
-_data = [Vector2(0, 0.5), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_gun_smoke"]
-offsets = PackedFloat32Array(0, 0.12, 1)
-colors = PackedColorArray(0.85, 0.83, 0.78, 0, 0.7, 0.68, 0.64, 0.7, 0.5, 0.48, 0.45, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
 size = Vector2(58, 90)
@@ -173,6 +187,9 @@ bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
 radius = 320.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rws"]
+radius = 110.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle"]
 size = Vector2(100, 4)
@@ -204,25 +221,7 @@ blend_mode = 1
 offsets = PackedFloat32Array(0, 0.6, 1)
 colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_rws"]
-radius = 110.0
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rws_flash"]
-blend_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_rws_flash"]
-offsets = PackedFloat32Array(0, 0.3, 0.65, 1)
-colors = PackedColorArray(1, 1, 0.9, 1, 1, 0.88, 0.45, 1, 1, 0.55, 0.1, 0.55, 1, 0.35, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_rws_flash"]
-gradient = SubResource("Gradient_rws_flash")
-width = 26
-height = 56
-fill = 1
-fill_from = Vector2(0.5, 0.65)
-fill_to = Vector2(0.5, 0)
-
-[node name="WheeledHowitzer" type="CharacterBody2D"]
+[node name="WheeledHowitzer" type="CharacterBody2D" unique_id=1394878946]
 rotation = 1.5707964
 collision_mask = 0
 motion_mode = 1
@@ -241,55 +240,54 @@ projectile_scene = ExtResource("5_rocket")
 aim_speed = 25.0
 aim_tolerance = 3.0
 spread_degrees = 0.5
-max_health = 800.0
+max_health = 400.0
 fire_sound_effect = ExtResource("fx_heavy_fire")
 fire_volume_db = 2.0
 destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
 engine_sound = ExtResource("snd_heavy_engine")
-recoil_duration = 0.6
 muzzle_flash_enabled = false
+recoil_duration = 0.6
 hit_flash_color = Color(1, 0.7, 0.6, 1)
 explosion_light_energy = 1.4
 explosion_duration = 2.6
 wreck_fade_time = 0.8
 
-[node name="Sprite2D_Base" type="Sprite2D" parent="."]
+[node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=1685175878]
 scale = Vector2(0.333, 0.333)
 texture = ExtResource("1_lsmsw")
 hframes = 9
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2141356980]
 libraries/ = SubResource("AnimationLibrary_nujph")
 autoplay = &"run"
 
-[node name="Sprite2D_Gun" type="Sprite2D" parent="."]
+[node name="Sprite2D_Gun" type="Sprite2D" parent="." unique_id=1137866664]
 position = Vector2(0, 17)
 scale = Vector2(0.333, 0.333)
 texture = ExtResource("2_l6ba1")
 offset = Vector2(0, -180)
 hframes = 8
 
-[node name="Sprite2D_RWS" type="Sprite2D" parent="Sprite2D_Gun"]
+[node name="Sprite2D_RWS" type="Sprite2D" parent="Sprite2D_Gun" unique_id=1000493494]
 position = Vector2(21, 12)
 texture = ExtResource("3_oyq2u")
 
-[node name="RWSFiringPoint" type="Marker2D" parent="Sprite2D_Gun/Sprite2D_RWS"]
+[node name="RWSFiringPoint" type="Marker2D" parent="Sprite2D_Gun/Sprite2D_RWS" unique_id=1459107195]
 position = Vector2(0, -84)
 
-[node name="RWSMuzzleFlash" type="Sprite2D" parent="Sprite2D_Gun/Sprite2D_RWS/RWSFiringPoint"]
+[node name="RWSMuzzleFlash" type="Sprite2D" parent="Sprite2D_Gun/Sprite2D_RWS/RWSFiringPoint" unique_id=1775822899]
 visible = false
 material = SubResource("CanvasItemMaterial_rws_flash")
 position = Vector2(0, -24)
 scale = Vector2(1.2, 1.2)
 texture = SubResource("GradientTexture2D_rws_flash")
 
-[node name="FiringPoint" type="Marker2D" parent="Sprite2D_Gun"]
+[node name="FiringPoint" type="Marker2D" parent="Sprite2D_Gun" unique_id=992307301]
 position = Vector2(0, -362)
 scale = Vector2(3.003, 3.003)
 
-[node name="MuzzleSmoke" type="CPUParticles2D" parent="Sprite2D_Gun/FiringPoint"]
+[node name="MuzzleSmoke" type="CPUParticles2D" parent="Sprite2D_Gun/FiringPoint" unique_id=1652676438]
 emitting = false
-amount = 8
 texture = SubResource("GradientTexture2D_soft")
 lifetime = 1.6
 one_shot = true
@@ -308,15 +306,15 @@ scale_amount_max = 2.6
 scale_amount_curve = SubResource("Curve_gun_smoke")
 color_ramp = SubResource("Gradient_gun_smoke")
 
-[node name="AnimationPlayer_Gun" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer_Gun" type="AnimationPlayer" parent="." unique_id=1422055900]
 libraries/ = SubResource("AnimationLibrary_gun")
 autoplay = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=740069763]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_8nddg")
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=126052593]
 offset_left = -48.0
 offset_top = -40.0
 offset_right = -36.0
@@ -327,35 +325,35 @@ value = 100.0
 fill_mode = 3
 show_percentage = false
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1237885606]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1372732489]
 shape = SubResource("CircleShape2D_detect")
 
-[node name="RWSDetectionArea" type="Area2D" parent="."]
+[node name="RWSDetectionArea" type="Area2D" parent="." unique_id=211360117]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RWSDetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RWSDetectionArea" unique_id=2021023937]
 shape = SubResource("CircleShape2D_rws")
 
-[node name="ObstacleCast" type="ShapeCast2D" parent="."]
+[node name="ObstacleCast" type="ShapeCast2D" parent="." unique_id=1422659345]
 position = Vector2(0, -48)
 shape = SubResource("RectangleShape2D_obstacle")
 target_position = Vector2(0, -40)
 collision_mask = 3
 collide_with_areas = true
 
-[node name="Effects" type="Node2D" parent="."]
+[node name="Effects" type="Node2D" parent="." unique_id=1863514978]
 scale = Vector2(1.6, 1.6)
 
-[node name="ExplosionEffect" type="Node2D" parent="Effects"]
+[node name="ExplosionEffect" type="Node2D" parent="Effects" unique_id=2107783684]
 
-[node name="Smoke" type="CPUParticles2D" parent="Effects/ExplosionEffect"]
+[node name="Smoke" type="CPUParticles2D" parent="Effects/ExplosionEffect" unique_id=1338912603]
 emitting = false
 amount = 48
 texture = SubResource("GradientTexture2D_soft")
@@ -376,7 +374,7 @@ scale_amount_max = 2.2
 scale_amount_curve = SubResource("Curve_blast_smoke_scale")
 color_ramp = SubResource("Gradient_blast_smoke")
 
-[node name="Debris" type="CPUParticles2D" parent="Effects/ExplosionEffect"]
+[node name="Debris" type="CPUParticles2D" parent="Effects/ExplosionEffect" unique_id=605650409]
 emitting = false
 amount = 24
 lifetime = 1.2
@@ -397,7 +395,7 @@ scale_amount_min = 7.0
 scale_amount_max = 14.0
 color_ramp = SubResource("Gradient_debris")
 
-[node name="Blast" type="CPUParticles2D" parent="Effects/ExplosionEffect"]
+[node name="Blast" type="CPUParticles2D" parent="Effects/ExplosionEffect" unique_id=1348891117]
 emitting = false
 amount = 44
 texture = SubResource("GradientTexture2D_soft")
@@ -417,7 +415,7 @@ scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_blast_scale")
 color_ramp = SubResource("Gradient_blast")
 
-[node name="Sparks" type="CPUParticles2D" parent="Effects/ExplosionEffect"]
+[node name="Sparks" type="CPUParticles2D" parent="Effects/ExplosionEffect" unique_id=295257395]
 material = SubResource("CanvasItemMaterial_additive")
 emitting = false
 amount = 40
@@ -435,7 +433,7 @@ scale_amount_min = 3.0
 scale_amount_max = 5.0
 color_ramp = SubResource("Gradient_sparks")
 
-[node name="BlastLight" type="PointLight2D" parent="Effects/ExplosionEffect"]
+[node name="BlastLight" type="PointLight2D" parent="Effects/ExplosionEffect" unique_id=38488452]
 color = Color(1, 0.62, 0.25, 1)
 energy = 0.0
 texture = SubResource("GradientTexture2D_soft")

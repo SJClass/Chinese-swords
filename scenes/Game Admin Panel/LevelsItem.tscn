@@ -21,6 +21,7 @@ corner_radius_bottom_right = 20
 corner_detail = 1
 
 [node name="LevelsItem" type="FoldableContainer" unique_id=250194612]
+theme_override_font_sizes/font_size = 30
 script = ExtResource("2_levels")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1276313405]

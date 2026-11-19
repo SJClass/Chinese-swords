@@ -122,7 +122,6 @@ movement_speed = 45.0
 firing_range = 260.0
 firing_rate = 2.0
 damage = 8.0
-max_health = 320.0
 fire_sound_effect = ExtResource("3_fire")
 destroyed_sound_effect = ExtResource("4_explosion")
 engine_sound = ExtResource("5_engine")

@@ -97,7 +97,6 @@ scale = Vector2(0.3, 0.3)
 script = ExtResource("1_i5y3e")
 rocket_speed = 180.0
 rocket_damage = 35.0
-flying_speed = 80.0
 max_health = 110.0
 health_bar = NodePath("ProgressBar")
 rotor_sound = ExtResource("5_rotor")

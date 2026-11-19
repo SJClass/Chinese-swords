@@ -114,7 +114,7 @@ motion_mode = 1
 script = ExtResource("3_script")
 movement_speed = 70.0
 obstacle_detection_distance = 150.0
-max_health = 300.0
+max_health = 200.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=897865022]
 texture = ExtResource("1_h5kiy")

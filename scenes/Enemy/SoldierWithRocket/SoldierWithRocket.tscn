@@ -184,11 +184,12 @@ rocket_sprite_scale = Vector2(0.1, 0.1)
 rocket_damage = 35.0
 rocket_range_margin = 400.0
 launch_smoke = NodePath("LaunchSmoke")
+walk_speed = 25.0
 fire_range = 300.0
 firing_point = NodePath("Sprite2D/FiringPoint")
 muzzle_flash = NodePath("Sprite2D/FiringPoint/MuzzleFlash")
 muzzle_flash_duration = 0.12
-max_health = 140.0
+max_health = 80.0
 health_bar = NodePath("ProgressBar")
 keep_health_bar_upright = false
 hit_blood = NodePath("HitBlood")
@@ -207,7 +208,7 @@ scale = Vector2(1e-05, 1e-05)
 texture = SubResource("GradientTexture2D_blood_pool")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=882430735]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_iy2rq")
 hframes = 8
 vframes = 5

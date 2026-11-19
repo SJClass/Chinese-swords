@@ -92,11 +92,11 @@ size = Vector2(178.78787, 193.9394)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 1486.4865
+radius = 1666.6666
 
 [node name="AntiAirCraftMissile" type="Area2D" unique_id=1733973030 node_paths=PackedStringArray("launch_pad_animation_player", "health_bar")]
 rotation = -1.5707964
-scale = Vector2(0.33, 0.33)
+scale = Vector2(0.28, 0.28)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -117,10 +117,12 @@ health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=396180589]
 position = Vector2(0, 11)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_hj58a")
 hframes = 2
 
 [node name="Sprite2D_LaunchPad" type="Sprite2D" parent="Sprite2D_base" unique_id=1003376646]
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_25mqf")
 hframes = 4
 

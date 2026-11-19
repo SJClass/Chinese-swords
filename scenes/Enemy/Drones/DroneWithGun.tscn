@@ -96,7 +96,7 @@ rotation = 1.5707964
 scale = Vector2(0.18, 0.18)
 script = ExtResource("1_l76c8")
 firing_damage = 6.0
-max_health = 90.0
+max_health = 80.0
 health_bar = NodePath("ProgressBar")
 rotor_sound = ExtResource("5_rotor")
 

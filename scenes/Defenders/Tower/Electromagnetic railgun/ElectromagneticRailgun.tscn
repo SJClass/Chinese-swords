@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://57e26tutmv0v"]
 
-[ext_resource type="Script" uid="uid://6e72g60h6nl" path="res://Scripts/Electromagnetic Railgun/electromagnetic_railgun.gd" id="1_u0bfy"]
+[ext_resource type="Script" uid="uid://6e72g60h6nl" path="res://Scripts/Defenders/Tower/Electromagnetic Railgun/electromagnetic_railgun.gd" id="1_u0bfy"]
 [ext_resource type="Texture2D" uid="uid://coakq22xgyecf" path="res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_hull_sheet.png" id="2_diao5"]
 [ext_resource type="Texture2D" uid="uid://besaan38vkym3" path="res://assets/Defenders/Tower/Electromagnetic railgun/hover_rail_turret_fire_sheet.png" id="3_8gyw6"]
 [ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="4_fire"]

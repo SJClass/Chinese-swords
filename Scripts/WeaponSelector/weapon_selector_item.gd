@@ -19,8 +19,10 @@ extends Panel
 ## (SELECTED_BORDER) while TextureRect-tick is showing, grey (UNSELECTED_BORDER) otherwise.
 ## Used for "Defenders" and "enemies" entries alike; Label_creation_time is hidden for
 ## entries without a creationTime (enemies). Enemy cards are set up with selectable
-## false: enemies can't be picked to play, so they always show TextureRect-tick (amber
-## border) and taps don't toggle anything (they still zoom and show the details).
+## false: enemies can't be picked to play, so taps don't toggle anything (they still
+## zoom and show the details). Their `ticked` flag picks the picture instead:
+## TextureRect-tick (amber border) for an enemy in the chosen mission's waves,
+## TextureRect-tick-unselect (grey border) otherwise.
 ## Nodes are found by name, so the card's layout can be rearranged in the editor.
 
 ## The weapon's selection changed by a tap.
@@ -52,6 +54,8 @@ const TAP_ZOOM := 1.06
 
 var _entry := {}
 var _selectable := true
+## Non-selectable cards only: show the tick (true) or the unselected tick (false).
+var _ticked := true
 ## The creation time label's caption from the scene (e.g. "Creation Time -").
 var _creation_caption := ""
 ## Where the current press started (local), or null when there is none.
@@ -61,11 +65,13 @@ var _style: StyleBoxFlat
 var _zoom_tween: Tween
 
 
-## Call before or after the card enters the tree. selectable false: a card that always
-## shows the tick and can't be toggled (enemies).
-func setup(entry: Dictionary, selectable := true) -> void:
+## Call before or after the card enters the tree. selectable false: a card that can't
+## be toggled (enemies); `ticked` then decides whether it shows the tick or the
+## unselected tick.
+func setup(entry: Dictionary, selectable := true, ticked := true) -> void:
 	_entry = entry
 	_selectable = selectable
+	_ticked = ticked
 	if is_node_ready():
 		_apply()
 
@@ -114,7 +120,7 @@ func _apply() -> void:
 ## The one status picture that fits isEnabled / isSelected.
 func _update_status() -> void:
 	var enabled := is_enabled() or not _selectable
-	var selected := is_selected() or not _selectable
+	var selected := is_selected() if _selectable else _ticked
 	if lock_icon:
 		lock_icon.visible = not enabled
 	if unselected_icon:

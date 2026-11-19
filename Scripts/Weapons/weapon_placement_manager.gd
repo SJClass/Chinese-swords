@@ -17,7 +17,8 @@ extends Node
 ## supplies the scene, icon and placement rules as before.
 ##
 ## Defender budget: a card only starts preparing once WarScene's
-## Total_destroyed_enemy_health covers the defender's creation cost: its health
+## Total_destroyed_enemy_health covers the defender's creation cost: the entry's
+## CreationHealth in GameLevels.json (when it is a number >= 0), otherwise its health
 ## (WeaponData.get_health_cost(), its max_health) x creation_health_multiplier, used
 ## for eligibility, the "Need N" text and the claim alike; cards are re-checked whenever the
 ## budget changes (never rebuilt). Picking a ready card claims the cost (atomic
@@ -45,6 +46,7 @@ const KEY_SCENE_NAME := "SceneName"
 const KEY_ENABLED := "isEnabled"
 const KEY_SELECTED := "isSelected"
 const KEY_CREATION_TIME := "creationTime"
+const KEY_CREATION_HEALTH := "CreationHealth"
 ## The card picture: Defenders[].imageName, a file in ICON_DIR.
 const KEY_IMAGE_NAME := "imageName"
 const ICON_DIR := "res://assets/Icons-weapons/"
@@ -109,6 +111,8 @@ var _items := {}
 var _menu_names := {}
 ## weapon_id -> creationTime from the JSON (seconds), or -1 when it is unusable.
 var _creation_times := {}
+## weapon_id -> CreationHealth from the JSON (the placement cost), when it is usable.
+var _creation_costs := {}
 ## weapon_id -> card icon from the JSON imageName (absent when it can't be loaded).
 var _menu_icons := {}
 ## Owner of the defender budget (WarScene), found above the battlefield nodes.
@@ -159,6 +163,7 @@ func refresh_weapon_list() -> void:
 func _load_available_weapons() -> Array[WeaponData]:
 	_menu_names.clear()
 	_creation_times.clear()
+	_creation_costs.clear()
 	_menu_icons.clear()
 	if catalog == null:
 		push_warning("WeaponPlacementManager: no catalog assigned.")
@@ -172,6 +177,9 @@ func _load_available_weapons() -> Array[WeaponData]:
 			listed.append(data)
 			_menu_names[data.weapon_id] = entry[KEY_WEAPON_NAME]
 			_creation_times[data.weapon_id] = _creation_time_of(entry)
+			var cost: Variant = entry.get(KEY_CREATION_HEALTH)
+			if (cost is int or cost is float) and is_finite(cost) and cost >= 0:
+				_creation_costs[data.weapon_id] = float(cost)
 			var icon := _icon_of(entry)
 			if icon:
 				_menu_icons[data.weapon_id] = icon
@@ -266,8 +274,11 @@ func _connect_budget() -> void:
 		_budget.destroyed_enemy_health_changed.connect(_on_budget_changed.unbind(1))
 
 
-## What a defender costs from the budget: its health x creation_health_multiplier.
+## What a defender costs from the budget: its JSON CreationHealth, or (without one)
+## its health x creation_health_multiplier.
 func _creation_cost(data: WeaponData) -> float:
+	if _creation_costs.has(data.weapon_id):
+		return _creation_costs[data.weapon_id]
 	return data.get_health_cost() * creation_health_multiplier
 
 

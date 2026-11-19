@@ -1,11 +1,21 @@
 res://Scripts/WeaponSelector/
-res://Scripts/Electromagnetic Railgun/
+res://Scripts/Defenders/MLRStruck/
+res://Scripts/Defenders/MineAndTrap/SandBagWall/
+res://Scripts/Defenders/Tower/ShortGunHeavy/
+res://Scripts/Defenders/Tower/RocketLauncherHeavy/
+res://Scripts/Enemy/HeavyLiftTiltrotor/
+res://Scripts/Enemy/A10JetBomber/
+/Users/arun/Documents/Projects/Godot/Builds/Android/
+res://Scripts/Enemy/StealthBomber/
+res://Scripts/Defenders/Tower/ArtilleryGunSystem/
+/Users/arun/Documents/Projects/Godot/Builds/iOS-project/
+/Users/arun/Documents/Projects/Godot/Builds/
+/Users/arun/Documents/Projects/Godot/Builds/mac/
+res://Scripts/Defenders/Tower/MgHeavyArtillery/
 res://Scripts/Enemy/ArmoredPersonnelCarrier/
 res://Scripts/Enemy/AirDropFlight/
 res://Scripts/Enemy/BallisticMissile/
-/Users/arun/Documents/Projects/Godot/Builds/iOS-project/
 /Users/arun/Documents/Projects/Godot/Builds/iOS/
-/Users/arun/Documents/Projects/Godot/Builds/mac/
 res://Scripts/Enemy/JetBomber/
 res://Scripts/Enemy/JetFighter/
 res://Scripts/Defenders/Tower/AntiAirDefenceSystem/
@@ -16,13 +26,4 @@ res://Scripts/Enemy/Helicopter Gunship/
 res://Scripts/Game Admin Panel/
 res://Scripts/Enemy/Tank-Heavy/
 /Users/arun/Documents/Projects/Godot/Builds/Allus_mac/
-res://Scripts/Defenders/MineAndTrap/Mine/
-res://Scripts/
-res://Fonts/
-res://scenes/
 /Users/arun/Documents/Projects/Godot/Builds/web/
-res://Scripts/Animation/
-res://
-/Users/arun/Documents/Projects/Godot/Builds/
-res://Scripts/Enemy/SoldierWithRocket/
-res://Scripts/Defenders/Tower/Rocket Launcher/

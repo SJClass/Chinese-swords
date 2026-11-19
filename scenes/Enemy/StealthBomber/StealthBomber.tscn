@@ -14,7 +14,7 @@ bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 
 [sub_resource type="Animation" id="Animation_flying"]
 resource_name = "flying"
-length = 3
+length = 3.0
 loop_mode = 1
 step = 0.05
 tracks/0/type = "value"
@@ -65,7 +65,7 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 [node name="StealthBomber" type="Node2D" unique_id=2108644927 node_paths=PackedStringArray("health_bar")]
 z_index = 35
 rotation = 1.5707964
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.6, 0.6)
 script = ExtResource("1_4678w")
 bomb_attack_radius = 300.0
 target_priority = 1
@@ -73,9 +73,9 @@ bomb_drop_interval = 0.41
 bomb_reload_time = 8.0
 bomb_damage = 50.0
 bomb_gravity = 320.0
-flying_speed = 105.0
+flying_speed = 200.0
 speed_change_rate = 75.0
-max_health = 450.0
+max_health = 500.0
 health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=955039864]

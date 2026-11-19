@@ -13,57 +13,84 @@ res://audio/effects/sg_fire.tres::2707e53a51a817bcc508c0ed800a3f1f::1790746739::
 res://audio/effects/soldier_death.tres::1ae94ae6e8fb4dad19be1dc012ac4063::1790746739::res://.godot/exported/133200997/export-76ba94d61dbdf777d88ca239ee22e725-soldier_death.res
 res://audio/effects/turret_destroyed.tres::b793bd6306ce86e1b2fbc5baf776952f::1790746739::res://.godot/exported/133200997/export-d2ff19b29b8669b0bc569b19b0c22050-turret_destroyed.res
 res://audio/effects/vehicle_explosion.tres::ce34617e341eaa04b60df6a3d816f9f0::1790746739::res://.godot/exported/133200997/export-2795721d4c5efaa17361773070be47a2-vehicle_explosion.res
-res://data/weapons/mg.tres::4b78aeefc90650f155653728692d99cf::1791470799::res://.godot/exported/133200997/export-fce889302e604ba6bcd1feba5fb339f6-mg.res
-res://data/weapons/rocket_launcher.tres::b57b3176476041de267cf0b11b23aeab::1791480896::res://.godot/exported/133200997/export-4b4ce74f7b9567490fe33cc8483757da-rocket_launcher.res
-res://data/weapons/sg.tres::bcee19d0b6e778852114735cb3b45d3e::1791480896::res://.godot/exported/133200997/export-3eb473977dc9ed2730b4b3c8fe3fda78-sg.res
-res://data/weapons/weapon_catalog.tres::544bbba77036bb695686bd414733ba91::1791793618::res://.godot/exported/133200997/export-670716e687c5ee23c87d1135b857a7bd-weapon_catalog.res
-res://scenes/Defenders/Tower/MG/MG.tscn::d0542f44094414956b2a4ec8a6a35f47::1791540125::res://.godot/exported/133200997/export-e21ae23b74ad680921b7d9d315dc74a1-MG.scn
+res://data/weapons/mg.tres::4b78aeefc90650f155653728692d99cf::1792998346::res://.godot/exported/133200997/export-fce889302e604ba6bcd1feba5fb339f6-mg.res
+res://data/weapons/rocket_launcher.tres::b57b3176476041de267cf0b11b23aeab::1792998346::res://.godot/exported/133200997/export-4b4ce74f7b9567490fe33cc8483757da-rocket_launcher.res
+res://data/weapons/sg.tres::bcee19d0b6e778852114735cb3b45d3e::1792998346::res://.godot/exported/133200997/export-3eb473977dc9ed2730b4b3c8fe3fda78-sg.res
+res://data/weapons/weapon_catalog.tres::9504e0ca0d5fe97f76b703b23703198e::1792952138::res://.godot/exported/133200997/export-670716e687c5ee23c87d1135b857a7bd-weapon_catalog.res
+res://scenes/Defenders/Tower/MG/MG.tscn::80bf720cdbe78cb96b86ff5ec8c98b78::1792598869::res://.godot/exported/133200997/export-e21ae23b74ad680921b7d9d315dc74a1-MG.scn
 res://scenes/Defenders/Tower/MG/mg_bullet.tscn::1d32bc7ab56988c2ee1dcffc8cf4bfc2::1790746811::res://.godot/exported/133200997/export-f1b392151a7e482926e8714d9fecf362-mg_bullet.scn
 res://scenes/Defenders/Tower/Rocket Launcher/rocket.tscn::a345c6b8473571a0dd20c8169cc9ab6d::1790746811::res://.godot/exported/133200997/export-2211c89461cde594d93accd7ca2e6120-rocket.scn
-res://scenes/Defenders/Tower/Rocket Launcher/RocketLauncher.tscn::b84d20858051e0d656346804f22d5d14::1791540125::res://.godot/exported/133200997/export-6b8d36879dcd7bbb66cd470af333e9a7-RocketLauncher.scn
-res://scenes/Defenders/Tower/ShortGun/SGun.tscn::c470b74fcc0208d8e38cffc9466dc0b7::1791540125::res://.godot/exported/133200997/export-6ccae9691c92860582d84c2560b9b48e-SGun.scn
+res://scenes/Defenders/Tower/Rocket Launcher/RocketLauncher.tscn::a996647ff9e708fbc8029fc1b64cc121::1792918494::res://.godot/exported/133200997/export-6b8d36879dcd7bbb66cd470af333e9a7-RocketLauncher.scn
+res://scenes/Defenders/Tower/ShortGun/SGun.tscn::b3a3f193e9111cbfff4952c86a90048e::1792598913::res://.godot/exported/133200997/export-6ccae9691c92860582d84c2560b9b48e-SGun.scn
 res://scenes/Enemy/Soldier/rifle_bullet.tscn::fc4080193ebbed053e4c5ccd5f2dc410::1790746811::res://.godot/exported/133200997/export-fc788eb04acb3c541f9d71747a45818c-rifle_bullet.scn
 res://scenes/Enemy/Soldier/Soldier.tscn::654f939be625ac0b6a6283dafa7dd55a::1790746811::res://.godot/exported/133200997/export-494d433660f8b3ddd181fdef09c8890b-Soldier.scn
 res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn::519f45ad22f8b00d2b839a56eaf99cef::1790746811::res://.godot/exported/133200997/export-00d3df9390e7398fc99f4500aa71cafa-rpg_rocket.scn
 res://scenes/Enemy/SoldierWithRocket/SoldierWithRocket.tscn::7c408efd69d9d45c7ecfb6fe5df4379d::1791540125::res://.godot/exported/133200997/export-bfa8833cf3d81fbc304e36b5c4a247b3-SoldierWithRocket.scn
-res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn::74e452fe94f58412028f0eb8330218e7::1791540125::res://.godot/exported/133200997/export-57847f113f44704cf1a160e46a23f596-TankInfantryFightingVehicle.scn
+res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn::397a7eedf1b127d42b4d8ef89a8a728d::1792600530::res://.godot/exported/133200997/export-57847f113f44704cf1a160e46a23f596-TankInfantryFightingVehicle.scn
 res://scenes/Enemy/Tank-InfantryFightingVehicle/tank_shell.tscn::b63aeb5c71c7d3d3869248577da10986::1790746811::res://.godot/exported/133200997/export-767066e5fc37b00e25c60e12dc2a57e0-tank_shell.scn
-res://scenes/UI/weapon_menu_item.tscn::d8090caa7f147a14c0419f1b08baee81::1791470801::res://.godot/exported/133200997/export-3aa35a43b8d849b1f4e4ce0292dda5a8-weapon_menu_item.scn
-res://scenes/game.tscn::6fa2a435c973c5e5d7f74bdb130934d7::1792056195::res://.godot/exported/133200997/export-c2a7af834e91ff64325daddf58e45dc0-game.scn
-res://scenes/WarScene.tscn::cb10172da5bff84c6b1a5aff3991cddc::1792056344::res://.godot/exported/133200997/export-78c6bc723d88a46b237f910c84540d55-WarScene.scn
+res://scenes/UI/weapon_menu_item.tscn::5cff02ec55841d2f33df28439da09780::1792593124::res://.godot/exported/133200997/export-3aa35a43b8d849b1f4e4ce0292dda5a8-weapon_menu_item.scn
+res://scenes/game.tscn::982d2b2f2b22f2ff11b5c523370eb5b3::1793294325::res://.godot/exported/133200997/export-c2a7af834e91ff64325daddf58e45dc0-game.scn
+res://scenes/WarScene.tscn::6d5d357e04fb0743e09dab5d784ebfa9::1793470362::res://.godot/exported/133200997/export-78c6bc723d88a46b237f910c84540d55-WarScene.scn
 res://scenes/Defenders/MineAndTrap/Mine/Mine.tscn::5b9d38b528a1e03e9b1a7acf745a786a::1791602568::res://.godot/exported/133200997/export-3533ed559d6679da62cc1de6aa5c3a9c-Mine.scn
-res://scenes/LandingPage.tscn::7f553c8f5c998c7d5423163e0ce07690::1792056008::res://.godot/exported/133200997/export-1e8cdc626db2b19ebaebac697882ee7e-LandingPage.scn
+res://scenes/LandingPage.tscn::3b0f784f7bddff42389a23c5bccaa499::1793205240::res://.godot/exported/133200997/export-1e8cdc626db2b19ebaebac697882ee7e-LandingPage.scn
 res://Game_theme.tres::87aba82366121713c05f45ee2e3112e6::1790768925::res://.godot/exported/133200997/export-676d0fde5bb16990209d383ae47596fb-Game_theme.res
-res://data/weapons/mine.tres::4272e98298cc3e1f71ecc102ba6e7404::1791480896::res://.godot/exported/133200997/export-a2a5ca8288154fb75bc2d6c18f8c15de-mine.res
-res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn::f92347f4b78fb7794ad5cc4eacee2f41::1791826740::res://.godot/exported/133200997/export-7278773b51d6f37f4bce5673a3fd267b-TankHeavyVehicle.scn
+res://data/weapons/mine.tres::4272e98298cc3e1f71ecc102ba6e7404::1792998346::res://.godot/exported/133200997/export-a2a5ca8288154fb75bc2d6c18f8c15de-mine.res
+res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn::c1d4ecb8ca8fd7b7f4b9b8e61e57b129::1792931447::res://.godot/exported/133200997/export-7278773b51d6f37f4bce5673a3fd267b-TankHeavyVehicle.scn
 res://scenes/Game Admin Panel/GameAdminPanel.tscn::1147c0953052fa195735d89539207e6a::1792056121::res://.godot/exported/133200997/export-7a9cc79a39d201f000022bbda63a337f-GameAdminPanel.scn
-res://scenes/GameLevels/GameLevels.tscn::f09dca658664584c9d7a7b83fd40ded1::1792056104::res://.godot/exported/133200997/export-d68d63a87597743e52ecf03abf807579-GameLevels.scn
-res://scenes/GameLevels/ItemStageOrLevel.tscn::012bb968d6dadc4b15d1684dd4e80126::1791871308::res://.godot/exported/133200997/export-f19422e426c6da82d9fbd3d735acb4c7-ItemStageOrLevel.scn
-res://scenes/GameLevels/ItemSubLevel.tscn::26a4db162eda8ff3e8a4dfd0d7c9066a::1791871394::res://.godot/exported/133200997/export-7a00df585ad56cea79f18618b2ae40c0-ItemSubLevel.scn
-res://scenes/UI/CommonBGTiles.tscn::e989e956f66540524f371ba7b3faa645::1792055972::res://.godot/exported/133200997/export-c2520e1346ae9ff995faf5ca2a19c9b4-CommonBGTiles.scn
-res://data/weapons/anti_aircraft_gun.tres::79799bc94f6e1a803052a112c7fb0902::1791470799::res://.godot/exported/133200997/export-910dc1481c13c81791b1e476d8aed10d-anti_aircraft_gun.res
-res://data/weapons/anti_aircraft_missile.tres::3e9cff33e87a10498f4a66d58d84b1d5::1791470799::res://.godot/exported/133200997/export-de4274fbf9a05d8b502d21f4978de299-anti_aircraft_missile.res
-res://data/weapons/anti_air_defence_system.tres::c42342851429bef7ccae3ba83823c296::1791470799::res://.godot/exported/133200997/export-a10aecdb50707dc821bf57844fe4d1cb-anti_air_defence_system.res
-res://data/weapons/drone_catcher.tres::a7ff4f01cfbffb19fa421bd23e5da4e2::1791537903::res://.godot/exported/133200997/export-9ce52eb183d5b9936c501f7d5a069e4e-drone_catcher.res
-res://data/weapons/laser_gun.tres::ad7294aad6abd998c95fdf2c58a021de::1791470799::res://.godot/exported/133200997/export-f0e2ea1c5d2e3b01ebee5f8987096ae9-laser_gun.res
-res://data/weapons/tank_trap.tres::3b4b4c6728697e9750990e1c10584dee::1791793618::res://.godot/exported/133200997/export-ca926e4ed3164a42ff76ef9b312b104c-tank_trap.res
-res://scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn::699c8a589bce7ea906bb37d68982d8d9::1791806155::res://.godot/exported/133200997/export-90827ad9082f4c91c4571a4de69d98f8-TankTrap.scn
-res://scenes/Defenders/Tower/AntiAirCraftGun/AntiAirCraftGun.tscn::0275ad46a8ff704c081737454e70dd1e::1791812375::res://.godot/exported/133200997/export-a02494676385c881325cc86488abba65-AntiAirCraftGun.scn
+res://scenes/GameLevels/GameLevels.tscn::5baf56bf01dd80ab8d51e62aef5b0cb2::1793034436::res://.godot/exported/133200997/export-d68d63a87597743e52ecf03abf807579-GameLevels.scn
+res://scenes/GameLevels/ItemStageOrLevel.tscn::7a91a08cf8e6527a0b799afac000e55a::1793035871::res://.godot/exported/133200997/export-f19422e426c6da82d9fbd3d735acb4c7-ItemStageOrLevel.scn
+res://scenes/GameLevels/ItemSubLevel.tscn::ef54c5ffd9da7aa6d7fd38da6deb8778::1793036273::res://.godot/exported/133200997/export-7a00df585ad56cea79f18618b2ae40c0-ItemSubLevel.scn
+res://scenes/UI/CommonBGTiles.tscn::dc83c14d4d7e2785d7dcbd5d9e67b971::1793294289::res://.godot/exported/133200997/export-c2520e1346ae9ff995faf5ca2a19c9b4-CommonBGTiles.scn
+res://data/weapons/anti_aircraft_gun.tres::79799bc94f6e1a803052a112c7fb0902::1792998346::res://.godot/exported/133200997/export-910dc1481c13c81791b1e476d8aed10d-anti_aircraft_gun.res
+res://data/weapons/anti_aircraft_missile.tres::3e9cff33e87a10498f4a66d58d84b1d5::1792998346::res://.godot/exported/133200997/export-de4274fbf9a05d8b502d21f4978de299-anti_aircraft_missile.res
+res://data/weapons/anti_air_defence_system.tres::c42342851429bef7ccae3ba83823c296::1792998346::res://.godot/exported/133200997/export-a10aecdb50707dc821bf57844fe4d1cb-anti_air_defence_system.res
+res://data/weapons/drone_catcher.tres::a7ff4f01cfbffb19fa421bd23e5da4e2::1792998346::res://.godot/exported/133200997/export-9ce52eb183d5b9936c501f7d5a069e4e-drone_catcher.res
+res://data/weapons/laser_gun.tres::ad7294aad6abd998c95fdf2c58a021de::1792998346::res://.godot/exported/133200997/export-f0e2ea1c5d2e3b01ebee5f8987096ae9-laser_gun.res
+res://data/weapons/tank_trap.tres::3b4b4c6728697e9750990e1c10584dee::1792998346::res://.godot/exported/133200997/export-ca926e4ed3164a42ff76ef9b312b104c-tank_trap.res
+res://scenes/Defenders/MineAndTrap/Tank Trap/TankTrap.tscn::853cba56ddb6a4c945915eb705b298fc::1792598033::res://.godot/exported/133200997/export-90827ad9082f4c91c4571a4de69d98f8-TankTrap.scn
+res://scenes/Defenders/Tower/AntiAirCraftGun/AntiAirCraftGun.tscn::9a95f8d4f8d26b6b6ef5be8b76501d71::1792598169::res://.godot/exported/133200997/export-a02494676385c881325cc86488abba65-AntiAirCraftGun.scn
 res://scenes/Defenders/Tower/AntiAirCraftMissile/AAMissile.tscn::a87de4592f0c2fb8d53db1514909fe44::1791440110::res://.godot/exported/133200997/export-2c4c06a735fe164c22c605fcbbf154bd-AAMissile.scn
-res://scenes/Defenders/Tower/AntiAirCraftMissile/AntiAirCraftMissile.tscn::e6029ce77cdba445ebd1925349d3c801::1791540125::res://.godot/exported/133200997/export-31bb8c070fa625270d177df844477fb7-AntiAirCraftMissile.scn
-res://scenes/Defenders/Tower/AntiAirDefenceSystem/AntiAirDefenceSystem.tscn::d580d9ee8edd4cb1ac54221f32900164::1791540125::res://.godot/exported/133200997/export-19d522ddc4c28550910b1ca69f3efd62-AntiAirDefenceSystem.scn
+res://scenes/Defenders/Tower/AntiAirCraftMissile/AntiAirCraftMissile.tscn::bf1777380d785d6ef1207fb999a408af::1792598344::res://.godot/exported/133200997/export-31bb8c070fa625270d177df844477fb7-AntiAirCraftMissile.scn
+res://scenes/Defenders/Tower/AntiAirDefenceSystem/AntiAirDefenceSystem.tscn::66f5c1721ae8be8bfbd8ee1afa6eadbf::1792897301::res://.godot/exported/133200997/export-19d522ddc4c28550910b1ca69f3efd62-AntiAirDefenceSystem.scn
 res://scenes/Defenders/Tower/AntiAirDefenceSystem/InterceptorMissile.tscn::4838117eaa8fbd571bf11e61aa8be41a::1791445723::res://.godot/exported/133200997/export-472a42ec07117624be17a563aaa7ae11-InterceptorMissile.scn
 res://scenes/Defenders/Tower/DroneCatcher/CaptureBlast.tscn::5f9b1a91f19edc84f60f5aaf84aa1fc2::1791538419::res://.godot/exported/133200997/export-708cddb8a9d93f34c286905fe9a39990-CaptureBlast.scn
 res://scenes/Defenders/Tower/DroneCatcher/CatcherNet.tscn::f6e40180e9f7da66240d1de7d7b13c11::1791537581::res://.godot/exported/133200997/export-d23cce417b8c348d7339188dc284a24c-CatcherNet.scn
-res://scenes/Defenders/Tower/DroneCatcher/DronCatcher.tscn::16a2ccd7ea1550701d2643fde901c7fc::1791567007::res://.godot/exported/133200997/export-86747510875d101bfd800132ad2ae1e9-DronCatcher.scn
+res://scenes/Defenders/Tower/DroneCatcher/DronCatcher.tscn::451acacd84185e6099480aa2e8cc256d::1792598683::res://.godot/exported/133200997/export-86747510875d101bfd800132ad2ae1e9-DronCatcher.scn
 res://scenes/Defenders/Tower/LaserGun/Laser.tscn::08007fcf39f95acbd6857a8542b14776::1791360530::res://.godot/exported/133200997/export-f4697ca3142a0cc9d53fa348e8e53201-Laser.scn
-res://scenes/Defenders/Tower/LaserGun/LaserGun.tscn::a2d28e1acf4bf2565fd5f23a32247179::1791540125::res://.godot/exported/133200997/export-875c6a425f75d969d868d5eafe176f9d-LaserGun.scn
-res://scenes/Enemy/Drones/DroneWithGun.tscn::2b04c7d2f2377097d1ebd86b0117270a::1791540286::res://.godot/exported/133200997/export-3f25f5996d823206b1eb991b757690fc-DroneWithGun.scn
-res://scenes/Enemy/Drones/DroneWithRockets.tscn::fb9e9e674c5ddf7021ef6cbcdb260a4e::1791739388::res://.godot/exported/133200997/export-3a836daddd7ae6114f3f3a7c3ac7eb90-DroneWithRockets.scn
-res://scenes/Enemy/Helicopter Gunship/HelicopterGunship.tscn::6a9cbc0c698ae3b54134aa539847912c::1791540125::res://.godot/exported/133200997/export-b4f68ea32728ab8d05c3538461aebb9b-HelicopterGunship.scn
-res://scenes/Enemy/Helicopter Missile launcher/HelicopterMissileLauncher.tscn::4d3b4c424db544027811c7f8321c311f::1791540421::res://.godot/exported/133200997/export-8a93ece21b85999e8cbda63f93117044-HelicopterMissileLauncher.scn
+res://scenes/Defenders/Tower/LaserGun/LaserGun.tscn::7ac08736070b9a774f2831b13054a9f9::1792598783::res://.godot/exported/133200997/export-875c6a425f75d969d868d5eafe176f9d-LaserGun.scn
+res://scenes/Enemy/Drones/DroneWithGun.tscn::ac95d5cecd1ebb20ef572b5e7aafd201::1792861055::res://.godot/exported/133200997/export-3f25f5996d823206b1eb991b757690fc-DroneWithGun.scn
+res://scenes/Enemy/Drones/DroneWithRockets.tscn::ae19ebf3d76adaa6e61c31ffa1b4a7a8::1792897184::res://.godot/exported/133200997/export-3a836daddd7ae6114f3f3a7c3ac7eb90-DroneWithRockets.scn
+res://scenes/Enemy/Helicopter Gunship/HelicopterGunship.tscn::45dd93d221d86959956d5604e257a102::1792861236::res://.godot/exported/133200997/export-b4f68ea32728ab8d05c3538461aebb9b-HelicopterGunship.scn
+res://scenes/Enemy/Helicopter Missile launcher/HelicopterMissileLauncher.tscn::9a17230630e286ca6a5041c77e74e283::1792897262::res://.godot/exported/133200997/export-8a93ece21b85999e8cbda63f93117044-HelicopterMissileLauncher.scn
 res://scenes/Enemy/Helicopter Missile launcher/LockReticle.tscn::e6fac3eff90a1a3f0a626e59024555e9::1791393256::res://.godot/exported/133200997/export-40f3631062cbd0d53c1acd599a9dd72b-LockReticle.scn
 res://scenes/Enemy/Helicopter Missile launcher/Missile.tscn::b91d78f9680308672ec6024612f36ddf::1791393246::res://.godot/exported/133200997/export-6e3cafff7b1408c2432ab7e0a9e7ce20-Missile.scn
 res://scenes/Enemy/JetBomber/Bomb.tscn::88b63981b9ab5667fa57aac7f54354df::1791451582::res://.godot/exported/133200997/export-e50e9b417c927452c57c58cb43dbdb77-Bomb.scn
-res://scenes/Enemy/JetBomber/JetBomber.tscn::d0ac2a27f34f4071beaffc6c1c9d4769::1791540286::res://.godot/exported/133200997/export-7f9b6062485b7f6a7f1d99126e8f9c2e-JetBomber.scn
-res://scenes/Enemy/JetFighter/JetFighter.tscn::e5d00a9185320034af41c4918c824cd9::1791540125::res://.godot/exported/133200997/export-e3f7afce68a636a53fb05a3fe4749cef-JetFighter.scn
+res://scenes/Enemy/JetBomber/JetBomber.tscn::ea7671371b1842e723fb462044817b9d::1792927394::res://.godot/exported/133200997/export-7f9b6062485b7f6a7f1d99126e8f9c2e-JetBomber.scn
+res://scenes/Enemy/JetFighter/JetFighter.tscn::3de1abac034181f1d74f01e5b9eba61f::1792927336::res://.godot/exported/133200997/export-e3f7afce68a636a53fb05a3fe4749cef-JetFighter.scn
+res://data/weapons/electromagnetic_railgun.tres::27030da2167279d37a550ae0743aef00::1792998346::res://.godot/exported/133200997/export-8cc20480a31c24085b4de2f7a9729a78-electromagnetic_railgun.res
+res://data/weapons/ground_missile.tres::c416199c19b3a2c938cc173cefbaaeb9::1792998346::res://.godot/exported/133200997/export-c0f9bcd21b0e318e9a2defac1129e736-ground_missile.res
+res://data/weapons/ground_missile_heavy.tres::e7fe654fe4afd24b0e6d6c1777c91f15::1792998346::res://.godot/exported/133200997/export-51998b3a36af4aeaf3bbe0d0ad3d4248-ground_missile_heavy.res
+res://scenes/CommonBackground/CommonBackground.tscn::e38f28b96b6e2c955ebb101fc84e14a8::1792574004::res://.godot/exported/133200997/export-028c0fe63fc4291401136b8fa389e29e-CommonBackground.scn
+res://scenes/Defenders/GroundMissile/GroundMissile.tscn::85fe855a96f66d6341fa67210fbdd421::1792911870::res://.godot/exported/133200997/export-8a490658987b4bb021f897a62cc75ffb-GroundMissile.scn
+res://scenes/Defenders/GroundMissile/GroundMissileHeavy.tscn::024ea12e428e0b114f468c1fb424e973::1793035687::res://.godot/exported/133200997/export-aa8134a390b539894a8fefcc3267b06a-GroundMissileHeavy.scn
+res://scenes/Defenders/Tower/Electromagnetic railgun/ElectromagneticRailgun.tscn::e0d419a5fa3aeec6c70962b25bcc844f::1793012781::res://.godot/exported/133200997/export-145c0d9dd6be2cd7715ef019d83de566-ElectromagneticRailgun.scn
+res://scenes/Defenders/Tower/MG-heavy-artillery/MG-heavy-artillery.tscn::03b76cebb9f721ef9a59c5e217c07698::1793343291::res://.godot/exported/133200997/export-f82cbdb39d84fd2407cd0f8abaf5133f-MG-heavy-artillery.scn
+res://scenes/Defenders/Tower/MG-Power/MG-Power.tscn::fbaab775f998ed176ffecd958b47461f::1793342748::res://.godot/exported/133200997/export-1bdf147f003f0035773f2dddc017aa05-MG-Power.scn
+res://scenes/Enemy/AirDropFlight/AirDropFlight.tscn::78c7201e7322d911f56b0f15f208a789::1792924234::res://.godot/exported/133200997/export-990d685a1453638ad7fdbcb974082bc7-AirDropFlight.scn
+res://scenes/Enemy/AirDropFlight/AirDropParachute.tscn::928feda192c6c8bbc08e37bd6b4273af::1792922882::res://.godot/exported/133200997/export-b8815585b098ed6018195426ae3e17b4-AirDropParachute.scn
+res://scenes/Enemy/ArmoredPersonnelCarrier/ArmoredPersonnelCarrier.tscn::14d89c05f874dc95c9f8fe8814e1e3dc::1792948164::res://.godot/exported/133200997/export-07f8ccf2e3c3ac6041bd9310343ffe15-ArmoredPersonnelCarrier.scn
+res://scenes/Enemy/Ballistic missiles/BallisticMissiles.tscn::e8c2d6881e75317f0a321c7d3f4e7e48::1792871088::res://.godot/exported/133200997/export-766d1d22af19249a5de77915003810e9-BallisticMissiles.scn
+res://scenes/Enemy/RailBotGun/RailBotGun.tscn::11ea5d0451993012fbe52a280851b066::1792957675::res://.godot/exported/133200997/export-6780cb9c244c6515c7b5a0e0476c0516-RailBotGun.scn
+res://scenes/Enemy/RocketLaunchTruck/RocketLaunchTruck.tscn::6a5f2e36f404ea68e7d99639630c98b4::1792998346::res://.godot/exported/133200997/export-e8c096794cdf955fbc72220f8899ab63-RocketLaunchTruck.scn
+res://scenes/GameStages/GameStages.tscn::ab1b5822d9d267858342d14b7b54b090::1793028119::res://.godot/exported/133200997/export-b26fa9946fc8ed2b5c9bcae6221dcf4f-GameStages.scn
+res://scenes/Splash/Splash.tscn::68e4d87d93f25d424cfd506b484e580e::1792609064::res://.godot/exported/133200997/export-dcfc14fdc8c94fa1784d2694dcb82499-Splash.scn
+res://scenes/Teaser/Teaser.tscn::83228244a03ffcaca9cc6a72901727a3::1792608496::res://.godot/exported/133200997/export-8b18d5babe53d60a20c71fbef7490eb8-Teaser.scn
+res://scenes/UnitsList/UnitListItems.tscn::e335d3d5efd8cff9f0e9dab63d2f78ef::1792663431::res://.godot/exported/133200997/export-f9977ce2e6f0527c12ab636c8c4499cb-UnitListItems.scn
+res://scenes/UnitsList/UnitsList.tscn::fabca0e584cb1ce6c264a2ad714cb7fa::1792665049::res://.godot/exported/133200997/export-86ffb228da442e20ce8eaf68d9a2aea4-UnitsList.scn
+res://scenes/WeaponSelector/WeaponSelector.tscn::5cbcbf74e98c40540d15044b717bc301::1793289257::res://.godot/exported/133200997/export-4a08ea818b7bae594d395a55c66c983d-WeaponSelector.scn
+res://scenes/WeaponSelector/WeaponSelectorItem.tscn::d427ed893c406777e3969f6becff027a::1793174792::res://.godot/exported/133200997/export-9b2a843fcb81d0303033ff64e513835c-WeaponSelectorItem.scn
+res://scenes/Defenders/Tower/ArtilleryGunSystem/ArtilleryGunSystem.tscn::befdd87bca8d89cb89e9f6f933719bf1::1793361456::res://.godot/exported/133200997/export-3baec6b27d2d51c2780df040017f515c-ArtilleryGunSystem.scn
+res://scenes/Defenders/Tower/ArtilleryGunSystem/artillery_shell.tscn::d6a0ddf29b408c3d117226c7ba9cb579::1793357189::res://.godot/exported/133200997/export-69481ea6abdc011b53013e092a2dc77f-artillery_shell.scn
+res://scenes/Defenders/Tower/HeavyArtilleryGunSystem/HeavyArtilleryGunSystem.tscn::ed955bcae9c8221a7055876fbba7f2a3::1793384862::res://.godot/exported/133200997/export-a3411d38edddbedb3a8343cfe82f496b-HeavyArtilleryGunSystem.scn
+res://scenes/Defenders/Tower/HeavyArtilleryGunSystem/heavy_artillery_shell.tscn::33324aecedd0078765356cf71160233c::1793362819::res://.godot/exported/133200997/export-0e45f5540604cb295090f3ea9ff3fa66-heavy_artillery_shell.scn
+res://scenes/Enemy/StealthBomber/StealthBomber.tscn::e2296da397cc59c6cc2e1aa7a35bab11::1793470218::res://.godot/exported/133200997/export-701128a6bb2f2685c75092ec038f1e0b-StealthBomber.scn

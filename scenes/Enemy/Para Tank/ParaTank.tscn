@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b27xw8uxqrky3"]
+[gd_scene format=3 uid="uid://blsfksyn7ac0h"]
 
 [ext_resource type="Script" uid="uid://cqjt3xjq24l8u" path="res://Scripts/Enemy/Para Tank/para_tank.gd" id="1_i8tnc"]
 [ext_resource type="Texture2D" uid="uid://dyrj8gtxk31sd" path="res://assets/Enemy/Para Tank/para_tank_body_sheet.png" id="1_suu4d"]
@@ -130,37 +130,37 @@ states/Run/node = SubResource("AnimationNodeAnimation_suu4d")
 states/Run/position = Vector2(405, 97.5)
 transitions = ["Start", "Run", SubResource("AnimationNodeStateMachineTransition_b34dh")]
 
-[node name="ParaTank" type="CharacterBody2D"]
+[node name="ParaTank" type="CharacterBody2D" unique_id=917771758]
 rotation = 1.5707964
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_i8tnc")
-movement_speed = 45.0
+movement_speed = 40.0
 hull_front_offset = 46.0
 firing_range = 260.0
 firing_rate = 2.0
 damage = 8.0
-max_health = 320.0
+max_health = 200.0
 fire_sound_effect = ExtResource("fx_cannon_fire")
 destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
 engine_sound = ExtResource("snd_ifv_engine")
 engine_volume_db = -24.0
 
-[node name="Sprite2D_Base" type="Sprite2D" parent="."]
+[node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=1043072523]
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("1_suu4d")
 hframes = 8
 
-[node name="Sprite2D_Gun" type="Sprite2D" parent="."]
+[node name="Sprite2D_Gun" type="Sprite2D" parent="." unique_id=1301053308]
 position = Vector2(0, 2)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_b34dh")
 offset = Vector2(0, -65)
 
-[node name="FiringPoint" type="Marker2D" parent="Sprite2D_Gun"]
+[node name="FiringPoint" type="Marker2D" parent="Sprite2D_Gun" unique_id=330291302]
 position = Vector2(0, -178)
 
-[node name="MuzzleSmoke" type="CPUParticles2D" parent="Sprite2D_Gun/FiringPoint"]
+[node name="MuzzleSmoke" type="CPUParticles2D" parent="Sprite2D_Gun/FiringPoint" unique_id=195335969]
 emitting = false
 amount = 5
 texture = SubResource("GradientTexture2D_soft")
@@ -181,18 +181,18 @@ scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_gun_smoke")
 color_ramp = SubResource("Gradient_gun_smoke")
 
-[node name="MuzzleFlash" type="Sprite2D" parent="Sprite2D_Gun/FiringPoint"]
+[node name="MuzzleFlash" type="Sprite2D" parent="Sprite2D_Gun/FiringPoint" unique_id=1973887288]
 visible = false
 material = SubResource("CanvasItemMaterial_additive")
 position = Vector2(0, -44)
 scale = Vector2(1.6, 1.6)
 texture = SubResource("GradientTexture2D_flash")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1481930573]
 position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_8nddg")
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2080535754]
 offset_left = 38.0
 offset_top = -22.0
 offset_right = 45.0
@@ -203,27 +203,27 @@ value = 100.0
 fill_mode = 3
 show_percentage = false
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=611547152]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1208809148]
 shape = SubResource("CircleShape2D_detect")
 
-[node name="ObstacleCast" type="ShapeCast2D" parent="."]
+[node name="ObstacleCast" type="ShapeCast2D" parent="." unique_id=1856238711]
 position = Vector2(0, -46)
 shape = SubResource("RectangleShape2D_obstacle")
 target_position = Vector2(0, -30)
 collision_mask = 3
 collide_with_areas = true
 
-[node name="Effects" type="Node2D" parent="."]
+[node name="Effects" type="Node2D" parent="." unique_id=259621884]
 scale = Vector2(0.8, 0.8)
 
-[node name="ExplosionEffect" type="Node2D" parent="Effects"]
+[node name="ExplosionEffect" type="Node2D" parent="Effects" unique_id=34268677]
 
-[node name="Smoke" type="CPUParticles2D" parent="Effects/ExplosionEffect"]
+[node name="Smoke" type="CPUParticles2D" parent="Effects/ExplosionEffect" unique_id=1762942666]
 emitting = false
 amount = 30
 texture = SubResource("GradientTexture2D_soft")
@@ -244,7 +244,7 @@ scale_amount_max = 2.2
 scale_amount_curve = SubResource("Curve_blast_smoke_scale")
 color_ramp = SubResource("Gradient_blast_smoke")
 
-[node name="Debris" type="CPUParticles2D" parent="Effects/ExplosionEffect"]
+[node name="Debris" type="CPUParticles2D" parent="Effects/ExplosionEffect" unique_id=2034233838]
 emitting = false
 amount = 14
 lifetime = 1.2
@@ -265,7 +265,7 @@ scale_amount_min = 7.0
 scale_amount_max = 14.0
 color_ramp = SubResource("Gradient_debris")
 
-[node name="Blast" type="CPUParticles2D" parent="Effects/ExplosionEffect"]
+[node name="Blast" type="CPUParticles2D" parent="Effects/ExplosionEffect" unique_id=5128046]
 emitting = false
 amount = 28
 texture = SubResource("GradientTexture2D_soft")
@@ -285,7 +285,7 @@ scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_blast_scale")
 color_ramp = SubResource("Gradient_blast")
 
-[node name="Sparks" type="CPUParticles2D" parent="Effects/ExplosionEffect"]
+[node name="Sparks" type="CPUParticles2D" parent="Effects/ExplosionEffect" unique_id=161565802]
 material = SubResource("CanvasItemMaterial_additive")
 emitting = false
 amount = 24
@@ -303,17 +303,17 @@ scale_amount_min = 3.0
 scale_amount_max = 5.0
 color_ramp = SubResource("Gradient_sparks")
 
-[node name="BlastLight" type="PointLight2D" parent="Effects/ExplosionEffect"]
+[node name="BlastLight" type="PointLight2D" parent="Effects/ExplosionEffect" unique_id=51134538]
 color = Color(1, 0.62, 0.25, 1)
 energy = 0.0
 texture = SubResource("GradientTexture2D_soft")
 texture_scale = 10.0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=242486454]
 root_node = NodePath("../Sprite2D_Base")
 libraries/ = SubResource("AnimationLibrary_36h54")
 
-[node name="AnimationTree" type="AnimationTree" parent="."]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1438839407]
 active = false
 root_node = NodePath("../Sprite2D_Base")
 tree_root = SubResource("AnimationNodeStateMachine_qo26i")

@@ -10,6 +10,10 @@ extends Node
 ##   GameManager.save_level_data()                           # -> bool, writes the progress file
 ##   GameManager.get_defenders()                             # -> the "Defenders" entries, as in the JSON
 ##
+## Unit stats: every Defender / enemy scene that enters the tree gets the Health,
+## firingDamage and firing ranges of its JSON entry (matched by SceneName) before
+## its _ready, through UnitStats.apply() (Scripts/Data/unit_stats.gd).
+##
 ## Files:
 ##   res://GameLevels.json   the level configuration
 ##   user://GameLevels.json  exported builds only: the same document with the
@@ -55,10 +59,38 @@ var uses_project_file := OS.has_feature("editor")
 var document: Dictionary = {}
 ## isSelected of every Defenders / enemies entry as last loaded or saved.
 var _saved_selection := []
+## SceneName -> its "Defenders" / "enemies" entry, rebuilt on every reload.
+var _units_by_scene := {}
 
 
 func _ready() -> void:
 	reload_level_data()
+	get_tree().node_added.connect(_on_node_added)
+
+
+## A Defender or enemy scene entering the tree takes its JSON stats (before _ready).
+func _on_node_added(node: Node) -> void:
+	if node.scene_file_path == "" or _units_by_scene.is_empty():
+		return
+	var entry: Variant = _units_by_scene.get(node.scene_file_path.get_file())
+	if entry is Dictionary:
+		UnitStats.apply(node, entry)
+
+
+## The "Defenders" or "enemies" entry whose SceneName is `scene_name` ({} if none).
+func get_unit_entry(scene_name: String) -> Dictionary:
+	return _units_by_scene.get(scene_name, {})
+
+
+func _index_units() -> void:
+	_units_by_scene.clear()
+	for key in [KEY_DEFENDERS, KEY_ENEMIES]:
+		var entries: Variant = document.get(key)
+		if not entries is Array:
+			continue
+		for entry in entries:
+			if entry is Dictionary and entry.get("SceneName") is String:
+				_units_by_scene[entry.SceneName] = entry
 
 
 ## Re-reads res://GameLevels.json and the saved progress and replaces the shared
@@ -70,6 +102,7 @@ func reload_level_data() -> bool:
 	var source := _read_json(SOURCE_PATH, true)
 	if not source.ok:
 		document = {}
+		_units_by_scene.clear()
 		data.errors.append(source.error)
 		GameLevelData.set_shared(data)
 		level_data_reloaded.emit()
@@ -80,6 +113,7 @@ func reload_level_data() -> bool:
 	if not uses_project_file:
 		_apply_saved_progress()
 	_saved_selection = _selection()
+	_index_units()
 	# GameLevelData does the validation and the normalised view of the same document.
 	data.parse(JSON.stringify(document))
 	data.report_problems()

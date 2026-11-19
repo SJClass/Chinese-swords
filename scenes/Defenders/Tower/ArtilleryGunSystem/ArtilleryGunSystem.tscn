@@ -3,83 +3,9 @@
 [ext_resource type="Script" uid="uid://dw7urwe3eby47" path="res://Scripts/Defenders/Tower/ArtilleryGunSystem/artillery_gun_system.gd" id="1_8hf4m"]
 [ext_resource type="Texture2D" uid="uid://brsav55jr6ba1" path="res://assets/Defenders/Tower/ArtilleryGunSystem/howitzer_base_fire_sheet.png" id="1_mi8xk"]
 [ext_resource type="Texture2D" uid="uid://dlbfcpj6vh8tm" path="res://assets/Defenders/Tower/ArtilleryGunSystem/howitzer_gun_fire_sheet.png" id="2_72rhn"]
-
-[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/ArtilleryGunSystem/artillery_shell.tscn" id="shell_scene"]
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_launcher_launch"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(250, 230)
-
-
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
-resource_local_to_scene = true
-radius = 1200.0
-
-[sub_resource type="Gradient" id="Gradient_soft"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
-gradient = SubResource("Gradient_soft")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="Curve" id="Curve_launch_smoke"]
-_data = [Vector2(0, 0.4), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_launch_smoke"]
-offsets = PackedFloat32Array(0, 0.1, 1)
-colors = PackedColorArray(1, 0.85, 0.5, 0.9, 0.75, 0.72, 0.68, 0.7, 0.6, 0.58, 0.55, 0)
-
-[sub_resource type="Gradient" id="Gradient_shockwave"]
-offsets = PackedFloat32Array(0, 0.72, 0.86, 1)
-colors = PackedColorArray(1, 0.9, 0.7, 0, 1, 0.9, 0.7, 0, 1, 0.85, 0.6, 0.9, 1, 0.8, 0.5, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_shockwave"]
-gradient = SubResource("Gradient_shockwave")
-width = 256
-height = 256
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="Curve" id="Curve_blast_smoke_scale"]
-_data = [Vector2(0, 0.5), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_blast_smoke"]
-offsets = PackedFloat32Array(0, 0.15, 1)
-colors = PackedColorArray(0.3, 0.27, 0.24, 0, 0.28, 0.26, 0.23, 0.75, 0.45, 0.43, 0.4, 0)
-
-[sub_resource type="Gradient" id="Gradient_debris"]
-offsets = PackedFloat32Array(0, 0.8, 1)
-colors = PackedColorArray(0.55, 0.45, 0.28, 1, 0.42, 0.34, 0.2, 1, 0.42, 0.34, 0.2, 0)
-
-[sub_resource type="Curve" id="Curve_blast_scale"]
-_data = [Vector2(0, 0.6), 0.0, 2.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="Gradient" id="Gradient_blast"]
-offsets = PackedFloat32Array(0, 0.15, 0.45, 0.8, 1)
-colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85, 0.45, 0.15, 0.05, 0.4, 0.2, 0.08, 0.04, 0)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
-blend_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_sparks"]
-offsets = PackedFloat32Array(0, 0.6, 1)
-colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
-
-[sub_resource type="Curve" id="Curve_fire_scale"]
-_data = [Vector2(0, 0.6), 0.0, 0.8, 0, 0, Vector2(1, 1.2), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_fire"]
-offsets = PackedFloat32Array(0, 0.15, 0.45, 0.75, 1)
-colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.62, 0.15, 1, 0.85, 0.3, 0.05, 0.9, 0.3, 0.25, 0.22, 0.6, 0.2, 0.18, 0.17, 0)
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/ArtilleryGunSystem/artillery_shell.tscn" id="shell_scene"]
 
 [sub_resource type="Animation" id="Animation_m6gby"]
 length = 0.001
@@ -144,6 +70,69 @@ _data = {
 &"firing": SubResource("Animation_l0s8c")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
+size = Vector2(160.00006, 145.00003)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 1500.0
+
+[sub_resource type="Gradient" id="Gradient_shockwave"]
+offsets = PackedFloat32Array(0, 0.72, 0.86, 1)
+colors = PackedColorArray(1, 0.9, 0.7, 0, 1, 0.9, 0.7, 0, 1, 0.85, 0.6, 0.9, 1, 0.8, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shockwave"]
+gradient = SubResource("Gradient_shockwave")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_blast_smoke_scale"]
+_data = [Vector2(0, 0.5), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_blast_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.3, 0.27, 0.24, 0, 0.28, 0.26, 0.23, 0.75, 0.45, 0.43, 0.4, 0)
+
+[sub_resource type="Gradient" id="Gradient_debris"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.55, 0.45, 0.28, 1, 0.42, 0.34, 0.2, 1, 0.42, 0.34, 0.2, 0)
+
+[sub_resource type="Curve" id="Curve_blast_scale"]
+_data = [Vector2(0, 0.6), 0.0, 2.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_blast"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.8, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85, 0.45, 0.15, 0.05, 0.4, 0.2, 0.08, 0.04, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
+
+[sub_resource type="Curve" id="Curve_fire_scale"]
+_data = [Vector2(0, 0.6), 0.0, 0.8, 0, 0, Vector2(1, 1.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.15, 0.45, 0.75, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.62, 0.15, 1, 0.85, 0.3, 0.05, 0.9, 0.3, 0.25, 0.22, 0.6, 0.2, 0.18, 0.17, 0)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 
@@ -152,11 +141,12 @@ bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 
 [node name="ArtilleryGunSystem" type="Area2D" unique_id=1297295289 node_paths=PackedStringArray("firing_animation_player", "muzzle", "fire_particles", "shockwave", "health_bar", "blast_particles", "spark_particles", "debris_particles", "smoke_particles", "blast_light")]
 rotation = -1.5707964
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.35, 0.35)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_8hf4m")
+target_scenes = PackedStringArray("TankInfantryFightingVehicle.tscn", "ParaTank.tscn", "TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn", "RocketLaunchTruck.tscn", "RailBotGun.tscn", "BallisticMissiles.tscn", "ArmoredPersonnelCarrier.tscn")
 firing_animation_player = NodePath("Sprite2D_base/AnimationPlayer_base")
 muzzle = NodePath("Sprite2D_base/Sprite2D_gun/FiringPoint")
 minimum_firing_range = 200.0
@@ -205,7 +195,8 @@ position = Vector2(0, -267)
 libraries/ = SubResource("AnimationLibrary_v8h0n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524888870]
-position = Vector2(-1.5, 3.5)
+position = Vector2(5.6936487e-06, 9.999992)
+scale = Vector2(0.9999995, 0.9999995)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=553924515]
@@ -336,6 +327,6 @@ offset_left = -143.0
 offset_top = -44.0
 offset_right = -131.0
 offset_bottom = 43.0
-value = 100.0
 theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
+value = 100.0
