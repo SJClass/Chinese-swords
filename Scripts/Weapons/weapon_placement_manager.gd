@@ -92,6 +92,9 @@ const GROUP := &"weapon_placement_manager"
 @export var valid_color := Color(0.45, 1.0, 0.45)
 @export var invalid_color := Color(1.0, 0.35, 0.3)
 @export_range(0.1, 1.0, 0.05) var preview_opacity := 0.7
+## Show the ground captured by the enemy (CapturedArea): red tiles where ground
+## enemies have moved, cleared when a defender is placed there.
+@export var show_captured_area := true
 
 var _selected: WeaponData
 var _placing := false
@@ -99,6 +102,7 @@ var _preview: Node2D
 var _drag_icon: Node2D
 var _drag_layer: CanvasLayer
 var _highlight: TileHighlight
+var _captured_area: CapturedArea
 var _has_tile := false
 var _current_tile := Vector2i.ZERO
 var _validation := {"ok": false, "reason": ""}
@@ -143,6 +147,7 @@ func _ready() -> void:
 		return
 	_viewport_chain = _build_viewport_chain()
 	_create_highlight()
+	_create_captured_area()
 	_create_drag_layer()
 	# Weapons already in the level join the "defender" group in their own _ready.
 	_register_existing_weapons.call_deferred()
@@ -531,6 +536,40 @@ func _create_highlight() -> void:
 	placement_parent.add_child.call_deferred(_highlight)
 
 
+## Red tiles of the ground the enemy has crossed, inside WarGround right after its
+## GroundMarks (same z as the units, earlier in the draw order): above the map tiles
+## and the tracks, under every unit and defender.
+func _create_captured_area() -> void:
+	var container := _defender_container()
+	if not show_captured_area or container == null:
+		return
+	_captured_area = CapturedArea.new()
+	_captured_area.name = "CapturedArea"
+	_captured_area.grid_layer = grid_layer
+	_captured_area.tile_color = invalid_color
+	_captured_area.is_blocked = func(tile: Vector2i) -> bool:
+		return _occupied.has(tile) and is_instance_valid(_occupied[tile])
+	_captured_area.is_inside = _is_battlefield_tile
+	_add_captured_area.call_deferred(container)
+
+
+## Same area as _rule_inside_battlefield: the tile centre inside the battlefield
+## (WarGround.get_battlefield_rect), else a painted grid tile.
+func _is_battlefield_tile(tile: Vector2i) -> bool:
+	var area := get_placement_rect()
+	if area.has_area():
+		return area.has_point(grid_layer.to_global(grid_layer.map_to_local(tile)))
+	return grid_layer.get_cell_source_id(tile) != -1
+
+
+func _add_captured_area(container: Node) -> void:
+	if not is_instance_valid(container) or not is_instance_valid(_captured_area):
+		return
+	container.add_child(_captured_area)
+	var marks := container.get_node_or_null("GroundMarks")
+	container.move_child(_captured_area, marks.get_index() + 1 if marks else 0)
+
+
 func _create_drag_layer() -> void:
 	_drag_layer = CanvasLayer.new()
 	_drag_layer.name = "DragLayer"
@@ -715,6 +754,8 @@ func _place_weapon(data: WeaponData, tile: Vector2i) -> Node2D:
 	container.add_child(weapon)
 	if data.get_rules().occupies_tiles:
 		_register_occupied_tile(_footprint_tiles(data, tile), weapon)
+	if is_instance_valid(_captured_area):
+		_captured_area.release_around(_footprint_tiles(data, tile), weapon)
 	_consume_weapon(data)
 	_activate_weapon(weapon)
 	return weapon

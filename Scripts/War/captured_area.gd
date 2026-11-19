@@ -1,0 +1,181 @@
+class_name CapturedArea
+extends Node2D
+## Ground captured by the enemy: every grid tile a ground enemy has moved across is
+## drawn as a semi-transparent red tile with rounded corners, inset by tile_gap so
+## neighbouring tiles stay apart (the colours match the red "invalid" placement
+## tile, TileHighlight). A captured tile stays red until a defender clears it:
+## WeaponPlacementManager calls release_around() with each placed defender, which
+## frees a square around its footprint whose reach comes from the defender's Rank
+## (the same Rank - 1 rule as the enemies, on every side: Rank 5 clears 9x9).
+##
+## WeaponPlacementManager creates it inside WarGround, right after GroundMarks, at the
+## default z_index: WarGround's own tiles are drawn first and every unit (a later child)
+## after it, so it lies above the map tiles and the tyre / track marks and under every
+## unit. Ground
+## enemies are found the same way GroundMarks finds them: group "player", minus the
+## "air_enemy" group and units with is_air_unit = true. An enemy's tile (the one its
+## centre is on) is the centre of the area it captures: Rank - 1 tiles (at least 1)
+## on both sides and behind, Rank from GameLevels.json ("enemies"), so Rank 1 and 2
+## reach 1 tile and Rank 5 reaches 4; ahead, in its direction of travel, always
+## front_tiles (1) row. Tiles outside the battlefield (is_inside) and tiles that already hold
+## a defender (is_blocked) are never marked.
+
+const ENEMY_GROUP := &"player"
+const AIR_GROUP := &"air_enemy"
+
+@export var tile_color := Color(1.0, 0.35, 0.3)
+@export_range(0.0, 1.0, 0.01) var fill_alpha := 0.18
+@export_range(0.0, 1.0, 0.01) var outline_alpha := 0.55
+@export_range(0, 10, 1, "suffix:px") var outline_width := 3
+## Empty space between two neighbouring captured tiles.
+@export_range(0.0, 20.0, 0.5, "suffix:px") var tile_gap := 6.0
+@export_range(0, 30, 1, "suffix:px") var corner_radius := 8
+## Rows of tiles marked ahead of an enemy, in its direction of travel, whatever its
+## Rank (each as wide as its side reach).
+@export_range(0, 3, 1) var front_tiles := 1
+## Tiles on the sides and behind = Rank minus this, ...
+@export_range(0, 5, 1) var rank_reduction := 1
+## ... but at least this (Rank 1 and 2 both reach 1 tile) ...
+@export_range(0, 10, 1) var min_radius := 1
+## ... and at most this (keeps a typo in the JSON from painting the map).
+@export_range(0, 10, 1) var max_radius := 5
+## Reach used when an enemy's Rank is missing or not a number.
+@export_range(0, 10, 1) var default_radius := 1
+
+## The battlefield grid (WarScene's Background layer).
+var grid_layer: TileMapLayer
+## Returns true for a tile (Vector2i) that already has a defender on it.
+var is_blocked: Callable
+## Returns true for a tile (Vector2i) inside the battlefield. Unset: any tile painted
+## in grid_layer.
+var is_inside: Callable
+
+## tile (Vector2i) -> true
+var _captured := {}
+## Per unit (instance id): {"tile": last tile, "dir": direction it left it in
+## (Vector2i), "radius": side / back reach from its Rank}.
+var _trails := {}
+var _style: StyleBoxFlat
+
+
+func _physics_process(_delta: float) -> void:
+	if grid_layer == null or not is_instance_valid(grid_layer):
+		return
+	var added := false
+	var seen := {}
+	for unit in get_tree().get_nodes_in_group(ENEMY_GROUP):
+		if not unit is Node2D or not unit.is_inside_tree() or unit.is_in_group(AIR_GROUP) \
+				or unit.get("is_air_unit") == true:
+			continue
+		var id: int = unit.get_instance_id()
+		seen[id] = true
+		var tile := grid_layer.local_to_map(grid_layer.to_local((unit as Node2D).global_position))
+		if not _trails.has(id):
+			_trails[id] = {"tile": tile, "dir": Vector2i.RIGHT, "radius": _radius_of(unit), "marked": false}
+		var trail: Dictionary = _trails[id]
+		var step: Vector2i = tile - (trail.tile as Vector2i)
+		if step != Vector2i.ZERO:
+			# Mostly sideways or mostly up/down; the sides are across that direction.
+			trail.dir = Vector2i(signi(step.x), 0) if absi(step.x) >= absi(step.y) else Vector2i(0, signi(step.y))
+			trail.tile = tile
+		elif trail.marked:
+			continue  # same tile as last frame: its area is already marked
+		trail.marked = true
+		var radius: int = trail.radius
+		var across := Vector2i(trail.dir.y, trail.dir.x)
+		for along in range(-radius, front_tiles + 1):
+			for offset in range(-radius, radius + 1):
+				added = _capture(tile + trail.dir * along + across * offset) or added
+	for id in _trails.keys():
+		if not seen.has(id):
+			_trails.erase(id)
+	if added:
+		queue_redraw()
+
+
+## Reach of `unit` (an enemy's sides / back, a defender's clearing on every side): its
+## Rank in GameLevels.json ("enemies" / "Defenders", by scene file name) minus rank_reduction, within min_radius..max_radius; default_radius when
+## the Rank is missing.
+func _radius_of(unit: Node) -> int:
+	var manager := get_node_or_null("/root/GameManager")
+	var rank: Variant = null
+	if manager and manager.has_method("get_unit_entry"):
+		rank = (manager.get_unit_entry(unit.scene_file_path.get_file()) as Dictionary).get("Rank")
+	if not ((rank is int or rank is float) and is_finite(float(rank))):
+		return default_radius
+	return clampi(int(rank) - rank_reduction, min_radius, max_radius)
+
+
+## Marks `tile` captured if it is a free battlefield tile; true when it is new.
+func _capture(tile: Vector2i) -> bool:
+	if _captured.has(tile) or not _inside(tile):
+		return false
+	if is_blocked.is_valid() and is_blocked.call(tile):
+		return false
+	_captured[tile] = true
+	return true
+
+
+func _inside(tile: Vector2i) -> bool:
+	if is_inside.is_valid():
+		return is_inside.call(tile)
+	return grid_layer.get_cell_source_id(tile) != -1
+
+
+## A defender placed on `tiles` (its footprint) takes back the ground around it: the
+## footprint plus its Rank reach (_radius_of) on every side, front included.
+func release_around(tiles: Array[Vector2i], defender: Node) -> void:
+	var radius := _radius_of(defender) if defender else 0
+	var area: Array[Vector2i] = []
+	var seen := {}
+	for tile in tiles:
+		for dx in range(-radius, radius + 1):
+			for dy in range(-radius, radius + 1):
+				var t := tile + Vector2i(dx, dy)
+				if not seen.has(t):
+					seen[t] = true
+					area.append(t)
+	release_tiles(area)
+
+
+## These tiles are no longer captured.
+func release_tiles(tiles: Array[Vector2i]) -> void:
+	var changed := false
+	for tile in tiles:
+		changed = _captured.erase(tile) or changed
+	if changed:
+		queue_redraw()
+
+
+func is_captured(tile: Vector2i) -> bool:
+	return _captured.has(tile)
+
+
+func get_captured_tiles() -> Array:
+	return _captured.keys()
+
+
+func _draw() -> void:
+	if grid_layer == null or not is_instance_valid(grid_layer) or _captured.is_empty():
+		return
+	var style := _tile_style()
+	# Grid space -> this node's space (the layers need not share a transform).
+	var to_here := get_global_transform().affine_inverse() * grid_layer.get_global_transform()
+	var half := Vector2(grid_layer.tile_set.tile_size) * 0.5
+	for tile: Vector2i in _captured:
+		var center := grid_layer.map_to_local(tile)
+		var top_left := to_here * (center - half)
+		var rect := Rect2(top_left, to_here * (center + half) - top_left).abs().grow(-tile_gap * 0.5)
+		if rect.size.x > 0.0 and rect.size.y > 0.0:
+			style.draw(get_canvas_item(), rect)
+
+
+func _tile_style() -> StyleBoxFlat:
+	if _style == null:
+		_style = StyleBoxFlat.new()
+		_style.anti_aliasing = true
+	_style.bg_color = Color(tile_color, fill_alpha)
+	_style.border_color = Color(tile_color, outline_alpha)
+	_style.set_border_width_all(outline_width)
+	_style.set_corner_radius_all(corner_radius)
+	return _style
