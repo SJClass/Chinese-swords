@@ -10,13 +10,18 @@ extends Node2D
 ## would), instead of only skipping to the landing page and needing a second click.
 
 const NEXT_SCENE := "res://scenes/LandingPage.tscn"
-## The end card's menu rows (in the landing page copy) and the pages they open: the same
-## as Scripts/landing_page.gd.
+## The end card's menu buttons (by name, in the landing page copy) and what they open:
+## the same as Scripts/landing_page.gd. CONTINUE and QUIT are handled specially.
+const CONTINUE := "continue"
+const QUIT := "quit"
 const MENU := [
-	["UI/Panel/VBoxContainer/HBoxContainer/Button_NewGame", "res://scenes/GameLevels/GameLevels.tscn"],
-	["UI/Panel/VBoxContainer/HBoxContainer2/Button_UnitsTowers", "res://scenes/Game Admin Panel/GameAdminPanel.tscn"],
-	["UI/Panel/VBoxContainer/HBoxContainer3/Button_Levels", "res://scenes/GameLevels/GameLevels.tscn"],
+	["Button_Continue", CONTINUE],
+	["Button_Missions", "res://scenes/GameLevels/GameLevels.tscn"],
+	["Button_UnitsTowers", "res://scenes/Game Admin Panel/GameAdminPanel.tscn"],
+	["Button_Settings", "res://scenes/Settings/Settings.tscn"],
+	["Button_Quit", QUIT],
 ]
+const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
 const TEASER_SCENE := preload("res://scenes/Teaser/Teaser.tscn")
 
 var teaser: Node
@@ -40,9 +45,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if tap or (event is InputEventKey and event.pressed and not event.echo):
 		get_viewport().set_input_as_handled()
 		var target := _menu_item_at(event.position) if tap else ""
-		if target != "":
-			if target == "res://scenes/ZGame/game.tscn":
-				GameLevelData.select_first_sub_level()  # as the landing page's New Game does
+		if target == QUIT:
+			get_tree().quit()
+		elif target == CONTINUE:
+			var landing: Node = teaser.get("landing")
+			if landing and landing.call("prepare_continue"):
+				_go(WEAPON_SELECTOR_SCENE)
+			else:
+				_leave()
+		elif target != "":
 			_go(target)
 		else:
 			_leave()
@@ -54,9 +65,12 @@ func _menu_item_at(point: Vector2) -> String:
 	var landing: Node = teaser.get("landing") if teaser else null
 	if landing == null:
 		return ""
+	var menu := landing.find_child("PanelContainer_menu", true, false) as CanvasItem
+	if menu == null or menu.modulate.a < 0.5:
+		return ""
 	for item: Array in MENU:
-		var label := landing.get_node_or_null(item[0]) as Control
-		if label == null or label.get_parent().modulate.a < 0.5 or not label.is_visible_in_tree():
+		var label := landing.find_child(item[0], true, false) as Control
+		if label == null or not label.is_visible_in_tree():
 			continue
 		if label.get_global_rect().grow(16.0).has_point(point):
 			return item[1]

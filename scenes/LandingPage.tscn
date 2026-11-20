@@ -5,162 +5,420 @@
 [ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="4_2mykv"]
 [ext_resource type="Texture2D" path="res://assets/UI/HUD/play.svg" id="5_play"]
 [ext_resource type="Texture2D" path="res://assets/UI/HUD/shield.svg" id="6_shield"]
+[ext_resource type="Texture2D" path="res://assets/UI/HUD/map.svg" id="7_map"]
+[ext_resource type="Texture2D" path="res://assets/UI/HUD/settings.svg" id="8_settings"]
+[ext_resource type="Texture2D" path="res://assets/UI/HUD/power.svg" id="9_power"]
+[ext_resource type="Texture2D" path="res://assets/UI/HUD/hazard_stripe.svg" id="10_stripe"]
+[ext_resource type="Texture2D" path="res://assets/Icons-weapons/LaserDefenseTower.png" id="11_reward"]
+[ext_resource type="Script" uid="uid://covkqcfld7k2b" path="res://Scripts/GameLevels/level_icon.gd" id="12_icon"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+[sub_resource type="StyleBoxFlat" id="Menu_column"]
+content_margin_left = 70.0
+content_margin_top = 80.0
+content_margin_right = 60.0
+content_margin_bottom = 50.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.92)
+border_width_right = 4
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
 
-[sub_resource type="Gradient" id="Gradient_band"]
-offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
-colors = PackedColorArray(0.1098, 0.0902, 0.0392, 0, 0.1098, 0.0902, 0.0392, 0.88, 0.1098, 0.0902, 0.0392, 0.88, 0.1098, 0.0902, 0.0392, 0)
+[sub_resource type="FontVariation" id="Font_spaced"]
+base_font = ExtResource("4_2mykv")
+spacing_glyph = 10
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_band"]
-gradient = SubResource("Gradient_band")
-width = 256
-height = 4
+[sub_resource type="FontVariation" id="Font_caption"]
+base_font = ExtResource("4_2mykv")
+spacing_glyph = 3
 
-[sub_resource type="LabelSettings" id="LabelSettings_8nddg"]
-font = ExtResource("4_2mykv")
-font_size = 50
-shadow_size = 4
-shadow_color = Color(0, 0, 0.05882353, 0.8)
+[sub_resource type="StyleBoxFlat" id="Quit_normal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4196, 0.2275, 0.1804, 1)
+corner_radius_top_left = 12
+corner_radius_bottom_right = 12
+corner_detail = 1
 
-[node name="LandingPage" type="Node2D" unique_id=1132388944]
+[sub_resource type="StyleBoxFlat" id="Quit_hover"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.1255, 0.0863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098, 0.4196, 0.3412, 1)
+corner_radius_top_left = 12
+corner_radius_bottom_right = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Title_bar"]
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bottom_bar"]
+content_margin_left = 30.0
+content_margin_top = 24.0
+content_margin_right = 40.0
+content_margin_bottom = 28.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="Target_card"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_right = 16
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Reward_crate"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7608, 0.6588, 0.4196, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_right = 16
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Reward_frame"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_background"]
+bg_color = Color(0.1098, 0.0902, 0.0392, 1)
+corner_radius_top_left = 5
+corner_radius_bottom_right = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_fill"]
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 5
+corner_radius_bottom_right = 5
+corner_detail = 1
+
+[node name="LandingPage" type="Node2D"]
 script = ExtResource("1_weg3d")
 
-[node name="CommonBackground" parent="." unique_id=2088269169 instance=ExtResource("2_jxqt3")]
+[node name="CommonBackground" parent="." instance=ExtResource("2_jxqt3")]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1132388991]
+[node name="UI" type="CanvasLayer" parent="."]
 
-[node name="Panel" type="Panel" parent="UI" unique_id=1126130674]
+[node name="HBoxContainer_root" type="HBoxContainer" parent="UI"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+theme_override_constants/separation = 0
 
-[node name="TextureRect_Band" type="TextureRect" parent="UI/Panel" unique_id=1126130675]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("GradientTexture2D_band")
-expand_mode = 1
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel" unique_id=369565247]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -540.0
-offset_bottom = 540.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Panel" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=1949067452]
-custom_minimum_size = Vector2(0, 600)
+[node name="PanelContainer_menu" type="PanelContainer" parent="UI/HBoxContainer_root"]
+custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+theme_override_styles/panel = SubResource("Menu_column")
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="UI/Panel/VBoxContainer/Panel" unique_id=1155864481]
-custom_minimum_size = Vector2(0, 600)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 8.0
-offset_bottom = 8.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/default_color = Color(0, 0.03529412, 0.050980393, 1)
-theme_override_fonts/normal_font = ExtResource("4_2mykv")
-theme_override_fonts/bold_font = ExtResource("4_2mykv")
-theme_override_font_sizes/normal_font_size = 60
-theme_override_font_sizes/bold_font_size = 60
-bbcode_enabled = true
-text = "[font_size=120][shake rate=20.0 level=5][b]WAR FIELD[/b][/shake]
-[pulse][font_size=40]SECTOR DEFENSE
-"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer_root/PanelContainer_menu"]
+layout_mode = 2
+theme_override_constants/separation = 18
 
-[node name="RichTextLabel" type="RichTextLabel" parent="UI/Panel/VBoxContainer/Panel" unique_id=1388052009]
-custom_minimum_size = Vector2(0, 600)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 4.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/normal_font = ExtResource("4_2mykv")
-theme_override_fonts/bold_font = ExtResource("4_2mykv")
-theme_override_font_sizes/normal_font_size = 60
-theme_override_font_sizes/bold_font_size = 60
-bbcode_enabled = true
-text = "[font_size=120][shake rate=20.0 level=5][b]WAR [color=#e89a09]FIELD[/color][/b][/shake]
-[pulse][font_size=40]SECTOR DEFENSE
-"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Label_menu" type="Label" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_fonts/font = SubResource("Font_caption")
+theme_override_font_sizes/font_size = 20
+text = "MAIN MENU"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/VBoxContainer" unique_id=251886811]
+[node name="Control_gap" type="Control" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="Button_Continue" type="Button" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
 custom_minimum_size = Vector2(0, 84)
-custom_maximum_size = Vector2(-1, 84)
 layout_mode = 2
-alignment = 1
-
-[node name="Button_NewGame" type="Button" parent="UI/Panel/VBoxContainer/HBoxContainer" unique_id=835965167]
-custom_minimum_size = Vector2(460, 62)
-layout_mode = 2
-size_flags_vertical = 4
 theme_type_variation = &"ButtonPrimary"
-text = "START GAME"
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 34
+text = "CONTINUE ›"
 icon = ExtResource("5_play")
-expand_icon = false
+alignment = 0
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="UI/Panel/VBoxContainer" unique_id=1462762951]
-custom_minimum_size = Vector2(0, 84)
-custom_maximum_size = Vector2(-1, 84)
+[node name="Button_Missions" type="Button" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
-alignment = 1
+theme_override_constants/icon_max_width = 30
+text = "MISSIONS"
+icon = ExtResource("7_map")
+alignment = 0
 
-[node name="Button_UnitsTowers" type="Button" parent="UI/Panel/VBoxContainer/HBoxContainer2" unique_id=380815482]
-custom_minimum_size = Vector2(460, 62)
+[node name="Button_UnitsTowers" type="Button" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
-size_flags_vertical = 4
+theme_override_constants/icon_max_width = 30
 text = "UNITS & TOWERS"
 icon = ExtResource("6_shield")
-expand_icon = false
+alignment = 0
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="UI/Panel/VBoxContainer" unique_id=133150892]
-visible = false
-custom_minimum_size = Vector2(0, 84)
-custom_maximum_size = Vector2(-1, 84)
+[node name="Button_Settings" type="Button" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
-alignment = 1
-
-[node name="Button_Levels" type="Button" parent="UI/Panel/VBoxContainer/HBoxContainer3" unique_id=1875968923]
-custom_minimum_size = Vector2(460, 62)
-layout_mode = 2
-size_flags_vertical = 4
-text = "LEVELS"
-icon = ExtResource("5_play")
-expand_icon = false
-
-[node name="HBoxContainer4" type="HBoxContainer" parent="UI/Panel/VBoxContainer"]
-custom_minimum_size = Vector2(0, 84)
-custom_maximum_size = Vector2(-1, 84)
-layout_mode = 2
-alignment = 1
-
-[node name="Button_Settings" type="Button" parent="UI/Panel/VBoxContainer/HBoxContainer4"]
-custom_minimum_size = Vector2(460, 62)
-layout_mode = 2
-size_flags_vertical = 4
+theme_override_constants/icon_max_width = 30
 text = "SETTINGS"
+icon = ExtResource("8_settings")
+alignment = 0
+
+[node name="Button_Quit" type="Button" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.4196, 0.3412, 1)
+theme_override_colors/font_hover_color = Color(1, 0.62, 0.56, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.62, 0.56, 1)
+theme_override_colors/icon_normal_color = Color(0.9098, 0.4196, 0.3412, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.62, 0.56, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.62, 0.56, 1)
+theme_override_constants/icon_max_width = 30
+theme_override_styles/normal = SubResource("Quit_normal")
+theme_override_styles/hover = SubResource("Quit_hover")
+theme_override_styles/pressed = SubResource("Quit_hover")
+text = "QUIT"
+icon = ExtResource("9_power")
+alignment = 0
+
+[node name="Control_spacer" type="Control" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label_version" type="Label" parent="UI/HBoxContainer_root/PanelContainer_menu/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+text = "v dev"
+
+[node name="VBoxContainer_right" type="VBoxContainer" parent="UI/HBoxContainer_root"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="CenterContainer_title" type="CenterContainer" parent="UI/HBoxContainer_root/VBoxContainer_right"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer_title" type="VBoxContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/CenterContainer_title"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HBoxContainer_name" type="HBoxContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/CenterContainer_title/VBoxContainer_title"]
+layout_mode = 2
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="Label_war" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/CenterContainer_title/VBoxContainer_title/HBoxContainer_name"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_shadow_color = Color(0.1098, 0.0902, 0.0392, 0.9)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_font_sizes/font_size = 150
+text = "WAR"
+
+[node name="Label_field" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/CenterContainer_title/VBoxContainer_title/HBoxContainer_name"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/font_shadow_color = Color(0.1098, 0.0902, 0.0392, 0.9)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_font_sizes/font_size = 150
+text = "FIELD"
+
+[node name="Panel_bar" type="Panel" parent="UI/HBoxContainer_root/VBoxContainer_right/CenterContainer_title/VBoxContainer_title"]
+custom_minimum_size = Vector2(420, 14)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("Title_bar")
+
+[node name="Label_subtitle" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/CenterContainer_title/VBoxContainer_title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_outline_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("Font_spaced")
+theme_override_font_sizes/font_size = 36
+text = "SECTOR DEFENSE"
+horizontal_alignment = 1
+
+[node name="TextureRect_hazard" type="TextureRect" parent="UI/HBoxContainer_root/VBoxContainer_right"]
+texture_repeat = 2
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+texture = ExtResource("10_stripe")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="PanelContainer_bar" type="PanelContainer" parent="UI/HBoxContainer_root/VBoxContainer_right"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Bottom_bar")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PanelContainer_target" type="PanelContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+theme_override_styles/panel = SubResource("Target_card")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label_target_caption" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_fonts/font = SubResource("Font_caption")
+theme_override_font_sizes/font_size = 17
+text = "TARGET ACQUIRED"
+
+[node name="Label_mission" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 32
+text = "MISSION 2-11 · DUSTLINE"
+
+[node name="HBoxContainer_brief" type="HBoxContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label_brief" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer/HBoxContainer_brief"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 20
+text = "4 waves · 170 hostiles"
+
+[node name="Label_air" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer/HBoxContainer_brief"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.4196, 0.3412, 1)
+theme_override_font_sizes/font_size = 20
+text = "Aircraft expected"
+
+[node name="HBoxContainer_progress" type="HBoxContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label_campaign_caption" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer/HBoxContainer_progress"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 17
+text = "CAMPAIGN"
+vertical_alignment = 1
+
+[node name="ProgressBar_campaign" type="ProgressBar" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer/HBoxContainer_progress"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 75.0
+step = 1.0
+value = 25.0
+show_percentage = false
+
+[node name="Label_campaign" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer/HBoxContainer_progress"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 18
+text = "25 / 75"
+vertical_alignment = 1
+
+[node name="Star" type="Control" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer/HBoxContainer_progress"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("12_icon")
+
+[node name="Label_stars" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_target/VBoxContainer/HBoxContainer_progress"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 18
+text = "10 / 225"
+vertical_alignment = 1
+
+[node name="PanelContainer_reward" type="PanelContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Reward_crate")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_reward"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="PanelContainer_frame" type="PanelContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_reward/HBoxContainer"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("Reward_frame")
+
+[node name="TextureRect_reward" type="TextureRect" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_reward/HBoxContainer/PanelContainer_frame"]
+layout_mode = 2
+texture = ExtResource("11_reward")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_reward/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Label_reward_caption" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_reward/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_fonts/font = SubResource("Font_caption")
+theme_override_font_sizes/font_size = 17
+text = "SUPPLY DROP"
+
+[node name="Label_reward_name" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_reward/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 26
+text = "Laser Defense Tower"
+autowrap_mode = 3
+
+[node name="Label_reward_hint" type="Label" parent="UI/HBoxContainer_root/VBoxContainer_right/PanelContainer_bar/HBoxContainer/PanelContainer_reward/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 18
+text = "Clear 2-12 to unlock"

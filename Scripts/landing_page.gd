@@ -1,33 +1,244 @@
 extends Node2D
-## Landing page menu. Pressing (or tapping) a menu button opens its scene through the
-## global SceneManager, which animates the change and ignores repeated presses
-## during the transition. Start Game opens the mission selection (Game Levels), which
-## leads on to the weapon selector and then the game. Units & Towers opens the Game
-## Admin Panel. Settings opens the settings page.
-## The buttons' looks come from Game_theme.tres (Button / ButtonPrimary) and the scene;
-## MenuButtonFX adds the hover and press motion.
+## Landing page (LandingPage.tscn). Every look lives in the scene (StyleBoxes, colours,
+## fonts) or in Game_theme.tres; this script fills values. Nodes are found by name.
+##
+## Menu column
+##   Button_Continue     the next mission straight into the weapon selector ("START
+##                       GAME" before any progress); disabled when there's none
+##   Button_Missions     the mission page (Game Levels)
+##   Button_UnitsTowers  the Game Admin Panel
+##   Button_Settings     the settings page
+##   Button_Quit         quits the game (desktop builds only; hidden on phones and Web)
+##   Label_version       application/config/version ("dev" when not set)
+## Title (VBoxContainer_title) slides in once when the page opens (not with Reduce
+## motion on).
+## Bottom bar
+##   Target card         the next mission: Label_mission, Label_brief, Label_air, and
+##                       campaign progress (ProgressBar_campaign, Label_campaign,
+##                       Label_stars)
+##   Supply drop         the next defender a mission unlocks (TextureRect_reward,
+##                       Label_reward_name, Label_reward_hint); hidden when every
+##                       defender is unlocked
+## Pages open through the global SceneManager, which animates the change and ignores
+## repeated presses during the transition. MenuButtonFX adds hover and press motion.
+## The splash intro's end card is a copy of this page with preview_only set: it shows
+## the same values but wires no buttons and plays no intro (the splash handles taps).
 
 const LEVELS_SCENE := "res://scenes/GameLevels/GameLevels.tscn"
 const UNITS_SCENE := "res://scenes/Game Admin Panel/GameAdminPanel.tscn"
 const SETTINGS_SCENE := "res://scenes/Settings/Settings.tscn"
+const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
+const ICON_DIR := "res://assets/Icons-weapons/"
 
-@onready var button_new_game: BaseButton = $UI/Panel/VBoxContainer/HBoxContainer/Button_NewGame
-@onready var button_levels: BaseButton = $UI/Panel/VBoxContainer/HBoxContainer3/Button_Levels
-@onready var button_units: BaseButton = $UI/Panel/VBoxContainer/HBoxContainer2/Button_UnitsTowers
-@onready var button_settings: BaseButton = get_node_or_null("UI/Panel/VBoxContainer/HBoxContainer4/Button_Settings")
+@export_group("Texts")
+@export var text_continue := "CONTINUE ›"
+@export var text_start := "START GAME ›"
+## stage number, mission number, stage name
+@export var text_mission := "MISSION %d-%d · %s"
+## waves, hostiles
+@export var text_brief := "%d waves · %d hostiles"
+@export var text_air := "Aircraft expected"
+@export var text_no_mission := "ALL MISSIONS CLEARED"
+## cleared, total
+@export var text_campaign := "%d / %d"
+## stars, max stars
+@export var text_stars := "%d / %d"
+## mission ("2-12")
+@export var text_reward_hint := "Clear %s to unlock"
+
+@export_group("Title intro")
+## How far the title starts below its place, and how long it takes to settle.
+@export var intro_offset := 60.0
+@export var intro_time := 0.7
+
+## A picture of the page (the splash's end card): values only, no actions, no intro.
+@export var preview_only := false
+
+@onready var button_continue: Button = find_child("Button_Continue", true, false) as Button
+@onready var title_box: Control = find_child("VBoxContainer_title", true, false) as Control
+
+## {stage, sub, level, data} of the next mission, or {} when there's none.
+var _next := {}
 
 
 func _ready() -> void:
-	_make_menu_entry(button_new_game, LEVELS_SCENE)
-	_make_menu_entry(button_levels, LEVELS_SCENE)
-	_make_menu_entry(button_units, UNITS_SCENE)
-	_make_menu_entry(button_settings, SETTINGS_SCENE)
+	var quit := find_child("Button_Quit", true, false) as BaseButton
+	if quit:
+		quit.visible = Settings.is_desktop()
+	_set_text("Label_version", "v " + _version())
+	_fill_mission_cards()
+	if preview_only:
+		return
+	_make_menu_entry(find_child("Button_Missions", true, false) as BaseButton, SceneManager.change_scene.bind(LEVELS_SCENE))
+	_make_menu_entry(find_child("Button_UnitsTowers", true, false) as BaseButton, SceneManager.change_scene.bind(UNITS_SCENE))
+	_make_menu_entry(find_child("Button_Settings", true, false) as BaseButton, SceneManager.change_scene.bind(SETTINGS_SCENE))
+	_make_menu_entry(button_continue, continue_campaign)
+	if quit:
+		_make_menu_entry(quit, get_tree().quit)
+	# Not after the splash's seamless hand-over: its end card already showed the title.
+	if SceneManager.transitions_enabled:
+		_play_title_intro.call_deferred()
 
 
-func _make_menu_entry(button: BaseButton, scene_path: String) -> void:
+func _make_menu_entry(button: BaseButton, action: Callable) -> void:
 	if button == null:
 		push_warning("LandingPage: a menu button is missing; check the scene.")
 		return
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.pressed.connect(SceneManager.change_scene.bind(scene_path))
+	button.pressed.connect(action)
 	MenuButtonFX.attach(button)
+
+
+## The next mission straight into the weapon selector.
+func continue_campaign() -> void:
+	if SceneManager.is_transitioning or not prepare_continue():
+		return
+	SceneManager.change_scene(WEAPON_SELECTOR_SCENE)
+
+
+## Makes the next mission the active one (false when there's none). Used by CONTINUE
+## and by the splash's end card.
+func prepare_continue() -> bool:
+	if _next.is_empty():
+		return false
+	GameLevelData.set_active_sub_level(int(_next.level.id), int(_next.data.id))
+	return true
+
+
+# --- Mission cards -----------------------------------------------------------------
+
+func _fill_mission_cards() -> void:
+	GameManager.reload_level_data()
+	var data := GameLevelData.get_shared()
+	if data == null or not data.ok:
+		_set_text("Label_mission", text_no_mission)
+		if button_continue:
+			button_continue.disabled = true
+		return
+	var cleared := 0
+	var total := 0
+	var stars := 0
+	var max_stars := 0
+	for i in data.levels.size():
+		var progress := data.get_stage_progress(i)
+		cleared += int(progress.cleared)
+		total += int(progress.total)
+		stars += int(progress.stars)
+		max_stars += int(progress.max_stars)
+	_set_text("Label_campaign", text_campaign % [cleared, total])
+	_set_text("Label_stars", text_stars % [stars, max_stars])
+	var bar := find_child("ProgressBar_campaign", true, false) as Range
+	if bar:
+		bar.max_value = maxi(total, 1)
+		bar.value = cleared
+	_next = _next_mission(data)
+	if button_continue:
+		button_continue.text = text_continue if cleared > 0 else text_start
+		button_continue.disabled = _next.is_empty()
+	if _next.is_empty():
+		_set_text("Label_mission", text_no_mission)
+		_set_text("Label_brief", "")
+		_set_text("Label_air", "")
+	else:
+		var sub: Dictionary = _next.data
+		_set_text("Label_mission", text_mission % [_next.stage + 1, _next.sub + 1, str(_next.level.name).to_upper()])
+		_set_text("Label_brief", text_brief % [(sub.get("waves", []) as Array).size(), int(sub.get("total_enemies", 0))])
+		_set_text("Label_air", text_air if _air_count(sub) > 0 else "")
+	_fill_reward(data)
+
+
+## The first uncleared mission (in JSON order) when it's playable, or {}.
+func _next_mission(data: GameLevelData) -> Dictionary:
+	for stage in data.levels.size():
+		var subs: Array = data.levels[stage].get("sub_levels", [])
+		for sub in subs.size():
+			var entry: Dictionary = subs[sub]
+			if not entry.get("is_completed", false):
+				if not entry.get("valid", true):
+					return {}
+				return {"stage": stage, "sub": sub, "level": data.levels[stage], "data": entry}
+	return {}
+
+
+## Aircraft the mission's waves send (by the enemies' type).
+func _air_count(sub: Dictionary) -> int:
+	var air_ids := {}
+	var air_scenes := {}
+	for enemy in GameManager.get_enemies():
+		if enemy is Dictionary and str(enemy.get("type", "")).to_lower() == "air":
+			if enemy.get("EnemiesId") is int or enemy.get("EnemiesId") is float:
+				air_ids[int(enemy.EnemiesId)] = true
+			air_scenes[enemy.get("SceneName")] = true
+	var count := 0
+	var raw: Variant = sub.get("raw")
+	var waves: Variant = raw.get("Waves") if raw is Dictionary else null
+	if not waves is Array:
+		return 0
+	for wave in waves:
+		var items: Variant = wave.get("Enemy") if wave is Dictionary else null
+		if not items is Array:
+			continue
+		for item in items:
+			if not item is Dictionary:
+				continue
+			var id: Variant = item.get("EnemiesId")
+			if ((id is int or id is float) and air_ids.has(int(id))) or air_scenes.has(item.get("Name")):
+				var amount: Variant = item.get("Count")
+				count += int(amount) if (amount is int or amount is float) else 1
+	return count
+
+
+## The next locked defender a mission unlocks (the first such mission in JSON order).
+func _fill_reward(data: GameLevelData) -> void:
+	var defenders := {}
+	for entry in GameManager.get_defenders():
+		if entry is Dictionary and (entry.get("DefenderId") is int or entry.get("DefenderId") is float):
+			defenders[int(entry.DefenderId)] = entry
+	for stage in data.levels.size():
+		var subs: Array = data.levels[stage].get("sub_levels", [])
+		for sub in subs.size():
+			var raw: Variant = subs[sub].get("raw")
+			var unlock: Variant = raw.get("UnlockDefenderId") if raw is Dictionary else null
+			if not (unlock is int or unlock is float) or not defenders.has(int(unlock)):
+				continue
+			var defender: Dictionary = defenders[int(unlock)]
+			if defender.get("isEnabled") == true or subs[sub].get("is_completed", false):
+				continue
+			_set_text("Label_reward_name", str(defender.get("WeaponName", "?")))
+			_set_text("Label_reward_hint", text_reward_hint % ("%d-%d" % [stage + 1, sub + 1]))
+			var picture := find_child("TextureRect_reward", true, false) as TextureRect
+			if picture:
+				var image_name: Variant = defender.get("imageName")
+				var path := ICON_DIR.path_join(image_name) if image_name is String and image_name != "" else ""
+				picture.texture = load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+			return
+	var crate := find_child("PanelContainer_reward", true, false) as CanvasItem
+	if crate:
+		crate.visible = false
+
+
+# --- Helpers -----------------------------------------------------------------------
+
+## The title rises and fades in once (skipped with Reduce motion).
+func _play_title_intro() -> void:
+	if title_box == null or Settings.get_value("accessibility/reduce_motion"):
+		return
+	title_box.modulate.a = 0.0
+	await get_tree().process_frame  # its container has placed it by now
+	var rest := title_box.position
+	title_box.position = rest + Vector2(0, intro_offset)
+	title_box.modulate.a = 0.0
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(title_box, "position", rest, intro_time)
+	tween.tween_property(title_box, "modulate:a", 1.0, intro_time * 0.8)
+
+
+func _set_text(node_name: String, text: String) -> void:
+	var label := find_child(node_name, true, false) as Label
+	if label:
+		label.text = text
+
+
+static func _version() -> String:
+	var version := str(ProjectSettings.get_setting("application/config/version", ""))
+	return version if version != "" else "dev"

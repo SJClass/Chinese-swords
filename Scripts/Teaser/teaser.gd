@@ -1155,13 +1155,14 @@ func _build_end_card() -> void:
 
 
 func _landing_title() -> Control:
-	return landing.get_node_or_null("UI/Panel/VBoxContainer/Panel") as Control
+	return landing.find_child("VBoxContainer_title", true, false) as Control
 
 
+## The parts that fade in after the title: the menu column, then the bottom bar.
 func _landing_menu_rows() -> Array[Control]:
 	var rows: Array[Control] = []
-	for row_name in ["HBoxContainer", "HBoxContainer2", "HBoxContainer3"]:
-		var row := landing.get_node_or_null("UI/Panel/VBoxContainer/" + row_name) as Control
+	for row_name in ["PanelContainer_menu", "TextureRect_hazard", "PanelContainer_bar"]:
+		var row := landing.find_child(row_name, true, false) as Control
 		if row:
 			rows.append(row)
 	return rows
@@ -1179,7 +1180,7 @@ func _show_end_card() -> void:
 		node.queue_free()
 	_vignette.visible = false
 	landing = LANDING.instantiate()
-	landing.set_script(null)  # a picture of the page: no menu actions here
+	landing.set("preview_only", true)  # a picture of the page: no menu actions here
 	add_child(landing)
 	var ui := landing.get_node_or_null("UI") as CanvasLayer
 	if ui:
@@ -1233,7 +1234,7 @@ func _reveal_landing_menu() -> void:
 
 ## Promo only: COMING SOON (glowing) and STAY TUNED in place of the landing menu.
 func _add_coming_soon() -> void:
-	var box := landing.get_node_or_null("UI/Panel/VBoxContainer") as VBoxContainer
+	var box := landing.find_child("VBoxContainer_title", true, false) as VBoxContainer
 	if box == null:
 		return
 	for row in _landing_menu_rows():
