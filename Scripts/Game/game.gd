@@ -11,8 +11,8 @@ extends Node2D
 ##
 ## Pause menu: Label_close (its frame panel is the button) pauses the SceneTree (every gameplay node inherits the
 ## pause: movement, firing, projectiles, timers, spawning, effects) and shows
-## Panel_Pause, which alone keeps processing so its Resume / Restart / Back labels
-## stay usable. Restart and Back go through the SceneManager, which starts the next
+## Panel_Pause (dimmer + PauseCard, sliding in), which alone keeps processing so its
+## Button_Resume / Button_Restart / Button_Back stay usable. Restart and Back go through the SceneManager, which starts the next
 ## scene unpaused.
 ##
 ## Stars: on victory the result screen rates the mission from the ground the enemy
@@ -46,6 +46,28 @@ extends Node2D
 ## Seconds after the result panel appears before the battle freezes (0 = at once,
 ## negative = never).
 @export_range(-1.0, 30.0, 0.1, "suffix:s") var result_freeze_delay := 3.0
+
+@export_group("HUD")
+## The budget panel's look for a moment when a card is pressed that the budget can't
+## pay for (its normal look is the panel's own style in the scene).
+@export var budget_style_alert: StyleBox
+## Seconds the budget counter takes to roll to a new value.
+@export_range(0.0, 2.0, 0.05, "suffix:s") var budget_count_time := 0.45
+## Budget delta label colours: gained (+N) / can't afford (Need N).
+@export var budget_gain_color := Color(0.59, 0.77, 0.35)
+@export var budget_alert_color := Color(1.0, 0.54, 0.48)
+## Wave segment looks (HBoxContainer_progressBar labels): waves still to come, the
+## wave being fought, waves done; the last (boss) wave has its own two.
+@export var wave_style_upcoming: StyleBox
+@export var wave_style_current: StyleBox
+@export var wave_style_done: StyleBox
+@export var wave_style_boss: StyleBox
+@export var wave_style_boss_current: StyleBox
+@export var wave_text_upcoming := Color(0.76, 0.66, 0.42)
+@export var wave_text_current := Color(0.11, 0.09, 0.04)
+@export var wave_text_done := Color(0.43, 0.5, 0.26)
+@export var wave_text_boss := Color(1.0, 0.54, 0.48)
+@export_group("")
 
 const ICON_DIR := "res://assets/Icons-weapons/"
 
@@ -81,6 +103,15 @@ var _unlock_closing := false
 ## BottomMenu's "Defence Budget" value: WarScene.Total_destroyed_enemy_health, kept
 ## up to date (found by name, so it may sit in either side container).
 @onready var label_budget_value: Label = find_child("Label_budget_value", true, false) as Label
+## "+120" / "Need 1800" under the budget value (optional).
+@onready var label_budget_delta: Label = find_child("Label_budget_delta", true, false) as Label
+## The budget's frame (Label_budget_value's PanelContainer ancestor), flashed on "can't afford".
+@onready var budget_panel: Control = _panel_above(label_budget_value)
+## Wave bar extras (all optional): "WAVE n/N", the kills position marker, "dead / total".
+@onready var label_wave_number: Label = find_child("Label_WaveNumber", true, false) as Label
+@onready var wave_marker: Control = find_child("ColorRect_WaveMarker", true, false) as Control
+@onready var label_kills: Label = find_child("Label_Kills", true, false) as Label
+@onready var label_pause_mission: Label = find_child("Label_PauseMission", true, false) as Label
 ## Victory unlock card (hidden until a defender is unlocked).
 @onready var panel_unlock: Control = get_node_or_null("Screen/Panel_unlock")
 @onready var unlock_image: Sprite2D = panel_unlock.find_child("Sprite2D_defenderImage", true, false) as Sprite2D if panel_unlock else null
@@ -90,8 +121,11 @@ var _unlock_closing := false
 ## is 100% = the SubLevel's totalEneny; each label is as wide as its wave's share
 ## (numberOfEnemy / totalEneny), so the four add up to the full width.
 @onready var wave_segments: HBoxContainer = find_child("HBoxContainer_progressBar", true, false) as HBoxContainer
-## Subtracted from every wave label's width: the labels' 2 px right border.
-const WAVE_LABEL_BORDER_WIDTH := 2.0
+## The budget value as shown (it rolls towards the real value).
+var _budget_shown := -1.0
+var _budget_tween: Tween
+var _budget_alert_tween: Tween
+var _delta_tween: Tween
 
 
 func _ready() -> void:
@@ -113,6 +147,9 @@ func _ready() -> void:
 	_connect_enemy_progress()
 	_connect_budget_label()
 	_setup_unlock_panel()
+	var manager := _placement_manager()
+	if manager and manager.has_signal("weapon_unaffordable"):
+		manager.weapon_unaffordable.connect(_on_weapon_unaffordable)
 
 
 # --- Panels above the battlefield ------------------------------------------------
@@ -149,7 +186,65 @@ func _connect_budget_label() -> void:
 
 
 func _show_budget(total: float) -> void:
-	label_budget_value.text = "%03d" % roundi(total)
+	var from := _budget_shown
+	_budget_shown = total
+	if from < 0.0 or budget_count_time <= 0.0 or not is_inside_tree():
+		label_budget_value.text = "%03d" % roundi(total)
+		return
+	if _budget_tween:
+		_budget_tween.kill()
+	_budget_tween = create_tween()
+	_budget_tween.tween_method(func(value: float): label_budget_value.text = "%03d" % roundi(value),
+		from, total, budget_count_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if total > from:
+		_show_budget_delta("+%d" % roundi(total - from), budget_gain_color)
+		label_budget_value.pivot_offset = label_budget_value.size * 0.5
+		var pop := create_tween()
+		pop.tween_property(label_budget_value, "scale", Vector2.ONE * 1.18, 0.1)
+		pop.tween_property(label_budget_value, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _show_budget_delta(text: String, color: Color) -> void:
+	if label_budget_delta == null:
+		return
+	label_budget_delta.text = text
+	label_budget_delta.add_theme_color_override("font_color", color)
+	label_budget_delta.modulate.a = 1.0
+	if _delta_tween:
+		_delta_tween.kill()
+	_delta_tween = create_tween()
+	_delta_tween.tween_interval(0.8)
+	_delta_tween.tween_property(label_budget_delta, "modulate:a", 0.0, 0.3)
+
+
+## A card was pressed that the budget can't pay for: the budget flashes and shakes.
+func _on_weapon_unaffordable(_data: WeaponData, cost: float) -> void:
+	_show_budget_delta("Need %d" % ceili(cost), budget_alert_color)
+	var panel := budget_panel as Control
+	if panel == null:
+		return
+	# The panel's own look (its style in the scene) is put back after the flash.
+	if not panel.has_meta(&"normal_style"):
+		panel.set_meta(&"normal_style", panel.get_theme_stylebox("panel"))
+	var normal_style: StyleBox = panel.get_meta(&"normal_style")
+	if budget_style_alert:
+		panel.add_theme_stylebox_override("panel", budget_style_alert)
+	if _budget_alert_tween:
+		_budget_alert_tween.kill()
+	var rest := panel.position.x
+	_budget_alert_tween = create_tween()
+	for offset in [-6.0, 6.0, -4.0, 3.0, 0.0]:
+		_budget_alert_tween.tween_property(panel, "position:x", rest + offset, 0.05)
+	_budget_alert_tween.tween_interval(0.1)
+	_budget_alert_tween.tween_callback(func(): panel.add_theme_stylebox_override("panel", normal_style))
+
+
+static func _panel_above(node: Node) -> Control:
+	while node:
+		node = node.get_parent()
+		if node is PanelContainer or node is Panel:
+			return node as Control
+	return null
 
 
 # --- Enemy progress bars --------------------------------------------------------
@@ -164,16 +259,19 @@ func _connect_enemy_progress() -> void:
 	director.sublevel_started.connect(update_enemy_progress_bars.unbind(1))
 	director.enemy_added.connect(update_enemy_progress_bars.unbind(1))
 	director.enemy_died.connect(update_enemy_progress_bars.unbind(1))
+	director.wave_started.connect(func(_index, _name): update_wave_display())
+	director.wave_completed.connect(func(_index, _reason): update_wave_display())
 	update_enemy_progress_bars()
 	_layout_wave_segments(director.total_enemy)
+	update_wave_display.call_deferred()
 
 
 ## Sizes the wave labels from the mission's waves (GameLevels.json): label i gets
 ## container width * wave i's numberOfEnemy / the SubLevel's totalEneny. If the waves
 ## add up to more than totalEneny, their sum is used instead, so the labels never
 ## overflow the bar. Rounding leftovers go to the last label, so the shares always
-## add up to the container's width; each label is then WAVE_LABEL_BORDER_WIDTH (2 px,
-## its border) narrower than its share. Labels without a wave are hidden; the labels'
+## add up to the container's width; the gaps between labels (the container's
+## separation) are taken from the labels evenly. Labels without a wave are hidden; the labels'
 ## text is left as designed.
 func _layout_wave_segments(total_enemy: int) -> void:
 	if wave_segments == null:
@@ -201,6 +299,8 @@ func _layout_wave_segments(total_enemy: int) -> void:
 	if labels.size() < waves.size():
 		push_warning("Game: the mission has %d waves but the progress bar has %d wave labels." % [waves.size(), labels.size()])
 	var shown := mini(labels.size(), waves.size())
+	var gap := float(wave_segments.get_theme_constant("separation"))
+	var gap_share := gap * (shown - 1) / maxf(shown, 1)
 	var used := 0.0
 	for i in labels.size():
 		var label: Label = labels[i]
@@ -212,7 +312,7 @@ func _layout_wave_segments(total_enemy: int) -> void:
 		if i == shown - 1 and wave_sum >= total:
 			width = bar_width - used
 		used += width
-		width = maxf(width - WAVE_LABEL_BORDER_WIDTH, 0.0)
+		width = maxf(width - gap_share, 0.0)
 		label.clip_text = true
 		label.custom_minimum_size.x = width
 		label.custom_maximum_size.x = width
@@ -229,6 +329,48 @@ func update_enemy_progress_bars() -> void:
 		return
 	progress_bar_enemy.value = clampf(float(director.added_enemy_count) / float(total_enemy) * 100.0, 0.0, 100.0)
 	progress_bar_death_count.value = clampf(float(director.dead_enemy_count) / float(total_enemy) * 100.0, 0.0, 100.0)
+	if label_kills:
+		label_kills.text = "%d / %d" % [director.dead_enemy_count, total_enemy]
+	if wave_marker and wave_segments:
+		var width: float = wave_segments.offset_right - wave_segments.offset_left
+		var share := clampf(float(director.dead_enemy_count) / float(total_enemy), 0.0, 1.0)
+		var x := wave_segments.offset_left + width * share - wave_marker.size.x * 0.5
+		create_tween().tween_property(wave_marker, "position:x", x, 0.25)
+
+
+## "WAVE n/N" and each wave segment's look: done, being fought, still to come (the
+## last wave is the boss wave and keeps its red look).
+func update_wave_display() -> void:
+	var director: Node = war_scene.get("wave_director") if war_scene else null
+	if director == null:
+		return
+	var wave_count: int = level_config.get("waves", []).size() if not level_config.is_empty() else 0
+	var current: int = director.current_wave
+	if label_wave_number:
+		label_wave_number.text = "WAVE %d/%d" % [clampi(current + 1, 1, maxi(wave_count, 1)), maxi(wave_count, 1)]
+	if wave_segments == null:
+		return
+	var labels := wave_segments.get_children().filter(func(child): return child is Label)
+	for i in labels.size():
+		var label: Label = labels[i]
+		var boss := i == mini(wave_count, labels.size()) - 1
+		var style: StyleBox
+		var color: Color
+		if boss:
+			style = wave_style_boss_current if i == current else wave_style_boss
+			color = wave_text_current if i == current and wave_style_boss_current == null else wave_text_boss
+		elif i == current:
+			style = wave_style_current
+			color = wave_text_current
+		elif i < current:
+			style = wave_style_done
+			color = wave_text_done
+		else:
+			style = wave_style_upcoming
+			color = wave_text_upcoming
+		if style:
+			label.add_theme_stylebox_override("normal", style)
+		label.add_theme_color_override("font_color", color)
 
 
 func _on_game_finished(won: bool) -> void:
@@ -324,6 +466,9 @@ func _setup_unlock_panel() -> void:
 		push_warning("Game: Panel_unlock is missing; unlocked defenders are saved but not shown.")
 		return
 	panel_unlock.visible = false
+	var hint := _unlock_hint() as Label
+	if hint and DisplayServer.is_touchscreen_available():
+		hint.text = "Tap to continue"
 	if unlock_image and unlock_image.texture:
 		_unlock_icon_box = unlock_image.texture.get_size() * unlock_image.scale.abs()
 	GameManager.defender_unlocked.connect(_on_defender_unlocked)
@@ -604,9 +749,16 @@ func _setup_pause_menu() -> void:
 	# The whole frame is the button; the X inside lets taps through to it.
 	label_close.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_make_clickable(close_button, _on_close_pressed)
-	_make_clickable(panel_pause.find_child("Label_Resume", true, false), resume_game)
-	_make_clickable(panel_pause.find_child("Label_restart", true, false), restart_game)
-	_make_clickable(panel_pause.find_child("Label_back", true, false), navigate_back)
+	_make_clickable(_find_either(panel_pause, "Button_Resume", "Label_Resume"), resume_game)
+	_make_clickable(_find_either(panel_pause, "Button_Restart", "Label_restart"), restart_game)
+	_make_clickable(_find_either(panel_pause, "Button_Back", "Label_back"), navigate_back)
+	for button in panel_pause.find_children("*", "BaseButton", true, false):
+		MenuButtonFX.attach(button)
+
+
+static func _find_either(root: Node, first: String, second: String) -> Control:
+	var node := root.find_child(first, true, false) as Control
+	return node if node else root.find_child(second, true, false) as Control
 
 
 func _on_close_pressed() -> void:
@@ -650,8 +802,39 @@ func navigate_back() -> void:
 
 
 func _show_pause_panel() -> void:
+	if label_pause_mission:
+		label_pause_mission.text = _mission_line()
 	panel_pause.show()
 	close_button.hide()
+	# Slide/fade in (the panel keeps processing while the tree is paused). The card's
+	# centring container is moved, so its layout in the scene stays as designed.
+	var holder := panel_pause.find_child("CenterContainer", false, false) as Control
+	panel_pause.modulate.a = 0.0
+	var show := panel_pause.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	show.tween_property(panel_pause, "modulate:a", 1.0, 0.2)
+	if holder:
+		show.tween_property(holder, "offset_top", 0.0, 0.25).from(40.0)
+		show.tween_property(holder, "offset_bottom", 0.0, 0.25).from(40.0)
+	var first := _find_either(panel_pause, "Button_Resume", "Label_Resume")
+	if first and first.focus_mode != Control.FOCUS_NONE:
+		first.grab_focus.call_deferred()
+
+
+## "BOOT CAMP · MISSION 1-3 · WAVE 2/4" for the pause card.
+func _mission_line() -> String:
+	var parts: PackedStringArray = []
+	if not level_config.is_empty():
+		var data := GameLevelData.get_shared()
+		var level: Dictionary = data.get_level_by_id(level_config.level_id) if data else {}
+		if not level.is_empty():
+			parts.append(str(level.get("name", "")).to_upper())
+			var stage := (data.levels.find(level) + 1) if "levels" in data else 0
+			var mission: int = level.get("sub_levels", []).find(data.get_sub_level_by_id(level_config.id)) + 1
+			if mission > 0:
+				parts.append("MISSION %s%d" % [("%d-" % stage) if stage > 0 else "", mission])
+	if label_wave_number:
+		parts.append(label_wave_number.text)
+	return "  ·  ".join(parts)
 
 
 func _hide_pause_panel() -> void:
@@ -700,11 +883,15 @@ static func _close_button_for(label: Label) -> Control:
 	return frame if frame and frame.get_child_count() == 1 else label
 
 
-## Labels ignore the mouse by default: let this one react to a click or tap.
+## Labels ignore the mouse by default: let this one react to a click or tap. A Button
+## simply calls `on_pressed` when pressed.
 ## Repeated clicks are ignored by SceneManager while a transition is running.
 func _make_clickable(label: Control, on_pressed: Callable) -> void:
 	if label == null:
 		push_warning("Game: a menu label is missing; check the scene.")
+		return
+	if label is BaseButton:
+		(label as BaseButton).pressed.connect(on_pressed)
 		return
 	label.mouse_filter = Control.MOUSE_FILTER_STOP
 	label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

@@ -5,6 +5,7 @@ extends Node2D
 ##   ScrollContainer_Stages     one ItemStageOrLevel per level in the JSON
 ##   selecting a stage       -> header labels + its sub-levels only
 ##   ScrollContainer_SubLevels  one ItemSubLevel per sub-level of the selected stage
+##                              (the mission to play is scrolled to the middle)
 ##   selecting a sub-level   -> remembered (get_selected_sub_level()) for starting
 ##                              the game with that configuration later
 ##
@@ -25,7 +26,8 @@ const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
 @onready var panel_menu: Control = find_child("Panel_Menu", true, false)
 @onready var panel_go: Control = find_child("Panel_Go_btn", true, false)
 @onready var stage_list: Container = (find_child("ScrollContainer_Stages", true, false) as ScrollContainer).get_child(0)
-@onready var sub_level_list: Container = (find_child("ScrollContainer_SubLevels", true, false) as ScrollContainer).get_child(0)
+@onready var sub_level_scroll: ScrollContainer = find_child("ScrollContainer_SubLevels", true, false) as ScrollContainer
+@onready var sub_level_list: Container = sub_level_scroll.get_child(0)
 @onready var stage_name_label: Label = find_child("Label_Stage_1_Statge_name", true, false)
 @onready var stage_status_label: Label = find_child("Label_Stage_1_status", true, false)
 
@@ -126,10 +128,12 @@ func _on_stage_item_selected(item: Control) -> void:
 	if item.state == StageItem.State.LOCKED:
 		item.deny()
 		return
-	select_stage(item.stage_index)
+	select_stage(item.stage_index, true)
 
 
-func select_stage(index: int) -> void:
+## `animate`: scroll smoothly to the mission to play (a tapped stage card) instead of
+## jumping there (the page opening).
+func select_stage(index: int, animate := false) -> void:
 	if index < 0 or index >= level_data.levels.size():
 		return
 	selected_stage_index = index
@@ -138,12 +142,12 @@ func select_stage(index: int) -> void:
 		item.set_selected(item.stage_index == index)
 	var stage: Dictionary = level_data.levels[index]
 	stage_name_label.text = "STAGE %02d · %s" % [index + 1, stage.name if stage.name != "" else "(unnamed)"]
-	populate_sub_levels(index, stage)
+	populate_sub_levels(index, stage, animate)
 
 
 # --- Sub-levels ----------------------------------------------------------------
 
-func populate_sub_levels(stage_index: int, stage: Dictionary) -> void:
+func populate_sub_levels(stage_index: int, stage: Dictionary, animate := false) -> void:
 	clear_sub_levels()
 	var sub_levels: Array = stage.get("sub_levels", [])
 	if sub_levels.is_empty():
@@ -169,6 +173,7 @@ func populate_sub_levels(stage_index: int, stage: Dictionary) -> void:
 		if _sub_level_items[i].state != SubLevelItem.State.INVALID and _sub_level_items[i].state != SubLevelItem.State.SEALED \
 				and _sub_level_items[i].state != SubLevelItem.State.BOSS:
 			_choose_sub_level(_sub_level_items[i])
+			_center_sub_level.call_deferred(_sub_level_items[i], animate)
 			break
 
 
@@ -202,6 +207,27 @@ func _sub_level_state(index: int, next: int, count: int, sub_level: Dictionary) 
 
 ## Removes every sub-level tile of the previous stage (their signal connections go
 ## with them).
+var _scroll_tween: Tween
+
+
+## Scrolls the sub-level strip so `tile` (the mission to play) is in its middle, as
+## far as the strip allows (the first / last tiles stay at its edge). Waits a frame
+## for the new tiles to be laid out.
+func _center_sub_level(tile: Control, animate: bool) -> void:
+	await get_tree().process_frame
+	if not is_instance_valid(tile) or sub_level_scroll == null:
+		return
+	var max_scroll := maxf(0.0, sub_level_list.size.x - sub_level_scroll.size.x)
+	var target := clampf(tile.position.x + tile.size.x * 0.5 - sub_level_scroll.size.x * 0.5, 0.0, max_scroll)
+	if _scroll_tween and _scroll_tween.is_valid():
+		_scroll_tween.kill()
+	if animate:
+		_scroll_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_scroll_tween.tween_property(sub_level_scroll, "scroll_horizontal", int(target), 0.35)
+	else:
+		sub_level_scroll.scroll_horizontal = int(target)
+
+
 func clear_sub_levels() -> void:
 	_clear(sub_level_list, _sub_level_items)
 

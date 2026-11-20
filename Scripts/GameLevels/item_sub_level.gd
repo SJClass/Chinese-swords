@@ -9,6 +9,10 @@ extends Panel
 ##   BOSS     the stage's last mission while sealed: red "BOSS" (when reached it is NEXT)
 ##   INVALID  its JSON failed validation: red "DATA ERROR", locked, can't be played
 ## The chosen tile glows. A dashed connector to the next tile is drawn here too.
+##
+## Under the stars, the Stats grid shows the saved victory debrief (GameLevels.json
+## EnemiesDestroyed, DefendersDeployed, DefendersLost, GroundCaptured %): "-" while the
+## mission isn't completed or has no saved stats yet; dimmed on sealed tiles.
 
 ## Clicked or tapped (also when sealed: the page decides).
 signal selected(item: Control)
@@ -37,6 +41,14 @@ var connector_length := 40.0
 ## The scene's stars area; its "***" text labels are replaced by star icons.
 @onready var stars_area: Control = number_label.get_parent().get_node_or_null("Panel")
 @onready var inner: Control = $Panel_SubLevel_1
+## Victory debrief chips (optional: a tile scene without them just skips this).
+@onready var stats_grid: Control = get_node_or_null("Panel_SubLevel_1/VBoxContainer/Stats")
+@onready var stat_values := {
+	GameLevelData.KEY_ENEMIES_DESTROYED: get_node_or_null("Panel_SubLevel_1/VBoxContainer/Stats/EnemiesDestroyed/HBox/Value"),
+	GameLevelData.KEY_DEFENDERS_DEPLOYED: get_node_or_null("Panel_SubLevel_1/VBoxContainer/Stats/DefendersDeployed/HBox/Value"),
+	GameLevelData.KEY_DEFENDERS_LOST: get_node_or_null("Panel_SubLevel_1/VBoxContainer/Stats/DefendersLost/HBox/Value"),
+	GameLevelData.KEY_GROUND_CAPTURED: get_node_or_null("Panel_SubLevel_1/VBoxContainer/Stats/GroundCaptured/HBox/Value"),
+}
 
 var _frame_style: StyleBoxFlat
 var _stars: Array[LevelIcon] = []
@@ -69,6 +81,22 @@ func set_sub_level(stage: int, index: int, data: Dictionary) -> void:
 	var earned: int = clampi(int(data.get("stars", 0)), 0, 3) if data.get("is_completed", false) else 0
 	for i in _stars.size():
 		_stars[i].kind = LevelIcon.Kind.STAR_FILLED if i < earned else LevelIcon.Kind.STAR_EMPTY
+	_show_victory_stats(data)
+
+
+## The four debrief chips: the saved values, or "-" when there is nothing to show
+## (not completed, or all four 0: cleared before stats were saved).
+func _show_victory_stats(data: Dictionary) -> void:
+	var stats: Dictionary = data.get("victory_stats", {})
+	var has_stats: bool = data.get("is_completed", false) and stats.values().any(func(v): return int(v) > 0)
+	for key in stat_values:
+		var label := stat_values[key] as Label
+		if label == null:
+			continue
+		if not has_stats:
+			label.text = "-"
+		else:
+			label.text = str(int(stats.get(key, 0))) + ("%" if key == GameLevelData.KEY_GROUND_CAPTURED else "")
 
 
 func set_state(new_state: State) -> void:
@@ -102,6 +130,8 @@ func set_state(new_state: State) -> void:
 	number_label.add_theme_color_override("font_color", Color.WHITE)
 	for star in _stars:
 		star.modulate.a = 0.5 if sealed else 1.0
+	if stats_grid:
+		stats_grid.modulate.a = 0.5 if sealed else 1.0
 	_update_frame()
 
 

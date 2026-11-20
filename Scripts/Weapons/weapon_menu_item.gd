@@ -34,6 +34,8 @@ signal weapon_placement_cancelled(weapon_data: WeaponData)
 signal weapon_placement_invalid(weapon_data: WeaponData, reason: String)
 ## Pressed again while its weapon is being placed (lets touch players cancel).
 signal placement_cancel_requested(weapon_data: WeaponData)
+## Pressed while the defender budget doesn't cover health_cost (the HUD flashes the budget).
+signal unaffordable_pressed(weapon_data: WeaponData, cost: float)
 
 enum WeaponState { LOCKED, PREPARING, READY, SELECTED, PLACING, WAITING }
 
@@ -84,12 +86,39 @@ var creation_time := 5.0
 		border_width = value
 		if is_node_ready():
 			_border.border_width = value
-## Hide the progress border (the preparation time still applies).
+## Hide the preparation progress (the preparation time still applies).
 @export var show_preparation_progress := true
+## Draw the progress as the 3 px border around the card (ProgressBorder). Off: the
+## PrepBar strip along the bottom shows it instead (the border would cover the card's
+## cut corners).
+@export var use_progress_border := true
+## The card's look per state (all defined in the scene, edited in the Inspector):
+##   style_normal   PREPARING          style_ready   READY (affordable)
+##   style_hover    READY, hovered     style_selected SELECTED / PLACING
+##   style_locked   LOCKED             style_waiting  WAITING / READY but not affordable
+## An empty style_ready / style_waiting falls back to style_normal.
 @export var style_normal: StyleBox
+@export var style_ready: StyleBox
 @export var style_hover: StyleBox
 @export var style_selected: StyleBox
 @export var style_locked: StyleBox
+@export var style_waiting: StyleBox
+@export_group("Colours")
+## StatusLabel colour: READY / preparing countdown / locked or waiting for the budget.
+@export var status_ready_color := Color(0.91, 0.6, 0.04)
+@export var status_preparing_color := Color(0.59, 0.77, 0.35)
+@export var status_locked_color := Color(0.76, 0.66, 0.42)
+## WeaponName colour: usable / locked or waiting.
+@export var name_color := Color(0.95, 0.92, 0.82)
+@export var name_dim_color := Color(0.66, 0.64, 0.5)
+## The weapon picture while LOCKED or WAITING for the budget.
+@export var icon_dim_modulate := Color(0.55, 0.55, 0.5, 0.85)
+## Smallest font size the name may shrink to so a long name still fits on one line.
+@export_range(8, 40, 1, "suffix:px") var name_min_font_size := 14
+## How bright a READY card glows at the top of its pulse (1 = no pulse).
+@export_range(1.0, 2.0, 0.05) var ready_pulse_brightness := 1.25
+@export_range(0.2, 4.0, 0.1, "suffix:s") var ready_pulse_period := 1.4
+@export_group("")
 @export var preparing_border_color := Color(0.6, 0.52, 0.32)
 @export var ready_border_color := Color(0.76, 0.66, 0.42)
 @export var hover_border_color := Color(0.92, 0.82, 0.56)
@@ -108,6 +137,9 @@ var creation_time := 5.0
 @onready var _status_label: Label = %StatusLabel
 @onready var _lock_icon: Control = %LockIcon
 @onready var _count_label: Label = %CountLabel
+@onready var _prep_bar: Range = get_node_or_null("%PrepBar") as Range
+## The name label's font size as designed in the scene (the largest it is shown at).
+@onready var _name_font_size: int = _name_label.get_theme_font_size("font_size")
 
 var state := WeaponState.PREPARING
 ## The defender's cost from the defender budget (its max_health); shown as "Need N".
@@ -121,6 +153,7 @@ var _hovered := false
 var _level_locked := false
 var _remaining := -1
 var _look_tween: Tween
+var _pulse_tween: Tween
 var _preview: Node2D
 ## Whether the defender budget covers health_cost (set by the menu).
 var _affordable := true
@@ -271,7 +304,19 @@ func _gui_input(event: InputEvent) -> void:
 	if state == WeaponState.PLACING:
 		placement_cancel_requested.emit(weapon_data)
 		return
+	if not _affordable and (state == WeaponState.READY or state == WeaponState.WAITING):
+		_shake()
+		unaffordable_pressed.emit(weapon_data, health_cost)
+		return
 	_select_weapon()
+
+
+## A short sideways shake (a press that can't be served).
+func _shake() -> void:
+	var rest := position
+	var shake := create_tween()
+	for offset in [-6.0, 6.0, -3.0, 0.0]:
+		shake.tween_property(self, "position:x", rest.x + offset, 0.05)
 
 
 ## Mouse press, or a touch press when touches aren't already turned into mouse events.
@@ -376,6 +421,13 @@ func _set_progress(value: float) -> void:
 func _update_progress_border() -> void:
 	if not is_node_ready():
 		return
+	if _prep_bar:
+		_prep_bar.value = _progress
+		_prep_bar.visible = show_preparation_progress and not use_progress_border \
+			and state == WeaponState.PREPARING and not _prep_complete
+	if not use_progress_border:
+		_border.visible = false
+		return
 	_border.visible = show_preparation_progress or state == WeaponState.READY
 	_border.progress = _progress if show_preparation_progress else 1.0
 	match state:
@@ -393,23 +445,41 @@ func _update_visual_state() -> void:
 	var style: StyleBox = style_normal
 	var target_scale := 1.0
 	var target_modulate := Color.WHITE
+	var dimmed := false
+	var pulse := false
+	var waiting_style: StyleBox = style_waiting if style_waiting else style_normal
 	match state:
 		WeaponState.LOCKED:
 			style = style_locked
 			target_modulate = locked_modulate
-		WeaponState.PREPARING, WeaponState.WAITING:
+			dimmed = true
+		WeaponState.PREPARING:
 			target_modulate = preparing_modulate
+		WeaponState.WAITING:
+			style = waiting_style
+			target_modulate = preparing_modulate
+			dimmed = true
 		WeaponState.READY:
 			if not _affordable:
+				style = waiting_style
 				target_modulate = preparing_modulate
+				dimmed = true
 			elif _hovered:
 				style = style_hover
 				target_scale = hover_scale
+			else:
+				style = style_ready if style_ready else style_normal
+				pulse = true
 		WeaponState.SELECTED, WeaponState.PLACING:
 			style = style_selected
 			target_scale = selected_scale
 	if style:
 		_card.add_theme_stylebox_override("panel", style)
+	_icon.self_modulate = icon_dim_modulate if dimmed else Color.WHITE
+	if is_instance_valid(_preview):
+		_preview.modulate = icon_dim_modulate if dimmed else Color.WHITE
+	_name_label.add_theme_color_override("font_color", name_dim_color if dimmed else name_color)
+	_set_ready_pulse(pulse)
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if state == WeaponState.READY and _affordable else Control.CURSOR_ARROW
 	_update_progress_border()
 	_update_status_text()
@@ -421,21 +491,46 @@ func _update_visual_state() -> void:
 	_look_tween.tween_property(self, "modulate", target_modulate, transition_time)
 
 
+## The READY glow: the card brightens and dims in a loop (the scene's style stays as is).
+func _set_ready_pulse(on: bool) -> void:
+	if on == (_pulse_tween != null and _pulse_tween.is_valid()):
+		return
+	if _pulse_tween:
+		_pulse_tween.kill()
+		_pulse_tween = null
+	_card.self_modulate = Color.WHITE
+	if not on or ready_pulse_brightness <= 1.0:
+		return
+	var peak := Color(ready_pulse_brightness, ready_pulse_brightness * 0.97, ready_pulse_brightness * 0.88)
+	_pulse_tween = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	_pulse_tween.tween_property(_card, "self_modulate", peak, ready_pulse_period * 0.5)
+	_pulse_tween.tween_property(_card, "self_modulate", Color.WHITE, ready_pulse_period * 0.5)
+
+
 func _update_status_text() -> void:
 	if not is_node_ready():
 		return
 	var level := required_level if required_level > 0 else (weapon_data.required_level if weapon_data else 1)
-	_lock_icon.visible = state == WeaponState.LOCKED
+	var waiting := state == WeaponState.WAITING or (state == WeaponState.READY and not _affordable)
+	_lock_icon.visible = state == WeaponState.LOCKED or waiting
+	var color := status_locked_color
 	if _remaining == 0:
 		_status_label.text = "None left"
 	elif state == WeaponState.LOCKED:
 		_status_label.text = "Level %d" % level
-	elif state == WeaponState.WAITING or (state == WeaponState.READY and not _affordable):
-		_status_label.text = "Need %d" % ceili(health_cost)
+	elif waiting:
+		_status_label.text = "%d" % ceili(health_cost)
 	elif not _prep_complete and not _prep_timer.is_stopped():
-		_status_label.text = "Ready in %ds" % ceili(_prep_timer.time_left)
+		_status_label.text = "%ds" % ceili(_prep_timer.time_left)
+		color = status_preparing_color
+	elif state == WeaponState.READY:
+		_status_label.text = "READY"
+		color = status_ready_color
 	else:
 		_status_label.text = "Level %d" % level
+		color = status_ready_color
+	_status_label.add_theme_color_override("font_color", color)
+	_lock_icon.queue_redraw()
 
 
 func _refresh() -> void:
@@ -446,6 +541,7 @@ func _refresh() -> void:
 		name = "Weapon_%s" % data.weapon_id
 	_name_label.text = weapon_name if weapon_name != "" else (data.weapon_name if data else "")
 	tooltip_text = _name_label.text
+	_fit_name()
 	_count_label.visible = _remaining > 0
 	_count_label.text = "x%d" % _remaining
 	_update_image()
@@ -472,6 +568,20 @@ func _update_image() -> void:
 		_preview.scale *= fit
 		_preview.position = box * 0.5 - bounds.get_center() * fit
 	_preview_holder.add_child(_preview)
+
+
+## Shrinks the name's font (down to name_min_font_size) until it fits on one line;
+## anything still longer is cut with an ellipsis (the scene's overrun setting).
+func _fit_name() -> void:
+	var font := _name_label.get_theme_font("font")
+	var room := _name_label.custom_minimum_size.x
+	if font == null or room <= 0.0:
+		return
+	var font_size := _name_font_size
+	while font_size > name_min_font_size \
+			and font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > room:
+		font_size -= 1
+	_name_label.add_theme_font_size_override("font_size", font_size)
 
 
 ## A small padlock, drawn so it works with any font.

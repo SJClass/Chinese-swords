@@ -39,6 +39,8 @@ signal placement_cancelled(data: WeaponData, reason: String)
 signal placement_invalid(data: WeaponData, reason: String)
 ## A placed (or pre-placed) weapon left the battlefield and freed its tiles.
 signal weapon_removed(weapon: Node2D, tiles: Array[Vector2i])
+## A card was pressed while the defender budget can't pay for it (cost = its creation cost).
+signal weapon_unaffordable(data: WeaponData, cost: float)
 
 ## GameLevels.json -> Defenders entry keys.
 const KEY_WEAPON_NAME := "WeaponName"
@@ -261,6 +263,7 @@ func _create_weapon_list(weapons: Array[WeaponData]) -> void:
 		item.set_affordable(_can_afford(data))
 		item.weapon_selected.connect(_select_weapon)
 		item.placement_cancel_requested.connect(func(_d): _cancel_placement("cancelled by player"))
+		item.unaffordable_pressed.connect(func(d, cost): weapon_unaffordable.emit(d, cost))
 		weapon_list.add_child(item)
 		_items[data.weapon_id] = item
 

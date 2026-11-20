@@ -117,11 +117,11 @@
 						}
 					],
 					"IsCompleted": true,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
+					"Stars": 1,
+					"EnemiesDestroyed": 50,
+					"DefendersDeployed": 5,
 					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"GroundCaptured": 42,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 200
 				},

@@ -93,7 +93,7 @@ theme_override_fonts/bold_font = ExtResource("2_kflqo")
 theme_override_font_sizes/normal_font_size = 30
 theme_override_font_sizes/bold_font_size = 30
 bbcode_enabled = true
-text = "[font_size=60][b]WAR [color=orange]FIELD[/color][/b]
+text = "[font_size=60][b]WAR [color=#e89a09]FIELD[/color][/b]
 "
 horizontal_alignment = 1
 vertical_alignment = 1

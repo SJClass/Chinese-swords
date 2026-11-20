@@ -33,7 +33,7 @@ Design rules already in force:
 
 ### `scenes/LandingPage.tscn` (main scene, uid `cakhphxa3vrtq`) — script `Scripts/landing_page.gd`
 TileMapLayers `background`, `blocks`, `vehicles`, `Warfield` (2 decorative RocketLauncher instances), `Panel/VBoxContainer`:
-`HBoxContainer/Label_NewGame` ("New Game"), `HBoxContainer2/Label2` ("UNITS & TOWERS", **not wired**), `HBoxContainer3/Label2` ("LEVELS").
+`HBoxContainer/Button_NewGame` ("START GAME", ButtonPrimary), `HBoxContainer2/Button_UnitsTowers` ("UNITS & TOWERS" → Game Admin Panel), `HBoxContainer3/Button_Levels` ("LEVELS", hidden); see 10f.
 (Its TileSets had 625 out-of-texture tile declarations removed on 10-05 — fixed "create_tile" errors.)
 
 ### `scenes/ZGame/game.tscn` — root `Game` (Node2D, `Scripts/Game/game.gd`)
@@ -44,9 +44,9 @@ Game
 │     static scene UI; game.gd sets ProgressBar_Enemy / ProgressBar_DeathCount values and the wave label widths)
 ├─ BottomMenu / SubViewport / CanvasLayer / PanelContainer / MarginContainer / HBoxContainer_wepons (weapon cards)
 ├─ WeaponPlacementManager (Node, Scripts/Weapons/weapon_placement_manager.gd)
-├─ Label_close ("X" — pause button, top-right)
+├─ Panel_close / Label_close ("II" — pause button, top-right)
 ├─ Panel_result / VBoxContainer / RichTextLabel (+ HBoxContainer/HFlowContainer/Label_restart, Label_back)
-└─ Panel_Pause / VBoxContainer / HBoxContainer/Label_Resume, HBoxContainer2/Label_restart, HBoxContainer3/Label_back
+└─ Panel_Pause (dimmer) / CenterContainer / PauseCard / VBoxContainer: Header/Label_PauseTitle, Label_PauseMission, MarginContainer/VBoxContainer/Button_Resume, Button_Restart, Button_Back
 ```
 Game exports: `war_scene`, `result_panel` (Panel_result), `result_label` (Panel_result/VBoxContainer/RichTextLabel).
 
@@ -224,6 +224,18 @@ File: **`res://GameLevels.json`** (project root, not `data/`). Included in expor
 - Menus (LandingPage, GameLevels, GameAdminPanel): background/decor under a centred `Content` Node2D; UI panels under a `UI` CanvasLayer with full-rect anchors (menu column = 1080 design band centred vertically; levels' sub-level row stretches, GO pinned right; side margins grow by the safe area).
 - game.tscn: all screen Controls under a `Screen` CanvasLayer — TopMenu top-wide (64), battlefield container between bars (offset_top 64, offset_bottom -184), BottomMenu bottom-wide, pause X pinned top-right (+ safe area, `game.gd`), Panel_result / Panel_Pause full-rect. Node paths now start with `Screen/`.
 - WarScene: the inner battlefield SubViewportContainer is kept at 1920x832 and centred in whatever space it gets (`war_scene.gd` `_fit_battlefield`, on `size_changed`); `GroundSurround` / `GroundSurroundPath` repeat the Background edge tiles and the rocky Path edge around it. Gameplay rects, spawns and placement are unchanged on every screen.
+
+## 10f. HUD and menu style (2026-11-20)
+Approved design reference: `Promo/Design/HUD_Menu_Mockup.html` (values listed under each element). All looks live in scene/theme files; scripts only set values and animate.
+- **Corners**: every frame is a StyleBoxFlat with a corner radius and `corner_detail = 1` (cut corners, border follows the cut). Palette: base #1C170A, panel #2B2D19, olive #6E8042 / #3D4224, khaki #C2A86B, cream #F3EAD2, one amber #E89A09 (also `item_stage_or_level.gd` / `level_icon.gd` AMBER and every title's `[color=#e89a09]FIELD`). `item_sub_level.gd` still has the old amber.
+- **`Game_theme.tres`**: Label font (as before) + Button (normal / hover / pressed / disabled, font 30, icon max 26) + type variation `ButtonPrimary` (amber). No default_font. No scene used Buttons before.
+- **`Scripts/UI/menu_button_fx.gd`** (`MenuButtonFX.attach(button)`): hover 1.03 / press 0.97 scale only.
+- **game.tscn HUD**: `HBoxContainer_Budget/Panel` (PanelContainer, `Budget_style`): Label_supply "SUPPLY", TextureRect_supply (`assets/UI/HUD/supply.svg`), Label_budget_value (cream 44), Label_budget_delta. `game.gd`: value rolls (`budget_count_time`), pops and shows "+N" on gain; `WeaponPlacementManager.weapon_unaffordable` (from `WeaponMenuItem.unaffordable_pressed`) flashes `budget_style_alert` + shake + "Need N". Pause button `Panel_close` 64×64 / Label_close "II".
+- **Wave bar**: `Screen/VBoxContainer/WaveBar` (PanelContainer) / HBoxContainer: Label_WaveNumber "WAVE n/N", `Panel` (1000×36) with HBoxContainer_progressBar (separation 4; segment widths still from the waves, gaps taken evenly), ColorRect_WaveMarker (kills / total), the two ProgressBars (kept, values still set, **hidden**), Label_Kills. Segment looks are `game.gd` exports set in game.tscn: `wave_style_upcoming/current/done/boss/boss_current` + `wave_text_*`; `update_wave_display()` on `wave_started` / `wave_completed`.
+- **Pause**: Panel_Pause and Panel_unlock use `Overlay_dimmer`; PauseCard slides/fades in (CenterContainer offsets); mission line "BOOT CAMP · MISSION 1-1 · WAVE 1/4" (`_mission_line()`). `_make_clickable` connects `pressed` for Buttons (Labels still work). Unlock hint reads "Tap to continue" on touch screens.
+- **Weapon card** (`weapon_menu_item.tscn` 130×128): styles `style_normal` (preparing) / `style_ready` / `style_hover` / `style_selected` / `style_locked` / `style_waiting`; name 20 px shrinking to `name_min_font_size` then ellipsis; status "READY" / "4s" / lock + cost / "Level N" with `status_*_color`; `PrepBar` (5 px, #97C459) shows preparation; `use_progress_border = false` hides the old ProgressBorder; READY cards pulse (`ready_pulse_*`); CountLabel is an amber badge.
+- **LandingPage**: `UI/Panel` transparent (path kept for Splash/Teaser), `TextureRect_Band` gradient, menu Buttons 460×62 with `assets/UI/HUD/play.svg` / `shield.svg`. `splash.gd` MENU paths point at the Buttons.
+- WeaponSelector header reads "SELECT WEAPONS".
 
 ## 11. Projectile and damage systems
 - `mg_bullet.gd`: `damage`, `speed`, `shooter_group`, `set_range_limit()`, `_consumed` hit-once guard, impact effect, `queue_free`.

@@ -5,90 +5,147 @@
 [ext_resource type="Texture2D" uid="uid://c8eu41f1lxnmq" path="res://assets/Defenders/Tower/ShortGun/SG_base.png" id="2_l376f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_normal"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0.2, 0.215, 0.13, 1)
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 9.0
+bg_color = Color(0.1686, 0.1765, 0.0980, 1.0)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.09, 0.098, 0.059, 1)
+border_color = Color(0.4314, 0.5020, 0.2588, 1.0)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-corner_detail = 10
-shadow_color = Color(0, 0, 0, 0.35)
-shadow_size = 3
-shadow_offset = Vector2(0, 2)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_ready"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 9.0
+bg_color = Color(0.2392, 0.2588, 0.1412, 1.0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098, 0.6039, 0.0353, 1.0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-bg_color = Color(0.27, 0.29, 0.17, 1)
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 9.0
+bg_color = Color(0.2902, 0.3059, 0.1725, 1.0)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.09, 0.098, 0.059, 1)
+border_color = Color(0.9098, 0.6039, 0.0353, 1.0)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
+corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_selected"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-bg_color = Color(0.31, 0.32, 0.17, 1)
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 9.0
+bg_color = Color(0.3529, 0.2902, 0.0784, 1.0)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.09, 0.098, 0.059, 1)
+border_color = Color(0.9529, 0.6980, 0.2275, 1.0)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-shadow_color = Color(0.98, 0.8, 0.3, 0.35)
-shadow_size = 8
+corner_detail = 1
+shadow_color = Color(0.9098, 0.6039, 0.0353, 0.45)
+shadow_size = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_locked"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-bg_color = Color(0.15, 0.155, 0.12, 1)
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 9.0
+bg_color = Color(0.1412, 0.1451, 0.1020, 1.0)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.09, 0.098, 0.059, 1)
+border_color = Color(0.3098, 0.3176, 0.1686, 1.0)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_waiting"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 9.0
+bg_color = Color(0.1412, 0.1451, 0.1020, 1.0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3098, 0.3176, 0.1686, 1.0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="PrepBar_background"]
+
+[sub_resource type="StyleBoxFlat" id="PrepBar_fill"]
+bg_color = Color(0.5922, 0.7686, 0.3490, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="CountBadge"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+bg_color = Color(0.9098, 0.6039, 0.0353, 1.0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
 
 [node name="WeaponMenuItem" type="MarginContainer" unique_id=939295705]
-custom_minimum_size = Vector2(110, 105)
-custom_maximum_size = Vector2(110, 105)
+custom_minimum_size = Vector2(130, 128)
+custom_maximum_size = Vector2(130, 128)
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 script = ExtResource("1_item")
+use_progress_border = false
 style_normal = SubResource("StyleBox_normal")
+style_ready = SubResource("StyleBox_ready")
 style_hover = SubResource("StyleBox_hover")
 style_selected = SubResource("StyleBox_selected")
 style_locked = SubResource("StyleBox_locked")
+style_waiting = SubResource("StyleBox_waiting")
+preparing_modulate = Color(1, 1, 1, 1)
+locked_modulate = Color(1, 1, 1, 1)
+icon_dim_modulate = Color(0.55, 0.55, 0.5, 0.85)
+status_ready_color = Color(0.9098, 0.6039, 0.0353, 1.0)
+status_preparing_color = Color(0.5922, 0.7686, 0.3490, 1.0)
+status_locked_color = Color(0.7608, 0.6588, 0.4196, 1.0)
+name_color = Color(0.9529, 0.9176, 0.8235, 1.0)
+name_dim_color = Color(0.6627, 0.6392, 0.4980, 1.0)
 
 [node name="Card" type="PanelContainer" parent="." unique_id=1290590536]
 unique_name_in_owner = true
@@ -99,12 +156,12 @@ theme_override_styles/panel = SubResource("StyleBox_normal")
 [node name="VBoxContainer" type="VBoxContainer" parent="Card" unique_id=1187889723]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 1
 alignment = 1
 
 [node name="PreviewHolder" type="Control" parent="Card/VBoxContainer" unique_id=1822780678]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(72, 64)
+custom_minimum_size = Vector2(64, 56)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
@@ -112,12 +169,9 @@ mouse_filter = 2
 [node name="WeaponIcon" type="TextureRect" parent="Card/VBoxContainer/PreviewHolder" unique_id=1457642238]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.178
-anchor_right = 1.189
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1.816
-offset_right = -2.6080017
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -125,46 +179,29 @@ texture = ExtResource("2_l376f")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CountLabel" type="Label" parent="Card/VBoxContainer/PreviewHolder" unique_id=1892304363]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -24.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 15.0
-grow_horizontal = 0
-theme_override_colors/font_color = Color(0.98, 0.8, 0.3, 1)
-theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.059, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
-text = "x0"
-horizontal_alignment = 2
-
 [node name="WeaponName" type="Label" parent="Card/VBoxContainer" unique_id=1553993642]
 unique_name_in_owner = true
-visible = false
+custom_minimum_size = Vector2(112, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.93, 0.82, 1)
-theme_override_colors/font_outline_color = Color(0.09, 0.098, 0.059, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1.0)
+theme_override_colors/font_outline_color = Color(0.1098, 0.0902, 0.0392, 1.0)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
 text = "Weapon"
 horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="StatusRow" type="HBoxContainer" parent="Card/VBoxContainer" unique_id=588873888]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 5
 alignment = 1
 
 [node name="LockIcon" type="Control" parent="Card/VBoxContainer/StatusRow" unique_id=2057222528]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(10, 12)
+custom_minimum_size = Vector2(12, 15)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -172,13 +209,56 @@ mouse_filter = 2
 [node name="StatusLabel" type="Label" parent="Card/VBoxContainer/StatusRow" unique_id=73602487]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.84, 0.78, 0.58, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.5922, 0.7686, 0.3490, 1.0)
+theme_override_font_sizes/font_size = 16
 text = "Level 1"
 horizontal_alignment = 1
 
+[node name="Overlay" type="Control" parent="." unique_id=1267206938]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CountLabel" type="Label" parent="Overlay" unique_id=1892304363]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_top = 5.0
+offset_right = -7.0
+offset_bottom = 29.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.1098, 0.0902, 0.0392, 1.0)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("CountBadge")
+text = "x0"
+horizontal_alignment = 1
+
+[node name="PrepBar" type="ProgressBar" parent="Overlay" unique_id=1267206939]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -9.0
+offset_right = -10.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("PrepBar_background")
+theme_override_styles/fill = SubResource("PrepBar_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
 [node name="ProgressBorder" type="Control" parent="." unique_id=1267206937]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("2_border")

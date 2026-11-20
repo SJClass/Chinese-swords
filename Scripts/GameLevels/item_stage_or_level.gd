@@ -19,8 +19,9 @@ const LevelIcon := preload("res://Scripts/GameLevels/level_icon.gd")
 
 enum State { COMPLETED, CURRENT, LOCKED }
 
-const AMBER := Color(0.97, 0.66, 0.1)
-const AMBER_DIM := Color(0.97, 0.66, 0.1, 0.35)
+## The game's one amber (#E89A09, as in Game_theme.tres and the scenes).
+const AMBER := Color(0.91, 0.604, 0.035)
+const AMBER_DIM := Color(0.91, 0.604, 0.035, 0.35)
 const GREY := Color(0.38, 0.38, 0.36)
 const GREY_TEXT := Color(0.6, 0.6, 0.57)
 const SEGMENT_OFF := Color(0.24, 0.23, 0.2)

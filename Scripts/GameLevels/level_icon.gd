@@ -17,7 +17,7 @@ const ART_NAMES := {
 	Kind.LOCK: "icon_lock",
 	Kind.CHECK: "icon_check",
 }
-const AMBER := Color(0.97, 0.66, 0.1)
+const AMBER := Color(0.91, 0.604, 0.035)
 const DARK := Color(0.1, 0.09, 0.06)
 const GREY := Color(0.55, 0.55, 0.52)
 
