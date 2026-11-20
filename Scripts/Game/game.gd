@@ -141,6 +141,7 @@ func _ready() -> void:
 	else:
 		push_warning("Game: result_screen (WinnigOrDefeat) is not set; the result has no Restart / Back.")
 	_track_defenders()
+	_connect_captured_panel()
 	_setup_pause_menu()
 	if war_scene and war_scene.has_signal("game_finished"):
 		war_scene.connect("game_finished", _on_game_finished)
@@ -417,6 +418,27 @@ func _track_defenders() -> void:
 	if manager and manager.has_signal("placement_confirmed"):
 		manager.connect("placement_confirmed", func(weapon: Node2D, _data, _tile) -> void:
 			_deployed_defenders.append(weapon))
+
+
+## Bottom-left HUD (CapturedPanel): ground captured and the stars it would earn,
+## updated on every change WeaponPlacementManager reports.
+@onready var captured_panel: Control = get_node_or_null("Screen/CapturedPanel")
+
+
+func _connect_captured_panel() -> void:
+	var manager := _placement_manager()
+	if captured_panel == null or manager == null or not manager.has_signal("captured_ratio_changed"):
+		return
+	manager.connect("captured_ratio_changed", _on_captured_ratio_changed)
+
+
+func _on_captured_ratio_changed(ratio: float) -> void:
+	if result_shown or not is_instance_valid(captured_panel):
+		return
+	var stars := 3
+	if result_screen and result_screen.has_method("stars_for"):
+		stars = int(result_screen.call("stars_for", ratio))
+	captured_panel.call("set_ratio", ratio, stars)
 
 
 func _placement_manager() -> Node:

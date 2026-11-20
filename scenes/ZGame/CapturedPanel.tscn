@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://qmrxriaasjy5"]
+
+[ext_resource type="Script" uid="uid://bcgnt8w7b7av6" path="res://Scripts/Game/captured_panel.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://bhwpuiljuv27u" path="res://assets/UI/Result/star_on.svg" id="3_star"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.078, 0.086, 0.063, 0.92)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.7254902, 0.56078434, 0.22745098, 1)
+corner_radius_top_right = 20
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Style_tile_on"]
+bg_color = Color(1, 0.42, 0.35, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.54, 0.48, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Style_tile_off"]
+bg_color = Color(1, 0.42, 0.35, 0.06)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.42, 0.35, 0.35)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="LabelSettings" id="LS_caption"]
+font = ExtResource("2_font")
+font_size = 12
+font_color = Color(0.9098039, 0.83137256, 0.5411765, 1)
+
+[sub_resource type="LabelSettings" id="LS_percent"]
+font = ExtResource("2_font")
+font_size = 18
+
+[node name="CapturedPanel" type="PanelContainer" unique_id=454086116]
+z_index = 11
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -54.0
+offset_right = 312.0
+offset_bottom = -4.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("1_script")
+tile_on_style = SubResource("Style_tile_on")
+tile_off_style = SubResource("Style_tile_off")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=727821218]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Top" type="HBoxContainer" parent="VBox" unique_id=931838320]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="VBox/Top" unique_id=753735403]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GROUND CAPTURED"
+label_settings = SubResource("LS_caption")
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBox/Top" unique_id=1466783402]
+layout_mode = 2
+theme_override_constants/margin_right = 10
+
+[node name="Stars" type="HBoxContainer" parent="VBox/Top/MarginContainer" unique_id=981172816]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Star1Slot" type="Control" parent="VBox/Top/MarginContainer/Stars" unique_id=1279549712]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+
+[node name="Star1" type="TextureRect" parent="VBox/Top/MarginContainer/Stars/Star1Slot" unique_id=1381083177]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2Slot" type="Control" parent="VBox/Top/MarginContainer/Stars" unique_id=1304515108]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+
+[node name="Star2" type="TextureRect" parent="VBox/Top/MarginContainer/Stars/Star2Slot" unique_id=1172481272]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3Slot" type="Control" parent="VBox/Top/MarginContainer/Stars" unique_id=1519768123]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+
+[node name="Star3" type="TextureRect" parent="VBox/Top/MarginContainer/Stars/Star3Slot" unique_id=1427862760]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bottom" type="HBoxContainer" parent="VBox" unique_id=38666187]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Tiles" type="GridContainer" parent="VBox/Bottom" unique_id=961984359]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 20
+
+[node name="T1" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1129993326]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T2" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1664428130]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T3" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1121641461]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T4" type="Panel" parent="VBox/Bottom/Tiles" unique_id=379904144]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T5" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1319650754]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T6" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1473064256]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T7" type="Panel" parent="VBox/Bottom/Tiles" unique_id=687487358]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T8" type="Panel" parent="VBox/Bottom/Tiles" unique_id=987758980]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T9" type="Panel" parent="VBox/Bottom/Tiles" unique_id=797736856]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T10" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1386913003]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T11" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1735955978]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T12" type="Panel" parent="VBox/Bottom/Tiles" unique_id=317904699]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T13" type="Panel" parent="VBox/Bottom/Tiles" unique_id=758316816]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T14" type="Panel" parent="VBox/Bottom/Tiles" unique_id=624141116]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T15" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1130440280]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T16" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1385565673]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T17" type="Panel" parent="VBox/Bottom/Tiles" unique_id=297744193]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T18" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1573834420]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T19" type="Panel" parent="VBox/Bottom/Tiles" unique_id=989181389]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="T20" type="Panel" parent="VBox/Bottom/Tiles" unique_id=1679497181]
+custom_minimum_size = Vector2(9, 13)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_tile_off")
+
+[node name="Percent" type="Label" parent="VBox/Bottom" unique_id=937266092]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "0%"
+label_settings = SubResource("LS_percent")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="." unique_id=1069935832]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.8862745, 0.29411766, 0.2901961, 0)

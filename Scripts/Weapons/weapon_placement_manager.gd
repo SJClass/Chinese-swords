@@ -39,6 +39,8 @@ signal placement_cancelled(data: WeaponData, reason: String)
 signal placement_invalid(data: WeaponData, reason: String)
 ## A placed (or pre-placed) weapon left the battlefield and freed its tiles.
 signal weapon_removed(weapon: Node2D, tiles: Array[Vector2i])
+## The share of the battlefield the enemy holds changed (get_captured_ratio(), 0..1).
+signal captured_ratio_changed(ratio: float)
 ## A card was pressed while the defender budget can't pay for it (cost = its creation cost).
 signal weapon_unaffordable(data: WeaponData, cost: float)
 
@@ -553,6 +555,8 @@ func _create_captured_area() -> void:
 	_captured_area.is_blocked = func(tile: Vector2i) -> bool:
 		return _occupied.has(tile) and is_instance_valid(_occupied[tile])
 	_captured_area.is_inside = _is_battlefield_tile
+	_captured_area.captured_changed.connect(func(_count: int) -> void:
+		captured_ratio_changed.emit(get_captured_ratio()))
 	_add_captured_area.call_deferred(container)
 
 
@@ -640,9 +644,23 @@ func get_placement_rect() -> Rect2:
 func get_captured_ratio() -> float:
 	if not is_instance_valid(_captured_area) or grid_layer == null:
 		return 0.0
+	var total := _battlefield_tile_count()
+	if total == 0:
+		return 0.0
+	return clampf(float(_captured_area.get_captured_tiles().size()) / total, 0.0, 1.0)
+
+
+var _tile_count_rect := Rect2()
+var _tile_count := 0
+
+
+## Tiles inside the battlefield; counted again only when the battlefield rect changes.
+func _battlefield_tile_count() -> int:
 	var area := get_placement_rect()
 	if not area.has_area():
-		return 0.0
+		return 0
+	if area == _tile_count_rect:
+		return _tile_count
 	var half := _tile_size() * 0.5
 	var first := grid_layer.local_to_map(grid_layer.to_local(area.position + half))
 	var last := grid_layer.local_to_map(grid_layer.to_local(area.end - half))
@@ -651,9 +669,9 @@ func get_captured_ratio() -> float:
 		for y in range(mini(first.y, last.y), maxi(first.y, last.y) + 1):
 			if _is_battlefield_tile(Vector2i(x, y)):
 				total += 1
-	if total == 0:
-		return 0.0
-	return clampf(float(_captured_area.get_captured_tiles().size()) / total, 0.0, 1.0)
+	_tile_count_rect = area
+	_tile_count = total
+	return total
 
 
 func _rule_allowed_tile_type(data: WeaponData, tiles: Array[Vector2i]) -> String:

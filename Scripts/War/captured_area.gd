@@ -20,6 +20,9 @@ extends Node2D
 ## front_tiles (1) row. Tiles outside the battlefield (is_inside) and tiles that already hold
 ## a defender (is_blocked) are never marked.
 
+## Tiles were captured or released; `count` = captured tiles now.
+signal captured_changed(count: int)
+
 const ENEMY_GROUP := &"player"
 const AIR_GROUP := &"air_enemy"
 
@@ -91,6 +94,7 @@ func _physics_process(_delta: float) -> void:
 			_trails.erase(id)
 	if added:
 		queue_redraw()
+		captured_changed.emit(_captured.size())
 
 
 ## Reach of `unit` (an enemy's sides / back, a defender's clearing on every side): its
@@ -145,6 +149,7 @@ func release_tiles(tiles: Array[Vector2i]) -> void:
 		changed = _captured.erase(tile) or changed
 	if changed:
 		queue_redraw()
+		captured_changed.emit(_captured.size())
 
 
 func is_captured(tile: Vector2i) -> bool:
