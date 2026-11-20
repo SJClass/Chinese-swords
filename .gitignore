@@ -1,3 +1,8 @@
 
 # Godot Android build template (generated)
 android/
+
+# Promo video (kept locally, not in the repo)
+Promo/WarField_Trailer.mp4
+Promo/WarField_Teaser.avi
+Promo/WarField_Teaser.mp4
