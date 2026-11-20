@@ -41,7 +41,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		var target := _menu_item_at(event.position) if tap else ""
 		if target != "":
-			if target == "res://scenes/game.tscn":
+			if target == "res://scenes/ZGame/game.tscn":
 				GameLevelData.select_first_sub_level()  # as the landing page's New Game does
 			_go(target)
 		else:

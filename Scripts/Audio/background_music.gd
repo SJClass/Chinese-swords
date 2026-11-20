@@ -19,7 +19,7 @@ extends Node
 
 const BUS := &"Music"
 const MUSIC_PATH := "res://audio/music/war_theme.wav"
-const BATTLE_SCENE := "res://scenes/WarScene.tscn"
+const BATTLE_SCENE := "res://scenes/ZGame/WarScene.tscn"
 ## Scenes that show a WarScene without being a battle (the cinematic intro).
 const NON_BATTLE_SCENES: Array[String] = [
 	"res://scenes/Splash/Splash.tscn",

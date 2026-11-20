@@ -57,7 +57,7 @@ const TAB_INACTIVE_BORDER_WIDTH := 2
 const TAB_TRANSITION := 0.25
 ## A press that moves farther than this before release is not a tap.
 const TAP_SLOP := 14.0
-const GAME_SCENE := "res://scenes/game.tscn"
+const GAME_SCENE := "res://scenes/ZGame/game.tscn"
 ## Where Panel_Menu goes when there is no previous page (scene run on its own).
 const FALLBACK_SCENE := "res://scenes/GameLevels/GameLevels.tscn"
 const DIALOG_SCENE := preload("res://scenes/WeaponSelector/DialogBoxOfWeponSelector.tscn")

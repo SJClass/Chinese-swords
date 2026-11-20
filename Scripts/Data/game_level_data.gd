@@ -12,7 +12,9 @@ extends RefCounted
 ##   Levels[]
 ##     LevelId int (unique), LevelName string, SubLevel[]
 ##     SubLevel[]
-##       SublevelId int (unique), IsCompleted bool, Starts int 0..3,
+##       SublevelId int (unique), IsCompleted bool, Stars int 0..3,
+##       (optional) EnemiesDestroyed, DefendersDeployed, DefendersLost int,
+##       GroundCaptured int (percent 0..100): the victory behind Stars,
 ##       totalEneny int, Waves[]
 ##       Waves[]
 ##         WaveName string, numberOfEnemy int, Enemy[]
@@ -22,7 +24,8 @@ extends RefCounted
 ## Every object becomes a dictionary with its known fields under fixed names, a
 ## "valid" flag and "raw" (the original object, so new JSON fields are never lost):
 ##   level     {id, name, sub_levels, valid, raw}
-##   sub-level {id, level_id, total_enemies, is_completed, stars, waves, valid, raw}
+##   sub-level {id, level_id, total_enemies, is_completed, stars, victory_stats,
+##              waves, valid, raw}
 ##   wave      {name, number_of_enemies, units, raw}
 ##   unit      {scene, scene_path, count, raw}
 ##
@@ -41,7 +44,15 @@ const KEY_LEVEL_NAME := "LevelName"
 const KEY_SUB_LEVELS := "SubLevel"
 const KEY_SUB_LEVEL_ID := "SublevelId"
 const KEY_COMPLETED := "IsCompleted"
-const KEY_STARS := "Starts"
+const KEY_STARS := "Stars"
+## Optional: the debrief of the victory behind Stars (saved with it by GameManager):
+## enemies destroyed, defenders deployed, defenders lost (ints) and ground captured
+## (whole percent 0..100). Missing = 0.
+const KEY_ENEMIES_DESTROYED := "EnemiesDestroyed"
+const KEY_DEFENDERS_DEPLOYED := "DefendersDeployed"
+const KEY_DEFENDERS_LOST := "DefendersLost"
+const KEY_GROUND_CAPTURED := "GroundCaptured"
+const VICTORY_STAT_KEYS := [KEY_ENEMIES_DESTROYED, KEY_DEFENDERS_DEPLOYED, KEY_DEFENDERS_LOST, KEY_GROUND_CAPTURED]
 const KEY_TOTAL_ENEMIES := "totalEneny"
 ## Optional: the defender budget (WarScene.Total_destroyed_enemy_health) the sub-level
 ## starts with. Missing = WarScene's default_starting_budget.
@@ -328,6 +339,15 @@ func _normalize_sub_level(source: Dictionary, where: String, level_id: Variant) 
 	sub.stars = _require_int(source, KEY_STARS, where, sub, 0, MAX_STARS)
 	if sub.stars == null:
 		sub.stars = 0
+	# Optional victory debrief, never blocks the mission: 0 when missing or wrong.
+	sub.victory_stats = {}
+	for key in VICTORY_STAT_KEYS:
+		var value: Variant = source.get(key, 0)
+		if (value is int or value is float) and is_finite(float(value)) and value >= 0:
+			sub.victory_stats[key] = int(value)
+		else:
+			sub.victory_stats[key] = 0
+			warnings.append("%s: %s should be a whole number >= 0, found %s; 0 is used." % [where, key, JSON.stringify(value)])
 	sub.total_enemies = _require_int(source, KEY_TOTAL_ENEMIES, where, sub, 0)
 	if sub.total_enemies == null:
 		sub.total_enemies = 0

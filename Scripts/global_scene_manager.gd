@@ -7,9 +7,9 @@ extends Node
 ##
 ## Navigation only: no gameplay state is kept here.
 ##
-##   SceneManager.change_scene("res://scenes/game.tscn")   # forward
+##   SceneManager.change_scene("res://scenes/ZGame/game.tscn")   # forward
 ##   SceneManager.go_back()                                # back to the previous scene
-##   SceneManager.replace_scene("res://scenes/game.tscn")  # forward, leaving no way back
+##   SceneManager.replace_scene("res://scenes/ZGame/game.tscn")  # forward, leaving no way back
 ##                                                         # to the scene being left
 ##   SceneManager.restart_current_scene()                  # fresh copy, history untouched
 ##

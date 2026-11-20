@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://doi8hsmgyqb8q"]
 
-[ext_resource type="PackedScene" uid="uid://bv8ep4btkqo5c" path="res://scenes/WarScene.tscn" id="1_uwrxv"]
-[ext_resource type="PackedScene" uid="uid://c1fubcm2xhugc" path="res://scenes/UI/CommonBGTiles.tscn" id="2_gee14"]
-[ext_resource type="Script" uid="uid://duexditimnraa" path="res://Scripts/Weapons/weapon_placement_manager.gd" id="3_wpm"]
-[ext_resource type="Resource" uid="uid://dwqsytsi86ke" path="res://data/weapons/weapon_catalog.tres" id="4_cat"]
-[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="6_p57ef"]
-[ext_resource type="Texture2D" uid="uid://buuvt8y4fifkp" path="res://assets/Enemy/Tank-Heavy/laser_tower.png" id="7_gee14"]
-[ext_resource type="Script" uid="uid://b1rw4oftxss17" path="res://Scripts/Animation/RichTextAnimation.gd" id="7_u5sy4"]
-[ext_resource type="Script" uid="uid://dqi4u0esqi6sh" path="res://Scripts/Game/game.gd" id="game_script"]
+[ext_resource type="Script" uid="uid://dqi4u0esqi6sh" path="res://Scripts/Game/game.gd" id="1_4c1ke"]
+[ext_resource type="PackedScene" uid="uid://c1fubcm2xhugc" path="res://scenes/UI/CommonBGTiles.tscn" id="2_poh1g"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="3_aq5d1"]
+[ext_resource type="PackedScene" uid="uid://bv8ep4btkqo5c" path="res://scenes/ZGame/WarScene.tscn" id="4_dxkep"]
+[ext_resource type="Script" uid="uid://b1rw4oftxss17" path="res://Scripts/Animation/RichTextAnimation.gd" id="5_w326m"]
+[ext_resource type="Texture2D" uid="uid://buuvt8y4fifkp" path="res://assets/Enemy/Tank-Heavy/laser_tower.png" id="6_hlifn"]
+[ext_resource type="Script" uid="uid://duexditimnraa" path="res://Scripts/Weapons/weapon_placement_manager.gd" id="7_32w3t"]
+[ext_resource type="Resource" uid="uid://dwqsytsi86ke" path="res://data/weapons/weapon_catalog.tres" id="8_4raj6"]
+[ext_resource type="PackedScene" path="res://scenes/ZGame/WinnigOrDefeat.tscn" id="9_result"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikxcy"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -97,15 +98,15 @@ fill_to = Vector2(0, 1)
 texture = SubResource("GradientTexture2D_ikxcy")
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_p57ef"]
-script = ExtResource("7_u5sy4")
+script = ExtResource("5_w326m")
 metadata/_custom_type_script = "uid://b1rw4oftxss17"
 
 [sub_resource type="LabelSettings" id="LabelSettings_qo26i"]
-font = ExtResource("6_p57ef")
+font = ExtResource("3_aq5d1")
 font_size = 50
 
 [sub_resource type="LabelSettings" id="LabelSettings_8nddg"]
-font = ExtResource("6_p57ef")
+font = ExtResource("3_aq5d1")
 font_size = 50
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
@@ -132,15 +133,15 @@ corner_radius_top_left = 50
 corner_radius_bottom_right = 50
 corner_detail = 1
 
-[node name="Game" type="Node2D" unique_id=1699199360 node_paths=PackedStringArray("war_scene", "result_panel", "result_label")]
-script = ExtResource("game_script")
+[node name="Game" type="Node2D" unique_id=1699199360 node_paths=PackedStringArray("war_scene", "result_panel", "result_screen")]
+script = ExtResource("1_4c1ke")
 war_scene = NodePath("Screen/VBoxContainer/MarginContainer/WarScene")
 result_panel = NodePath("Screen/Panel_result")
-result_label = NodePath("Screen/Panel_result/VBoxContainer/RichTextLabel")
+result_screen = NodePath("Screen/Panel_result/WinnigOrDefeat")
 
 [node name="Screen" type="CanvasLayer" parent="." unique_id=1699199400]
 
-[node name="CommonBgTiles" parent="Screen" unique_id=628563930 instance=ExtResource("2_gee14")]
+[node name="CommonBgTiles" parent="Screen" unique_id=628563930 instance=ExtResource("2_poh1g")]
 show_green_mud = false
 show_snow = true
 show_blocks = false
@@ -172,8 +173,8 @@ custom_maximum_size = Vector2(500, 125)
 layout_mode = 0
 offset_right = 400.0
 offset_bottom = 125.0
-theme_override_fonts/normal_font = ExtResource("6_p57ef")
-theme_override_fonts/bold_font = ExtResource("6_p57ef")
+theme_override_fonts/normal_font = ExtResource("3_aq5d1")
+theme_override_fonts/bold_font = ExtResource("3_aq5d1")
 theme_override_font_sizes/normal_font_size = 30
 theme_override_font_sizes/bold_font_size = 30
 bbcode_enabled = true
@@ -276,7 +277,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="WarScene" parent="Screen/VBoxContainer/MarginContainer" unique_id=1025902711 instance=ExtResource("1_uwrxv")]
+[node name="WarScene" parent="Screen/VBoxContainer/MarginContainer" unique_id=1025902711 instance=ExtResource("4_dxkep")]
 position = Vector2(0, -4)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Screen/VBoxContainer" unique_id=966600163]
@@ -351,6 +352,7 @@ show_percentage = false
 
 [node name="Panel_result" type="Panel" parent="Screen" unique_id=605933305]
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 z_index = 20
 anchors_preset = 15
 anchor_right = 1.0
@@ -360,57 +362,8 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Screen/Panel_result" unique_id=1200315778]
+[node name="WinnigOrDefeat" parent="Screen/Panel_result" instance=ExtResource("9_result")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = 3.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Screen/Panel_result/VBoxContainer" unique_id=1934404774]
-custom_minimum_size = Vector2(0, 600)
-custom_maximum_size = Vector2(-1, 800)
-layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("6_p57ef")
-theme_override_fonts/bold_font = ExtResource("6_p57ef")
-theme_override_font_sizes/normal_font_size = 100
-theme_override_font_sizes/bold_font_size = 200
-bbcode_enabled = true
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
-custom_effects = [SubResource("RichTextEffect_p57ef")]
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Screen/Panel_result/VBoxContainer" unique_id=1701691679]
-custom_minimum_size = Vector2(0, 90)
-custom_maximum_size = Vector2(-1, 90)
-layout_mode = 2
-alignment = 1
-
-[node name="HFlowContainer" type="HFlowContainer" parent="Screen/Panel_result/VBoxContainer/HBoxContainer" unique_id=1815319078]
-layout_mode = 2
-theme_override_constants/v_separation = 18
-alignment = 1
-
-[node name="Label_restart" type="Label" parent="Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer" unique_id=1188849344]
-custom_minimum_size = Vector2(450.4, 130)
-custom_maximum_size = Vector2(450, 130)
-layout_mode = 2
-text = "Restart"
-label_settings = SubResource("LabelSettings_qo26i")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label_back" type="Label" parent="Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer" unique_id=894988293]
-custom_minimum_size = Vector2(450, 130)
-custom_maximum_size = Vector2(450, 130)
-layout_mode = 2
-text = "Back"
-label_settings = SubResource("LabelSettings_8nddg")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Panel_Pause" type="Panel" parent="Screen" unique_id=902267816]
 visible = false
@@ -494,7 +447,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qo26i")
 [node name="Sprite2D_defenderImage" type="Sprite2D" parent="Screen/Panel_unlock/HBoxContainer/Panel" unique_id=1131666711]
 position = Vector2(247.99998, 224.99997)
 scale = Vector2(1.2890624, 1.2265625)
-texture = ExtResource("7_gee14")
+texture = ExtResource("6_hlifn")
 
 [node name="Label2_defenderName" type="Label" parent="Screen/Panel_unlock/HBoxContainer/Panel" unique_id=623390289]
 layout_mode = 0
@@ -530,8 +483,8 @@ text = "Press any key"
 horizontal_alignment = 1
 
 [node name="WeaponPlacementManager" type="Node" parent="." unique_id=527467370 node_paths=PackedStringArray("weapon_list", "placement_parent", "defender_parent", "grid_layer", "path_layer")]
-script = ExtResource("3_wpm")
-catalog = ExtResource("4_cat")
+script = ExtResource("7_32w3t")
+catalog = ExtResource("8_4raj6")
 weapon_list = NodePath("../Screen/VBoxContainer/MarginContainer_Top_Menu/HBoxContainer2/VBoxContainer/ScrollContainer/HBoxContainer_wepons_list")
 placement_parent = NodePath("../Screen/VBoxContainer/MarginContainer/WarScene")
 defender_parent = NodePath("../Screen/VBoxContainer/MarginContainer/WarScene/WarGround")

@@ -225,6 +225,52 @@ func complete_level(level_id: int, sublevel_id: int) -> bool:
 	return true
 
 
+## Saves a victory's result into its SubLevel item in GameLevels.json: "Stars" (0..3)
+## and the debrief behind it, `stats` with the GameLevelData keys EnemiesDestroyed,
+## DefendersDeployed, DefendersLost (ints) and GroundCaptured (percent 0..100).
+## The best rating is kept: a run with fewer stars than saved changes nothing; one
+## with as many or more replaces Stars and all four values (so they always describe
+## the run behind the saved Stars). Returns false only when saving failed.
+func save_victory_result(level_id: int, sublevel_id: int, stars: int, stats: Dictionary = {}) -> bool:
+	if document.is_empty() and not reload_level_data():
+		push_error("GameManager: can't save the result of LevelId %d, SublevelId %d: GameLevels.json is not loaded." % [level_id, sublevel_id])
+		return false
+	var sub := _find_sub_level(level_id, sublevel_id)
+	if sub.is_empty():
+		return false
+	stars = clampi(stars, 0, GameLevelData.MAX_STARS)
+	var saved_stars: Variant = sub.get(GameLevelData.KEY_STARS)
+	if (saved_stars is int or saved_stars is float) and int(saved_stars) > stars:
+		return true
+	var keys: Array = [GameLevelData.KEY_STARS] + GameLevelData.VICTORY_STAT_KEYS
+	var previous := {}
+	for key in keys:
+		if sub.has(key):
+			previous[key] = sub[key]
+	sub[GameLevelData.KEY_STARS] = stars
+	for key in GameLevelData.VICTORY_STAT_KEYS:
+		sub[key] = maxi(int(stats.get(key, 0)), 0)
+	if not save_level_data():
+		# Keep memory and disk in agreement.
+		for key in keys:
+			if previous.has(key):
+				sub[key] = previous[key]
+			else:
+				sub.erase(key)
+		return false
+	var level := GameLevelData.get_shared().get_level_by_id(level_id)
+	for shared in level.get("sub_levels", []):
+		if shared.id == sublevel_id:
+			shared.stars = stars
+			shared.victory_stats = {}
+			for key in keys:
+				shared.raw[key] = sub[key]
+			for key in GameLevelData.VICTORY_STAT_KEYS:
+				shared.victory_stats[key] = sub[key]
+	print("GameManager: LevelId %d, SublevelId %d: %d stars and the victory debrief saved (to %s)." % [level_id, sublevel_id, stars, get_save_path()])
+	return true
+
+
 ## The sub-level's UnlockDefenderId defender: sets its isEnabled to true (nothing
 ## else) and returns it when it was not enabled yet; otherwise {} and no change.
 ## null or missing = no unlock; an unknown id is reported and changes nothing.

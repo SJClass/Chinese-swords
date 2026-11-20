@@ -39,7 +39,7 @@ signal finished
 ## starts. The splash allows skipping only from here.
 signal intro_finished
 
-const WAR_SCENE := preload("res://scenes/WarScene.tscn")
+const WAR_SCENE := preload("res://scenes/ZGame/WarScene.tscn")
 const BG_TILES := preload("res://scenes/UI/CommonBGTiles.tscn")
 ## The end card is the landing page itself (same background, same title), so the
 ## opening splash can hand over to it without a visible change.

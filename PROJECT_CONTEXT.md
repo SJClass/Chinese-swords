@@ -36,10 +36,10 @@ TileMapLayers `background`, `blocks`, `vehicles`, `Warfield` (2 decorative Rocke
 `HBoxContainer/Label_NewGame` ("New Game"), `HBoxContainer2/Label2` ("UNITS & TOWERS", **not wired**), `HBoxContainer3/Label2` ("LEVELS").
 (Its TileSets had 625 out-of-texture tile declarations removed on 10-05 — fixed "create_tile" errors.)
 
-### `scenes/game.tscn` — root `Game` (Node2D, `Scripts/Game/game.gd`)
+### `scenes/ZGame/game.tscn` — root `Game` (Node2D, `Scripts/Game/game.gd`)
 ```
 Game
-├─ SubViewportContainer (y 64..896) / SubViewport / WarScene (instance of scenes/WarScene.tscn)
+├─ SubViewportContainer (y 64..896) / SubViewport / WarScene (instance of scenes/ZGame/WarScene.tscn)
 ├─ TopMenu / SubViewport / CanvasLayer / PanelContainer …  wave labels + ProgressBar (design text
 │     static scene UI; game.gd sets ProgressBar_Enemy / ProgressBar_DeathCount values and the wave label widths)
 ├─ BottomMenu / SubViewport / CanvasLayer / PanelContainer / MarginContainer / HBoxContainer_wepons (weapon cards)
@@ -50,7 +50,7 @@ Game
 ```
 Game exports: `war_scene`, `result_panel` (Panel_result), `result_label` (Panel_result/VBoxContainer/RichTextLabel).
 
-### `scenes/WarScene.tscn` — root `WarScene` (Node2D, `Scripts/War/war_scene.gd`)
+### `scenes/ZGame/WarScene.tscn` — root `WarScene` (Node2D, `Scripts/War/war_scene.gd`)
 ```
 WarScene  (exports war_ground, sector)
 └─ SubViewportContainer (1920x836) / SubViewport (audio_listener_enable_2d)
@@ -293,7 +293,7 @@ File: **`res://GameLevels.json`** (project root, not `data/`). Included in expor
 - UI: reuse designed nodes as templates; restyle in code rather than editing scenes the user is designing.
 
 ## 19. Files most recently modified (10-06)
-`Scripts/Game/game.gd` (enemy progress bars; wave_progress_bar.gd removed), `Scripts/War/wave_director.gd` (new), `Scripts/War/war_scene.gd`, `Scripts/War/war_ground.gd`, `Scripts/Data/game_level_data.gd`, `Scripts/landing_page.gd`, `Scripts/game_levels.gd`, `Scripts/GameLevels/item_sub_level.gd`, `Scripts/Game/game.gd`, `Scripts/Game Admin Panel/game_admin_panel.gd`, `GameLevels.json` (legacy keys renamed), `scenes/game.tscn` (user: pause UI, "X"), `scenes/GameLevels/*.tscn` (user styling), `data/weapons/*.tres`.
+`Scripts/Game/game.gd` (enemy progress bars; wave_progress_bar.gd removed), `Scripts/War/wave_director.gd` (new), `Scripts/War/war_scene.gd`, `Scripts/War/war_ground.gd`, `Scripts/Data/game_level_data.gd`, `Scripts/landing_page.gd`, `Scripts/game_levels.gd`, `Scripts/GameLevels/item_sub_level.gd`, `Scripts/Game/game.gd`, `Scripts/Game Admin Panel/game_admin_panel.gd`, `GameLevels.json` (legacy keys renamed), `scenes/ZGame/game.tscn` (user: pause UI, "X"), `scenes/GameLevels/*.tscn` (user styling), `data/weapons/*.tres`.
 
 ## 20. How to test (pattern used so far)
 - Headless: write a test driver `zz_*.gd` into the project root (it must be `res://`), plus a runner `extends SceneTree` that **first** does `create_timer(N).timeout.connect(quit)`, then `change_scene_to_file(main_scene)` and adds the driver; run

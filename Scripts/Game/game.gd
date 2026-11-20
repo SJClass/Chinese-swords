@@ -1,9 +1,10 @@
 extends Node2D
 ## Top-level game screen. Shows the end-of-level result (Panel_result) once the
-## battlefield (WarScene) reports that the game is finished: the victory message when
-## WarScene.game_winning is true, the defeat message otherwise. The message is BBCode
-## in a RichTextLabel, whose effects (shake, wave, pulse) provide the animation.
-## The panel's Restart and Back labels navigate through the global SceneManager.
+## battlefield (WarScene) reports that the game is finished: Panel_result holds the
+## WinnigOrDefeat scene (scenes/ZGame/WinnigOrDefeat.tscn), which plays the military
+## style VICTORY or DEFEAT sequence with the mission's debrief (enemies destroyed,
+## defenders deployed / lost, ground captured -> victory stars). Its Restart and Back
+## navigate through the global SceneManager.
 ## result_freeze_delay seconds after the panel appears the battlefield freezes where it
 ## is (WarScene disabled: units, shots, effects and waves stop, still drawn); the
 ## result and unlock panels, their animations and input keep working.
@@ -13,6 +14,11 @@ extends Node2D
 ## Panel_Pause, which alone keeps processing so its Resume / Restart / Back labels
 ## stay usable. Restart and Back go through the SceneManager, which starts the next
 ## scene unpaused.
+##
+## Stars: on victory the result screen rates the mission from the ground the enemy
+## captured, and GameManager.save_victory_result() keeps the best rating in the
+## sub-level's "Stars" (GameLevels.json) with that run's EnemiesDestroyed,
+## DefendersDeployed, DefendersLost and GroundCaptured (percent).
 ##
 ## Unlocks: on victory GameManager.complete_level() saves the mission's
 ## UnlockDefenderId defender as isEnabled = true and emits defender_unlocked (only when
@@ -24,12 +30,11 @@ extends Node2D
 ## slams in, the name slides up and "Press any key" blinks. A press during the reveal
 ## skips to its end; the next one closes the card with a short exit.
 
-const VICTORY_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected=1][b]Victory[/b][/wave][/shake]\n[pulse][font_size=62]Sector Secured"
-const DEFEAT_TEXT := "[shake rate=20.0 level=5][wave amp=50.0 freq=5.0 connected=1][b]DEFEAT[/b][/wave][/shake]\n[pulse][font_size=62]HQ OVERRUN"
-
 @export var war_scene: Node
 @export var result_panel: Control
-@export var result_label: RichTextLabel
+## The WinnigOrDefeat scene inside result_panel (play(won, stats), restart_pressed,
+## back_pressed).
+@export var result_screen: Control
 
 ## Result stings (not positional).
 @export var victory_sound: AudioStream = preload("res://audio/ui/victory.wav")
@@ -63,8 +68,6 @@ var _unlock_loops: Array[Tween] = []
 var _unlock_rays: Node2D
 var _unlock_closing := false
 
-@onready var label_restart: Label = $Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer/Label_restart
-@onready var label_back: Label = $Screen/Panel_result/VBoxContainer/HBoxContainer/HFlowContainer/Label_back
 @onready var label_close: Label = find_child("Label_close", true, false)
 ## The pause button: Label_close's frame panel when it has one (the "X" sits inside
 ## it), otherwise the label itself. It is what reacts to taps and hides while paused.
@@ -98,8 +101,12 @@ func _ready() -> void:
 	if not level_config.is_empty():
 		print_verbose("Game: mission %s (stage %s), %d waves, %d enemies" % [level_config.id, level_config.level_id, level_config.waves.size(), level_config.total_enemies])
 	result_panel.visible = false
-	_make_clickable(label_restart, _on_restart_pressed)
-	_make_clickable(label_back, _on_back_pressed)
+	if result_screen:
+		result_screen.connect("restart_pressed", _on_restart_pressed)
+		result_screen.connect("back_pressed", _on_back_pressed)
+	else:
+		push_warning("Game: result_screen (WinnigOrDefeat) is not set; the result has no Restart / Back.")
+	_track_defenders()
 	_setup_pause_menu()
 	if war_scene and war_scene.has_signal("game_finished"):
 		war_scene.connect("game_finished", _on_game_finished)
@@ -233,9 +240,13 @@ func show_game_result() -> void:
 	if result_shown:
 		return
 	result_shown = true
-	result_label.bbcode_enabled = true
-	result_label.text = VICTORY_TEXT if game_winning else DEFEAT_TEXT
 	result_panel.visible = true
+	var stats := _mission_stats()
+	if game_winning and result_screen and result_screen.has_method("stars_for"):
+		stats["stars"] = int(result_screen.call("stars_for", float(stats.ground_captured)))
+		_save_victory_result(stats)
+	if result_screen:
+		result_screen.call("play", game_winning, stats)
 	_play_result_sound()
 	if result_freeze_delay >= 0.0:
 		get_tree().create_timer(result_freeze_delay).timeout.connect(_freeze_battlefield)
@@ -250,6 +261,60 @@ func _freeze_battlefield() -> void:
 	if not is_inside_tree() or not is_instance_valid(war_scene):
 		return
 	war_scene.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+# --- Mission debrief -------------------------------------------------------------
+
+## Every defender placed this mission (WeaponPlacementManager.placement_confirmed);
+## the ones no longer valid at the end were destroyed.
+var _deployed_defenders: Array[Node] = []
+
+
+func _track_defenders() -> void:
+	var manager := _placement_manager()
+	if manager and manager.has_signal("placement_confirmed"):
+		manager.connect("placement_confirmed", func(weapon: Node2D, _data, _tile) -> void:
+			_deployed_defenders.append(weapon))
+
+
+func _placement_manager() -> Node:
+	return get_tree().get_first_node_in_group(&"weapon_placement_manager")
+
+
+## The numbers WinnigOrDefeat shows: enemies destroyed (WaveDirector), defenders
+## deployed / lost, and the share of the battlefield the enemy holds (CapturedArea),
+## which rates a victory.
+func _mission_stats() -> Dictionary:
+	var director: Node = war_scene.get("wave_director") if war_scene else null
+	var lost := 0
+	for defender in _deployed_defenders:
+		if not is_instance_valid(defender) or defender.is_queued_for_deletion():
+			lost += 1
+	var manager := _placement_manager()
+	return {
+		"enemies_destroyed": int(director.dead_enemy_count) if director else 0,
+		"defenders_deployed": _deployed_defenders.size(),
+		"defenders_lost": lost,
+		"ground_captured": float(manager.call("get_captured_ratio")) if manager and manager.has_method("get_captured_ratio") else 0.0,
+	}
+
+
+## Writes the victory into the mission's SubLevel item in GameLevels.json: "Stars"
+## and EnemiesDestroyed, DefendersDeployed, DefendersLost, GroundCaptured (percent).
+## GameManager keeps the best rating. Skipped when the game was not started from a
+## mission.
+func _save_victory_result(stats: Dictionary) -> void:
+	var director: Node = war_scene.get("wave_director") if war_scene else null
+	if director == null or int(director.level_id) < 0 or int(director.sub_level_id) < 0:
+		return
+	var debrief := {
+		GameLevelData.KEY_ENEMIES_DESTROYED: int(stats.enemies_destroyed),
+		GameLevelData.KEY_DEFENDERS_DEPLOYED: int(stats.defenders_deployed),
+		GameLevelData.KEY_DEFENDERS_LOST: int(stats.defenders_lost),
+		GameLevelData.KEY_GROUND_CAPTURED: roundi(float(stats.ground_captured) * 100.0),
+	}
+	if not GameManager.save_victory_result(int(director.level_id), int(director.sub_level_id), int(stats.stars), debrief):
+		push_error("Game: the victory could not be saved for LevelId %d, SublevelId %d." % [director.level_id, director.sub_level_id])
 
 
 # --- Defender unlock -----------------------------------------------------------

@@ -631,6 +631,28 @@ func get_placement_rect() -> Rect2:
 	return Rect2()
 
 
+## Share of the battlefield's tiles (0..1) the enemy holds right now (CapturedArea's
+## red tiles); 0 when there is no captured-area overlay or no battlefield. The
+## result screen rates a victory from it.
+func get_captured_ratio() -> float:
+	if not is_instance_valid(_captured_area) or grid_layer == null:
+		return 0.0
+	var area := get_placement_rect()
+	if not area.has_area():
+		return 0.0
+	var half := _tile_size() * 0.5
+	var first := grid_layer.local_to_map(grid_layer.to_local(area.position + half))
+	var last := grid_layer.local_to_map(grid_layer.to_local(area.end - half))
+	var total := 0
+	for x in range(mini(first.x, last.x), maxi(first.x, last.x) + 1):
+		for y in range(mini(first.y, last.y), maxi(first.y, last.y) + 1):
+			if _is_battlefield_tile(Vector2i(x, y)):
+				total += 1
+	if total == 0:
+		return 0.0
+	return clampf(float(_captured_area.get_captured_tiles().size()) / total, 0.0, 1.0)
+
+
 func _rule_allowed_tile_type(data: WeaponData, tiles: Array[Vector2i]) -> String:
 	if data.get_rules().allow_on_path or path_layer == null:
 		return ""

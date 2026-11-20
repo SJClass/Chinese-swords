@@ -1,0 +1,704 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game/winnig_or_defeat.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_font"]
+[ext_resource type="Shader" path="res://assets/UI/Result/result_desaturate.gdshader" id="3_desat"]
+[ext_resource type="Shader" path="res://assets/UI/Result/result_stripes.gdshader" id="4_stripes"]
+[ext_resource type="Shader" path="res://assets/UI/Result/result_rays.gdshader" id="5_rays"]
+[ext_resource type="Shader" path="res://assets/UI/Result/result_shine.gdshader" id="6_shine"]
+[ext_resource type="Texture2D" path="res://assets/UI/Result/star_on.svg" id="7_star_on"]
+[ext_resource type="Texture2D" path="res://assets/UI/Result/skull.svg" id="8_skull"]
+
+[sub_resource type="ShaderMaterial" id="Mat_desaturate"]
+shader = ExtResource("3_desat")
+shader_parameter/amount = 0.0
+shader_parameter/darken = 0.3
+
+[sub_resource type="Gradient" id="Gradient_tint"]
+colors = PackedColorArray(0.08, 0.1, 0.04, 0.45, 0.04, 0.05, 0.02, 0.88)
+
+[sub_resource type="GradientTexture2D" id="Tex_tint"]
+gradient = SubResource("Gradient_tint")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.05, 1.05)
+
+[sub_resource type="ShaderMaterial" id="Mat_bar_top"]
+shader = ExtResource("4_stripes")
+shader_parameter/color_a = Color(0.18431373, 0.22745098, 0.12156863, 1)
+shader_parameter/color_b = Color(0.23137255, 0.28235295, 0.14901961, 1)
+shader_parameter/stripe_width = 40.0
+shader_parameter/angle_degrees = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_bar_bottom"]
+shader = ExtResource("4_stripes")
+shader_parameter/color_a = Color(0.18431373, 0.22745098, 0.12156863, 1)
+shader_parameter/color_b = Color(0.23137255, 0.28235295, 0.14901961, 1)
+shader_parameter/stripe_width = 40.0
+shader_parameter/angle_degrees = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_rays"]
+shader = ExtResource("5_rays")
+shader_parameter/ray_color = Color(1, 0.84, 0.4, 0.22)
+shader_parameter/ray_count = 18.0
+shader_parameter/ray_width = 0.4
+
+[sub_resource type="ShaderMaterial" id="Mat_shine"]
+shader = ExtResource("6_shine")
+shader_parameter/shine_color = Color(1, 0.97, 0.78, 1)
+shader_parameter/band_width = 90.0
+shader_parameter/period = 1800.0
+shader_parameter/speed = 600.0
+shader_parameter/slant = 0.35
+
+[sub_resource type="LabelSettings" id="LS_title"]
+font = ExtResource("2_font")
+font_size = 170
+font_color = Color(0.9137255, 0.7607843, 0.3529412, 1)
+shadow_size = 0
+shadow_color = Color(0.16470589, 0.12941177, 0.03137255, 1)
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="LabelSettings" id="LS_subtitle"]
+font = ExtResource("2_font")
+font_size = 46
+font_color = Color(0.9098039, 0.83137256, 0.5411765, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LS_stamp"]
+font = ExtResource("2_font")
+font_size = 40
+font_color = Color(0.49803922, 0.7490196, 0.24705882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_stamp"]
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.3)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.49803922, 0.7490196, 0.24705882, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="SB_stat"]
+content_margin_left = 26.0
+content_margin_top = 8.0
+content_margin_right = 26.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18, 0.23, 0.12, 0.88)
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+
+[sub_resource type="LabelSettings" id="LS_stat_value"]
+font = ExtResource("2_font")
+font_size = 44
+font_color = Color(0.9098039, 0.83137256, 0.5411765, 1)
+
+[sub_resource type="LabelSettings" id="LS_stat_caption"]
+font = ExtResource("2_font")
+font_size = 18
+font_color = Color(0.78, 0.71, 0.46, 1)
+
+[sub_resource type="LabelSettings" id="LS_button"]
+font = ExtResource("2_font")
+font_size = 42
+font_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button"]
+content_margin_left = 40.0
+content_margin_top = 8.0
+content_margin_right = 40.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18, 0.23, 0.12, 0.88)
+skew = Vector2(0.25, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+
+[sub_resource type="Gradient" id="Gradient_dot"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_dot"]
+gradient = SubResource("Gradient_dot")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_solid"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="Tex_rect"]
+gradient = SubResource("Gradient_solid")
+width = 16
+height = 8
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_fade_late"]
+offsets = PackedFloat32Array(0, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_confetti"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(0.83137256, 0.6862745, 0.21568628, 1, 1, 0.9529412, 0.6901961, 1, 0.41960785, 0.5568628, 0.13725491, 1, 0.7529412, 0.22352941, 0.16862746, 1)
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_ash"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5)
+colors = PackedColorArray(1, 0.3529412, 0.12156863, 1, 0.6, 0.6, 0.6, 1)
+
+[sub_resource type="Curve" id="Curve_shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_grow"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="WinnigOrDefeat" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Desaturate" type="ColorRect" parent="."]
+visible = false
+material = SubResource("Mat_desaturate")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Tint" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Tex_tint")
+expand_mode = 1
+
+[node name="Rays" type="ColorRect" parent="."]
+material = SubResource("Mat_rays")
+layout_mode = 0
+offset_left = 210.0
+offset_top = -580.0
+offset_right = 1710.0
+offset_bottom = 920.0
+pivot_offset = Vector2(750, 750)
+mouse_filter = 2
+
+[node name="BarTop" type="ColorRect" parent="."]
+material = SubResource("Mat_bar_top")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="BarBottom" type="ColorRect" parent="."]
+material = SubResource("Mat_bar_bottom")
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(0, 64)
+mouse_filter = 2
+
+[node name="Loops" type="Node2D" parent="."]
+
+[node name="Embers" type="CPUParticles2D" parent="Loops"]
+position = Vector2(960, 1110)
+emitting = false
+amount = 60
+lifetime = 4.0
+texture = SubResource("Tex_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(960, 10)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 80.0
+initial_velocity_max = 200.0
+scale_amount_min = 0.06
+scale_amount_max = 0.13
+color = Color(1, 0.84313726, 0.41568628, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="ConfettiRain" type="CPUParticles2D" parent="Loops"]
+position = Vector2(960, -30)
+emitting = false
+amount = 50
+lifetime = 7.0
+texture = SubResource("Tex_rect")
+emission_shape = 3
+emission_rect_extents = Vector2(960, 10)
+direction = Vector2(0, 1)
+spread = 20.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.9
+scale_amount_max = 1.5
+color_ramp = SubResource("Gradient_fade_late")
+color_initial_ramp = SubResource("Gradient_confetti")
+
+[node name="Smoke" type="CPUParticles2D" parent="Loops"]
+position = Vector2(960, 1110)
+emitting = false
+amount = 40
+lifetime = 6.0
+texture = SubResource("Tex_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(960, 10)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_grow")
+color = Color(0.3, 0.3, 0.3, 1)
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="Ash" type="CPUParticles2D" parent="Loops"]
+position = Vector2(960, -30)
+emitting = false
+amount = 60
+lifetime = 6.0
+texture = SubResource("Tex_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(960, 10)
+direction = Vector2(0, 1)
+spread = 25.0
+gravity = Vector2(0, 10)
+initial_velocity_min = 50.0
+initial_velocity_max = 120.0
+scale_amount_min = 0.05
+scale_amount_max = 0.1
+color_ramp = SubResource("Gradient_fade_late")
+color_initial_ramp = SubResource("Gradient_ash")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 80.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RatingSlot" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Rating" type="HBoxContainer" parent="Column/RatingSlot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Star1Slot" type="Control" parent="Column/RatingSlot/Rating"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Star1" type="TextureRect" parent="Column/RatingSlot/Rating/Star1Slot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_star_on")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2Slot" type="Control" parent="Column/RatingSlot/Rating"]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Star2" type="TextureRect" parent="Column/RatingSlot/Rating/Star2Slot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_star_on")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3Slot" type="Control" parent="Column/RatingSlot/Rating"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Star3" type="TextureRect" parent="Column/RatingSlot/Rating/Star3Slot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_star_on")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Skull" type="TextureRect" parent="Column/RatingSlot"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -85.0
+offset_right = 85.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_skull")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleSlot" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="HBoxContainer" parent="Column/TitleSlot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="LetterSlot" type="Control" parent="Column/TitleSlot/Title"]
+custom_minimum_size = Vector2(130, 190)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Letter" type="Label" parent="Column/TitleSlot/Title/LetterSlot"]
+material = SubResource("Mat_shine")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "V"
+label_settings = SubResource("LS_title")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Column"]
+layout_mode = 2
+text = "SECTOR SECURED"
+label_settings = SubResource("LS_subtitle")
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters_behavior = 1
+
+[node name="StampSlot" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Stamp" type="Label" parent="Column/StampSlot"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -36.0
+offset_right = 200.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.05235988
+pivot_offset = Vector2(200, 36)
+theme_override_styles/normal = SubResource("SB_stamp")
+text = "MISSION ACCOMPLISHED"
+label_settings = SubResource("LS_stamp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="EnemiesDestroyed" type="PanelContainer" parent="Column/Stats"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_stat")
+
+[node name="VBox" type="VBoxContainer" parent="Column/Stats/EnemiesDestroyed"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Value" type="Label" parent="Column/Stats/EnemiesDestroyed/VBox"]
+layout_mode = 2
+text = "48"
+label_settings = SubResource("LS_stat_value")
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Column/Stats/EnemiesDestroyed/VBox"]
+layout_mode = 2
+text = "ENEMIES DESTROYED"
+label_settings = SubResource("LS_stat_caption")
+horizontal_alignment = 1
+
+[node name="DefendersDeployed" type="PanelContainer" parent="Column/Stats"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_stat")
+
+[node name="VBox" type="VBoxContainer" parent="Column/Stats/DefendersDeployed"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Value" type="Label" parent="Column/Stats/DefendersDeployed/VBox"]
+layout_mode = 2
+text = "9"
+label_settings = SubResource("LS_stat_value")
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Column/Stats/DefendersDeployed/VBox"]
+layout_mode = 2
+text = "DEFENDERS DEPLOYED"
+label_settings = SubResource("LS_stat_caption")
+horizontal_alignment = 1
+
+[node name="DefendersLost" type="PanelContainer" parent="Column/Stats"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_stat")
+
+[node name="VBox" type="VBoxContainer" parent="Column/Stats/DefendersLost"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Value" type="Label" parent="Column/Stats/DefendersLost/VBox"]
+layout_mode = 2
+text = "2"
+label_settings = SubResource("LS_stat_value")
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Column/Stats/DefendersLost/VBox"]
+layout_mode = 2
+text = "DEFENDERS LOST"
+label_settings = SubResource("LS_stat_caption")
+horizontal_alignment = 1
+
+[node name="GroundCaptured" type="PanelContainer" parent="Column/Stats"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_stat")
+
+[node name="VBox" type="VBoxContainer" parent="Column/Stats/GroundCaptured"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Value" type="Label" parent="Column/Stats/GroundCaptured/VBox"]
+layout_mode = 2
+text = "6%"
+label_settings = SubResource("LS_stat_value")
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Column/Stats/GroundCaptured/VBox"]
+layout_mode = 2
+text = "GROUND CAPTURED"
+label_settings = SubResource("LS_stat_caption")
+horizontal_alignment = 1
+
+[node name="ButtonsSlot" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Column/ButtonsSlot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Label_restart" type="Label" parent="Column/ButtonsSlot/Buttons"]
+custom_minimum_size = Vector2(380, 96)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 0
+theme_override_styles/normal = SubResource("SB_button")
+text = "RESTART"
+label_settings = SubResource("LS_button")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_back" type="Label" parent="Column/ButtonsSlot/Buttons"]
+custom_minimum_size = Vector2(380, 96)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 0
+theme_override_styles/normal = SubResource("SB_button")
+text = "BACK"
+label_settings = SubResource("LS_button")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bursts" type="Node2D" parent="."]
+
+[node name="Sparks" type="CPUParticles2D" parent="Bursts"]
+position = Vector2(960, 300)
+emitting = false
+amount = 30
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+texture = SubResource("Tex_dot")
+spread = 180.0
+gravity = Vector2(0, 600)
+initial_velocity_min = 220.0
+initial_velocity_max = 600.0
+damping_min = 100.0
+damping_max = 200.0
+scale_amount_min = 0.12
+scale_amount_max = 0.26
+scale_amount_curve = SubResource("Curve_shrink")
+color = Color(1, 0.84313726, 0.41568628, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Confetti" type="CPUParticles2D" parent="Bursts"]
+position = Vector2(960, 200)
+emitting = false
+amount = 140
+lifetime = 3.5
+one_shot = true
+explosiveness = 1.0
+texture = SubResource("Tex_rect")
+direction = Vector2(0, -1)
+spread = 75.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 700.0
+initial_velocity_max = 1300.0
+angular_velocity_min = -540.0
+angular_velocity_max = 540.0
+damping_min = 80.0
+damping_max = 150.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 1.0
+scale_amount_max = 1.6
+color_ramp = SubResource("Gradient_fade_late")
+color_initial_ramp = SubResource("Gradient_confetti")
+
+[node name="StampDust" type="CPUParticles2D" parent="Bursts"]
+position = Vector2(960, 620)
+emitting = false
+amount = 20
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+texture = SubResource("Tex_dot")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 320.0
+damping_min = 300.0
+damping_max = 400.0
+scale_amount_min = 0.15
+scale_amount_max = 0.3
+scale_amount_curve = SubResource("Curve_shrink")
+color = Color(0.49803922, 0.7490196, 0.24705882, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Flash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.1, 0.1, 0)
