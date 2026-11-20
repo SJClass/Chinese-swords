@@ -1,221 +1,178 @@
 [gd_scene format=3 uid="uid://ccc5dnrdjyhrs"]
 
 [ext_resource type="Script" uid="uid://8p281n08gyni" path="res://Scripts/GameLevels/item_sub_level.gd" id="script_item"]
-[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="font_ops"]
-[ext_resource type="Texture2D" path="res://assets/UI/Result/stat_enemies.svg" id="icon_enemies"]
-[ext_resource type="Texture2D" path="res://assets/UI/Result/stat_deployed.svg" id="icon_deployed"]
-[ext_resource type="Texture2D" path="res://assets/UI/Result/stat_lost.svg" id="icon_lost"]
-[ext_resource type="Texture2D" path="res://assets/UI/Result/stat_captured.svg" id="icon_captured"]
+[ext_resource type="Script" uid="uid://covkqcfld7k2b" path="res://Scripts/GameLevels/level_icon.gd" id="2_icon"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abwdy"]
-bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0.61300004)
-border_width_left = 10
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 25
-corner_radius_bottom_right = 25
+[sub_resource type="StyleBoxFlat" id="Tile_cleared"]
+content_margin_left = 8.0
+content_margin_top = 10.0
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4314, 0.502, 0.2588, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
 corner_detail = 1
 
-[sub_resource type="Gradient" id="Gradient_mjaab"]
-colors = PackedColorArray(0, 0, 0, 1, 0.90982777, 0.6037999, 0.03876, 1)
+[sub_resource type="StyleBoxFlat" id="Tile_next"]
+content_margin_left = 8.0
+content_margin_top = 10.0
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2745, 0.2353, 0.0784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_qo26i"]
-gradient = SubResource("Gradient_mjaab")
-fill_from = Vector2(0, 1)
-fill_to = Vector2(0, 0.0021367522)
+[sub_resource type="StyleBoxFlat" id="Tile_sealed"]
+content_margin_left = 8.0
+content_margin_top = 10.0
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1216, 0.1255, 0.0863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8nddg"]
-texture = SubResource("GradientTexture2D_qo26i")
+[sub_resource type="StyleBoxFlat" id="Tile_boss"]
+content_margin_left = 8.0
+content_margin_top = 10.0
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1647, 0.0863, 0.0627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7529, 0.2235, 0.1686, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqmob"]
-bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0.015000001)
+[sub_resource type="StyleBoxFlat" id="Tile_invalid"]
+content_margin_left = 8.0
+content_margin_top = 10.0
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1647, 0.0863, 0.0627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4706, 0.1647, 0.1255, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_stat_chip"]
-content_margin_left = 4.0
-content_margin_right = 4.0
-bg_color = Color(0, 0, 0, 0.38)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[sub_resource type="StyleBoxFlat" id="Tile_selected"]
+content_margin_left = 8.0
+content_margin_top = 10.0
+content_margin_right = 8.0
+content_margin_bottom = 10.0
+bg_color = Color(0.3529, 0.2902, 0.0784, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.9529, 0.698, 0.2275, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+shadow_color = Color(0.9098, 0.6039, 0.0353, 0.5)
+shadow_size = 8
 
-[sub_resource type="LabelSettings" id="LabelSettings_stat_value"]
-font = ExtResource("font_ops")
-font_size = 15
-font_color = Color(0.9098039, 0.83137256, 0.5411765, 1)
-
-[node name="ItemSubLevel" type="Panel" unique_id=1850726109]
-clip_children = 1
-custom_minimum_size = Vector2(200, 220)
-custom_maximum_size = Vector2(200, 220)
-offset_right = 220.0
-offset_bottom = 220.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_abwdy")
+[node name="ItemSubLevel" type="PanelContainer"]
+custom_minimum_size = Vector2(168, 196)
+offset_right = 168.0
+offset_bottom = 196.0
+theme_override_styles/panel = SubResource("Tile_next")
 script = ExtResource("script_item")
+style_cleared = SubResource("Tile_cleared")
+style_next = SubResource("Tile_next")
+style_sealed = SubResource("Tile_sealed")
+style_boss = SubResource("Tile_boss")
+style_invalid = SubResource("Tile_invalid")
+style_selected = SubResource("Tile_selected")
 
-[node name="Panel_SubLevel_1" type="Panel" parent="." unique_id=1473279101]
-custom_minimum_size = Vector2(200, 220)
-custom_maximum_size = Vector2(200, 220)
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 220.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_8nddg")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel_SubLevel_1" unique_id=418437952]
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 218.0
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Label" type="Label" parent="Panel_SubLevel_1/VBoxContainer" unique_id=1640540989]
-custom_minimum_size = Vector2(200, 46)
-custom_maximum_size = Vector2(200, 46)
+[node name="Label_status" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "Cleared"
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 18
+text = "NEXT"
+horizontal_alignment = 1
+
+[node name="Control_number" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Label_number" type="Label" parent="VBoxContainer/Control_number"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 46
+text = "2-7"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Panel_SubLevel_1/VBoxContainer" unique_id=1704947780]
-custom_minimum_size = Vector2(0, 58)
-custom_maximum_size = Vector2(-1, 58)
-layout_mode = 2
-theme_override_font_sizes/font_size = 34
-text = "3-3"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel" type="Panel" parent="Panel_SubLevel_1/VBoxContainer" unique_id=1780722371]
-custom_minimum_size = Vector2(0, 42)
-custom_maximum_size = Vector2(-1, 42)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qqmob")
-
-[node name="Label3" type="Label" parent="Panel_SubLevel_1/VBoxContainer/Panel" unique_id=1003725348]
+[node name="Lock" type="Control" parent="VBoxContainer/Control_number"]
 visible = false
-custom_minimum_size = Vector2(0, 50)
-custom_maximum_size = Vector2(-1, 50)
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(1, 1, 1, 0.46300003)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.102000006)
-theme_override_font_sizes/font_size = 30
-text = "***"
-horizontal_alignment = 1
-vertical_alignment = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -26.0
+offset_right = 26.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_icon")
+kind = 2
 
-[node name="Label_Stars" type="Label" parent="Panel_SubLevel_1/VBoxContainer/Panel" unique_id=1736402811]
-custom_minimum_size = Vector2(0, 50)
-custom_maximum_size = Vector2(-1, 50)
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 21.0
-theme_override_colors/font_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-theme_override_font_sizes/font_size = 30
-text = "***"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Stats" type="GridContainer" parent="Panel_SubLevel_1/VBoxContainer"]
+[node name="HBoxContainer_stars" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/h_separation = 4
-theme_override_constants/v_separation = 4
-columns = 2
-
-[node name="EnemiesDestroyed" type="PanelContainer" parent="Panel_SubLevel_1/VBoxContainer/Stats"]
-custom_minimum_size = Vector2(80, 24)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_stat_chip")
-
-[node name="HBox" type="HBoxContainer" parent="Panel_SubLevel_1/VBoxContainer/Stats/EnemiesDestroyed"]
-layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Panel_SubLevel_1/VBoxContainer/Stats/EnemiesDestroyed/HBox"]
-custom_minimum_size = Vector2(14, 14)
+[node name="Star1" type="Control" parent="VBoxContainer/HBoxContainer_stars"]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("icon_enemies")
-expand_mode = 1
-stretch_mode = 5
+script = ExtResource("2_icon")
+kind = 1
 
-[node name="Value" type="Label" parent="Panel_SubLevel_1/VBoxContainer/Stats/EnemiesDestroyed/HBox"]
+[node name="Star2" type="Control" parent="VBoxContainer/HBoxContainer_stars"]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-text = "48"
-label_settings = SubResource("LabelSettings_stat_value")
-vertical_alignment = 1
+script = ExtResource("2_icon")
+kind = 1
 
-[node name="DefendersDeployed" type="PanelContainer" parent="Panel_SubLevel_1/VBoxContainer/Stats"]
-custom_minimum_size = Vector2(80, 24)
+[node name="Star3" type="Control" parent="VBoxContainer/HBoxContainer_stars"]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_stat_chip")
-
-[node name="HBox" type="HBoxContainer" parent="Panel_SubLevel_1/VBoxContainer/Stats/DefendersDeployed"]
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Icon" type="TextureRect" parent="Panel_SubLevel_1/VBoxContainer/Stats/DefendersDeployed/HBox"]
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("icon_deployed")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Value" type="Label" parent="Panel_SubLevel_1/VBoxContainer/Stats/DefendersDeployed/HBox"]
-layout_mode = 2
-text = "9"
-label_settings = SubResource("LabelSettings_stat_value")
-vertical_alignment = 1
-
-[node name="DefendersLost" type="PanelContainer" parent="Panel_SubLevel_1/VBoxContainer/Stats"]
-custom_minimum_size = Vector2(80, 24)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_stat_chip")
-
-[node name="HBox" type="HBoxContainer" parent="Panel_SubLevel_1/VBoxContainer/Stats/DefendersLost"]
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Icon" type="TextureRect" parent="Panel_SubLevel_1/VBoxContainer/Stats/DefendersLost/HBox"]
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("icon_lost")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Value" type="Label" parent="Panel_SubLevel_1/VBoxContainer/Stats/DefendersLost/HBox"]
-layout_mode = 2
-text = "2"
-label_settings = SubResource("LabelSettings_stat_value")
-vertical_alignment = 1
-
-[node name="GroundCaptured" type="PanelContainer" parent="Panel_SubLevel_1/VBoxContainer/Stats"]
-custom_minimum_size = Vector2(80, 24)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_stat_chip")
-
-[node name="HBox" type="HBoxContainer" parent="Panel_SubLevel_1/VBoxContainer/Stats/GroundCaptured"]
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Icon" type="TextureRect" parent="Panel_SubLevel_1/VBoxContainer/Stats/GroundCaptured/HBox"]
-custom_minimum_size = Vector2(14, 14)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("icon_captured")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Value" type="Label" parent="Panel_SubLevel_1/VBoxContainer/Stats/GroundCaptured/HBox"]
-layout_mode = 2
-text = "6%"
-label_settings = SubResource("LabelSettings_stat_value")
-vertical_alignment = 1
+script = ExtResource("2_icon")
+kind = 1

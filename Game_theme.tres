@@ -14,9 +14,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.3098, 0.3176, 0.1686, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxEmpty" id="Button_focus"]
@@ -33,9 +31,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Button_normal"]
@@ -50,9 +46,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.7608, 0.6588, 0.4196, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Button_pressed"]
@@ -67,9 +61,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Primary_hover"]
@@ -84,9 +76,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9529, 0.9176, 0.8235, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Primary_normal"]
@@ -101,9 +91,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9529, 0.698, 0.2275, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Primary_pressed"]
@@ -118,9 +106,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9529, 0.698, 0.2275, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [resource]

@@ -11,7 +11,8 @@ bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fy4ux"]
 bg_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-corner_radius_top_right = 30
+corner_radius_top_left = 30
+corner_radius_bottom_right = 30
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hiq3w"]
@@ -21,7 +22,8 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.46666667, 0.54901963, 0.56078434, 0.57254905)
-corner_radius_top_right = 30
+corner_radius_top_left = 30
+corner_radius_bottom_right = 30
 corner_detail = 1
 
 [node name="GameAdminPanel" type="Node2D" unique_id=2093057195]

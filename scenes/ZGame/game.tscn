@@ -24,9 +24,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.7529, 0.2235, 0.1686, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="WaveSeg_upcoming"]
@@ -37,9 +35,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.4314, 0.502, 0.2588, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="WaveSeg_current"]
@@ -50,9 +46,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.9529, 0.698, 0.2275, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="WaveSeg_done"]
@@ -63,9 +57,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.3098, 0.3176, 0.1686, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="WaveSeg_boss"]
@@ -76,9 +68,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.7529, 0.2235, 0.1686, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="WaveSeg_boss_current"]
@@ -89,9 +79,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 0.5412, 0.4784, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikxcy"]
@@ -127,9 +115,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.7608, 0.6588, 0.4196, 1)
 corner_radius_top_left = 10
-corner_radius_top_right = 10
 corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="WaveBar_bg"]
@@ -184,9 +170,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.7608, 0.6588, 0.4196, 1)
 corner_radius_top_left = 16
-corner_radius_top_right = 16
 corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="PauseHeader_style"]
@@ -196,7 +180,7 @@ content_margin_right = 0.0
 content_margin_bottom = 6.0
 bg_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 13
-corner_radius_top_right = 13
+corner_radius_bottom_right = 13
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]

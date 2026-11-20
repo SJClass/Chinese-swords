@@ -24,9 +24,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.4314, 0.502, 0.2588, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Tab_hover"]
@@ -41,9 +39,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Tab_pressed"]
@@ -58,9 +54,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9529, 0.698, 0.2275, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Count_badge"]
@@ -75,9 +69,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.9529, 0.9176, 0.8235, 1)
 corner_radius_top_left = 8
-corner_radius_top_right = 8
 corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Filter_normal"]
@@ -92,9 +84,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.4314, 0.502, 0.2588, 1)
 corner_radius_top_left = 10
-corner_radius_top_right = 10
 corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Filter_hover"]
@@ -109,9 +99,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 10
-corner_radius_top_right = 10
 corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Filter_pressed"]
@@ -126,9 +114,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.9529, 0.9176, 0.8235, 1)
 corner_radius_top_left = 10
-corner_radius_top_right = 10
 corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 corner_detail = 1
 
 [sub_resource type="StyleBoxEmpty" id="Focus_empty"]
@@ -145,9 +131,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.3098, 0.3176, 0.1686, 1)
 corner_radius_top_left = 16
-corner_radius_top_right = 16
 corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Intel_panel"]
@@ -162,9 +146,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 16
-corner_radius_top_right = 16
 corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Chip_ground"]
@@ -174,9 +156,7 @@ content_margin_right = 10.0
 content_margin_bottom = 2.0
 bg_color = Color(0.5922, 0.7686, 0.349, 1)
 corner_radius_top_left = 8
-corner_radius_top_right = 8
 corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Chip_air"]
@@ -186,9 +166,7 @@ content_margin_right = 10.0
 content_margin_bottom = 2.0
 bg_color = Color(0.4706, 0.651, 0.7843, 1)
 corner_radius_top_left = 8
-corner_radius_top_right = 8
 corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Chip_both"]
@@ -198,9 +176,7 @@ content_margin_right = 10.0
 content_margin_bottom = 2.0
 bg_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 8
-corner_radius_top_right = 8
 corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Chip_none"]
@@ -210,9 +186,7 @@ content_margin_right = 10.0
 content_margin_bottom = 2.0
 bg_color = Color(0.6627, 0.6392, 0.498, 1)
 corner_radius_top_left = 8
-corner_radius_top_right = 8
 corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Tag_outline"]
@@ -227,25 +201,19 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.7608, 0.6588, 0.4196, 1)
 corner_radius_top_left = 8
-corner_radius_top_right = 8
 corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Bar_background"]
 bg_color = Color(0.1686, 0.1765, 0.098, 1)
 corner_radius_top_left = 4
-corner_radius_top_right = 4
 corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Bar_fill"]
 bg_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 4
-corner_radius_top_right = 4
 corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Squad_panel"]
@@ -260,9 +228,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 16
-corner_radius_top_right = 16
 corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Slot_filled"]
@@ -277,9 +243,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9529, 0.698, 0.2275, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Slot_remove_hover"]
@@ -294,9 +258,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.7529, 0.2235, 0.1686, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Slot_empty"]
@@ -311,9 +273,7 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.3098, 0.3176, 0.1686, 1)
 corner_radius_top_left = 12
-corner_radius_top_right = 12
 corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 corner_detail = 1
 
 [node name="WeaponSelector" type="Node2D"]

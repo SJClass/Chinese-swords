@@ -18,9 +18,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.4314, 0.502, 0.2588, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Card_hover"]
@@ -35,9 +33,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Card_selected"]
@@ -52,9 +48,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9529, 0.698, 0.2275, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 shadow_color = Color(0.9098, 0.6039, 0.0353, 0.35)
 shadow_size = 6
@@ -71,9 +65,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.3098, 0.3176, 0.1686, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Card_enemy_in_mission"]
@@ -88,9 +80,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.7529, 0.2235, 0.1686, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Card_enemy"]
@@ -105,9 +95,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.3098, 0.3176, 0.1686, 1)
 corner_radius_top_left = 14
-corner_radius_top_right = 14
 corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Chip_ground"]
@@ -117,9 +105,7 @@ content_margin_right = 8.0
 content_margin_bottom = 1.0
 bg_color = Color(0.5922, 0.7686, 0.349, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Chip_air"]
@@ -129,9 +115,7 @@ content_margin_right = 8.0
 content_margin_bottom = 1.0
 bg_color = Color(0.4706, 0.651, 0.7843, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Chip_both"]
@@ -141,9 +125,7 @@ content_margin_right = 8.0
 content_margin_bottom = 1.0
 bg_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Chip_none"]
@@ -153,9 +135,7 @@ content_margin_right = 8.0
 content_margin_bottom = 1.0
 bg_color = Color(0.6627, 0.6392, 0.498, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Rank_tag"]
@@ -170,25 +150,19 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.7608, 0.6588, 0.4196, 1)
 corner_radius_top_left = 6
-corner_radius_top_right = 6
 corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Bar_background"]
 bg_color = Color(0.1098, 0.0902, 0.0392, 1)
 corner_radius_top_left = 3
-corner_radius_top_right = 3
 corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Bar_fill"]
 bg_color = Color(0.9098, 0.6039, 0.0353, 1)
 corner_radius_top_left = 3
-corner_radius_top_right = 3
 corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
 corner_detail = 1
 
 [sub_resource type="StyleBoxEmpty" id="Badge_empty"]

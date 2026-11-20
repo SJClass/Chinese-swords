@@ -1,36 +1,82 @@
 extends Node2D
-## Mission selection page, built from GameLevels.json (through GameLevelData, which
-## loads and parses the file once and is shared with the rest of the game).
+## Mission selection page ("Operations map"), built from GameLevels.json (through
+## GameLevelData, which loads and parses the file once and is shared with the rest of
+## the game). Every look lives in the scenes (StyleBoxes, colours, fonts) or in
+## Game_theme.tres; this script fills values. Nodes are found by name.
 ##
-##   ScrollContainer_Stages     one ItemStageOrLevel per level in the JSON
-##   selecting a stage       -> header labels + its sub-levels only
-##   ScrollContainer_SubLevels  one ItemSubLevel per sub-level of the selected stage
-##                              (the mission to play is scrolled to the middle)
-##   selecting a sub-level   -> remembered (get_selected_sub_level()) for starting
-##                              the game with that configuration later
-##
-## Clicking (or tapping) Panel_Menu ("‹ MENU") goes back to the page that opened
-## this one, and Panel_Go_btn ("GO") opens the weapon selector (which then starts
-## the game), both through the global
-## SceneManager (animated scene change; repeated taps are ignored meanwhile).
+## Header
+##   Button_Menu            back to the page that opened this one
+##   Label_campaign /       missions cleared over all stages
+##   ProgressBar_campaign
+##   Label_star_total       stars earned / possible over all stages
+##   Button_Settings        the settings page (Back returns here)
+## VBoxContainer_stages     one ItemStageOrLevel tab per level in the JSON; tapping one
+##                          shows its missions (locked ones shake)
+## Mission panel            Label_Stage_1_Statge_name / Label_Stage_1_status (heading)
+##                          and GridContainer_missions: one ItemSubLevel tile per
+##                          sub-level of the selected stage; tapping a playable one
+##                          chooses it (sealed ones shake)
+## Dossier                  the chosen mission: Label_operation, Label_operation_info,
+##                          Label_waves / Label_hostiles / Label_supply, ground and air
+##                          hostiles (Label_ground / Label_air, from the waves' Enemy
+##                          Count and the enemies' type), Label_air_hint, the reward
+##                          (TextureRect_reward / Label_reward: the defender that
+##                          UnlockDefenderId unlocks), the best result (Best_star1..3,
+##                          Label_best_note) and the saved debrief (HBoxContainer_debrief)
+##   Button_Select_Weapons  hands the chosen mission to the game and opens the weapon
+##                          selector (through the global SceneManager)
 
 ## The user picked a sub-level; `data` is its normalised JSON configuration.
 signal sub_level_selected(stage_index: int, sub_level_index: int, data: Dictionary)
 
 const STAGE_ITEM_SCENE := preload("res://scenes/GameLevels/ItemStageOrLevel.tscn")
 const SUB_LEVEL_ITEM_SCENE := preload("res://scenes/GameLevels/ItemSubLevel.tscn")
+const StageItem := preload("res://Scripts/GameLevels/item_stage_or_level.gd")
+const SubLevelItem := preload("res://Scripts/GameLevels/item_sub_level.gd")
+const LevelIcon := preload("res://Scripts/GameLevels/level_icon.gd")
 ## Where to go when there is no previous page (e.g. this scene was run on its own).
 const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
 const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
 const SETTINGS_SCENE := "res://scenes/Settings/Settings.tscn"
+const ICON_DIR := "res://assets/Icons-weapons/"
 
-@onready var panel_menu: Control = find_child("Panel_Menu", true, false)
-@onready var panel_go: Control = find_child("Panel_Go_btn", true, false)
-@onready var stage_list: Container = (find_child("ScrollContainer_Stages", true, false) as ScrollContainer).get_child(0)
-@onready var sub_level_scroll: ScrollContainer = find_child("ScrollContainer_SubLevels", true, false) as ScrollContainer
-@onready var sub_level_list: Container = sub_level_scroll.get_child(0)
-@onready var stage_name_label: Label = find_child("Label_Stage_1_Statge_name", true, false)
-@onready var stage_status_label: Label = find_child("Label_Stage_1_status", true, false)
+@export_group("Colours")
+@export var status_color := Color(0.7608, 0.6588, 0.4196, 1)
+@export var error_color := Color(1.0, 0.45, 0.4, 1)
+
+@export_group("Texts")
+## cleared, total
+@export var text_campaign := "CAMPAIGN %d / %d"
+## stars, max stars
+@export var text_star_total := "%d / %d"
+## stage number, stage name
+@export var text_stage_heading := "STAGE %02d · %s"
+## cleared, total, stars, max stars
+@export var text_stage_status := "%d / %d CLEARED · %d / %d STARS"
+@export var text_operation := "OPERATION %s"
+## stage name, state ("NEXT MISSION")
+@export var text_operation_info := "%s · %s"
+@export var text_ground := "GROUND ×%d"
+@export var text_air := "AIR ×%d"
+@export var text_air_hint := "Aircraft expected: bring anti-air defenders."
+@export var text_no_air := "No aircraft expected."
+## defender name
+@export var text_reward := "New defender: %s"
+@export var text_no_reward := "No new defender"
+@export var text_not_played := "  NOT PLAYED YET"
+@export var text_played := "  BEST SO FAR"
+@export var text_no_mission := "NO MISSION CHOSEN"
+
+@onready var menu_button: BaseButton = find_child("Button_Menu", true, false) as BaseButton
+@onready var select_button: BaseButton = find_child("Button_Select_Weapons", true, false) as BaseButton
+@onready var stage_list: Container = find_child("VBoxContainer_stages", true, false) as Container
+@onready var sub_level_list: Container = find_child("GridContainer_missions", true, false) as Container
+@onready var stage_name_label: Label = find_child("Label_Stage_1_Statge_name", true, false) as Label
+@onready var stage_status_label: Label = find_child("Label_Stage_1_status", true, false) as Label
+@onready var campaign_label: Label = find_child("Label_campaign", true, false) as Label
+@onready var campaign_bar: Range = find_child("ProgressBar_campaign", true, false) as Range
+@onready var star_total_label: Label = find_child("Label_star_total", true, false) as Label
+@onready var dossier: Node = find_child("PanelContainer_dossier", true, false)
 
 var level_data: GameLevelData
 var selected_stage_index := -1
@@ -41,9 +87,8 @@ var _sub_level_items: Array[Control] = []
 
 func _ready() -> void:
 	_keep_in_safe_area()
-	_style_header()
-	_setup_menu_button()
-	_setup_go_button()
+	_connect_button(menu_button, go_back, "Button_Menu")
+	_connect_button(select_button, start_game, "Button_Select_Weapons")
 	_setup_settings_button()
 	_clear_design_placeholders()
 	load_game_levels()
@@ -62,6 +107,7 @@ func load_game_levels() -> void:
 		_show_error("Can't load missions: %s" % "; ".join(level_data.errors))
 		return
 	# (Validation errors and warnings were already sent to the debugger by the loader.)
+	_update_header()
 	populate_stages()
 
 
@@ -72,11 +118,28 @@ func get_selected_sub_level() -> Dictionary:
 	return level_data.get_sub_level(selected_stage_index, selected_sub_level_index)
 
 
+## Campaign progress and the star total over every stage.
+func _update_header() -> void:
+	var cleared := 0
+	var total := 0
+	var stars := 0
+	var max_stars := 0
+	for i in level_data.levels.size():
+		var progress := level_data.get_stage_progress(i)
+		cleared += int(progress.cleared)
+		total += int(progress.total)
+		stars += int(progress.stars)
+		max_stars += int(progress.max_stars)
+	if campaign_label:
+		campaign_label.text = text_campaign % [cleared, total]
+	if campaign_bar:
+		campaign_bar.max_value = maxi(total, 1)
+		campaign_bar.value = cleared
+	if star_total_label:
+		star_total_label.text = text_star_total % [stars, max_stars]
+
+
 # --- Stages --------------------------------------------------------------------
-
-const StageItem := preload("res://Scripts/GameLevels/item_stage_or_level.gd")
-const SubLevelItem := preload("res://Scripts/GameLevels/item_sub_level.gd")
-
 
 func populate_stages() -> void:
 	_clear(stage_list, _stage_items)
@@ -86,7 +149,6 @@ func populate_stages() -> void:
 		return
 	for i in level_data.levels.size():
 		create_stage_item(i, level_data.levels[i])
-	_link_stage_cards()
 	select_stage(_initial_stage_index())
 
 
@@ -116,26 +178,14 @@ func _initial_stage_index() -> int:
 	return current if current >= 0 else level_data.levels.size() - 1
 
 
-## Solid connector towards reachable stages, dashed towards locked ones.
-func _link_stage_cards() -> void:
-	var gap := float(stage_list.get_theme_constant("separation"))
-	for i in _stage_items.size():
-		var kind := 0
-		if i < _stage_items.size() - 1:
-			kind = 2 if _stage_items[i + 1].state == StageItem.State.LOCKED else 1
-		_stage_items[i].set_connector(kind, gap)
-
-
 func _on_stage_item_selected(item: Control) -> void:
 	if item.state == StageItem.State.LOCKED:
 		item.deny()
 		return
-	select_stage(item.stage_index, true)
+	select_stage(item.stage_index)
 
 
-## `animate`: scroll smoothly to the mission to play (a tapped stage card) instead of
-## jumping there (the page opening).
-func select_stage(index: int, animate := false) -> void:
+func select_stage(index: int) -> void:
 	if index < 0 or index >= level_data.levels.size():
 		return
 	selected_stage_index = index
@@ -143,40 +193,39 @@ func select_stage(index: int, animate := false) -> void:
 	for item in _stage_items:
 		item.set_selected(item.stage_index == index)
 	var stage: Dictionary = level_data.levels[index]
-	stage_name_label.text = "STAGE %02d · %s" % [index + 1, stage.name if stage.name != "" else "(unnamed)"]
-	populate_sub_levels(index, stage, animate)
+	if stage_name_label:
+		stage_name_label.text = text_stage_heading % [index + 1, str(stage.name).to_upper() if stage.name != "" else "(UNNAMED)"]
+	populate_sub_levels(index, stage)
 
 
 # --- Sub-levels ----------------------------------------------------------------
 
-func populate_sub_levels(stage_index: int, stage: Dictionary, animate := false) -> void:
+func populate_sub_levels(stage_index: int, stage: Dictionary) -> void:
 	clear_sub_levels()
 	var sub_levels: Array = stage.get("sub_levels", [])
 	if sub_levels.is_empty():
 		_set_status("NO MISSIONS IN THIS STAGE YET", false)
+		show_briefing({})
 		return
 	var progress := level_data.get_stage_progress(stage_index)
 	var next := _first_uncleared(sub_levels)
-	var gap := float(sub_level_list.get_theme_constant("separation"))
 	for i in sub_levels.size():
 		var tile := create_sub_level_item(stage_index, i, sub_levels[i])
 		tile.set_state(_sub_level_state(i, next, sub_levels.size(), sub_levels[i]))
-		tile.set_connector(i < sub_levels.size() - 1, gap)
-		tile.appear(0.05 * i)
+		tile.appear(0.03 * i)
 	var broken := sub_levels.filter(func(sub): return not sub.get("valid", true)).size()
 	if broken > 0:
 		_set_status("%d / %d CLEARED · %d MISSION%s WITH DATA ERRORS" % [progress.cleared, progress.total, broken, "" if broken == 1 else "S"], true)
 	else:
-		_set_status("%d / %d CLEARED" % [progress.cleared, progress.total], false)
+		_set_status(text_stage_status % [progress.cleared, progress.total, progress.stars, progress.max_stars], false)
 	# Ready to play: the next mission, or the last one when the stage is finished
 	# (never one whose data is broken).
 	var preferred := next if next >= 0 else sub_levels.size() - 1
 	for i in [preferred] + range(sub_levels.size() - 1, -1, -1):
-		if _sub_level_items[i].state != SubLevelItem.State.INVALID and _sub_level_items[i].state != SubLevelItem.State.SEALED \
-				and _sub_level_items[i].state != SubLevelItem.State.BOSS:
+		if not _sub_level_items[i].is_sealed():
 			_choose_sub_level(_sub_level_items[i])
-			_center_sub_level.call_deferred(_sub_level_items[i], animate)
-			break
+			return
+	show_briefing({})
 
 
 func create_sub_level_item(stage_index: int, index: int, sub_level: Dictionary) -> Control:
@@ -207,35 +256,12 @@ func _sub_level_state(index: int, next: int, count: int, sub_level: Dictionary) 
 	return SubLevelItem.State.BOSS if index == count - 1 else SubLevelItem.State.SEALED
 
 
-## Removes every sub-level tile of the previous stage (their signal connections go
-## with them).
-var _scroll_tween: Tween
-
-
-## Scrolls the sub-level strip so `tile` (the mission to play) is in its middle, as
-## far as the strip allows (the first / last tiles stay at its edge). Waits a frame
-## for the new tiles to be laid out.
-func _center_sub_level(tile: Control, animate: bool) -> void:
-	await get_tree().process_frame
-	if not is_instance_valid(tile) or sub_level_scroll == null:
-		return
-	var max_scroll := maxf(0.0, sub_level_list.size.x - sub_level_scroll.size.x)
-	var target := clampf(tile.position.x + tile.size.x * 0.5 - sub_level_scroll.size.x * 0.5, 0.0, max_scroll)
-	if _scroll_tween and _scroll_tween.is_valid():
-		_scroll_tween.kill()
-	if animate:
-		_scroll_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_scroll_tween.tween_property(sub_level_scroll, "scroll_horizontal", int(target), 0.35)
-	else:
-		sub_level_scroll.scroll_horizontal = int(target)
-
-
 func clear_sub_levels() -> void:
 	_clear(sub_level_list, _sub_level_items)
 
 
 func _on_sub_level_item_selected(item: Control) -> void:
-	if item.state in [SubLevelItem.State.SEALED, SubLevelItem.State.BOSS, SubLevelItem.State.INVALID]:
+	if item.is_sealed():
 		item.deny()
 		return
 	_choose_sub_level(item)
@@ -246,14 +272,122 @@ func _choose_sub_level(item: Control) -> void:
 	for tile in _sub_level_items:
 		tile.set_selected(tile == item)
 	print_verbose("GameLevels: selected sub-level ", item.get_id())
+	show_briefing(item.sub_level_data, item)
 	sub_level_selected.emit(item.stage_index, item.sub_level_index, item.sub_level_data)
+
+
+# --- Dossier -----------------------------------------------------------------------
+
+## Fills the dossier with one normalised sub-level (empty: nothing chosen).
+func show_briefing(sub: Dictionary, tile: Control = null) -> void:
+	var has_mission := not sub.is_empty() and tile != null
+	if select_button:
+		select_button.disabled = not has_mission
+	_set_dossier_text("Label_operation", text_operation % tile.get_id() if has_mission else text_no_mission)
+	if not has_mission:
+		for node_name in ["Label_operation_info", "Label_waves", "Label_hostiles", "Label_supply", "Label_reward"]:
+			_set_dossier_text(node_name, "-")
+		return
+	var stage: Dictionary = level_data.levels[tile.stage_index]
+	var state_names := {SubLevelItem.State.CLEARED: "CLEARED", SubLevelItem.State.NEXT: "NEXT MISSION"}
+	_set_dossier_text("Label_operation_info", text_operation_info % [str(stage.name).to_upper(), state_names.get(tile.state, "")])
+	_set_dossier_text("Label_waves", str((sub.get("waves", []) as Array).size()))
+	_set_dossier_text("Label_hostiles", str(int(sub.get("total_enemies", 0))))
+	var budget := float(sub.get("starting_budget", -1.0))
+	_set_dossier_text("Label_supply", str(int(budget + float(sub.get("bonus", 0.0)))) if budget >= 0.0 else "-")
+	var hostiles := _hostile_counts(sub)
+	_set_dossier_text("Label_ground", text_ground % hostiles.ground)
+	_set_dossier_text("Label_air", text_air % hostiles.air)
+	_set_dossier_text("Label_air_hint", text_air_hint if hostiles.air > 0 else text_no_air)
+	_show_reward(sub)
+	_show_best(sub, tile)
+
+
+## Ground and air enemies the mission's waves send (Enemy Count, by the enemies' type).
+func _hostile_counts(sub: Dictionary) -> Dictionary:
+	var types_by_id := {}
+	var types_by_scene := {}
+	for enemy in GameManager.get_enemies():
+		if enemy is Dictionary:
+			var kind := "air" if str(enemy.get("type", "")).to_lower() == "air" else "ground"
+			if enemy.get("EnemiesId") != null:
+				types_by_id[int(enemy.EnemiesId)] = kind
+			types_by_scene[enemy.get("SceneName")] = kind
+	var counts := {"ground": 0, "air": 0}
+	var raw: Variant = sub.get("raw")
+	var waves: Variant = raw.get("Waves") if raw is Dictionary else null
+	if waves is Array:
+		for wave in waves:
+			var items: Variant = wave.get("Enemy") if wave is Dictionary else null
+			if not items is Array:
+				continue
+			for item in items:
+				if not item is Dictionary:
+					continue
+				var count := int(item.get("Count", 1)) if (item.get("Count") is int or item.get("Count") is float) else 1
+				var kind: String = types_by_id.get(int(item.EnemiesId), "") if (item.get("EnemiesId") is int or item.get("EnemiesId") is float) else ""
+				if kind == "":
+					kind = types_by_scene.get(item.get("Name"), "ground")
+				counts[kind] += maxi(count, 0)
+	return counts
+
+
+## The defender this mission unlocks (UnlockDefenderId), with its picture.
+func _show_reward(sub: Dictionary) -> void:
+	var raw: Variant = sub.get("raw")
+	var unlock: Variant = raw.get("UnlockDefenderId") if raw is Dictionary else null
+	var defender: Dictionary = {}
+	if unlock is int or unlock is float:
+		for entry in GameManager.get_defenders():
+			if entry is Dictionary and (entry.get("DefenderId") is int or entry.get("DefenderId") is float) \
+					and int(entry.DefenderId) == int(unlock):
+				defender = entry
+				break
+	_set_dossier_text("Label_reward", text_reward % defender.get("WeaponName", "?") if not defender.is_empty() else text_no_reward)
+	var picture := _dossier("TextureRect_reward") as TextureRect
+	if picture:
+		var image_name: Variant = defender.get("imageName")
+		var path := ICON_DIR.path_join(image_name) if image_name is String and image_name != "" else ""
+		picture.texture = load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+		picture.visible = picture.texture != null
+
+
+## Stars earned and the saved debrief ("-" when there's nothing saved).
+func _show_best(sub: Dictionary, tile: Control) -> void:
+	var earned: int = tile.earned_stars()
+	for i in 3:
+		var star := _dossier("Best_star%d" % (i + 1))
+		if star:
+			star.set("kind", LevelIcon.Kind.STAR_FILLED if i < earned else LevelIcon.Kind.STAR_EMPTY)
+	var completed: bool = sub.get("is_completed", false)
+	_set_dossier_text("Label_best_note", text_played if completed else text_not_played)
+	var stats: Dictionary = sub.get("victory_stats", {})
+	var has_stats: bool = completed and stats.values().any(func(v): return int(v) > 0)
+	for key in GameLevelData.VICTORY_STAT_KEYS:
+		var chip := _dossier(key)
+		var value := chip.find_child("Value", true, false) as Label if chip else null
+		if value:
+			value.text = (str(int(stats.get(key, 0))) + ("%" if key == GameLevelData.KEY_GROUND_CAPTURED else "")) if has_stats else "-"
+
+
+func _dossier(node_name: String) -> Node:
+	return dossier.find_child(node_name, true, false) if dossier else null
+
+
+func _set_dossier_text(node_name: String, text: String) -> void:
+	var label := _dossier(node_name) as Label
+	if label:
+		label.text = text
 
 
 # --- Helpers -------------------------------------------------------------------
 
-## The scene shows example cards for designing; the real ones come from the JSON.
+## The scene shows example tabs and tiles for designing; the real ones come from the
+## JSON.
 func _clear_design_placeholders() -> void:
 	for container in [stage_list, sub_level_list]:
+		if container == null:
+			continue
 		for child in container.get_children():
 			container.remove_child(child)
 			child.queue_free()
@@ -268,20 +402,25 @@ func _clear(container: Node, items: Array[Control]) -> void:
 
 
 func _set_status(text: String, is_error: bool) -> void:
-	stage_status_label.text = text
-	stage_status_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.4) if is_error else StageItem.AMBER)
-
-
-## Letter-spaced header like the cards ("STAGE 02 · DUSTLINE" / "2 / 5 CLEARED").
-func _style_header() -> void:
-	StageItem._space_letters(stage_name_label, 5)
-	StageItem._space_letters(stage_status_label, 4)
+	if stage_status_label:
+		stage_status_label.text = text
+		stage_status_label.add_theme_color_override("font_color", error_color if is_error else status_color)
 
 
 func _show_error(message: String) -> void:
 	push_error("GameLevels: %s" % message)
-	stage_name_label.text = "MISSIONS UNAVAILABLE"
+	if stage_name_label:
+		stage_name_label.text = "MISSIONS UNAVAILABLE"
 	_set_status(message, true)
+
+
+func _connect_button(button: BaseButton, action: Callable, node_name: String) -> void:
+	if button == null:
+		push_warning("GameLevels: no %s node found; that button is unavailable." % node_name)
+		return
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.pressed.connect(action)
+	MenuButtonFX.attach(button)
 
 
 # --- Settings ----------------------------------------------------------------------
@@ -296,69 +435,18 @@ func _setup_settings_button() -> void:
 	MenuButtonFX.attach(button)
 
 
-# --- Back navigation -----------------------------------------------------------
+# --- Navigation --------------------------------------------------------------------
 
-func _setup_menu_button() -> void:
-	if panel_menu == null:
-		push_warning("GameLevels: no Panel_Menu node found; back navigation is unavailable.")
-		return
-	# Only the menu panel reacts; its label lets clicks through to it.
-	panel_menu.mouse_filter = Control.MOUSE_FILTER_STOP
-	panel_menu.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	panel_menu.gui_input.connect(_on_panel_menu_gui_input)
-
-
-func _on_panel_menu_gui_input(event: InputEvent) -> void:
-	# Touch arrives here as an emulated left click (input_devices/pointing/emulate_mouse_from_touch);
-	# raw touch is handled only when that emulation is off, so a tap triggers once.
-	var mouse_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
-	var touch: bool = event is InputEventScreenTouch and event.pressed \
-			and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
-	if mouse_click or touch:
-		panel_menu.accept_event()
-		go_back()
-
-
-# --- GO -----------------------------------------------------------------------
-
-func _setup_go_button() -> void:
-	if panel_go == null:
-		push_warning("GameLevels: no Panel_Go_btn node found; the GO button is unavailable.")
-		return
-	panel_go.mouse_filter = Control.MOUSE_FILTER_STOP
-	panel_go.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	# Its decorative panels and label would catch taps first; let them through.
-	for child in panel_go.find_children("*", "Control", true, false):
-		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel_go.gui_input.connect(_on_panel_go_gui_input)
-
-
-func _on_panel_go_gui_input(event: InputEvent) -> void:
-	var mouse_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
-	var touch: bool = event is InputEventScreenTouch and event.pressed \
-			and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
-	if mouse_click or touch:
-		panel_go.accept_event()
-		start_game()
-
-
-## Hands the chosen mission over and opens the weapon selector: a quick press pulse
-## on GO, then the animated scene change.
-## (The chosen sub-level is available from get_selected_sub_level() for when the
-## game starts reading its configuration.)
+## Hands the chosen mission to the game (by id) and opens the weapon selector;
+## refuses a broken or missing one.
 func start_game() -> void:
 	if SceneManager.is_transitioning:
 		return
-	# Hand the chosen mission to the game (by id); refuse to start a broken one.
 	var mission := get_selected_sub_level()
 	if mission.is_empty() or not mission.get("valid", false):
 		push_warning("GameLevels: no playable mission selected.")
 		return
 	GameLevelData.set_active_sub_level(int(mission.level_id), int(mission.id))
-	panel_go.pivot_offset = panel_go.size * 0.5
-	var pulse := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	pulse.tween_property(panel_go, "scale", Vector2(0.93, 0.93), 0.06)
-	pulse.tween_property(panel_go, "scale", Vector2.ONE, 0.12)
 	SceneManager.change_scene(WEAPON_SELECTOR_SCENE)
 
 
@@ -372,7 +460,7 @@ func go_back() -> void:
 # --- Screen safe area ---------------------------------------------------------
 
 ## The page's side margins grow by the device's safe-area insets (notch, rounded
-## corners) so the MENU button and the GO button stay fully visible on phones.
+## corners) so the MENU and SELECT WEAPONS buttons stay fully visible on phones.
 var _content_margins: MarginContainer
 var _base_margins := Vector2.ZERO
 

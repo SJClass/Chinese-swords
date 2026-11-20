@@ -1,104 +1,189 @@
 [gd_scene format=3 uid="uid://dqmvfjs41vdjt"]
 
-[ext_resource type="Texture2D" uid="uid://c8eu41f1lxnmq" path="res://assets/Defenders/Tower/ShortGun/SG_base.png" id="1_m4eoj"]
 [ext_resource type="Script" uid="uid://dht1clqts54ju" path="res://Scripts/GameLevels/item_stage_or_level.gd" id="script_item"]
+[ext_resource type="Texture2D" uid="uid://c6dbsm5xto3qi" path="res://assets/Icons-stages/stage_01_bootcamp.png" id="2_emblem"]
+[ext_resource type="Script" uid="uid://covkqcfld7k2b" path="res://Scripts/GameLevels/level_icon.gd" id="3_icon"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4eoj"]
-bg_color = Color(0.11207495, 0.09320182, 0.03876, 1)
-border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-corner_detail = 10
-shadow_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-shadow_size = 24
-anti_aliasing_size = 0.01
-
-[sub_resource type="Gradient" id="Gradient_qqmob"]
-colors = PackedColorArray(0, 0, 0, 1, 0.43056422, 0.5029483, 0.26007688, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_8nddg"]
-gradient = SubResource("Gradient_qqmob")
-fill_from = Vector2(1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
-bg_color = Color(0, 0, 0, 0)
+[sub_resource type="StyleBoxFlat" id="Tab_completed"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.90982777, 0.6843325, 0.03876, 1)
+border_color = Color(0.4314, 0.502, 0.2588, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_right = 16
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bks0d"]
-bg_color = Color(0.6, 0.6, 0.6, 0.4627451)
+[sub_resource type="StyleBoxFlat" id="Tab_current"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7608, 0.6588, 0.4196, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_right = 16
+corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo26i"]
-bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+[sub_resource type="StyleBoxFlat" id="Tab_locked"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1216, 0.1255, 0.0863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_right = 16
+corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abwdy"]
-bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+[sub_resource type="StyleBoxFlat" id="Tab_selected"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2745, 0.2353, 0.0784, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_right = 16
+corner_detail = 1
+shadow_color = Color(0.9098, 0.6039, 0.0353, 0.5)
+shadow_size = 10
 
-[node name="ItemStageOrLevel" type="Panel" unique_id=1017937549]
-clip_children = 1
-custom_minimum_size = Vector2(300, 400)
-custom_maximum_size = Vector2(300, 400)
-theme_override_styles/panel = SubResource("StyleBoxFlat_m4eoj")
+[sub_resource type="StyleBoxFlat" id="Picture_frame"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 12
+corner_radius_bottom_right = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_background"]
+bg_color = Color(0.1098, 0.0902, 0.0392, 1)
+corner_radius_top_left = 4
+corner_radius_bottom_right = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_fill"]
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 4
+corner_radius_bottom_right = 4
+corner_detail = 1
+
+[node name="ItemStageOrLevel" type="PanelContainer"]
+custom_minimum_size = Vector2(350, 160)
+offset_right = 350.0
+offset_bottom = 160.0
+theme_override_styles/panel = SubResource("Tab_current")
 script = ExtResource("script_item")
+style_completed = SubResource("Tab_completed")
+style_current = SubResource("Tab_current")
+style_locked = SubResource("Tab_locked")
+style_selected = SubResource("Tab_selected")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=326146253]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PanelContainer_picture" type="PanelContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("Picture_frame")
+
+[node name="TextureRect_emblem" type="TextureRect" parent="HBoxContainer/PanelContainer_picture"]
+layout_mode = 2
+texture = ExtResource("2_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Overlay" type="Control" parent="HBoxContainer/PanelContainer_picture"]
+layout_mode = 2
+
+[node name="Lock" type="Control" parent="HBoxContainer/PanelContainer_picture/Overlay"]
 visible = false
-layout_mode = 0
-offset_right = 301.0
-offset_bottom = 399.0
-texture = SubResource("GradientTexture2D_8nddg")
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("3_icon")
+kind = 2
 
-[node name="Panel_Inner_border" type="Panel" parent="." unique_id=2133041186]
-layout_mode = 0
-offset_right = 300.0
-offset_bottom = 400.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="." unique_id=1927823079]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 22.0
-offset_right = 276.0
-offset_bottom = 43.0
+[node name="Label_stage" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
 text = "STAGE 01"
-horizontal_alignment = 1
 
-[node name="Sprite2D_icon" type="Sprite2D" parent="." unique_id=377005511]
-position = Vector2(152, 137.00002)
-scale = Vector2(0.59486026, 0.59486043)
-texture = ExtResource("1_m4eoj")
+[node name="Label_name" type="Label" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 28
+text = "BOOT CAMP"
+clip_text = true
+text_overrun_behavior = 3
 
-[node name="Label2" type="Label" parent="." unique_id=1904385007]
-layout_mode = 0
-offset_left = 22.0
-offset_top = 235.0
-offset_right = 278.0
-offset_bottom = 280.0
-theme_override_colors/font_color = Color(1, 1, 1, 0.41960785)
-theme_override_styles/focus = SubResource("StyleBoxFlat_bks0d")
-text = "TANK BATTELE
-"
-horizontal_alignment = 1
-
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1039914903]
-layout_mode = 0
-offset_left = 49.0
-offset_top = 293.0
-offset_right = 256.0
-offset_bottom = 302.0
-theme_override_styles/background = SubResource("StyleBoxFlat_qo26i")
-theme_override_styles/fill = SubResource("StyleBoxFlat_abwdy")
+[node name="ProgressBar" type="ProgressBar" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 15.0
+step = 1.0
+value = 6.0
 show_percentage = false
 
-[node name="Label3" type="Label" parent="." unique_id=104577246]
-layout_mode = 0
-offset_left = 34.0
-offset_top = 336.0
-offset_right = 266.0
-offset_bottom = 357.0
-theme_override_colors/font_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
-text = "* 14/15"
-horizontal_alignment = 1
+[node name="HBoxContainer_footer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Star" type="Control" parent="HBoxContainer/VBoxContainer/HBoxContainer_footer"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("3_icon")
+
+[node name="Label_footer" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer_footer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 18
+text = "6 / 15 CLEARED"
 vertical_alignment = 1
