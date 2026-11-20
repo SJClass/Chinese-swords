@@ -115,6 +115,13 @@ vertical_alignment = 2
 layout_mode = 2
 alignment = 2
 
+[node name="Button_Settings" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 22
+text = "SETTINGS"
+
 [node name="ScrollContainer_Stages" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1201794641]
 custom_minimum_size = Vector2(0, 424)
 custom_maximum_size = Vector2(-1, 450)

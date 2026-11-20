@@ -774,6 +774,9 @@ func _setup_pause_menu() -> void:
 	_make_clickable(_find_either(panel_pause, "Button_Resume", "Label_Resume"), resume_game)
 	_make_clickable(_find_either(panel_pause, "Button_Restart", "Label_restart"), restart_game)
 	_make_clickable(_find_either(panel_pause, "Button_Back", "Label_back"), navigate_back)
+	var settings_button := panel_pause.find_child("Button_Settings", true, false) as Control
+	if settings_button:
+		_make_clickable(settings_button, open_settings)
 	for button in panel_pause.find_children("*", "BaseButton", true, false):
 		MenuButtonFX.attach(button)
 
@@ -793,6 +796,37 @@ func pause_game() -> void:
 		return
 	get_tree().paused = true
 	_show_pause_panel()
+
+
+## Settings over the paused battle; closing it shows the pause menu again.
+const SETTINGS_SCENE := "res://scenes/Settings/Settings.tscn"
+var _settings_page: Node
+
+
+func open_settings() -> void:
+	if not get_tree().paused or pause_action_in_progress or is_instance_valid(_settings_page):
+		return
+	var scene := load(SETTINGS_SCENE) as PackedScene
+	if scene == null:
+		push_warning("Game: %s is missing." % SETTINGS_SCENE)
+		return
+	_settings_page = scene.instantiate()
+	add_child(_settings_page)
+	panel_pause.visible = false
+	_settings_page.call("open_overlay")
+	_settings_page.tree_exited.connect(func() -> void:
+		if is_instance_valid(panel_pause) and get_tree() and get_tree().paused:
+			panel_pause.visible = true)
+
+
+## Settings "Pause when the app loses focus": the battle pauses (pause menu open)
+## when the player switches away or the phone locks.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_APPLICATION_FOCUS_OUT and what != NOTIFICATION_APPLICATION_PAUSED:
+		return
+	var settings := get_node_or_null(^"/root/Settings")
+	if settings and settings.call("get_value", "gameplay/pause_on_focus_loss") and is_node_ready():
+		pause_game()
 
 
 ## Closes the pause menu and carries on from the frozen state.
@@ -935,6 +969,8 @@ func _play_result_sound() -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = sound
 	player.volume_db = result_volume_db
+	if AudioServer.get_bus_index(&"UI") >= 0:
+		player.bus = &"UI"  # Settings: Interface sounds
 	player.finished.connect(player.queue_free)
 	add_child(player)
 	player.play()

@@ -271,6 +271,28 @@ func save_victory_result(level_id: int, sublevel_id: int, stars: int, stats: Dic
 	return true
 
 
+## Settings > Data "Reset mission progress": every SubLevel back to not completed,
+## Stars and the four victory stats 0, saved. Unlocked defenders are kept. Refused in
+## editor runs (there the save file is the design file res://GameLevels.json).
+func reset_progress() -> bool:
+	if uses_project_file:
+		push_warning("GameManager: progress reset is disabled in the editor (it would rewrite res://GameLevels.json).")
+		return false
+	if document.is_empty() and not reload_level_data():
+		return false
+	for level in _list(document, GameLevelData.KEY_LEVELS):
+		for sub in _list(level, GameLevelData.KEY_SUB_LEVELS):
+			if sub is Dictionary:
+				sub[GameLevelData.KEY_COMPLETED] = false
+				sub[GameLevelData.KEY_STARS] = 0
+				for key in GameLevelData.VICTORY_STAT_KEYS:
+					sub[key] = 0
+	if not save_level_data():
+		return false
+	reload_level_data()
+	return true
+
+
 ## The sub-level's UnlockDefenderId defender: sets its isEnabled to true (nothing
 ## else) and returns it when it was not enabled yet; otherwise {} and no change.
 ## null or missing = no unlock; an unknown id is reported and changes nothing.

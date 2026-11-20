@@ -22,6 +22,7 @@ const SUB_LEVEL_ITEM_SCENE := preload("res://scenes/GameLevels/ItemSubLevel.tscn
 ## Where to go when there is no previous page (e.g. this scene was run on its own).
 const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
 const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
+const SETTINGS_SCENE := "res://scenes/Settings/Settings.tscn"
 
 @onready var panel_menu: Control = find_child("Panel_Menu", true, false)
 @onready var panel_go: Control = find_child("Panel_Go_btn", true, false)
@@ -43,6 +44,7 @@ func _ready() -> void:
 	_style_header()
 	_setup_menu_button()
 	_setup_go_button()
+	_setup_settings_button()
 	_clear_design_placeholders()
 	load_game_levels()
 
@@ -280,6 +282,18 @@ func _show_error(message: String) -> void:
 	push_error("GameLevels: %s" % message)
 	stage_name_label.text = "MISSIONS UNAVAILABLE"
 	_set_status(message, true)
+
+
+# --- Settings ----------------------------------------------------------------------
+
+## The header's SETTINGS button opens the settings page (Back returns here).
+func _setup_settings_button() -> void:
+	var button := find_child("Button_Settings", true, false) as BaseButton
+	if button == null:
+		return
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.pressed.connect(SceneManager.change_scene.bind(SETTINGS_SCENE))
+	MenuButtonFX.attach(button)
 
 
 # --- Back navigation -----------------------------------------------------------

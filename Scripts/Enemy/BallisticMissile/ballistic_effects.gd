@@ -170,6 +170,11 @@ static func play_explosion(parent: Node, at: Vector2, radius: float, shake := 12
 ## Shakes the battlefield's canvas layer (or the viewport) for `duration` seconds.
 ## Only the picture moves; positions and physics are untouched.
 static func shake_screen(context: Node, strength: float, duration: float) -> void:
+	# The player's Screen shake / Reduce motion setting (autoload Settings).
+	var tree := Engine.get_main_loop() as SceneTree
+	var settings: Node = tree.root.get_node_or_null(^"Settings") if tree else null
+	if settings:
+		strength *= float(settings.call("shake_factor"))
 	if strength <= 0.0 or context == null or not context.is_inside_tree():
 		return
 	var item := context as CanvasItem

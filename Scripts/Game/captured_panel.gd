@@ -96,23 +96,26 @@ func set_ratio(ratio: float, star_count: int) -> void:
 
 ## Red flash + shake + warning sound.
 func alert() -> void:
-	flash.color.a = 0.55
-	var fade := create_tween()
-	fade.tween_property(flash, "color:a", 0.0, 0.5).set_delay(0.05)
+	var settings := get_node_or_null(^"/root/Settings")
+	if not (settings and settings.call("reduce_flashing")):
+		flash.color.a = 0.55
+		var fade := create_tween()
+		fade.tween_property(flash, "color:a", 0.0, 0.5).set_delay(0.05)
 	if _shake and _shake.is_valid():
 		_shake.kill()
 		position = _base_position
 	else:
 		_base_position = position  # where the anchors put it now (the window may have resized)
 	_shake = create_tween()
-	var strength := shake_strength
+	var strength := shake_strength * (float(settings.call("shake_factor")) if settings else 1.0)
 	for i in 5:
 		_shake.tween_property(self, "position", _base_position + Vector2(randf_range(-1.0, 1.0) * strength, 0.0), 0.04)
 		strength *= 0.7
 	_shake.tween_property(self, "position", _base_position, 0.05)
-	if alert_sound:
+	if alert_sound and not (settings and not settings.call("get_value", "audio/star_warning")):
 		if _player == null:
 			_player = AudioStreamPlayer.new()
+			_player.bus = &"UI" if AudioServer.get_bus_index(&"UI") >= 0 else &"Master"
 			add_child(_player)
 		_player.stream = alert_sound
 		_player.volume_db = alert_volume_db

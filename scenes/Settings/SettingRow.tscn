@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Settings/setting_row.gd" id="1_row"]
+
+[sub_resource type="StyleBoxFlat" id="Style_track"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.227, 0.216, 0.173, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Style_track_fill"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.96, 0.655, 0.102, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Style_key"]
+content_margin_left = 12.0
+content_margin_top = 3.0
+content_margin_right = 12.0
+content_margin_bottom = 3.0
+bg_color = Color(0.149, 0.141, 0.106, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.541, 0.525, 0.439, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_danger"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.702, 0.149, 0.118, 0.15)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.702, 0.149, 0.118, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_danger_hover"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.702, 0.149, 0.118, 0.35)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.42, 0.353, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_soon"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.96, 0.655, 0.102, 0.8)
+
+[node name="SettingRow" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 44)
+offset_right = 1200.0
+offset_bottom = 44.0
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("1_row")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HBox"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Setting"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("Style_track")
+theme_override_styles/grabber_area = SubResource("Style_track_fill")
+theme_override_styles/grabber_area_highlight = SubResource("Style_track_fill")
+step = 5.0
+value = 100.0
+
+[node name="Toggle" type="Button" parent="HBox"]
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "OFF"
+
+[node name="Choices" type="HBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Key" type="Label" parent="HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.894, 0.847, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Style_key")
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Info" type="Label" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.831, 0.541, 1)
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+[node name="Action" type="Button" parent="HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.42, 0.353, 1)
+theme_override_colors/font_hover_color = Color(1, 0.62, 0.56, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.45, 0.42, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Style_danger")
+theme_override_styles/hover = SubResource("Style_danger_hover")
+theme_override_styles/pressed = SubResource("Style_danger_hover")
+theme_override_styles/disabled = SubResource("Style_danger")
+theme_override_styles/focus = SubResource("Style_danger")
+text = "RESET"
+
+[node name="Value" type="Label" parent="HBox"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.831, 0.541, 1)
+theme_override_font_sizes/font_size = 18
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Soon" type="Label" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.96, 0.655, 0.102, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Style_soon")
+text = "COMING SOON"

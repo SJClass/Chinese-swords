@@ -48,6 +48,9 @@ func _ready() -> void:
 	player.stream = _load_stream()
 	add_child(player)
 	get_tree().scene_changed.connect(_on_scene_changed)
+	var settings := get_node_or_null(^"/root/Settings")
+	if settings:
+		settings.connect("changed", _on_setting_changed)
 	# The startup scene isn't in the tree yet while autoloads are readied.
 	_on_scene_changed.call_deferred()
 
@@ -106,10 +109,18 @@ func _load_stream() -> AudioStream:
 # --- Following the scenes ----------------------------------------------------------
 
 func _on_scene_changed() -> void:
-	if _is_battle(get_tree().current_scene):
+	# Settings "Battle music during waves" keeps it playing in battles too.
+	var settings := get_node_or_null(^"/root/Settings")
+	var battle_music: bool = settings != null and bool(settings.call("get_value", "audio/battle_music"))
+	if _is_battle(get_tree().current_scene) and not battle_music:
 		_fade_out()
 	else:
 		_fade_in()
+
+
+func _on_setting_changed(key: String, _value: Variant) -> void:
+	if key == "audio/battle_music":
+		_on_scene_changed()
 
 
 ## A real battle: the scene has a WarScene in it and isn't the cinematic intro.

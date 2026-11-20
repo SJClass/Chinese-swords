@@ -155,6 +155,9 @@ func _ready() -> void:
 ## stars (1..3, else worked out from ground_captured).
 func play(is_win: bool, stats: Dictionary = {}) -> void:
 	won = is_win
+	var settings := get_node_or_null(^"/root/Settings")
+	if settings:
+		animation_speed = float(settings.call("result_animation_speed"))
 	_reset()
 	visible = true
 	_apply_palette()
@@ -305,6 +308,8 @@ func _start_glitch() -> void:
 
 
 func _flash_once() -> void:
+	if _settings_bool("reduce_flashing"):
+		return
 	flash.color.a = 0.45
 	var tween := _tween()
 	tween.tween_property(flash, "color:a", 0.0, 0.22).set_delay(0.03)
@@ -316,7 +321,7 @@ func shake() -> void:
 		_shake_tween.kill()
 	column.position = Vector2.ZERO
 	_shake_tween = _tween()
-	var strength := shake_strength
+	var strength := shake_strength * _shake_factor()
 	for i in 5:
 		var offset := Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength
 		_shake_tween.tween_property(column, "position", offset, 0.04)
@@ -486,6 +491,17 @@ func _spark_color() -> Color:
 
 func _center_of(control: Control) -> Vector2:
 	return control.get_global_rect().get_center()
+
+
+## The player's Screen shake / Reduce motion setting (1 without the Settings autoload).
+func _shake_factor() -> float:
+	var settings := get_node_or_null(^"/root/Settings")
+	return float(settings.call("shake_factor")) if settings else 1.0
+
+
+func _settings_bool(method: String) -> bool:
+	var settings := get_node_or_null(^"/root/Settings")
+	return bool(settings.call(method)) if settings else false
 
 
 ## A tween running at animation_speed (kept going while the game is paused).

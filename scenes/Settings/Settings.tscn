@@ -1,0 +1,620 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Settings/settings_page.gd" id="1_page"]
+[ext_resource type="PackedScene" path="res://scenes/Settings/SettingRow.tscn" id="2_row"]
+[ext_resource type="PackedScene" uid="uid://cxvbqtpkoih2w" path="res://scenes/CommonBackground/CommonBackground.tscn" id="3_bg"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="4_font"]
+
+[sub_resource type="StyleBoxFlat" id="Style_window"]
+bg_color = Color(0.078, 0.071, 0.047, 0.95)
+border_width_top = 3
+border_color = Color(0.96, 0.655, 0.102, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_tab"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 4
+border_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="Style_tab_on"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.96, 0.655, 0.102, 0.09)
+border_width_left = 4
+border_color = Color(0.96, 0.655, 0.102, 1)
+
+[sub_resource type="StyleBoxLine" id="Style_vline"]
+color = Color(0.227, 0.216, 0.173, 1)
+thickness = 2
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="Style_footer"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.078, 0.071, 0.047, 1)
+border_width_top = 2
+border_color = Color(0.227, 0.216, 0.173, 1)
+
+[node name="Settings" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_page")
+
+[node name="Background" parent="." instance=ExtResource("3_bg")]
+
+[node name="Dimmer" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Header" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 60.0
+offset_top = 40.0
+offset_right = -60.0
+offset_bottom = 110.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+
+[node name="Button_Back" type="Button" parent="Root/Header"]
+custom_minimum_size = Vector2(220, 62)
+layout_mode = 2
+size_flags_vertical = 4
+text = "‹ BACK"
+
+[node name="Title" type="RichTextLabel" parent="Root/Header"]
+custom_minimum_size = Vector2(430, 70)
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_font")
+theme_override_fonts/bold_font = ExtResource("4_font")
+theme_override_font_sizes/normal_font_size = 60
+theme_override_font_sizes/bold_font_size = 60
+bbcode_enabled = true
+text = "[b]WAR [color=#e89a09]FIELD[/color][/b]"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Label_Settings" type="Label" parent="Root/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "|  SETTINGS"
+vertical_alignment = 1
+
+[node name="Window" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 140.0
+offset_right = -60.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_window")
+
+[node name="HBox" type="HBoxContainer" parent="Root/Window"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Tabs" type="VBoxContainer" parent="Root/Window/HBox"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Tab_Audio" type="Button" parent="Root/Window/HBox/Tabs"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/focus = SubResource("Style_tab")
+theme_override_styles/pressed = SubResource("Style_tab_on")
+theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+text = "AUDIO"
+alignment = 0
+
+[node name="Tab_Display" type="Button" parent="Root/Window/HBox/Tabs"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/focus = SubResource("Style_tab")
+theme_override_styles/pressed = SubResource("Style_tab_on")
+theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+text = "DISPLAY"
+alignment = 0
+
+[node name="Tab_Gameplay" type="Button" parent="Root/Window/HBox/Tabs"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/focus = SubResource("Style_tab")
+theme_override_styles/pressed = SubResource("Style_tab_on")
+theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+text = "GAMEPLAY"
+alignment = 0
+
+[node name="Tab_Controls" type="Button" parent="Root/Window/HBox/Tabs"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/focus = SubResource("Style_tab")
+theme_override_styles/pressed = SubResource("Style_tab_on")
+theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+text = "CONTROLS"
+alignment = 0
+
+[node name="Tab_Accessibility" type="Button" parent="Root/Window/HBox/Tabs"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/focus = SubResource("Style_tab")
+theme_override_styles/pressed = SubResource("Style_tab_on")
+theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+text = "ACCESSIBILITY"
+alignment = 0
+
+[node name="Tab_Data" type="Button" parent="Root/Window/HBox/Tabs"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/focus = SubResource("Style_tab")
+theme_override_styles/pressed = SubResource("Style_tab_on")
+theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+text = "DATA"
+alignment = 0
+
+[node name="Separator" type="VSeparator" parent="Root/Window/HBox"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Style_vline")
+
+[node name="Main" type="VBoxContainer" parent="Root/Window/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Window/HBox/Main"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Pages" type="MarginContainer" parent="Root/Window/HBox/Main/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 16
+
+[node name="Page_Audio" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Sec_Volume" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "VOLUME"
+
+[node name="Row_Master" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 1
+title = "Master volume"
+setting_key = "audio/master"
+
+[node name="Row_Music" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 1
+title = "Music"
+setting_key = "audio/music"
+
+[node name="Row_Sfx" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 1
+title = "Sound effects"
+setting_key = "audio/sfx"
+
+[node name="Row_Ui" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 1
+title = "Interface sounds"
+setting_key = "audio/ui"
+
+[node name="Sec_Options" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "OPTIONS"
+
+[node name="Row_MuteBackground" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Mute when the game is in the background"
+setting_key = "audio/mute_in_background"
+
+[node name="Row_BattleMusic" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Music during battles"
+setting_key = "audio/battle_music"
+
+[node name="Row_StarWarning" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Warning sound when a star is lost"
+setting_key = "audio/star_warning"
+
+[node name="Page_Display" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Sec_Screen" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "SCREEN"
+desktop_only = true
+
+[node name="Row_WindowMode" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Window mode"
+setting_key = "display/window_mode"
+options = PackedStringArray("Windowed", "Fullscreen", "Borderless")
+desktop_only = true
+
+[node name="Row_Resolution" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Resolution (windowed)"
+setting_key = "display/resolution"
+options = PackedStringArray("1280x720", "1600x900", "1920x1080", "Native")
+desktop_only = true
+
+[node name="Row_VSync" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "V-Sync"
+setting_key = "display/vsync"
+desktop_only = true
+
+[node name="Row_FrameLimit" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Frame rate limit"
+setting_key = "display/frame_limit"
+options = PackedStringArray("30", "60", "120", "Unlimited")
+desktop_only = true
+
+[node name="Sec_Quality" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "QUALITY"
+
+[node name="Row_Quality" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Graphics quality"
+setting_key = "display/quality"
+options = PackedStringArray("Low", "Medium", "High")
+
+[node name="Row_Particles" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Particle effects"
+setting_key = "display/particles"
+options = PackedStringArray("Off", "Low", "High")
+
+[node name="Row_ScreenShake" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 1
+title = "Screen shake"
+setting_key = "display/screen_shake"
+
+[node name="Row_CapturedTiles" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Show captured area tiles"
+setting_key = "display/captured_tiles"
+
+[node name="Row_TrackMarks" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Show tyre and track marks"
+setting_key = "display/track_marks"
+
+[node name="Page_Gameplay" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Sec_Battle" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "BATTLE"
+
+[node name="Row_BattleSpeed" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Default battle speed"
+options = PackedStringArray("1x", "1.5x", "2x")
+coming_soon = true
+
+[node name="Row_PauseOnFocus" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Pause when the app loses focus"
+setting_key = "gameplay/pause_on_focus_loss"
+
+[node name="Row_ConfirmPlacing" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Confirm before placing a defender"
+coming_soon = true
+
+[node name="Row_DefenderRange" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Show defender range while placing"
+coming_soon = true
+
+[node name="Row_HealthBars" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Show enemy health bars"
+coming_soon = true
+
+[node name="Row_DamageNumbers" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Show damage numbers"
+coming_soon = true
+
+[node name="Sec_Help" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "HELP"
+
+[node name="Row_Hints" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Tutorial hints"
+coming_soon = true
+
+[node name="Row_Language" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Language"
+options = PackedStringArray("English", "Espanol", "Francais", "Deutsch")
+coming_soon = true
+
+[node name="Page_Controls" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Sec_Keyboard" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "KEYBOARD AND MOUSE"
+
+[node name="Row_KeyPause" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 4
+title = "Pause / menu"
+text_value = "ESC"
+coming_soon = true
+
+[node name="Row_KeyCancel" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 4
+title = "Cancel placement"
+text_value = "RIGHT CLICK"
+coming_soon = true
+
+[node name="Row_KeySpeed" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 4
+title = "Next battle speed"
+text_value = "SPACE"
+coming_soon = true
+
+[node name="Row_KeyDefenders" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 4
+title = "Select defender 1 to 8"
+text_value = "1 - 8"
+coming_soon = true
+
+[node name="Row_KeyCaptured" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 4
+title = "Toggle captured tiles"
+text_value = "C"
+coming_soon = true
+
+[node name="Sec_Touch" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "TOUCH"
+
+[node name="Row_DragSensitivity" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 1
+title = "Drag sensitivity"
+coming_soon = true
+
+[node name="Row_Vibration" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Vibration on hits and alerts"
+coming_soon = true
+
+[node name="Row_PlaceBy" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Place defender by"
+options = PackedStringArray("Drag and drop", "Tap then tap")
+coming_soon = true
+
+[node name="Page_Accessibility" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Sec_Visual" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "VISUAL"
+
+[node name="Row_ColourBlind" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Colour-blind mode"
+options = PackedStringArray("Off", "Protanopia", "Deuteranopia", "Tritanopia")
+coming_soon = true
+
+[node name="Row_TextSize" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Text size"
+options = PackedStringArray("Small", "Normal", "Large")
+coming_soon = true
+
+[node name="Row_ReduceFlashing" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Reduce flashing effects"
+setting_key = "accessibility/reduce_flashing"
+
+[node name="Row_HighContrast" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "High-contrast HUD"
+coming_soon = true
+
+[node name="Sec_Motion" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "MOTION"
+
+[node name="Row_ReduceMotion" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Reduce screen shake and motion"
+setting_key = "accessibility/reduce_motion"
+
+[node name="Row_ResultSpeed" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Result screen animation speed"
+setting_key = "accessibility/result_speed"
+options = PackedStringArray("Normal", "Fast", "Skip")
+
+[node name="Page_Data" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Sec_Progress" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "PROGRESS"
+
+[node name="Row_Missions" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 5
+title = "Missions cleared"
+text_value = "-"
+
+[node name="Row_Stars" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 5
+title = "Stars earned"
+text_value = "-"
+
+[node name="Row_ResetProgress" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 6
+title = "Reset mission progress"
+text_value = "RESET"
+
+[node name="Row_ResetDefenders" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 6
+title = "Reset unlocked defenders"
+text_value = "RESET"
+coming_soon = true
+
+[node name="Sec_About" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "ABOUT"
+
+[node name="Row_Version" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 5
+title = "Version"
+text_value = "-"
+
+[node name="Row_Credits" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 5
+title = "Credits"
+text_value = "Show"
+coming_soon = true
+
+[node name="Row_Privacy" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 5
+title = "Privacy policy"
+text_value = "Open"
+coming_soon = true
+
+[node name="Footer" type="PanelContainer" parent="Root/Window/HBox/Main"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_footer")
+
+[node name="HBox" type="HBoxContainer" parent="Root/Window/HBox/Main/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 2
+
+[node name="Button_Reset" type="Button" parent="Root/Window/HBox/Main/Footer/HBox"]
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "RESET DEFAULTS"
+
+[node name="Button_Apply" type="Button" parent="Root/Window/HBox/Main/Footer/HBox"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+theme_type_variation = &"ButtonPrimary"
+theme_override_font_sizes/font_size = 22
+text = "APPLY"

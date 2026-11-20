@@ -605,6 +605,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "RESTART"
 
+[node name="Button_Settings" type="Button" parent="Screen/Panel_Pause/CenterContainer/PauseCard/VBoxContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(460, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SETTINGS"
+
 [node name="Button_Back" type="Button" parent="Screen/Panel_Pause/CenterContainer/PauseCard/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1762013094]
 custom_minimum_size = Vector2(460, 62)
 layout_mode = 2

@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+Settings="*res://Scripts/Managers/settings.gd"
 WebQuality="*res://Scripts/Platform/web_quality.gd"
 SceneManager="*res://Scripts/global_scene_manager.gd"
 GameManager="*res://Scripts/Managers/GameManager.gd"

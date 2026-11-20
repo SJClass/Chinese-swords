@@ -152,3 +152,15 @@ size_flags_vertical = 4
 text = "LEVELS"
 icon = ExtResource("5_play")
 expand_icon = false
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="UI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 84)
+custom_maximum_size = Vector2(-1, 84)
+layout_mode = 2
+alignment = 1
+
+[node name="Button_Settings" type="Button" parent="UI/Panel/VBoxContainer/HBoxContainer4"]
+custom_minimum_size = Vector2(460, 62)
+layout_mode = 2
+size_flags_vertical = 4
+text = "SETTINGS"
