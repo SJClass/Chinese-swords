@@ -19,7 +19,7 @@ extends PanelContainer
 ##   Label_state          defenders: in squad / tap to add / mission that unlocks it;
 ##                        enemies: what they attack
 ##   Panel0-status        corner badge, one of its pictures:
-##     TextureRect-lock            isEnabled false (locked)
+##     TextureRect-lock            isEnabled false (locked), or an enemy not in the mission
 ##     TextureRect-tick-unselect   isEnabled true, isSelected false
 ##     TextureRect-tick            isEnabled true, isSelected true
 ## Selecting: a tap or click on an unlocked card toggles its isSelected. It counts on
@@ -165,6 +165,14 @@ func is_enabled() -> bool:
 	return _entry.get(KEY_ENABLED) == true
 
 
+## Shown like a locked defender: a locked defender, or an enemy that doesn't come in
+## the chosen mission (its Count adds up to 0).
+func _is_disabled() -> bool:
+	if is_enemy():
+		return int(_info.get("mission_count", 0)) <= 0
+	return not is_enabled()
+
+
 func is_selected() -> bool:
 	return _entry.get(KEY_SELECTED) == true
 
@@ -213,7 +221,7 @@ func _apply_chip() -> void:
 ## Badge, card style, state and footer for isEnabled / isSelected (or, for enemies,
 ## whether they come in the mission).
 func _update_status() -> void:
-	var enabled := is_enabled() or is_enemy()
+	var enabled := not _is_disabled()
 	var selected := _ticked if is_enemy() else is_selected()
 	if lock_icon:
 		lock_icon.visible = not enabled
@@ -234,9 +242,13 @@ func _update_footer(enabled: bool, selected: bool) -> void:
 		var count := int(_info.get("mission_count", 0))
 		if cost_label:
 			cost_label.text = text_in_mission % count if _ticked and count > 0 else text_not_in_mission
+			if enabled:
+				cost_label.remove_theme_color_override("font_color")
+			else:
+				cost_label.add_theme_color_override("font_color", state_locked_color)
 		if state_label:
 			state_label.text = text_attacks % str(_entry.get(KEY_TARGET, "none")).to_upper()
-			state_label.add_theme_color_override("font_color", state_add_color)
+			state_label.add_theme_color_override("font_color", state_add_color if enabled else state_locked_color)
 		return
 	if cost_label:
 		cost_label.text = text_cost % format_number(_entry.get(KEY_COST))
@@ -257,7 +269,7 @@ func _update_footer(enabled: bool, selected: bool) -> void:
 func _update_style() -> void:
 	var style: StyleBox
 	if is_enemy():
-		style = style_enemy_in_mission if _ticked else style_enemy
+		style = style_enemy_in_mission if not _is_disabled() else (style_locked if style_locked else style_enemy)
 	elif not is_enabled():
 		style = style_locked
 	elif is_selected():
