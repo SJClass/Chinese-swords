@@ -509,9 +509,9 @@ setting_key = "gameplay/pause_on_focus_loss"
 layout_mode = 2
 kind = 3
 title = "Default battle speed"
+setting_key = "gameplay/battle_speed"
 description = "Speed each battle starts at."
 options = PackedStringArray("1x", "1.5x", "2x")
-coming_soon = true
 
 [node name="Row_ConfirmPlacing" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2

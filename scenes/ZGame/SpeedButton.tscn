@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game/speed_button.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/UI/HUD/play.svg" id="2_icon"]
+
+[node name="SpeedButton" type="Button"]
+z_index = 11
+custom_minimum_size = Vector2(150, 46)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -162.0
+offset_top = -51.0
+offset_right = -12.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Battle speed (SPACE)"
+theme_override_font_sizes/font_size = 22
+text = "1x"
+icon = ExtResource("2_icon")
+expand_icon = false
+script = ExtResource("1_script")

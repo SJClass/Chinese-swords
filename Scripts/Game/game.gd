@@ -142,6 +142,7 @@ func _ready() -> void:
 		push_warning("Game: result_screen (WinnigOrDefeat) is not set; the result has no Restart / Back.")
 	_track_defenders()
 	_connect_captured_panel()
+	_setup_battle_speed()
 	_setup_pause_menu()
 	if war_scene and war_scene.has_signal("game_finished"):
 		war_scene.connect("game_finished", _on_game_finished)
@@ -383,6 +384,7 @@ func show_game_result() -> void:
 	if result_shown:
 		return
 	result_shown = true
+	_set_time_scale(1.0)  # the result and unlock card play at normal speed
 	result_panel.visible = true
 	var stats := _mission_stats()
 	if game_winning and result_screen and result_screen.has_method("stars_for"):
@@ -795,7 +797,63 @@ func pause_game() -> void:
 	if get_tree().paused or result_shown or SceneManager.is_transitioning:
 		return
 	get_tree().paused = true
+	_set_time_scale(1.0)  # the pause menu animates at normal speed
 	_show_pause_panel()
+
+
+# --- Battle speed ----------------------------------------------------------------
+
+## The battle runs at `battle_speed` (Engine.time_scale): it starts at Settings
+## "Default battle speed" and SpeedButton / SPACE cycle 1x -> 1.5x -> 2x for this
+## battle only. Physics ticks rise by the same factor so each physics step stays as
+## short as at 1x. Paused, on the result screen and after leaving, it is 1x.
+var battle_speed := 1.0
+@onready var speed_button: Button = get_node_or_null("Screen/SpeedButton") as Button
+@onready var _base_physics_ticks: int = int(ProjectSettings.get_setting("physics/common/physics_ticks_per_second", 60))
+
+
+func _setup_battle_speed() -> void:
+	var settings := get_node_or_null(^"/root/Settings")
+	battle_speed = float(settings.call("battle_speed")) if settings else 1.0
+	if speed_button:
+		speed_button.pressed.connect(cycle_battle_speed)
+		MenuButtonFX.attach(speed_button)
+	_apply_battle_speed()
+
+
+## Next speed (1x -> 1.5x -> 2x -> 1x), for this battle only.
+func cycle_battle_speed() -> void:
+	if get_tree().paused or result_shown:
+		return
+	var speeds: Array[float] = [1.0, 1.5, 2.0]  # Settings.BATTLE_SPEEDS
+	var index := speeds.find(battle_speed)
+	battle_speed = float(speeds[(index + 1) % speeds.size()])
+	_apply_battle_speed()
+
+
+func _apply_battle_speed() -> void:
+	if speed_button:
+		speed_button.call("set_speed", battle_speed)
+	if get_tree().paused or result_shown:
+		return
+	_set_time_scale(battle_speed)
+
+
+func _set_time_scale(speed: float) -> void:
+	Engine.time_scale = speed
+	Engine.physics_ticks_per_second = maxi(1, roundi(_base_physics_ticks * speed))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
+		if not get_tree().paused and not result_shown:
+			get_viewport().set_input_as_handled()
+			cycle_battle_speed()
+
+
+## Leaving the battle (restart, back to menu): menus always run at normal speed.
+func _exit_tree() -> void:
+	_set_time_scale(1.0)
 
 
 ## Settings over the paused battle; closing it shows the pause menu again.
@@ -835,6 +893,7 @@ func resume_game() -> void:
 		return
 	_hide_pause_panel()
 	get_tree().paused = false
+	_apply_battle_speed()
 
 
 ## A completely fresh game.tscn. The game stays frozen during the fade; the

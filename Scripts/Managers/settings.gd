@@ -17,7 +17,7 @@ extends Node
 ##                   only once the player has changed them), particle amounts (quality x
 ##                   particles, for CPU/GPU particles entering the tree), screen shake,
 ##                   CapturedArea tiles and GroundMarks visibility
-##   gameplay/*      pause the battle when the app loses focus (game.gd)
+##   gameplay/*      pause the battle when the app loses focus, default battle speed (game.gd)
 ##   accessibility/* reduce flashing / motion, result screen animation speed
 
 signal changed(key: String, value: Variant)
@@ -46,6 +46,7 @@ const DEFAULTS := {
 	"display/captured_tiles": true,
 	"display/track_marks": true,
 	"gameplay/pause_on_focus_loss": true,
+	"gameplay/battle_speed": 0,      # BATTLE_SPEEDS index: what every battle starts at
 	"accessibility/reduce_flashing": false,
 	"accessibility/reduce_motion": false,
 	"accessibility/result_speed": 1,  # Normal, Fast, Skip
@@ -55,6 +56,7 @@ const FRAME_LIMITS: Array[int] = [30, 60, 120, 0]
 const QUALITY_PARTICLES: Array[float] = [0.5, 0.75, 1.0]
 const PARTICLES: Array[float] = [0.0, 0.5, 1.0]
 const RESULT_SPEEDS: Array[float] = [1.0, 1.5, 6.0]
+const BATTLE_SPEEDS: Array[float] = [1.0, 1.5, 2.0]
 
 const GROUP_CAPTURED := &"settings_captured_tiles"
 const GROUP_MARKS := &"settings_track_marks"
@@ -116,6 +118,11 @@ func shake_factor() -> float:
 
 func reduce_flashing() -> bool:
 	return bool(get_value("accessibility/reduce_flashing"))
+
+
+## The speed every battle starts at (game.gd; its speed button changes only that battle).
+func battle_speed() -> float:
+	return BATTLE_SPEEDS[clampi(int(get_value("gameplay/battle_speed")), 0, BATTLE_SPEEDS.size() - 1)]
 
 
 func result_animation_speed() -> float:

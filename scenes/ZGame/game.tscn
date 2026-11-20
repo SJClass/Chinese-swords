@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://dwqsytsi86ke" path="res://data/weapons/weapon_catalog.tres" id="8_4raj6"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/WinnigOrDefeat.tscn" id="9_result"]
 [ext_resource type="PackedScene" uid="uid://qmrxriaasjy5" path="res://scenes/ZGame/CapturedPanel.tscn" id="10_captured"]
+[ext_resource type="PackedScene" path="res://scenes/ZGame/SpeedButton.tscn" id="11_speed"]
 [ext_resource type="Texture2D" uid="uid://feksdo7clpn3" path="res://assets/UI/HUD/supply.svg" id="10_supply"]
 [ext_resource type="Texture2D" uid="uid://cohklq54jf0kt" path="res://assets/UI/HUD/skull.svg" id="11_skull"]
 
@@ -504,6 +505,8 @@ offset_left = 0.0
 offset_top = -50.0
 offset_right = 300.0
 offset_bottom = 0.0
+
+[node name="SpeedButton" parent="Screen" instance=ExtResource("11_speed")]
 
 [node name="Panel_result" type="Panel" parent="Screen" unique_id=605933305]
 visible = false
