@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://8p281n08gyni" path="res://Scripts/GameLevels/item_sub_level.gd" id="script_item"]
 [ext_resource type="Script" uid="uid://covkqcfld7k2b" path="res://Scripts/GameLevels/level_icon.gd" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/UI/Result/stat_enemies.svg" id="3_enemies"]
+[ext_resource type="Texture2D" path="res://assets/UI/Result/stat_deployed.svg" id="4_deployed"]
+[ext_resource type="Texture2D" path="res://assets/UI/Result/stat_lost.svg" id="5_lost"]
+[ext_resource type="Texture2D" path="res://assets/UI/Result/stat_captured.svg" id="6_captured"]
 
 [sub_resource type="StyleBoxFlat" id="Tile_cleared"]
 content_margin_left = 8.0
@@ -95,10 +99,20 @@ corner_detail = 1
 shadow_color = Color(0.9098, 0.6039, 0.0353, 0.5)
 shadow_size = 8
 
+[sub_resource type="StyleBoxFlat" id="Stat_chip"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.85)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+
 [node name="ItemSubLevel" type="PanelContainer"]
-custom_minimum_size = Vector2(168, 196)
+custom_minimum_size = Vector2(168, 236)
 offset_right = 168.0
-offset_bottom = 196.0
+offset_bottom = 236.0
 theme_override_styles/panel = SubResource("Tile_next")
 script = ExtResource("script_item")
 style_cleared = SubResource("Tile_cleared")
@@ -110,7 +124,7 @@ style_selected = SubResource("Tile_selected")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 alignment = 1
 
 [node name="Label_status" type="Label" parent="VBoxContainer"]
@@ -121,7 +135,7 @@ text = "NEXT"
 horizontal_alignment = 1
 
 [node name="Control_number" type="Control" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 
 [node name="Label_number" type="Label" parent="VBoxContainer/Control_number"]
@@ -132,7 +146,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 42
 text = "2-7"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -156,23 +170,130 @@ kind = 2
 
 [node name="HBoxContainer_stars" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 alignment = 1
 
 [node name="Star1" type="Control" parent="VBoxContainer/HBoxContainer_stars"]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 script = ExtResource("2_icon")
 kind = 1
 
 [node name="Star2" type="Control" parent="VBoxContainer/HBoxContainer_stars"]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 script = ExtResource("2_icon")
 kind = 1
 
 [node name="Star3" type="Control" parent="VBoxContainer/HBoxContainer_stars"]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 script = ExtResource("2_icon")
 kind = 1
+
+[node name="GridContainer_stats" type="GridContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="EnemiesDestroyed" type="PanelContainer" parent="VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Stat_chip")
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/GridContainer_stats/EnemiesDestroyed"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/GridContainer_stats/EnemiesDestroyed/HBox"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_enemies")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="VBoxContainer/GridContainer_stats/EnemiesDestroyed/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 16
+text = "-"
+vertical_alignment = 1
+
+[node name="DefendersDeployed" type="PanelContainer" parent="VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Stat_chip")
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/GridContainer_stats/DefendersDeployed"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/GridContainer_stats/DefendersDeployed/HBox"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_deployed")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="VBoxContainer/GridContainer_stats/DefendersDeployed/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 16
+text = "-"
+vertical_alignment = 1
+
+[node name="DefendersLost" type="PanelContainer" parent="VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Stat_chip")
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/GridContainer_stats/DefendersLost"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/GridContainer_stats/DefendersLost/HBox"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_lost")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="VBoxContainer/GridContainer_stats/DefendersLost/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 16
+text = "-"
+vertical_alignment = 1
+
+[node name="GroundCaptured" type="PanelContainer" parent="VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Stat_chip")
+
+[node name="HBox" type="HBoxContainer" parent="VBoxContainer/GridContainer_stats/GroundCaptured"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/GridContainer_stats/GroundCaptured/HBox"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("6_captured")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="VBoxContainer/GridContainer_stats/GroundCaptured/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 16
+text = "-"
+vertical_alignment = 1

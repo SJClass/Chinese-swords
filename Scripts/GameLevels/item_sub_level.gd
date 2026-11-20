@@ -7,6 +7,9 @@ extends PanelContainer
 ##   Label_number   "2-7" (hidden while sealed; Lock shows in its place)
 ##   Lock           LevelIcon
 ##   Star1..Star3   LevelIcons: filled for the stars earned
+##   GridContainer_stats  the saved victory debrief, one chip each (Icon + Value):
+##                  EnemiesDestroyed, DefendersDeployed, DefendersLost, GroundCaptured
+##                  (%); "-" while the mission isn't completed or has no saved stats
 ## States (decided by the page from IsCompleted):
 ##   CLEARED  done, with its stars
 ##   NEXT     the mission to play now
@@ -58,6 +61,7 @@ var is_selected := false
 @onready var number_label: Label = find_child("Label_number", true, false) as Label
 @onready var lock_icon: CanvasItem = find_child("Lock", true, false) as CanvasItem
 @onready var stars_row: CanvasItem = find_child("HBoxContainer_stars", true, false) as CanvasItem
+@onready var stats_grid: CanvasItem = find_child("GridContainer_stats", true, false) as CanvasItem
 
 var _stars: Array[Control] = []
 var _selected_style: StyleBoxFlat
@@ -158,7 +162,24 @@ func _apply() -> void:
 		_stars[i].set("kind", LevelIcon.Kind.STAR_FILLED if i < earned else LevelIcon.Kind.STAR_EMPTY)
 	if stars_row:
 		stars_row.modulate = sealed_modulate if sealed else Color.WHITE
+	if stats_grid:
+		stats_grid.modulate = sealed_modulate if sealed else Color.WHITE
+	_show_victory_stats()
 	_apply_style()
+
+
+## The four debrief chips: the saved values, or "-" when there is nothing to show
+## (not completed, or all four 0: cleared before stats were saved).
+func _show_victory_stats() -> void:
+	if stats_grid == null:
+		return
+	var stats: Dictionary = sub_level_data.get("victory_stats", {})
+	var has_stats: bool = sub_level_data.get("is_completed", false) and stats.values().any(func(v): return int(v) > 0)
+	for key in GameLevelData.VICTORY_STAT_KEYS:
+		var chip := stats_grid.find_child(key, false, false)
+		var value := chip.find_child("Value", true, false) as Label if chip else null
+		if value:
+			value.text = (str(int(stats.get(key, 0))) + ("%" if key == GameLevelData.KEY_GROUND_CAPTURED else "")) if has_stats else "-"
 
 
 func _apply_style() -> void:
