@@ -1,46 +1,90 @@
 [gd_scene format=3]
-
 [ext_resource type="Script" path="res://Scripts/Settings/settings_page.gd" id="1_page"]
 [ext_resource type="PackedScene" path="res://scenes/Settings/SettingRow.tscn" id="2_row"]
 [ext_resource type="PackedScene" uid="uid://cxvbqtpkoih2w" path="res://scenes/CommonBackground/CommonBackground.tscn" id="3_bg"]
 [ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" path="res://assets/UI/Settings/tab_audio.svg" id="t_audio"]
+[ext_resource type="Texture2D" path="res://assets/UI/Settings/tab_display.svg" id="t_display"]
+[ext_resource type="Texture2D" path="res://assets/UI/Settings/tab_gameplay.svg" id="t_gameplay"]
+[ext_resource type="Texture2D" path="res://assets/UI/Settings/tab_controls.svg" id="t_controls"]
+[ext_resource type="Texture2D" path="res://assets/UI/Settings/tab_accessibility.svg" id="t_accessibility"]
+[ext_resource type="Texture2D" path="res://assets/UI/Settings/tab_data.svg" id="t_data"]
 
 [sub_resource type="StyleBoxFlat" id="Style_window"]
-bg_color = Color(0.078, 0.071, 0.047, 0.95)
-border_width_top = 3
-border_color = Color(0.96, 0.655, 0.102, 1)
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.0824, 0.0706, 0.0392, 0.94)
+border_width_left = 3
+border_width_top = 4
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4314, 0.502, 0.2588, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
+corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Style_tab"]
-content_margin_left = 22.0
+content_margin_left = 18.0
 content_margin_top = 10.0
-content_margin_right = 12.0
+content_margin_right = 14.0
 content_margin_bottom = 10.0
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 4
-border_color = Color(0, 0, 0, 0)
+bg_color = Color(0.1216, 0.1255, 0.0863, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 12
+corner_radius_bottom_right = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Style_tab_hover"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2392, 0.2588, 0.1412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7608, 0.6588, 0.4196, 1)
+corner_radius_top_left = 12
+corner_radius_bottom_right = 12
+corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="Style_tab_on"]
-content_margin_left = 22.0
+content_margin_left = 18.0
 content_margin_top = 10.0
-content_margin_right = 12.0
+content_margin_right = 14.0
 content_margin_bottom = 10.0
-bg_color = Color(0.96, 0.655, 0.102, 0.09)
-border_width_left = 4
-border_color = Color(0.96, 0.655, 0.102, 1)
+bg_color = Color(0.2745, 0.2353, 0.0784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 12
+corner_radius_bottom_right = 12
+corner_detail = 1
 
 [sub_resource type="StyleBoxLine" id="Style_vline"]
-color = Color(0.227, 0.216, 0.173, 1)
+color = Color(0.3098, 0.3176, 0.1686, 1)
 thickness = 2
 vertical = true
 
 [sub_resource type="StyleBoxFlat" id="Style_footer"]
 content_margin_left = 24.0
-content_margin_top = 12.0
+content_margin_top = 14.0
 content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(0.078, 0.071, 0.047, 1)
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
 border_width_top = 2
-border_color = Color(0.227, 0.216, 0.173, 1)
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+
+[sub_resource type="ButtonGroup" id="Tabs_group"]
 
 [node name="Settings" type="CanvasLayer"]
 process_mode = 3
@@ -71,12 +115,12 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 60.0
-offset_top = 40.0
+offset_top = 30.0
 offset_right = -60.0
 offset_bottom = 110.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 28
 
 [node name="Button_Back" type="Button" parent="Root/Header"]
 custom_minimum_size = Vector2(220, 62)
@@ -84,24 +128,27 @@ layout_mode = 2
 size_flags_vertical = 4
 text = "‹ BACK"
 
-[node name="Title" type="RichTextLabel" parent="Root/Header"]
-custom_minimum_size = Vector2(430, 70)
+[node name="Titles" type="VBoxContainer" parent="Root/Header"]
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
-theme_override_fonts/normal_font = ExtResource("4_font")
-theme_override_fonts/bold_font = ExtResource("4_font")
-theme_override_font_sizes/normal_font_size = 60
-theme_override_font_sizes/bold_font_size = 60
-bbcode_enabled = true
-text = "[b]WAR [color=#e89a09]FIELD[/color][/b]"
-scroll_active = false
-vertical_alignment = 1
+theme_override_constants/separation = 0
 
-[node name="Label_Settings" type="Label" parent="Root/Header"]
+[node name="Label_title" type="Label" parent="Root/Header/Titles"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "|  SETTINGS"
-vertical_alignment = 1
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_outline_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 42
+text = "SETTINGS"
+
+[node name="Label_subtitle" type="Label" parent="Root/Header/Titles"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/font_outline_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 18
+text = "Changes apply at once. APPLY saves them for next time."
 
 [node name="Window" type="PanelContainer" parent="Root"]
 layout_mode = 1
@@ -109,9 +156,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 60.0
-offset_top = 140.0
+offset_top = 134.0
 offset_right = -60.0
-offset_bottom = -50.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("Style_window")
@@ -121,84 +168,157 @@ layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="Tabs" type="VBoxContainer" parent="Root/Window/HBox"]
-custom_minimum_size = Vector2(340, 0)
+custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 10
 
 [node name="Tab_Audio" type="Button" parent="Root/Window/HBox/Tabs"]
-custom_minimum_size = Vector2(0, 58)
+custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_normal_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/icon_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/icon_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_constants/h_separation = 16
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("Style_tab")
-theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab_hover")
 theme_override_styles/focus = SubResource("Style_tab")
 theme_override_styles/pressed = SubResource("Style_tab_on")
-theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+toggle_mode = true
+button_group = SubResource("Tabs_group")
 text = "AUDIO"
+icon = ExtResource("t_audio")
 alignment = 0
 
 [node name="Tab_Display" type="Button" parent="Root/Window/HBox/Tabs"]
-custom_minimum_size = Vector2(0, 58)
+custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_normal_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/icon_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/icon_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_constants/h_separation = 16
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("Style_tab")
-theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab_hover")
 theme_override_styles/focus = SubResource("Style_tab")
 theme_override_styles/pressed = SubResource("Style_tab_on")
-theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+toggle_mode = true
+button_group = SubResource("Tabs_group")
 text = "DISPLAY"
+icon = ExtResource("t_display")
 alignment = 0
 
 [node name="Tab_Gameplay" type="Button" parent="Root/Window/HBox/Tabs"]
-custom_minimum_size = Vector2(0, 58)
+custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_normal_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/icon_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/icon_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_constants/h_separation = 16
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("Style_tab")
-theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab_hover")
 theme_override_styles/focus = SubResource("Style_tab")
 theme_override_styles/pressed = SubResource("Style_tab_on")
-theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+toggle_mode = true
+button_group = SubResource("Tabs_group")
 text = "GAMEPLAY"
+icon = ExtResource("t_gameplay")
 alignment = 0
 
 [node name="Tab_Controls" type="Button" parent="Root/Window/HBox/Tabs"]
-custom_minimum_size = Vector2(0, 58)
+custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_normal_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/icon_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/icon_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_constants/h_separation = 16
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("Style_tab")
-theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab_hover")
 theme_override_styles/focus = SubResource("Style_tab")
 theme_override_styles/pressed = SubResource("Style_tab_on")
-theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+toggle_mode = true
+button_group = SubResource("Tabs_group")
 text = "CONTROLS"
+icon = ExtResource("t_controls")
 alignment = 0
 
 [node name="Tab_Accessibility" type="Button" parent="Root/Window/HBox/Tabs"]
-custom_minimum_size = Vector2(0, 58)
+custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_normal_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/icon_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/icon_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_constants/h_separation = 16
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("Style_tab")
-theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab_hover")
 theme_override_styles/focus = SubResource("Style_tab")
 theme_override_styles/pressed = SubResource("Style_tab_on")
-theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+toggle_mode = true
+button_group = SubResource("Tabs_group")
 text = "ACCESSIBILITY"
+icon = ExtResource("t_accessibility")
 alignment = 0
 
 [node name="Tab_Data" type="Button" parent="Root/Window/HBox/Tabs"]
-custom_minimum_size = Vector2(0, 58)
+custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_normal_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_colors/icon_hover_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/icon_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_constants/h_separation = 16
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("Style_tab")
-theme_override_styles/hover = SubResource("Style_tab")
+theme_override_styles/hover = SubResource("Style_tab_hover")
 theme_override_styles/focus = SubResource("Style_tab")
 theme_override_styles/pressed = SubResource("Style_tab_on")
-theme_override_styles/hover_pressed = SubResource("Style_tab_on")
+toggle_mode = true
+button_group = SubResource("Tabs_group")
 text = "DATA"
+icon = ExtResource("t_data")
 alignment = 0
 
 [node name="Separator" type="VSeparator" parent="Root/Window/HBox"]
 layout_mode = 2
+theme_override_constants/separation = 36
 theme_override_styles/separator = SubResource("Style_vline")
 
 [node name="Main" type="VBoxContainer" parent="Root/Window/HBox"]
@@ -221,7 +341,7 @@ theme_override_constants/margin_bottom = 16
 
 [node name="Page_Audio" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="Sec_Volume" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
 layout_mode = 2
@@ -232,24 +352,28 @@ title = "VOLUME"
 layout_mode = 2
 kind = 1
 title = "Master volume"
+description = "Overall volume of the game."
 setting_key = "audio/master"
 
 [node name="Row_Music" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 1
 title = "Music"
+description = "Menu and battle music."
 setting_key = "audio/music"
 
 [node name="Row_Sfx" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 1
 title = "Sound effects"
+description = "Weapons, explosions and vehicles."
 setting_key = "audio/sfx"
 
 [node name="Row_Ui" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 1
 title = "Interface sounds"
+description = "Button clicks and menu sounds."
 setting_key = "audio/ui"
 
 [node name="Sec_Options" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
@@ -261,23 +385,26 @@ title = "OPTIONS"
 layout_mode = 2
 kind = 2
 title = "Mute when the game is in the background"
+description = "Silence the game while you're in another app."
 setting_key = "audio/mute_in_background"
 
 [node name="Row_BattleMusic" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Music during battles"
+description = "Keep the soundtrack playing during missions."
 setting_key = "audio/battle_music"
 
 [node name="Row_StarWarning" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Warning sound when a star is lost"
+description = "Alert sound when captured ground costs you a star."
 setting_key = "audio/star_warning"
 
 [node name="Page_Display" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="Sec_Screen" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
 layout_mode = 2
@@ -289,6 +416,7 @@ desktop_only = true
 layout_mode = 2
 kind = 3
 title = "Window mode"
+description = "Windowed, fullscreen or borderless."
 setting_key = "display/window_mode"
 options = PackedStringArray("Windowed", "Fullscreen", "Borderless")
 desktop_only = true
@@ -297,6 +425,7 @@ desktop_only = true
 layout_mode = 2
 kind = 3
 title = "Resolution (windowed)"
+description = "Window size when the game runs in a window."
 setting_key = "display/resolution"
 options = PackedStringArray("1280x720", "1600x900", "1920x1080", "Native")
 desktop_only = true
@@ -305,6 +434,7 @@ desktop_only = true
 layout_mode = 2
 kind = 2
 title = "V-Sync"
+description = "Matches the frame rate to your screen to stop tearing."
 setting_key = "display/vsync"
 desktop_only = true
 
@@ -312,6 +442,7 @@ desktop_only = true
 layout_mode = 2
 kind = 3
 title = "Frame rate limit"
+description = "Highest frame rate the game draws."
 setting_key = "display/frame_limit"
 options = PackedStringArray("30", "60", "120", "Unlimited")
 desktop_only = true
@@ -325,6 +456,7 @@ title = "QUALITY"
 layout_mode = 2
 kind = 3
 title = "Graphics quality"
+description = "Lower settings use fewer effect particles."
 setting_key = "display/quality"
 options = PackedStringArray("Low", "Medium", "High")
 
@@ -332,6 +464,7 @@ options = PackedStringArray("Low", "Medium", "High")
 layout_mode = 2
 kind = 3
 title = "Particle effects"
+description = "Smoke, sparks and explosion particles."
 setting_key = "display/particles"
 options = PackedStringArray("Off", "Low", "High")
 
@@ -339,64 +472,73 @@ options = PackedStringArray("Off", "Low", "High")
 layout_mode = 2
 kind = 1
 title = "Screen shake"
+description = "How strongly the screen shakes on blasts."
 setting_key = "display/screen_shake"
 
 [node name="Row_CapturedTiles" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Show captured area tiles"
+description = "Highlight the ground enemies have captured."
 setting_key = "display/captured_tiles"
 
 [node name="Row_TrackMarks" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Show tyre and track marks"
+description = "Tyre and track marks left on the battlefield."
 setting_key = "display/track_marks"
 
 [node name="Page_Gameplay" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="Sec_Battle" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 0
 title = "BATTLE"
 
-[node name="Row_BattleSpeed" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
-layout_mode = 2
-kind = 3
-title = "Default battle speed"
-options = PackedStringArray("1x", "1.5x", "2x")
-coming_soon = true
-
 [node name="Row_PauseOnFocus" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Pause when the app loses focus"
+description = "Pause the battle when you switch to another app."
 setting_key = "gameplay/pause_on_focus_loss"
+
+[node name="Row_BattleSpeed" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Default battle speed"
+description = "Speed each battle starts at."
+options = PackedStringArray("1x", "1.5x", "2x")
+coming_soon = true
 
 [node name="Row_ConfirmPlacing" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Confirm before placing a defender"
+description = "Ask before a defender is placed."
 coming_soon = true
 
 [node name="Row_DefenderRange" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Show defender range while placing"
+description = "Show how far a defender reaches while you place it."
 coming_soon = true
 
 [node name="Row_HealthBars" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Show enemy health bars"
+description = "Health bars above enemy units."
 coming_soon = true
 
 [node name="Row_DamageNumbers" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Show damage numbers"
+description = "Damage shown as numbers on hits."
 coming_soon = true
 
 [node name="Sec_Help" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
@@ -408,18 +550,20 @@ title = "HELP"
 layout_mode = 2
 kind = 2
 title = "Tutorial hints"
+description = "Tips for new players in the first missions."
 coming_soon = true
 
 [node name="Row_Language" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 3
 title = "Language"
+description = "Language of the game's text."
 options = PackedStringArray("English", "Espanol", "Francais", "Deutsch")
 coming_soon = true
 
 [node name="Page_Controls" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="Sec_Keyboard" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
 layout_mode = 2
@@ -430,6 +574,7 @@ title = "KEYBOARD AND MOUSE"
 layout_mode = 2
 kind = 4
 title = "Pause / menu"
+description = "Open the pause menu."
 text_value = "ESC"
 coming_soon = true
 
@@ -437,6 +582,7 @@ coming_soon = true
 layout_mode = 2
 kind = 4
 title = "Cancel placement"
+description = "Cancel the defender you're placing."
 text_value = "RIGHT CLICK"
 coming_soon = true
 
@@ -444,6 +590,7 @@ coming_soon = true
 layout_mode = 2
 kind = 4
 title = "Next battle speed"
+description = "Switch to the next battle speed."
 text_value = "SPACE"
 coming_soon = true
 
@@ -451,6 +598,7 @@ coming_soon = true
 layout_mode = 2
 kind = 4
 title = "Select defender 1 to 8"
+description = "Pick a defender from the weapon menu."
 text_value = "1 - 8"
 coming_soon = true
 
@@ -458,6 +606,7 @@ coming_soon = true
 layout_mode = 2
 kind = 4
 title = "Toggle captured tiles"
+description = "Show or hide the captured ground tiles."
 text_value = "C"
 coming_soon = true
 
@@ -470,34 +619,45 @@ title = "TOUCH"
 layout_mode = 2
 kind = 1
 title = "Drag sensitivity"
+description = "How far a touch moves before it counts as a drag."
 coming_soon = true
 
 [node name="Row_Vibration" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "Vibration on hits and alerts"
+description = "Short vibrations on phones."
 coming_soon = true
 
 [node name="Row_PlaceBy" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Controls" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 3
 title = "Place defender by"
+description = "Drag a defender onto the field, or tap it and then the spot."
 options = PackedStringArray("Drag and drop", "Tap then tap")
 coming_soon = true
 
 [node name="Page_Accessibility" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="Sec_Visual" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 0
 title = "VISUAL"
 
+[node name="Row_ReduceFlashing" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Reduce flashing effects"
+description = "Softer explosions and fewer screen flashes."
+setting_key = "accessibility/reduce_flashing"
+
 [node name="Row_ColourBlind" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 3
 title = "Colour-blind mode"
+description = "Adjust colours for colour-blind players."
 options = PackedStringArray("Off", "Protanopia", "Deuteranopia", "Tritanopia")
 coming_soon = true
 
@@ -505,19 +665,15 @@ coming_soon = true
 layout_mode = 2
 kind = 3
 title = "Text size"
+description = "Size of the game's text."
 options = PackedStringArray("Small", "Normal", "Large")
 coming_soon = true
-
-[node name="Row_ReduceFlashing" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
-layout_mode = 2
-kind = 2
-title = "Reduce flashing effects"
-setting_key = "accessibility/reduce_flashing"
 
 [node name="Row_HighContrast" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 2
 title = "High-contrast HUD"
+description = "Stronger colours for the battle HUD."
 coming_soon = true
 
 [node name="Sec_Motion" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
@@ -529,18 +685,20 @@ title = "MOTION"
 layout_mode = 2
 kind = 2
 title = "Reduce screen shake and motion"
+description = "Turns off screen shake and calms motion effects."
 setting_key = "accessibility/reduce_motion"
 
 [node name="Row_ResultSpeed" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 3
 title = "Result screen animation speed"
+description = "How fast the victory and defeat screen plays."
 setting_key = "accessibility/result_speed"
 options = PackedStringArray("Normal", "Fast", "Skip")
 
 [node name="Page_Data" type="VBoxContainer" parent="Root/Window/HBox/Main/Scroll/Pages"]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="Sec_Progress" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
 layout_mode = 2
@@ -551,24 +709,28 @@ title = "PROGRESS"
 layout_mode = 2
 kind = 5
 title = "Missions cleared"
+description = "Missions finished across all stages."
 text_value = "-"
 
 [node name="Row_Stars" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 5
 title = "Stars earned"
+description = "Stars earned across all stages."
 text_value = "-"
 
 [node name="Row_ResetProgress" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 6
 title = "Reset mission progress"
+description = "Clears every mission result and star. This can't be undone."
 text_value = "RESET"
 
 [node name="Row_ResetDefenders" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 6
 title = "Reset unlocked defenders"
+description = "Locks the defenders that missions unlocked."
 text_value = "RESET"
 coming_soon = true
 
@@ -581,12 +743,14 @@ title = "ABOUT"
 layout_mode = 2
 kind = 5
 title = "Version"
+description = "The game build you're running."
 text_value = "-"
 
 [node name="Row_Credits" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Data" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 5
 title = "Credits"
+description = "The people who made the game."
 text_value = "Show"
 coming_soon = true
 
@@ -594,6 +758,7 @@ coming_soon = true
 layout_mode = 2
 kind = 5
 title = "Privacy policy"
+description = "How the game handles your data."
 text_value = "Open"
 coming_soon = true
 

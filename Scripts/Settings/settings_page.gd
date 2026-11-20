@@ -12,8 +12,6 @@ extends CanvasLayer
 
 const SCENE := "res://scenes/Settings/Settings.tscn"
 const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
-const TAB_ON := Color(0.96, 0.655, 0.102)
-const TAB_OFF := Color(0.663, 0.643, 0.576)
 ## Tab -> the Settings section RESET DEFAULTS restores ("" = nothing to reset).
 const SECTIONS := {"Audio": "audio", "Display": "display", "Gameplay": "gameplay", "Controls": "", "Accessibility": "accessibility", "Data": ""}
 
@@ -39,6 +37,7 @@ func _ready() -> void:
 			button.toggle_mode = true
 			button.focus_mode = Control.FOCUS_NONE
 			button.pressed.connect(show_tab.bind(tab_name))
+			button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button_back.pressed.connect(close)
 	button_reset.pressed.connect(_reset_tab)
 	button_apply.pressed.connect(_apply)
@@ -64,11 +63,7 @@ func show_tab(tab_name: String) -> void:
 	for button in tabs.get_children():
 		if button is Button:
 			var on: bool = button.name == "Tab_" + tab_name
-			button.set_pressed_no_signal(on)
-			button.add_theme_color_override("font_color", TAB_ON if on else TAB_OFF)
-			button.add_theme_color_override("font_hover_color", TAB_ON)
-			button.add_theme_color_override("font_pressed_color", TAB_ON)
-			button.add_theme_color_override("font_hover_pressed_color", TAB_ON)
+			button.set_pressed_no_signal(on)  # its looks per state are in the scene
 	button_reset.disabled = SECTIONS.get(tab_name, "") == ""
 	scroll.scroll_vertical = 0
 
