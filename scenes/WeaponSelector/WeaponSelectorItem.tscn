@@ -6,116 +6,459 @@
 [ext_resource type="Texture2D" uid="uid://d0iv520tgy5cg" path="res://assets/Icons-stages/lock.png" id="3_x5qo1"]
 [ext_resource type="Texture2D" uid="uid://dqbjsy36ssup1" path="res://assets/Icons-stages/checked.png" id="5_b0yof"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fg6q4"]
-bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.46666667, 0.54901963, 0.56078434, 0.57254905)
-corner_radius_top_right = 50
-corner_radius_bottom_left = 50
+[sub_resource type="StyleBoxFlat" id="Card_available"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4314, 0.502, 0.2588, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
-bg_color = Color(0.46666667, 0.54901963, 0.56078434, 0.57254905)
+[sub_resource type="StyleBoxFlat" id="Card_hover"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2392, 0.2588, 0.1412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Card_selected"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2745, 0.2353, 0.0784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9529, 0.698, 0.2275, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 1
+shadow_color = Color(0.9098, 0.6039, 0.0353, 0.35)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="Card_locked"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1216, 0.1255, 0.0863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Card_enemy_in_mission"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2, 0.1255, 0.0863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7529, 0.2235, 0.1686, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Card_enemy"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1412, 0.1451, 0.102, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_ground"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.5922, 0.7686, 0.349, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_air"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.4706, 0.651, 0.7843, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_both"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_none"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.6627, 0.6392, 0.498, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Rank_tag"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.6)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-corner_radius_top_left = 30
-corner_radius_bottom_right = 30
+border_color = Color(0.7608, 0.6588, 0.4196, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 corner_detail = 1
 
-[node name="WeaponSelectorItem" type="Panel" unique_id=1800950954]
-custom_minimum_size = Vector2(290, 400)
-offset_right = 290.0
-offset_bottom = 400.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_fg6q4")
+[sub_resource type="StyleBoxFlat" id="Bar_background"]
+bg_color = Color(0.1098, 0.0902, 0.0392, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_fill"]
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="Badge_empty"]
+
+[node name="WeaponSelectorItem" type="PanelContainer"]
+custom_minimum_size = Vector2(270, 300)
+custom_maximum_size = Vector2(270, 300)
+offset_right = 270.0
+offset_bottom = 300.0
+theme_override_styles/panel = SubResource("Card_available")
 script = ExtResource("1_wnscu")
+style_available = SubResource("Card_available")
+style_hover = SubResource("Card_hover")
+style_selected = SubResource("Card_selected")
+style_locked = SubResource("Card_locked")
+style_enemy_in_mission = SubResource("Card_enemy_in_mission")
+style_enemy = SubResource("Card_enemy")
+chip_ground = SubResource("Chip_ground")
+chip_air = SubResource("Chip_air")
+chip_both = SubResource("Chip_both")
+chip_none = SubResource("Chip_none")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=941499603]
-custom_minimum_size = Vector2(195, 400)
-layout_mode = 0
-offset_right = 288.0
-offset_bottom = 390.0
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1155248683]
+[node name="HBoxContainer_tags" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label_target" type="Label" parent="VBoxContainer/HBoxContainer_tags"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Chip_ground")
+text = "GROUND"
+vertical_alignment = 1
+
+[node name="Label_rank" type="Label" parent="VBoxContainer/HBoxContainer_tags"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Rank_tag")
+text = "R1"
+vertical_alignment = 1
+
+[node name="Control_art" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 108)
 layout_mode = 2
 
-[node name="Label_title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=721026205]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-theme_override_font_sizes/font_size = 20
-text = "A fixed gun that guards one direction."
-text_overrun_behavior = 6
-
-[node name="Label-space2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=738341313]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1538768368]
-custom_minimum_size = Vector2(0, 200)
-custom_maximum_size = Vector2(-1, 200)
-layout_mode = 2
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Control_art"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_x5qo1")
-expand_mode = 4
+expand_mode = 1
 stretch_mode = 5
 
-[node name="Label-space3" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1016456526]
+[node name="Label_title" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_outline_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "MG Nest"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="VBoxContainer_stats" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="HBoxContainer_damage" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_stats"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label_caption" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_damage"]
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "DMG"
+
+[node name="ProgressBar_damage" type="ProgressBar" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_damage"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_damage" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_damage"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 15
+text = "8"
+horizontal_alignment = 2
+
+[node name="HBoxContainer_range" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_stats"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label_caption" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_range"]
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "RANGE"
+
+[node name="ProgressBar_range" type="ProgressBar" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_range"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_range" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_range"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 15
+text = "360"
+horizontal_alignment = 2
+
+[node name="HBoxContainer_health" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_stats"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label_caption" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_health"]
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "HP"
+
+[node name="ProgressBar_health" type="ProgressBar" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_health"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_health" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_health"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 15
+text = "220"
+horizontal_alignment = 2
+
+[node name="HBoxContainer_prep" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_stats"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label_caption" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_prep"]
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "PREP"
+
+[node name="ProgressBar_prep" type="ProgressBar" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_prep"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_prep" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_prep"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 15
+text = "8s"
+horizontal_alignment = 2
+
+[node name="HBoxContainer_footer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 6
+
+[node name="Label_cost" type="Label" parent="VBoxContainer/HBoxContainer_footer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 15
+text = "SUPPLY 440"
+vertical_alignment = 1
+
+[node name="Label_state" type="Label" parent="VBoxContainer/HBoxContainer_footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "TAP TO ADD"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Overlay" type="Control" parent="."]
+layout_mode = 2
+
+[node name="Panel0-status" type="Panel" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -34.0
+offset_top = -4.0
+offset_right = 2.0
+offset_bottom = 32.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("Badge_empty")
+
+[node name="TextureRect-lock" type="TextureRect" parent="Overlay/Panel0-status"]
 visible = false
-layout_mode = 2
-
-[node name="Label-Rank" type="Label" parent="MarginContainer/VBoxContainer" unique_id=251618545]
-layout_mode = 2
-text = "RANK - "
-
-[node name="Label-health" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1295882663]
-layout_mode = 2
-text = "Health -"
-
-[node name="Label_creation_time" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1056120555]
-layout_mode = 2
-text = "Creation Time -"
-
-[node name="Panel0-status" type="Panel" parent="." unique_id=1535678313]
-layout_mode = 0
-offset_left = 87.0
-offset_top = 129.0
-offset_right = 212.0
-offset_bottom = 254.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
-
-[node name="TextureRect-lock" type="TextureRect" parent="Panel0-status" unique_id=937093150]
-layout_mode = 0
-offset_left = 13.0
-offset_top = 12.0
-offset_right = 115.0
-offset_bottom = 114.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_x5qo1")
-expand_mode = 5
+expand_mode = 1
 stretch_mode = 5
 
-[node name="TextureRect-tick-unselect" type="TextureRect" parent="Panel0-status" unique_id=1789680059]
-layout_mode = 0
-offset_left = 13.0
-offset_top = 12.0
-offset_right = 115.0
-offset_bottom = 114.0
+[node name="TextureRect-tick-unselect" type="TextureRect" parent="Overlay/Panel0-status"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_u1ndr")
-expand_mode = 5
+expand_mode = 1
 stretch_mode = 5
 
-[node name="TextureRect-tick" type="TextureRect" parent="Panel0-status" unique_id=57254124]
-layout_mode = 0
-offset_left = 13.0
-offset_top = 12.0
-offset_right = 115.0
-offset_bottom = 114.0
+[node name="TextureRect-tick" type="TextureRect" parent="Overlay/Panel0-status"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("5_b0yof")
-expand_mode = 5
+expand_mode = 1
 stretch_mode = 5

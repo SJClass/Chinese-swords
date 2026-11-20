@@ -537,7 +537,6 @@ size_flags_vertical = 3
 layout_mode = 1
 
 [node name="Panel_Pause" type="Panel" parent="Screen" unique_id=902267816]
-visible = false
 z_index = 21
 anchors_preset = 15
 anchor_right = 1.0
