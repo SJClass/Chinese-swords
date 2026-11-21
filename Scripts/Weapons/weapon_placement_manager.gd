@@ -146,6 +146,7 @@ func _ready() -> void:
 		_rule_allowed_tile_type,
 		_rule_not_occupied,
 		_rule_not_blocked,
+		_rule_not_captured,
 	]
 	var has_grid := _resolve_scene_references()
 	_connect_budget()
@@ -747,6 +748,26 @@ func _rule_not_occupied(data: WeaponData, tiles: Array[Vector2i]) -> String:
 	return ""
 
 
+## Defenders that may be placed on captured ground (and that clear none of it).
+const CAPTURED_GROUND_DEFENDERS := ["Mine.tscn", "GroundMissile.tscn", "GroundMissileHeavy.tscn"]
+
+
+## Mine, GroundMissile and GroundMissileHeavy work on captured ground (by scene file).
+func _works_on_captured_ground(data: WeaponData) -> bool:
+	return data != null and data.weapon_scene != null \
+		and String(data.weapon_scene.resource_path).get_file() in CAPTURED_GROUND_DEFENDERS
+
+
+## Every other defender needs ground the enemy hasn't captured (CapturedArea).
+func _rule_not_captured(data: WeaponData, tiles: Array[Vector2i]) -> String:
+	if not is_instance_valid(_captured_area) or _works_on_captured_ground(data):
+		return ""
+	for tile in tiles:
+		if _captured_area.is_captured(tile):
+			return "captured ground"
+	return ""
+
+
 func _rule_not_blocked(data: WeaponData, tiles: Array[Vector2i]) -> String:
 	var rules := data.get_rules()
 	if not rules.check_physics_blockers or rules.ignore_occupancy:
@@ -850,7 +871,8 @@ func _place_weapon(data: WeaponData, tile: Vector2i) -> Node2D:
 	container.add_child(weapon)
 	if data.get_rules().occupies_tiles:
 		_register_occupied_tile(_footprint_tiles(data, tile), weapon)
-	if is_instance_valid(_captured_area):
+	# Takes back the ground around it (Rank reach); the captured-ground weapons don't.
+	if is_instance_valid(_captured_area) and not _works_on_captured_ground(data):
 		_captured_area.release_around(_footprint_tiles(data, tile), weapon)
 	_consume_weapon(data)
 	_activate_weapon(weapon)

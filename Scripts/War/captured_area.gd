@@ -6,7 +6,9 @@ extends Node2D
 ## tile, TileHighlight). A captured tile stays red until a defender clears it:
 ## WeaponPlacementManager calls release_around() with each placed defender, which
 ## frees a square around its footprint whose reach comes from the defender's Rank
-## (the same Rank - 1 rule as the enemies, on every side: Rank 5 clears 9x9).
+## (tiles_for_rank, the same rule as the enemies, on every side: Rank 1 clears 1 tile
+## around it, Rank 2-3 two, Rank 4+ three). Mine, GroundMissile and
+## GroundMissileHeavy clear nothing (WeaponPlacementManager doesn't call it for them).
 ##
 ## WeaponPlacementManager creates it inside WarGround, right after GroundMarks, at the
 ## default z_index: WarGround's own tiles are drawn first and every unit (a later child)
@@ -14,10 +16,10 @@ extends Node2D
 ## unit. Ground
 ## enemies are found the same way GroundMarks finds them: group "player", minus the
 ## "air_enemy" group and units with is_air_unit = true. An enemy's tile (the one its
-## centre is on) is the centre of the area it captures: Rank - 1 tiles (at least 1)
-## on both sides and behind, Rank from GameLevels.json ("enemies"), so Rank 1 and 2
-## reach 1 tile and Rank 5 reaches 4; ahead, in its direction of travel, always
-## front_tiles (1) row. Tiles outside the battlefield (is_inside) and tiles that already hold
+## centre is on) is the centre of the area it captures: tiles_for_rank(Rank) on both
+## sides and behind (Rank 1: 1 tile, Rank 2-3: 2, Rank 4+: 3; Rank from GameLevels.json
+## "enemies"); ahead, in its direction of travel, always front_tiles (1) row. Only
+## ground enemies capture: an enemy whose JSON "type" is Air never does. Tiles outside the battlefield (is_inside) and tiles that already hold
 ## a defender (is_blocked) are never marked.
 
 ## Tiles were captured or released; `count` = captured tiles now.
@@ -36,14 +38,12 @@ const AIR_GROUP := &"air_enemy"
 ## Rows of tiles marked ahead of an enemy, in its direction of travel, whatever its
 ## Rank (each as wide as its side reach).
 @export_range(0, 3, 1) var front_tiles := 1
-## Tiles on the sides and behind = Rank minus this, ...
-@export_range(0, 5, 1) var rank_reduction := 1
-## ... but at least this (Rank 1 and 2 both reach 1 tile) ...
-@export_range(0, 10, 1) var min_radius := 1
-## ... and at most this (keeps a typo in the JSON from painting the map).
-@export_range(0, 10, 1) var max_radius := 5
-## Reach used when an enemy's Rank is missing or not a number.
-@export_range(0, 10, 1) var default_radius := 1
+## Reach by Rank, the same for enemies (sides and behind) and defenders (clearing on
+## every side): index = Rank - 1, the last value for higher Ranks. Rank 1: 1 tile,
+## Rank 2 and 3: 2 tiles, Rank 4 and above: 3 tiles.
+const RANK_TILES: Array[int] = [1, 2, 2, 3]
+## Reach used when a Rank is missing or not a number.
+const DEFAULT_TILES := 1
 
 ## The battlefield grid (WarScene's Background layer).
 var grid_layer: TileMapLayer
@@ -69,6 +69,9 @@ func _physics_process(_delta: float) -> void:
 	for unit in get_tree().get_nodes_in_group(ENEMY_GROUP):
 		if not unit is Node2D or not unit.is_inside_tree() or unit.is_in_group(AIR_GROUP) \
 				or unit.get("is_air_unit") == true:
+			continue
+		var id_check: int = unit.get_instance_id()
+		if not _trails.has(id_check) and _is_air_by_json(unit):
 			continue
 		var id: int = unit.get_instance_id()
 		seen[id] = true
@@ -97,17 +100,32 @@ func _physics_process(_delta: float) -> void:
 		captured_changed.emit(_captured.size())
 
 
-## Reach of `unit` (an enemy's sides / back, a defender's clearing on every side): its
-## Rank in GameLevels.json ("enemies" / "Defenders", by scene file name) minus rank_reduction, within min_radius..max_radius; default_radius when
-## the Rank is missing.
+## Reach of `unit` (an enemy's sides / back, a defender's clearing on every side):
+## tiles_for_rank of its Rank in GameLevels.json ("enemies" / "Defenders", by scene
+## file name).
 func _radius_of(unit: Node) -> int:
+	return tiles_for_rank(_entry_of(unit).get("Rank"))
+
+
+## Tiles for a Rank: 1 -> 1, 2 and 3 -> 2, 4 and above -> 3 (RANK_TILES); a missing or
+## non-number Rank -> DEFAULT_TILES.
+static func tiles_for_rank(rank: Variant) -> int:
+	if not ((rank is int or rank is float) and is_finite(float(rank))) or int(rank) < 1:
+		return DEFAULT_TILES
+	return RANK_TILES[mini(int(rank), RANK_TILES.size()) - 1]
+
+
+## An enemy listed as an air unit in GameLevels.json ("type": "Air"); air units never
+## capture ground.
+func _is_air_by_json(unit: Node) -> bool:
+	return str(_entry_of(unit).get("type", "")).strip_edges().to_lower() == "air"
+
+
+func _entry_of(unit: Node) -> Dictionary:
 	var manager := get_node_or_null("/root/GameManager")
-	var rank: Variant = null
-	if manager and manager.has_method("get_unit_entry"):
-		rank = (manager.get_unit_entry(unit.scene_file_path.get_file()) as Dictionary).get("Rank")
-	if not ((rank is int or rank is float) and is_finite(float(rank))):
-		return default_radius
-	return clampi(int(rank) - rank_reduction, min_radius, max_radius)
+	if manager == null or not manager.has_method("get_unit_entry"):
+		return {}
+	return manager.get_unit_entry(unit.scene_file_path.get_file())
 
 
 ## Marks `tile` captured if it is a free battlefield tile; true when it is new.
