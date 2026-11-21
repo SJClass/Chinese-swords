@@ -10,6 +10,9 @@ extends PanelContainer
 ## the thresholds live in one place. When the rating drops, the lost star pops off and
 ## goes dark, the panel shakes and flashes red and alert_sound plays; when a defender
 ## wins ground back and the rating rises, the star refills with a small pop.
+## Each star has one animation at a time (a new one stops the old), and its picture is
+## always set from the current rating, so a star never stays dark (or lit) when the
+## rating changes again mid-animation.
 ##
 ## The panel sits on its own in the Screen layer (not in any container), so it never
 ## moves or resizes the wave bar or the progress bars.
@@ -47,6 +50,8 @@ var _ratio := -1.0
 var _shake: Tween
 var _base_position := Vector2.ZERO
 var _player: AudioStreamPlayer
+## The running pop animation of each star (null when none).
+var _star_tweens: Array[Tween] = [null, null, null]
 
 
 func _ready() -> void:
@@ -81,17 +86,21 @@ func set_ratio(ratio: float, star_count: int) -> void:
 			tile.add_theme_stylebox_override("panel", style)
 	var first_update := _ratio < 0.0
 	_ratio = ratio
-	if first_update:
-		for i in stars.size():
-			stars[i].texture = star_on if i < star_count else star_off
-	elif star_count < _stars:
-		for i in range(star_count, _stars):
-			_lose_star(stars[i])
-		alert()
-	elif star_count > _stars:
-		for i in range(_stars, star_count):
-			_gain_star(stars[i])
+	var previous := _stars
 	_stars = star_count
+	if first_update:
+		pass  # the stars are set below, without animation
+	elif star_count < previous:
+		for i in range(star_count, previous):
+			_lose_star(i)
+		alert()
+	elif star_count > previous:
+		for i in range(previous, star_count):
+			_gain_star(i)
+	# Stars with no animation running show the rating as it is now.
+	for i in stars.size():
+		if _star_tweens[i] == null or not _star_tweens[i].is_running():
+			_settle_star(i)
 
 
 ## Red flash + shake + warning sound.
@@ -122,24 +131,47 @@ func alert() -> void:
 		_player.play()
 
 
-func _lose_star(star: TextureRect) -> void:
+## Star `index` pops off and goes dark (if the rating is still below it then).
+func _lose_star(index: int) -> void:
+	var star := _restart_star(index)
 	star.texture = star_on
-	star.pivot_offset = star.size * 0.5
 	var tween := create_tween()
 	tween.tween_property(star, "scale", Vector2.ONE * 1.8, 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(star, "rotation", -0.35, 0.15)
 	tween.tween_property(star, "rotation", 0.25, 0.12)
-	tween.tween_callback(func() -> void: star.texture = star_off)
+	tween.tween_callback(_settle_star.bind(index))
 	tween.tween_property(star, "scale", Vector2.ONE, 0.18)
 	tween.parallel().tween_property(star, "rotation", 0.0, 0.18)
+	tween.tween_callback(_settle_star.bind(index))
+	_star_tweens[index] = tween
 
 
-func _gain_star(star: TextureRect) -> void:
-	star.texture = star_on
-	star.pivot_offset = star.size * 0.5
+## Star `index` refills with a small pop.
+func _gain_star(index: int) -> void:
+	var star := _restart_star(index)
+	_settle_star(index)
 	star.scale = Vector2.ONE * 0.4
 	var tween := create_tween()
 	tween.tween_property(star, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(_settle_star.bind(index))
+	_star_tweens[index] = tween
+
+
+## Stops star `index`'s animation and puts it back at rest; returns the star.
+func _restart_star(index: int) -> TextureRect:
+	var star := stars[index]
+	if _star_tweens[index]:
+		_star_tweens[index].kill()
+		_star_tweens[index] = null
+	star.pivot_offset = star.size * 0.5
+	star.scale = Vector2.ONE
+	star.rotation = 0.0
+	return star
+
+
+## Star `index`'s picture for the current rating.
+func _settle_star(index: int) -> void:
+	stars[index].texture = star_on if index < _stars else star_off
 
 
 ## Percent colour: 3 stars green, 2 amber, 1 or none red.
