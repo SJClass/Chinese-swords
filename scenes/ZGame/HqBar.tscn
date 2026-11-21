@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game/hq_bar.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.078, 0.071, 0.047, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7254902, 0.56078434, 0.22745098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="Style_bar_bg"]
+bg_color = Color(0.227, 0.102, 0.086, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="Style_bar_fill"]
+bg_color = Color(0.886, 0.294, 0.29, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="LabelSettings" id="LS_caption"]
+font = ExtResource("2_font")
+font_size = 18
+font_color = Color(0.9098039, 0.83137256, 0.5411765, 1)
+
+[sub_resource type="LabelSettings" id="LS_percent"]
+font = ExtResource("2_font")
+font_size = 20
+font_color = Color(1, 0.42, 0.353, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_toast"]
+content_margin_left = 16.0
+content_margin_top = 3.0
+content_margin_right = 16.0
+content_margin_bottom = 3.0
+bg_color = Color(0.702, 0.149, 0.118, 1)
+
+[sub_resource type="LabelSettings" id="LS_toast"]
+font = ExtResource("2_font")
+font_size = 18
+font_color = Color(1, 1, 1, 1)
+
+[node name="HqBar" type="Control"]
+z_index = 11
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -100.0
+offset_right = 280.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="HBox" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Caption" type="Label" parent="Panel/HBox"]
+layout_mode = 2
+text = "HQ"
+label_settings = SubResource("LS_caption")
+vertical_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Panel/HBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="Panel/HBox"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "100%"
+label_settings = SubResource("LS_percent")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.35, 0.08, 0.06, 0)
+
+[node name="Toast" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = -40.0
+offset_right = 130.0
+offset_bottom = -6.0
+grow_horizontal = 2
+theme_override_styles/normal = SubResource("Style_toast")
+text = "HQ UNDER ATTACK"
+label_settings = SubResource("LS_toast")
+horizontal_alignment = 1
+vertical_alignment = 1

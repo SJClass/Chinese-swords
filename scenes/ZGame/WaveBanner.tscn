@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game/wave_banner.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="Style_banner"]
+content_margin_left = 40.0
+content_margin_top = 6.0
+content_margin_right = 40.0
+content_margin_bottom = 6.0
+bg_color = Color(0.078, 0.071, 0.047, 0.92)
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.655, 0.102, 1)
+
+[sub_resource type="LabelSettings" id="LS_title"]
+font = ExtResource("2_font")
+font_size = 34
+font_color = Color(0.953, 0.918, 0.824, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LS_subtitle"]
+font = ExtResource("2_font")
+font_size = 16
+font_color = Color(1, 0.42, 0.353, 1)
+
+[node name="WaveBanner" type="Control"]
+z_index = 12
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Arrows" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Banner" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -138.0
+offset_right = 280.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_banner")
+
+[node name="VBox" type="VBoxContainer" parent="Banner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Title" type="Label" parent="Banner/VBox"]
+layout_mode = 2
+text = "WAVE 1 / 4"
+label_settings = SubResource("LS_title")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Banner/VBox"]
+layout_mode = 2
+text = "INCOMING · 5 ENEMIES"
+label_settings = SubResource("LS_subtitle")
+horizontal_alignment = 1

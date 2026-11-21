@@ -19,6 +19,8 @@ extends Node2D
 
 enum GameResult { NONE, VICTORY, DEFEAT }
 
+## A destroyed enemy added `amount` to the defender budget; `at` is where it died (global).
+signal enemy_reward(amount: float, at: Vector2)
 ## Remaining work changed: `remaining` = live enemies + enemies still to spawn.
 signal enemy_count_changed(remaining: int, total: int)
 ## Total_destroyed_enemy_health changed (an enemy was destroyed, or a defender was
@@ -225,7 +227,10 @@ func _on_enemy_spawned(enemy: Node2D, planned: bool) -> void:
 func _on_enemy_destroyed(enemy: Variant) -> void:
 	_log("Death reported: %s" % (enemy.name if is_instance_valid(enemy) else "?"))
 	if is_instance_valid(enemy) and "max_health" in enemy:
-		add_destroyed_enemy_health(float(enemy.get("max_health")))
+		var reward := float(enemy.get("max_health"))
+		add_destroyed_enemy_health(reward)
+		if enemy is Node2D and reward > 0.0:
+			enemy_reward.emit(reward, (enemy as Node2D).global_position)
 	if is_instance_valid(enemy) and is_inside_tree():
 		wave_director.on_enemy_destroyed(enemy.get_instance_id())
 	_queue_evaluation()

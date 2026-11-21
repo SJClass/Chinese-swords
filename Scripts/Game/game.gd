@@ -143,6 +143,7 @@ func _ready() -> void:
 	_track_defenders()
 	_connect_captured_panel()
 	_setup_battle_speed()
+	_setup_battle_hud()
 	_setup_pause_menu()
 	if war_scene and war_scene.has_signal("game_finished"):
 		war_scene.connect("game_finished", _on_game_finished)
@@ -799,6 +800,53 @@ func pause_game() -> void:
 	get_tree().paused = true
 	_set_time_scale(1.0)  # the pause menu animates at normal speed
 	_show_pause_panel()
+
+
+# --- Battle HUD: HQ bar, wave banner, entry arrows, health colours, reward pops -------
+
+const RewardPop := preload("res://Scripts/Game/reward_pop.gd")
+const HealthBarTint := preload("res://Scripts/Game/health_bar_tint.gd")
+## Bottom centre, above the wave bar: HQ health (HqBar) and, at each wave start, the
+## wave banner in the same spot (WaveBanner; the HQ bar steps aside meanwhile).
+@onready var hq_bar: Control = get_node_or_null("Screen/HqBar")
+@onready var wave_banner: Control = get_node_or_null("Screen/WaveBanner")
+
+
+func _setup_battle_hud() -> void:
+	if war_scene == null:
+		return
+	if hq_bar:
+		hq_bar.call("watch", war_scene.get("sector"))
+	var director: Node = war_scene.get("wave_director")
+	if wave_banner and director:
+		director.connect("wave_started", func(index: int, _name: String) -> void: _announce_wave(index))
+		var ground: Node = war_scene.get("war_ground")
+		if ground and ground.has_signal("enemy_spawned"):
+			ground.connect("enemy_spawned", func(enemy: Node2D, _planned: bool) -> void:
+				if is_instance_valid(enemy) and enemy.is_inside_tree():
+					wave_banner.call("add_entry_arrow", enemy.get_global_transform_with_canvas().origin.y))
+		# The first wave may already have started while WarScene got ready.
+		if int(director.get("current_wave")) >= 0:
+			_announce_wave.call_deferred(int(director.get("current_wave")))
+	var tint := HealthBarTint.new()
+	tint.name = "HealthBarTint"
+	add_child(tint)
+	tint.tint_existing(war_scene)
+	if war_scene.has_signal("enemy_reward"):
+		war_scene.connect("enemy_reward", func(amount: float, at: Vector2) -> void:
+			RewardPop.spawn(war_scene, at, amount))
+
+
+func _announce_wave(index: int) -> void:
+	if result_shown or wave_banner == null:
+		return
+	var director: Node = war_scene.get("wave_director") if war_scene else null
+	var total := (director.get("waves") as Array).size() if director else 0
+	var stats: Array = director.get("wave_stats") if director else []
+	var enemies := int(stats[index].get("expected", 0)) if index < stats.size() else 0
+	wave_banner.call("show_wave", index, total, enemies)
+	if hq_bar:
+		hq_bar.call("hide_for", float(wave_banner.call("banner_time")))
 
 
 # --- Battle speed ----------------------------------------------------------------

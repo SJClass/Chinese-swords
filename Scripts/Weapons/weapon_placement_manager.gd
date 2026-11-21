@@ -103,6 +103,11 @@ const GROUP := &"weapon_placement_manager"
 var _selected: WeaponData
 var _placing := false
 var _preview: Node2D
+## Firing range under the drag preview, and the ring shown for a tapped defender.
+var _range_ring: RangeRing
+var _tap_ring: RangeRing
+## Seconds a tapped defender shows its range.
+const TAP_RING_TIME := 2.0
 var _drag_icon: Node2D
 var _drag_layer: CanvasLayer
 var _highlight: TileHighlight
@@ -358,6 +363,17 @@ func _create_placement_preview(data: WeaponData) -> void:
 	_preview.z_index = 60
 	_preview.visible = false
 	placement_parent.add_child(_preview)
+	# Its firing range (GameLevels.json), under the preview while it is on the field.
+	var reach := RangeRing.range_of_scene(data.weapon_scene.resource_path) if data.weapon_scene else Vector2.ZERO
+	if reach.x > 0.0:
+		_range_ring = RangeRing.new()
+		_range_ring.name = "PlacementRange"
+		_range_ring.top_level = true
+		_range_ring.z_index = 59
+		_range_ring.radius = reach.x
+		_range_ring.min_radius = reach.y
+		_range_ring.visible = false
+		placement_parent.add_child(_range_ring)
 
 	_drag_icon = WeaponVisuals.build_visual_copy(data.weapon_scene)
 	_drag_icon.name = "DragIcon"
@@ -366,17 +382,20 @@ func _create_placement_preview(data: WeaponData) -> void:
 
 
 func _remove_placement_preview() -> void:
-	for node in [_preview, _drag_icon]:
+	for node in [_preview, _drag_icon, _range_ring]:
 		if is_instance_valid(node):
 			node.queue_free()
 	_preview = null
 	_drag_icon = null
+	_range_ring = null
 
 
 # --- Pointer input ---------------------------------------------------------
 
 func _input(event: InputEvent) -> void:
 	if not _placing:
+		if _is_pointer_release(event):
+			_show_range_of_tapped(event.position)
 		return
 
 	if _is_pointer_motion(event):
@@ -389,6 +408,32 @@ func _input(event: InputEvent) -> void:
 	elif _is_cancel(event):
 		_cancel_placement("cancelled by player")
 		get_viewport().set_input_as_handled()
+
+
+## A tap on a placed defender shows its range for TAP_RING_TIME (the tap still goes on
+## to whatever else handles it).
+func _show_range_of_tapped(screen_position: Vector2) -> void:
+	if grid_layer == null:
+		return
+	var world: Variant = _screen_to_world(screen_position)
+	if world == null:
+		return
+	var weapon: Variant = _occupied.get(_get_tile_under_pointer(world))
+	if not (is_instance_valid(weapon) and weapon is Node2D):
+		return
+	var reach := RangeRing.range_of_defender(weapon)
+	if reach.x <= 0.0:
+		return
+	if not is_instance_valid(_tap_ring):
+		_tap_ring = RangeRing.new()
+		_tap_ring.name = "DefenderRange"
+		_tap_ring.top_level = true
+		_tap_ring.z_index = 59
+		placement_parent.add_child(_tap_ring)
+	_tap_ring.radius = reach.x
+	_tap_ring.min_radius = reach.y
+	_tap_ring.global_position = (weapon as Node2D).global_position
+	_tap_ring.flash_for(TAP_RING_TIME)
 
 
 func _is_pointer_motion(event: InputEvent) -> bool:
@@ -591,6 +636,10 @@ func _update_preview_state() -> void:
 			_preview.global_position = _footprint_rect(_selected, _current_tile).get_center()
 			var tint := valid_color if _validation.ok else invalid_color
 			_preview.modulate = Color(tint, preview_opacity)
+	if is_instance_valid(_range_ring):
+		_range_ring.visible = _preview != null and _has_tile
+		if _range_ring.visible:
+			_range_ring.global_position = _preview.global_position
 	if _drag_icon:
 		# Off the battlefield the pointer carries the weapon; on it, the snapped ghost does.
 		_drag_icon.visible = not _has_tile
