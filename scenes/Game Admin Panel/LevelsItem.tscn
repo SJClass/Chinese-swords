@@ -1,122 +1,144 @@
 [gd_scene format=3 uid="uid://dfm0tykl4w7ix"]
 
-[ext_resource type="PackedScene" uid="uid://cug77w1k10cid" path="res://scenes/Game Admin Panel/EnemyItem.tscn" id="2_jjq05"]
 [ext_resource type="Script" uid="uid://bvitjkj7r1ei3" path="res://Scripts/Game Admin Panel/levels_item.gd" id="2_levels"]
+[ext_resource type="PackedScene" uid="uid://cug77w1k10cid" path="res://scenes/Game Admin Panel/EnemyItem.tscn" id="2_jjq05"]
+[ext_resource type="Texture2D" path="res://assets/Icons-weapons/MG.png" id="3_reward"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjq05"]
-bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
-border_width_top = 2
-border_width_bottom = 2
-border_color = Color(0.43056422, 0.5029483, 0.26007688, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
-bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+[sub_resource type="StyleBoxFlat" id="Row"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.1686, 0.1765, 0.098, 0.95)
 border_width_left = 2
-border_width_top = 15
+border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.43056422, 0.5029483, 0.26007688, 1)
-corner_radius_top_left = 20
-corner_radius_bottom_right = 20
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
 corner_detail = 1
 
-[node name="LevelsItem" type="FoldableContainer" unique_id=250194612]
-theme_override_font_sizes/font_size = 30
+[sub_resource type="StyleBoxFlat" id="Wave_chip"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+corner_detail = 1
+
+[node name="LevelsItem" type="PanelContainer"]
+offset_right = 1700.0
+offset_bottom = 90.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Row")
 script = ExtResource("2_levels")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1276313405]
+[node name="HBox" type="HBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 26
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1161078685]
+[node name="Label_id" type="Label" parent="HBox"]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_jjq05")
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 30
+text = "1-1"
+vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer" unique_id=744883504]
+[node name="VBox_supply" type="VBoxContainer" parent="HBox"]
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 30
+size_flags_vertical = 4
+theme_override_constants/separation = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer" unique_id=1551535485]
+[node name="Label_supply_caption" type="Label" parent="HBox/VBox_supply"]
 layout_mode = 2
-theme_override_constants/separation = 100
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "SUPPLY"
 
-[node name="HBoxContainer_budget" type="HBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1712031020]
+[node name="Label_supply" type="Label" parent="HBox/VBox_supply"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 22
+text = "1000"
 
-[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer_budget" unique_id=1608911513]
+[node name="VBox_enemies" type="VBoxContainer" parent="HBox"]
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
-text = "StartingBudget :"
+size_flags_vertical = 4
+theme_override_constants/separation = 0
 
-[node name="LabelStartingBudget" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer_budget" unique_id=1537683236]
+[node name="Label_enemies_caption" type="Label" parent="HBox/VBox_enemies"]
 layout_mode = 2
-text = "1500"
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "ENEMIES"
 
-[node name="HBoxContainer_enemy" type="HBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1188691]
+[node name="Label_enemies" type="Label" parent="HBox/VBox_enemies"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 22
+text = "30"
 
-[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer_enemy" unique_id=1229926820]
+[node name="HFlowContainer_waves" type="HFlowContainer" parent="HBox"]
 layout_mode = 2
-text = "Total number of Enemies :"
-
-[node name="LabelNumberOfEnemy" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer_enemy" unique_id=553314613]
-layout_mode = 2
-text = "1500"
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1338624136]
-layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
-
-[node name="PanelContainer_wave" type="PanelContainer" parent="VBoxContainer/MarginContainer" unique_id=1753969387]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8nddg")
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer/PanelContainer_wave" unique_id=583342519]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer" unique_id=1492276286]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer" unique_id=1248162316]
-layout_mode = 2
-theme_override_constants/separation = 100
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer/HBoxContainer" unique_id=957468419]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=2135242508]
-layout_mode = 2
-text = "Wave name : "
-
-[node name="Label_wave_name" type="Label" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1843482929]
-layout_mode = 2
-text = "Early Wave"
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer/HBoxContainer" unique_id=743074498]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer2" unique_id=730963389]
-layout_mode = 2
-text = "Number Of Enemy :"
-
-[node name="Label_numberOfEnemy" type="Label" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer2" unique_id=631549812]
-layout_mode = 2
-text = "3"
-
-[node name="HFlowContainer" type="HFlowContainer" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer" unique_id=567994]
-layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 10
+theme_override_constants/v_separation = 8
 
-[node name="EnemyItem" parent="VBoxContainer/MarginContainer/PanelContainer_wave/MarginContainer/VBoxContainer/HFlowContainer" unique_id=1548404080 instance=ExtResource("2_jjq05")]
+[node name="Wave_template" type="PanelContainer" parent="HBox/HFlowContainer_waves"]
 layout_mode = 2
+theme_override_styles/panel = SubResource("Wave_chip")
+
+[node name="HBox" type="HBoxContainer" parent="HBox/HFlowContainer_waves/Wave_template"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label_wave" type="Label" parent="HBox/HFlowContainer_waves/Wave_template/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 15
+text = "W1 · EARLY"
+vertical_alignment = 1
+
+[node name="HBoxContainer_units" type="HBoxContainer" parent="HBox/HFlowContainer_waves/Wave_template/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="VBox_reward" type="VBoxContainer" parent="HBox"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Label_reward_caption" type="Label" parent="HBox/VBox_reward"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "REWARD"
+
+[node name="HBox" type="HBoxContainer" parent="HBox/VBox_reward"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TextureRect_reward" type="TextureRect" parent="HBox/VBox_reward/HBox"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("3_reward")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label_reward" type="Label" parent="HBox/VBox_reward/HBox"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 18
+text = "MG Nest"
+vertical_alignment = 1
+autowrap_mode = 3

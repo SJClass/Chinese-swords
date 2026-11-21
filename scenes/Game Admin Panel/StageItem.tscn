@@ -1,52 +1,72 @@
 [gd_scene format=3 uid="uid://5mbevfwwkl88"]
 
-[ext_resource type="Texture2D" uid="uid://ctf0y4lt5ix66" path="res://assets/Icons-stages/stage_02_dustline.png" id="1_tl45l"]
 [ext_resource type="Script" uid="uid://g703pkqq67c0" path="res://Scripts/Game Admin Panel/stage_item.gd" id="2_stage"]
+[ext_resource type="Texture2D" uid="uid://ctf0y4lt5ix66" path="res://assets/Icons-stages/stage_02_dustline.png" id="1_tl45l"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ef7et"]
-bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.43137255, 0.5019608, 0.25882354, 1)
-corner_radius_top_left = 20
-corner_radius_bottom_right = 20
+[sub_resource type="StyleBoxFlat" id="Tab_normal"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4314, 0.502, 0.2588, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
 corner_detail = 1
 
-[node name="StageItem" type="MarginContainer" unique_id=1239687947]
-offset_right = 215.0
-offset_bottom = 80.0
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
+[sub_resource type="StyleBoxFlat" id="Tab_hover"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.2392, 0.2588, 0.1412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7608, 0.6588, 0.4196, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Tab_pressed"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.2745, 0.2353, 0.0784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="Focus_empty"]
+
+[node name="StageItem" type="Button"]
+custom_minimum_size = Vector2(250, 72)
+offset_right = 250.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 48
+theme_override_font_sizes/font_size = 22
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Tab_normal")
+theme_override_styles/hover = SubResource("Tab_hover")
+theme_override_styles/pressed = SubResource("Tab_pressed")
+toggle_mode = true
+text = "DUSTLINE"
+icon = ExtResource("1_tl45l")
+alignment = 0
 script = ExtResource("2_stage")
-
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=289416161]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ef7et")
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=242784677]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_right = 20
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1976262783]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1912393833]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="TextureRect_image" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/MarginContainer" unique_id=728119908]
-layout_mode = 2
-texture = ExtResource("1_tl45l")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Label_titile" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1649716495]
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "aaaaaaa"

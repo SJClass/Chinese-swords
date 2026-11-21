@@ -1,231 +1,355 @@
 [gd_scene format=3 uid="uid://k0cacedpt8yw"]
 
-[ext_resource type="Texture2D" uid="uid://ctjw4l12kettu" path="res://assets/Icons-weapons/MG.png" id="1_7uk21"]
 [ext_resource type="Script" uid="uid://cbwshr0idpl35" path="res://Scripts/Game Admin Panel/defender_item.gd" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://ctjw4l12kettu" path="res://assets/Icons-weapons/MG.png" id="1_7uk21"]
+[ext_resource type="Texture2D" uid="uid://d0iv520tgy5cg" path="res://assets/Icons-stages/lock.png" id="3_lock"]
 
-[node name="DefenderItem" type="Node2D" unique_id=2090052385]
+[sub_resource type="StyleBoxFlat" id="Card_normal"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4314, 0.502, 0.2588, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Card_hover"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2392, 0.2588, 0.1412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7608, 0.6588, 0.4196, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Card_selected"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2745, 0.2353, 0.0784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9529, 0.698, 0.2275, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+shadow_color = Color(0.9098, 0.6039, 0.0353, 0.35)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="Card_locked"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1216, 0.1255, 0.0863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_ground"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.5922, 0.7686, 0.349, 1)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_air"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.4706, 0.651, 0.7843, 1)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_both"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_none"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.6627, 0.6392, 0.498, 1)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Rank_tag"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7608, 0.6588, 0.4196, 1)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_background"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 1)
+corner_radius_top_left = 3
+corner_radius_bottom_right = 3
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_fill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 3
+corner_radius_bottom_right = 3
+corner_detail = 1
+
+[node name="DefenderItem" type="PanelContainer"]
+custom_minimum_size = Vector2(250, 288)
+offset_right = 250.0
+offset_bottom = 288.0
+theme_override_styles/panel = SubResource("Card_normal")
 script = ExtResource("2_item")
+style_normal = SubResource("Card_normal")
+style_hover = SubResource("Card_hover")
+style_selected = SubResource("Card_selected")
+style_locked = SubResource("Card_locked")
+chip_ground = SubResource("Chip_ground")
+chip_air = SubResource("Chip_air")
+chip_both = SubResource("Chip_both")
+chip_none = SubResource("Chip_none")
 
-[node name="Panel" type="Panel" parent="." unique_id=1251349020]
-offset_right = 1921.0
-offset_bottom = 346.0
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HBoxContainer_tags" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label_target" type="Label" parent="VBoxContainer/HBoxContainer_tags"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Chip_ground")
+text = "GROUND"
+vertical_alignment = 1
+
+[node name="Label_rank" type="Label" parent="VBoxContainer/HBoxContainer_tags"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Rank_tag")
+text = "R1"
+vertical_alignment = 1
+
+[node name="Control_spacer" type="Control" parent="VBoxContainer/HBoxContainer_tags"]
+layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2083941559]
-custom_minimum_size = Vector2(195, 400)
-offset_right = 288.0
-offset_bottom = 390.0
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=467875599]
+[node name="Lock" type="TextureRect" parent="VBoxContainer/HBoxContainer_tags"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-
-[node name="Label_title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=708239993]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-theme_override_font_sizes/font_size = 20
-text = "A fixed gun that guards one direction."
-text_overrun_behavior = 6
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=958473386]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=796321351]
-custom_minimum_size = Vector2(200, 200)
-custom_maximum_size = Vector2(200, 200)
-layout_mode = 2
-texture = ExtResource("1_7uk21")
-expand_mode = 4
+texture = ExtResource("3_lock")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=289771174]
-layout_mode = 2
-alignment = 1
-
-[node name="Label-Rank" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=781666993]
-layout_mode = 2
-text = "RANK - "
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1004978774]
+[node name="Control_art" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 104)
 layout_mode = 2
 
-[node name="Label-health" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=66147962]
-layout_mode = 2
-text = "Health -"
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Control_art"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7uk21")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=667894915]
+[node name="Label_name" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_outline_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "MG Nest"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
-[node name="Label_creation_time" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1518196716]
+[node name="VBoxContainer_stats" type="VBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
-text = "Creation Time -"
+theme_override_constants/separation = 1
 
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=268054716]
+[node name="HBoxContainer_damage" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_stats"]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="LabelCreation_health" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=830270401]
+[node name="Label_caption" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_damage"]
+custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
-text = "Creation health-"
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "DMG"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1735216151]
+[node name="ProgressBar_damage" type="ProgressBar" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_damage"]
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
-alignment = 1
-
-[node name="Value-Rank" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=154733908]
-layout_mode = 2
-text = "03"
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1800867084]
-layout_mode = 2
-
-[node name="Value-health" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1281568034]
-layout_mode = 2
-text = "250"
-
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=953710188]
-layout_mode = 2
-
-[node name="Value_creation_time" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1860641778]
-layout_mode = 2
-text = "2"
-
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1337196546]
-layout_mode = 2
-
-[node name="Value_creation_health" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1628224119]
-layout_mode = 2
-text = "150"
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1775414233]
-layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_right = 50
-
-[node name="VBoxContainer_ProgressBar" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1076931879]
-custom_minimum_size = Vector2(450, 0)
-custom_maximum_size = Vector2(500, -1)
-layout_mode = 2
-
-[node name="ProgressBar_rank" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=1858985833]
-layout_mode = 2
-
-[node name="Label_space" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=581143921]
-layout_mode = 2
-
-[node name="ProgressBar_health" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=402021400]
-layout_mode = 2
-
-[node name="Label_space2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=601440482]
-layout_mode = 2
-
-[node name="ProgressBar_time" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=1582899255]
-layout_mode = 2
-
-[node name="Label_space3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=1950695556]
-layout_mode = 2
-
-[node name="ProgressBar_creation-health" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar" unique_id=832196069]
-layout_mode = 2
-
-[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2125555717]
-layout_mode = 2
-
-[node name="Label-Firing-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=565259063]
-layout_mode = 2
-text = "Firing Damage-"
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=359246483]
-layout_mode = 2
-
-[node name="Label-Minimum-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=311638976]
-layout_mode = 2
-text = "Minimum range-"
-
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1521081694]
-layout_mode = 2
-
-[node name="Label_Maximum-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1462148080]
-layout_mode = 2
-text = "Maximum Range"
-
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1950224237]
-layout_mode = 2
-
-[node name="Label_target" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=603921884]
-layout_mode = 2
-text = "Target"
-
-[node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=798316346]
-layout_mode = 2
-
-[node name="Value-Firing-damage" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1203591829]
-layout_mode = 2
-text = "350"
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1190499907]
-layout_mode = 2
-
-[node name="Value-Minimum-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1700430648]
-layout_mode = 2
-text = "150"
-
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=881161065]
-layout_mode = 2
-
-[node name="Value-maximum-range" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=2076593931]
-layout_mode = 2
-text = "400"
-
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=337671471]
-layout_mode = 2
-
-[node name="Value_target" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1920938344]
-layout_mode = 2
-text = "Air, Ground"
-
-[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=202355560]
-layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_right = 50
-
-[node name="VBoxContainer_ProgressBar" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=2075894046]
-custom_minimum_size = Vector2(450, 0)
-custom_maximum_size = Vector2(450, -1)
-layout_mode = 2
-
-[node name="ProgressBar_damage" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=489951272]
-layout_mode = 2
-max_value = 1000.0
-step = 1.0
-value = 500.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
 show_percentage = false
 
-[node name="Label_space" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=499677770]
+[node name="Label_damage" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_damage"]
+custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 15
+text = "8"
+horizontal_alignment = 2
 
-[node name="ProgressBar_minimum_range" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=257231529]
+[node name="HBoxContainer_range" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_stats"]
 layout_mode = 2
-max_value = 1000.0
+theme_override_constants/separation = 8
 
-[node name="Label_space2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=1233069394]
+[node name="Label_caption" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_range"]
+custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "RANGE"
 
-[node name="ProgressBar_maximum-range" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=1606768850]
+[node name="ProgressBar_range" type="ProgressBar" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_range"]
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
 
-[node name="Label_space3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=597570838]
+[node name="Label_range" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_range"]
+custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 15
+text = "360"
+horizontal_alignment = 2
 
-[node name="ProgressBar_creation-health" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar" unique_id=946673174]
+[node name="HBoxContainer_health" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_stats"]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="Label_description" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1723665686]
-custom_minimum_size = Vector2(1650, 0)
-custom_maximum_size = Vector2(1650, -1)
+[node name="Label_caption" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_health"]
+custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
-text = "A fast strike jet that hunts your anti-air defences and your sector. It streaks across the sky, fires a salvo of four guided missiles at targets ahead of it, and re-arms over 8 seconds. It is in range for only a few seconds per pass, so you need strong air defence ready."
-autowrap_mode = 1
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "HP"
+
+[node name="ProgressBar_health" type="ProgressBar" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_health"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_health" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_health"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 15
+text = "220"
+horizontal_alignment = 2
+
+[node name="HBoxContainer_prep" type="HBoxContainer" parent="VBoxContainer/VBoxContainer_stats"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label_caption" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_prep"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 14
+text = "PREP"
+
+[node name="ProgressBar_prep" type="ProgressBar" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_prep"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_prep" type="Label" parent="VBoxContainer/VBoxContainer_stats/HBoxContainer_prep"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 15
+text = "8s"
+horizontal_alignment = 2
+
+[node name="Label_footer" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 15
+text = "SUPPLY 440"

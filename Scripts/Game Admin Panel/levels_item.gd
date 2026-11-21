@@ -1,134 +1,90 @@
-extends FoldableContainer
-## One sub-level in the Game Admin Panel's Levels page (LevelsItem.tscn): shows one
-## entry of a GameLevels.json Levels[].SubLevel array (call setup(sub_level, index)).
-##
-##   StartingBudget -> LabelStartingBudget
-##   totalEneny     -> LabelNumberOfEnemy
-##   title          -> "Level N" (position in the stage)
-##   Waves[]        -> one copy of the designed wave block (the child of the item's
-##                     VBoxContainer that holds PanelContainer_wave) per wave, in
-##                     file order, below the header:
-##                       WaveName      -> Label_wave_name
-##                       numberOfEnemy -> Label_numberOfEnemy
-##                       Enemy[]       -> one EnemyItem per entry that has an EnemiesId,
-##                                        in the wave's HFlowContainer, filled from the
-##                                        "enemies" entry with that id (see enemy_item.gd)
+extends PanelContainer
+## One mission row on the Units & Towers page's Missions tab (LevelsItem.tscn), for
+## one GameLevels.json Levels[].SubLevel entry (call setup()). Looks are in the
+## scene; this fills values. Nodes are found by name:
+##   Label_id        "<stage>-<mission>"
+##   Label_supply    StartingBudget (+ bonus)
+##   Label_enemies   totalEneny
+##   HFlowContainer_waves   one copy of Wave_template per wave: Label_wave ("W1 ·
+##                   EARLY") and, in HBoxContainer_units, one EnemyItem per Enemy item
+##                   (matched by EnemiesId, else by its Name scene file)
+##   TextureRect_reward / Label_reward   the defender UnlockDefenderId unlocks ("-")
 ## A missing value shows "-".
 
-const KEY_STARTING_BUDGET := "StartingBudget"
-const KEY_TOTAL_ENEMIES := "totalEneny"
-const KEY_WAVES := "Waves"
-const KEY_WAVE_NAME := "WaveName"
-const KEY_WAVE_ENEMIES := "numberOfEnemy"
-const KEY_WAVE_ENEMY_LIST := "Enemy"
-const KEY_ENEMY_ID := "EnemiesId"
-const KEY_ENEMY_COUNT := "Count"
 const ENEMY_ITEM_SCENE := preload("res://scenes/Game Admin Panel/EnemyItem.tscn")
-const ENEMY_LIST := "HFlowContainer"
-const WAVE_PANEL := "PanelContainer_wave"
-
-@onready var starting_budget_label: Label = find_child("LabelStartingBudget", true, false)
-@onready var enemy_count_label: Label = find_child("LabelNumberOfEnemy", true, false)
-## Container that holds the wave blocks, and the index of the first block in it
-## (anything before it, such as the budget header, is kept).
-var wave_list: Container
-var _wave_index := 0
+const ICON_DIR := "res://assets/Icons-weapons/"
 
 var data: Dictionary = {}
-## EnemiesId (int) -> "enemies" entry, given by setup().
-var _enemies_by_id: Dictionary = {}
-## Detached copy of the designed wave block; one is duplicated per wave.
-var _wave_template: Control
 
 
-func _ready() -> void:
-	var wave_panel := find_child(WAVE_PANEL, true, false)
-	if wave_panel == null:
-		return
-	# The wave block is the ancestor of PanelContainer_wave that sits directly in
-	# the item's top VBoxContainer.
-	var block: Node = wave_panel
-	while block.get_parent() and block.get_parent().get_parent() != self:
-		block = block.get_parent()
-	if block.get_parent() == null or block.get_parent() == self:
-		return
-	wave_list = block.get_parent() as Container
-	_wave_index = block.get_index()
-	_wave_template = block.duplicate() as Control
-
-
-## Fills the item from one raw "SubLevel" entry; `index` is its position in the stage.
-## `enemies_by_id` maps EnemiesId -> "enemies" entry, for the wave enemy cards.
-func setup(sub_level: Dictionary, index: int, enemies_by_id: Dictionary = {}) -> void:
+## `enemies` maps EnemiesId and SceneName -> "enemies" entry; `defenders` maps
+## DefenderId -> "Defenders" entry.
+func setup(sub_level: Dictionary, code: String, enemies: Dictionary, defenders: Dictionary) -> void:
 	data = sub_level
-	_enemies_by_id = enemies_by_id
 	if not is_node_ready():
 		await ready
-	title = "Level %d" % (index + 1)
-	if starting_budget_label:
-		starting_budget_label.text = _format(sub_level.get(KEY_STARTING_BUDGET))
-	if enemy_count_label:
-		enemy_count_label.text = _format(sub_level.get(KEY_TOTAL_ENEMIES))
-	populate_waves(sub_level.get(KEY_WAVES, []))
+	_set_text("Label_id", code)
+	var budget: Variant = sub_level.get("StartingBudget")
+	var bonus: Variant = sub_level.get("bonus")
+	var supply := float(budget) + (float(bonus) if bonus is int or bonus is float else 0.0) if budget is int or budget is float else -1.0
+	_set_text("Label_supply", str(int(supply)) if supply >= 0.0 else "-")
+	var total: Variant = sub_level.get("totalEneny")
+	_set_text("Label_enemies", str(int(total)) if total is int or total is float else "-")
+	_fill_waves(sub_level.get("Waves", []), enemies)
+	_fill_reward(sub_level.get("UnlockDefenderId"), defenders)
 
 
-## Rebuilds the wave list with one wave block per entry of `waves`.
-func populate_waves(waves: Variant) -> void:
-	if wave_list == null or _wave_template == null:
-		push_warning("LevelsItem: no %s wave block found; the waves are not listed." % WAVE_PANEL)
+func _fill_waves(waves: Variant, enemies: Dictionary) -> void:
+	var flow := find_child("HFlowContainer_waves", true, false) as Container
+	var template := find_child("Wave_template", true, false) as Control
+	if flow == null or template == null:
 		return
-	for child in wave_list.get_children().slice(_wave_index):
-		wave_list.remove_child(child)
-		child.queue_free()
+	template.visible = false
+	for child in flow.get_children():
+		if child != template:
+			child.queue_free()
 	if not waves is Array:
 		return
 	for i in waves.size():
-		if not waves[i] is Dictionary:
+		var wave: Variant = waves[i]
+		if not wave is Dictionary:
 			continue
-		var block := _wave_template.duplicate() as Control
-		block.name = "Wave_%d" % (i + 1)
-		wave_list.add_child(block)
-		_set_label(block, "Label_wave_name", _format(waves[i].get(KEY_WAVE_NAME)))
-		_set_label(block, "Label_numberOfEnemy", _format(waves[i].get(KEY_WAVE_ENEMIES)))
-		populate_enemies(block.find_child(ENEMY_LIST, true, false), waves[i].get(KEY_WAVE_ENEMY_LIST, []))
+		var chip := template.duplicate() as Control
+		chip.name = "Wave_%d" % (i + 1)
+		chip.visible = true
+		flow.add_child(chip)
+		var label := chip.find_child("Label_wave", true, false) as Label
+		if label:
+			label.text = "W%d · %s" % [i + 1, str(wave.get("WaveName", "")).to_upper().trim_suffix(" WAVE")]
+		var units := chip.find_child("HBoxContainer_units", true, false) as Container
+		var items: Variant = wave.get("Enemy", [])
+		if units == null or not items is Array:
+			continue
+		for item in items:
+			if not item is Dictionary:
+				continue
+			var id: Variant = item.get("EnemiesId")
+			var enemy: Dictionary = enemies.get(int(id), {}) if (id is int or id is float) else {}
+			if enemy.is_empty():
+				enemy = enemies.get(item.get("Name"), {})
+			var count: Variant = item.get("Count")
+			var unit := ENEMY_ITEM_SCENE.instantiate()
+			units.add_child(unit)
+			unit.setup(enemy, int(count) if (count is int or count is float) else 1)
 
 
-## Rebuilds `list` with one EnemyItem per wave enemy entry that has an EnemiesId
-## found in the "enemies" list. Entries without an id are left out.
-func populate_enemies(list: Node, wave_enemies: Variant) -> void:
-	if list == null:
-		return
-	for child in list.get_children():
-		list.remove_child(child)
-		child.queue_free()
-	if not wave_enemies is Array:
-		return
-	for entry in wave_enemies:
-		if not entry is Dictionary:
-			continue
-		var id: Variant = entry.get(KEY_ENEMY_ID)
-		if not (id is int or id is float):
-			continue
-		var enemy: Variant = _enemies_by_id.get(int(id))
-		if not enemy is Dictionary:
-			push_warning("LevelsItem: no enemy with EnemiesId %d in \"enemies\"." % int(id))
-			continue
-		var item := ENEMY_ITEM_SCENE.instantiate()
-		item.name = "EnemyItem_%d" % int(id)
-		list.add_child(item)
-		item.setup(enemy, entry.get(KEY_ENEMY_COUNT))
+func _fill_reward(unlock: Variant, defenders: Dictionary) -> void:
+	var defender: Dictionary = defenders.get(int(unlock), {}) if (unlock is int or unlock is float) else {}
+	_set_text("Label_reward", str(defender.get("WeaponName", "-")))
+	var picture := find_child("TextureRect_reward", true, false) as TextureRect
+	if picture:
+		var image_name: Variant = defender.get("imageName")
+		var path := ICON_DIR.path_join(image_name) if image_name is String and image_name != "" else ""
+		picture.texture = load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+		picture.visible = picture.texture != null
 
 
-func _set_label(root: Node, label_name: String, text: String) -> void:
-	var label := root.find_child(label_name, true, false) as Label
+func _set_text(node_name: String, text: String) -> void:
+	var label := find_child(node_name, true, false) as Label
 	if label:
 		label.text = text
-
-
-func _format(value: Variant) -> String:
-	if value is int or value is float:
-		var number := float(value)
-		return str(int(number)) if is_equal_approx(number, roundf(number)) else str(snappedf(number, 0.01))
-	if value == null or str(value).strip_edges() == "":
-		return "-"
-	return str(value)

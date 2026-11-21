@@ -1,173 +1,423 @@
 extends Node2D
-## Game admin panel: shows the unit configuration from GameLevels.json (through
-## GameLevelData's shared, already parsed document).
+## Units & Towers page (GameAdminPanel.tscn): a player field manual of every unit and
+## mission in GameLevels.json (through GameLevelData's shared, already parsed
+## document). Every look lives in the scenes (StyleBoxes, colours, fonts) or in
+## Game_theme.tres; this script fills values. Nodes are found by name.
 ##
-## Header (MarginContainer/VBoxContainer/HBoxContainer2): clicking (or tapping)
-## Panel_Menu ("‹ MENU") goes back to the page that opened this one through the
-## global SceneManager (LandingPage when there is none). The list itself is the
-## ScrollContainer below the header; both are found by name, so the layout around
-## them can change.
+## Header: Button_Menu goes back (LandingPage when there is no previous page). The tab
+## Buttons (one ButtonGroup) show a page: Button_tab_defenders / Button_tab_enemies
+## show Page_units with that list, Button_tab_missions shows Page_missions.
 ##
-## Tabs (HBoxContainer2/Panel): Panel_Defender, Panel_Enemy and Panel_levels work as
-## one tab group. Clicking (or tapping) a tab makes it the active one (tab_active_*
-## look) and the others inactive (tab_inactive_* look), and shows only its page in
-## the ScrollContainer: VBoxContainer_defenders, VBoxContainer_enemy or
-## VBoxContainer_levels. The tab that starts active is default_tab.
-##
-## Levels page: one StageItem card per entry of the JSON "Levels" array, in file
-## order, in HBoxContainer_stages (stage_item.gd binds LevelName and levelIcon).
-## Clicking a stage card zooms it, selects it (bordered; the first one at start)
-## and lists its "SubLevel" entries, one LevelsItem each (levels_item.gd binds
-## StartingBudget, totalEneny and each of its Waves: WaveName, numberOfEnemy), in
-## the VBoxContainer_levels inside the scroll
-## area. The scene has two VBoxContainer_levels (the stage strip above the scroll
-## area and that list); the Levels tab shows and hides both. Design-time example
-## cards are removed first.
-##
-## Defender / Enemy pages: one DefenderItem card per entry of the JSON "Defenders"
-## (VBoxContainer_defenders) and "enemies" (VBoxContainer_enemy) arrays, in file
-## order (defender_item.gd binds the values and bars). The design-time example cards
-## are removed first. Each card sits in a holder Control as tall as the card, since
-## the card's root is a Node2D.
+## Page_units
+##   filters        Button_filter_all / _ground / _air / _locked (one ButtonGroup):
+##                  units that can hit ground (enemies: of type Ground), air, or
+##                  locked defenders (hidden on the enemies tab)
+##   Button_sort_rank / _name / _file (one ButtonGroup): order by rank, name, or as
+##                  in the file
+##   HFlowContainer_units  one DefenderItem card per entry (the placeholder cards
+##                  in the scene are removed first); stat bars against the strongest
+##                  unit
+##   PanelContainer_intel  the tapped card (the first one at start): name, role chip,
+##                  rank, picture, stat bars with numbers, supply (defenders), where
+##                  it comes from (the mission that unlocks a defender / first sends
+##                  an enemy), strengths and weaknesses, description and perks
+## Page_missions
+##   HBoxContainer_stages   one StageItem tab per "Levels" entry
+##   VBoxContainer_missions one LevelsItem row per SubLevel of the selected stage
 
-## Where to go when there is no previous page (e.g. this scene was run on its own).
 const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
 const UNIT_ITEM_SCENE := preload("res://scenes/Game Admin Panel/DefenderItem.tscn")
-const DEFENDER_PAGE := &"VBoxContainer_defenders"
-const ENEMY_PAGE := &"VBoxContainer_enemy"
-const KEY_DEFENDERS := "Defenders"
-const KEY_ENEMIES := "enemies"
 const STAGE_ITEM_SCENE := preload("res://scenes/Game Admin Panel/StageItem.tscn")
-const STAGE_LIST := &"HBoxContainer_stages"
-const KEY_LEVELS := "Levels"
 const SUB_LEVEL_ITEM_SCENE := preload("res://scenes/Game Admin Panel/LevelsItem.tscn")
-const LEVELS_PAGE := &"VBoxContainer_levels"
-const KEY_SUB_LEVELS := "SubLevel"
-## Tab panel -> the page (in ScrollContainer/VBoxContainer) it shows.
-const TAB_PAGES := {
-	&"Panel_Defender": &"VBoxContainer_defenders",
-	&"Panel_Enemy": &"VBoxContainer_enemy",
-	&"Panel_levels": &"VBoxContainer_levels",
+const Stats := preload("res://Scripts/WeaponSelector/weapon_selector_item.gd")
+## Description + perks, as the Units list writes it.
+const UnitListItem := preload("res://Scripts/UnitsList/unit_list_item.gd")
+const ICON_DIR := "res://assets/Icons-weapons/"
+
+enum Tab { DEFENDERS, ENEMIES, MISSIONS }
+enum Filter { ALL, GROUND, AIR, LOCKED }
+enum Sort { RANK, NAME, FILE }
+
+@export_group("Target chip styles")
+@export var chip_ground: StyleBox
+@export var chip_air: StyleBox
+@export var chip_both: StyleBox
+@export var chip_none: StyleBox
+
+@export_group("Texts")
+@export var text_defenders := "DEFENDERS %d"
+@export var text_enemies := "ENEMIES %d"
+@export var text_missions := "MISSIONS %d"
+@export var text_unlocked_by := "Unlocked by mission %s"
+@export var text_from_start := "Available from the start"
+@export var text_first_seen := "First seen in mission %s"
+@export var text_not_seen := "Not in any mission yet"
+
+@onready var unit_list: Container = find_child("HFlowContainer_units", true, false) as Container
+@onready var intel: Node = find_child("PanelContainer_intel", true, false)
+@onready var stage_list: Container = find_child("HBoxContainer_stages", true, false) as Container
+@onready var mission_list: Container = find_child("VBoxContainer_missions", true, false) as Container
+@onready var tab_buttons := {
+	Tab.DEFENDERS: find_child("Button_tab_defenders", true, false) as BaseButton,
+	Tab.ENEMIES: find_child("Button_tab_enemies", true, false) as BaseButton,
+	Tab.MISSIONS: find_child("Button_tab_missions", true, false) as BaseButton,
+}
+@onready var sort_buttons := {
+	Sort.RANK: find_child("Button_sort_rank", true, false) as BaseButton,
+	Sort.NAME: find_child("Button_sort_name", true, false) as BaseButton,
+	Sort.FILE: find_child("Button_sort_file", true, false) as BaseButton,
+}
+@onready var filter_buttons := {
+	Filter.ALL: find_child("Button_filter_all", true, false) as BaseButton,
+	Filter.GROUND: find_child("Button_filter_ground", true, false) as BaseButton,
+	Filter.AIR: find_child("Button_filter_air", true, false) as BaseButton,
+	Filter.LOCKED: find_child("Button_filter_locked", true, false) as BaseButton,
 }
 
-@export_category("Tabs")
-## The tab that is active when the panel opens.
-@export_enum("Panel_Defender", "Panel_Enemy", "Panel_levels") var default_tab := "Panel_Defender"
-@export var tab_active_color := Color("e89a09")
-@export_range(0, 20) var tab_active_border_width := 0
-@export var tab_active_border_color := Color("cccccc")
-@export var tab_inactive_color := Color("1c170a")
-@export_range(0, 20) var tab_inactive_border_width := 2
-@export var tab_inactive_border_color := Color("778c8f92")
-
-## The scroll area holding the pages (the one around VBoxContainer_defenders).
-@onready var scroll_container: ScrollContainer = _find_page_scroll()
-@onready var panel_menu: Control = find_child("Panel_Menu", true, false)
-
 var level_data: GameLevelData
-
-## Tab panel name -> [panel, pages].
-var _tabs := {}
-var _active_tab := &""
-var _tab_active_style: StyleBoxFlat
-var _tab_inactive_style: StyleBoxFlat
-var _selected_stage: Control
+var current_tab := Tab.DEFENDERS
+var current_filter := Filter.ALL
+var current_sort := Sort.RANK
+var _maxima := {}
+## DefenderId -> "1-4"; enemy EnemiesId / SceneName -> first mission "1-2".
+var _unlocks := {}
+var _first_seen := {}
+var _selected: Control
 
 
 func _ready() -> void:
-	_setup_menu_button()
-	_setup_tabs()
+	var menu := find_child("Button_Menu", true, false) as BaseButton
+	if menu:
+		menu.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		menu.pressed.connect(go_back)
+		MenuButtonFX.attach(menu)
+	for tab in tab_buttons:
+		var button: BaseButton = tab_buttons[tab]
+		if button:
+			button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			button.toggled.connect(_on_tab_toggled.bind(tab))
+	for filter in filter_buttons:
+		var button: BaseButton = filter_buttons[filter]
+		if button:
+			button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			button.toggled.connect(_on_filter_toggled.bind(filter))
+	for sort in sort_buttons:
+		var button: BaseButton = sort_buttons[sort]
+		if button:
+			button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			button.toggled.connect(_on_sort_toggled.bind(sort))
 	load_game_levels()
 
 
-# --- Tabs ------------------------------------------------------------------------
+## (Re)loads GameLevels.json and fills every page. Safe to call again.
+func load_game_levels(reload := true) -> void:
+	level_data = GameLevelData.get_shared(reload)
+	if not level_data.ok:
+		for message in level_data.errors:
+			push_error("GameAdminPanel: %s" % message)
+	_index_missions()
+	_maxima = _stat_maxima()
+	_update_tab_counts()
+	_populate_stages()
+	select_tab(current_tab)
 
-func _setup_tabs() -> void:
-	for tab_name in TAB_PAGES:
-		var panel := find_child(tab_name, true, false) as Panel
-		# Every node with the page's name (the levels page has two parts).
-		var pages := find_children(TAB_PAGES[tab_name], "Control", true, false)
-		if panel == null or pages.is_empty():
-			push_warning("GameAdminPanel: tab %s or its page %s is missing." % [tab_name, TAB_PAGES[tab_name]])
+
+# --- Tabs and filters ------------------------------------------------------------
+
+func _on_tab_toggled(on: bool, tab: Tab) -> void:
+	if on:
+		select_tab(tab)
+
+
+func _on_sort_toggled(on: bool, sort: Sort) -> void:
+	if on:
+		current_sort = sort
+		_populate_units()
+
+
+func _on_filter_toggled(on: bool, filter: Filter) -> void:
+	if on:
+		current_filter = filter
+		_apply_filter()
+
+
+func select_tab(tab: Tab) -> void:
+	current_tab = tab
+	var button: BaseButton = tab_buttons.get(tab)
+	if button:
+		button.set_pressed_no_signal(true)
+	_set_visible("Page_units", tab != Tab.MISSIONS)
+	_set_visible("Page_missions", tab == Tab.MISSIONS)
+	var locked_filter: BaseButton = filter_buttons.get(Filter.LOCKED)
+	if locked_filter:
+		locked_filter.visible = tab == Tab.DEFENDERS
+		if tab != Tab.DEFENDERS and current_filter == Filter.LOCKED:
+			(filter_buttons[Filter.ALL] as BaseButton).button_pressed = true
+	if tab != Tab.MISSIONS:
+		_populate_units()
+
+
+func _update_tab_counts() -> void:
+	var missions := 0
+	for level in level_data.levels:
+		missions += (level.get("sub_levels", []) as Array).size()
+	var texts := {Tab.DEFENDERS: text_defenders % _units(false).size(),
+			Tab.ENEMIES: text_enemies % _units(true).size(), Tab.MISSIONS: text_missions % missions}
+	for tab in tab_buttons:
+		var button := tab_buttons[tab] as Button
+		if button:
+			button.text = texts[tab]
+
+
+# --- Units -----------------------------------------------------------------------
+
+func _units(enemies: bool) -> Array:
+	var document: Dictionary = level_data.raw if level_data and level_data.raw is Dictionary else {}
+	var list: Variant = document.get("enemies" if enemies else "Defenders", [])
+	return (list as Array).filter(func(e): return e is Dictionary) if list is Array else []
+
+
+func _populate_units() -> void:
+	if unit_list == null:
+		return
+	for child in unit_list.get_children():
+		unit_list.remove_child(child)
+		child.queue_free()
+	var enemies := current_tab == Tab.ENEMIES
+	var entries := _units(enemies)
+	match current_sort:
+		Sort.RANK:
+			entries.sort_custom(func(a, b): return _num(a.get("Rank")) < _num(b.get("Rank")))
+		Sort.NAME:
+			entries.sort_custom(func(a, b): return str(a.get("WeaponName", "")) < str(b.get("WeaponName", "")))
+	_selected = null
+	for entry in entries:
+		var card := UNIT_ITEM_SCENE.instantiate()
+		var info := {"maxima": _maxima}
+		if not enemies:
+			info.unlock = _unlocks.get(int(_num(entry.get("DefenderId"), -1)), "")
+		card.setup(entry, enemies, info)
+		card.tapped.connect(_select_card)
+		unit_list.add_child(card)
+	_apply_filter()
+	var scroll := _scroll_of(unit_list)
+	if scroll:
+		scroll.scroll_vertical = 0
+
+
+func _apply_filter() -> void:
+	if unit_list == null:
+		return
+	var first: Control = null
+	for card in unit_list.get_children():
+		var kind: String = card.target_kind()
+		var show := true
+		match current_filter:
+			Filter.GROUND:
+				show = kind == "ground" or kind == "both"
+			Filter.AIR:
+				show = kind == "air" or kind == "both"
+			Filter.LOCKED:
+				show = card.is_locked()
+		card.visible = show
+		if show and first == null:
+			first = card
+	if _selected == null or not _selected.visible:
+		_select_card(first)
+
+
+func _select_card(card: Control) -> void:
+	_selected = card
+	for other in unit_list.get_children():
+		other.set_selected(other == card)
+	show_intel(card.entry if card else {}, card.is_enemy if card else false)
+
+
+## Fills the intel panel with one unit (empty: nothing to show).
+func show_intel(entry: Dictionary, enemy: bool) -> void:
+	if intel == null:
+		return
+	_intel_text("Label_intel_name", str(entry.get("WeaponName", "-")))
+	var role := intel.find_child("Label_role", true, false) as Label
+	var kind := str(entry.get("type" if enemy else "target", "none")).to_lower()
+	kind = kind if kind in ["ground", "air", "both"] else "none"
+	if role:
+		role.text = ("%s UNIT" if enemy else "HITS %s") % kind.to_upper()
+		var chip: StyleBox = {"ground": chip_ground, "air": chip_air, "both": chip_both}.get(kind, chip_none)
+		if chip:
+			role.add_theme_stylebox_override("normal", chip)
+	_intel_text("Label_rank_info", "RANK " + Stats.format_number(entry.get("Rank")))
+	var picture := intel.find_child("TextureRect_intel", true, false) as TextureRect
+	if picture:
+		var image_name: Variant = entry.get("imageName")
+		var path := ICON_DIR.path_join(image_name) if image_name is String and image_name != "" else ""
+		picture.texture = load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+	for stat in Stats.STAT_KEYS:
+		var value: Variant = entry.get(Stats.STAT_KEYS[stat])
+		var bar := intel.find_child("ProgressBar_" + stat, true, false) as Range
+		if bar:
+			bar.max_value = 1.0
+			bar.value = Stats.bar_ratio(value, _maxima.get(stat, 0.0))
+		var text := Stats.format_number(value)
+		if stat == "range" and Stats.is_number(entry.get("minimum-firing-range")) and float(entry.get("minimum-firing-range")) > 0.0:
+			text = "%s-%s" % [Stats.format_number(entry.get("minimum-firing-range")), text]
+		elif stat == "prep" and Stats.is_number(value):
+			text += "s"
+		_intel_text("Label_" + stat, text)
+	# Supply is the defenders' placing cost; enemies have none to show.
+	for node_name in ["Label_supply_caption", "ProgressBar_supply", "Label_supply"]:
+		var node := intel.find_child(node_name, true, false) as CanvasItem
+		if node:
+			node.visible = not enemy
+	var supply_bar := intel.find_child("ProgressBar_supply", true, false) as Range
+	if supply_bar:
+		supply_bar.max_value = 1.0
+		supply_bar.value = Stats.bar_ratio(entry.get("CreationHealth"), _maxima.get("supply", 0.0))
+	_intel_text("Label_supply", Stats.format_number(entry.get("CreationHealth")))
+	_intel_text("Label_origin", _origin_text(entry, enemy))
+	var notes := _notes(entry, enemy, kind)
+	_intel_text("Label_strengths", "\n".join(notes[0]))
+	_intel_text("Label_weaknesses", "\n".join(notes[1]))
+	for pair in [["Label_strengths", notes[0]], ["Label_weaknesses", notes[1]]]:
+		var label := intel.find_child(pair[0], true, false) as CanvasItem
+		if label:
+			label.visible = not (pair[1] as PackedStringArray).is_empty()
+	_intel_text("Label_description", UnitListItem.describe(entry))
+	var scroll := _scroll_of(intel.find_child("Label_intel_name", true, false))
+	if scroll:
+		scroll.scroll_vertical = 0
+
+
+func _origin_text(entry: Dictionary, enemy: bool) -> String:
+	if enemy:
+		var seen: String = _first_seen.get(int(_num(entry.get("EnemiesId"), -1)), _first_seen.get(entry.get("SceneName"), ""))
+		return text_first_seen % seen if seen != "" else text_not_seen
+	var unlock: String = _unlocks.get(int(_num(entry.get("DefenderId"), -1)), "")
+	return text_unlocked_by % unlock if unlock != "" else text_from_start
+
+
+## [strengths, weaknesses] from the unit's stats.
+func _notes(entry: Dictionary, enemy: bool, kind: String) -> Array:
+	var good := PackedStringArray()
+	var bad := PackedStringArray()
+	var target := str(entry.get("target", "none")).to_lower()
+	match target:
+		"both":
+			good.append("+ Hits ground and air units")
+		"ground":
+			bad.append("- Attacks ground targets only" if enemy else "- Cannot hit aircraft")
+		"air":
+			bad.append("- Cannot hit ground units")
+		_:
+			bad.append("- Does not attack")
+	if enemy and kind == "air":
+		good.append("+ Flies over ground-only defences")
+	var ratio := func(stat: String) -> float:
+		return Stats.bar_ratio(entry.get(Stats.STAT_KEYS[stat]), _maxima.get(stat, 0.0))
+	if ratio.call("damage") >= 0.3:
+		good.append("+ Heavy damage")
+	if ratio.call("health") >= 0.5:
+		good.append("+ Heavy armour")
+	if ratio.call("range") >= 0.5:
+		good.append("+ Long range")
+	var low: Variant = entry.get("minimum-firing-range")
+	if Stats.is_number(low) and float(low) > 0.0:
+		bad.append("- Blind spot closer than %s" % Stats.format_number(low))
+	return [good, bad]
+
+
+# --- Missions --------------------------------------------------------------------
+
+func _populate_stages() -> void:
+	if stage_list == null:
+		return
+	for child in stage_list.get_children():
+		stage_list.remove_child(child)
+		child.queue_free()
+	var group := ButtonGroup.new()
+	var document: Dictionary = level_data.raw if level_data.raw is Dictionary else {}
+	var levels: Variant = document.get("Levels", [])
+	for i in (levels.size() if levels is Array else 0):
+		if not levels[i] is Dictionary:
 			continue
-		_tabs[tab_name] = [panel, pages]
-		panel.mouse_filter = Control.MOUSE_FILTER_STOP
-		panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		panel.gui_input.connect(_on_tab_gui_input.bind(tab_name))
-	if _tabs.is_empty():
+		var item := STAGE_ITEM_SCENE.instantiate()
+		item.button_group = group
+		stage_list.add_child(item)
+		item.setup(levels[i])
+		item.stage_pressed.connect(_select_stage.bind(i))
+	if stage_list.get_child_count() > 0:
+		_select_stage(stage_list.get_child(0), 0)
+
+
+func _select_stage(item: Control, stage_index: int) -> void:
+	for other in stage_list.get_children():
+		other.set_selected(other == item)
+	if mission_list == null:
 		return
-	# Both looks keep the designed shape (corner radius etc.) of the tabs' style.
-	var base := (_tabs.values()[0][0] as Panel).get_theme_stylebox(&"panel") as StyleBoxFlat
-	_tab_active_style = _make_tab_style(base, tab_active_color, tab_active_border_width, tab_active_border_color)
-	_tab_inactive_style = _make_tab_style(base, tab_inactive_color, tab_inactive_border_width, tab_inactive_border_color)
-	select_tab(StringName(default_tab) if _tabs.has(StringName(default_tab)) else _tabs.keys()[0])
+	for child in mission_list.get_children():
+		mission_list.remove_child(child)
+		child.queue_free()
+	var enemies := {}
+	for enemy in _units(true):
+		if Stats.is_number(enemy.get("EnemiesId")):
+			enemies[int(enemy.EnemiesId)] = enemy
+		enemies[enemy.get("SceneName")] = enemy
+	var defenders := {}
+	for defender in _units(false):
+		if Stats.is_number(defender.get("DefenderId")):
+			defenders[int(defender.DefenderId)] = defender
+	var subs: Variant = item.data.get("SubLevel", [])
+	for i in (subs.size() if subs is Array else 0):
+		if not subs[i] is Dictionary:
+			continue
+		var row := SUB_LEVEL_ITEM_SCENE.instantiate()
+		mission_list.add_child(row)
+		row.setup(subs[i], "%d-%d" % [stage_index + 1, i + 1], enemies, defenders)
+	var scroll := _scroll_of(mission_list)
+	if scroll:
+		scroll.scroll_vertical = 0
 
 
-func _make_tab_style(base: StyleBoxFlat, color: Color, border_width: int, border_color: Color) -> StyleBoxFlat:
-	var style := base.duplicate() as StyleBoxFlat if base else StyleBoxFlat.new()
-	style.bg_color = color
-	style.set_border_width_all(border_width)
-	style.border_color = border_color
-	return style
+## Which mission unlocks each defender and first sends each enemy.
+func _index_missions() -> void:
+	_unlocks.clear()
+	_first_seen.clear()
+	for stage in level_data.levels.size():
+		var subs: Array = level_data.levels[stage].get("sub_levels", [])
+		for i in subs.size():
+			var code := "%d-%d" % [stage + 1, i + 1]
+			var raw: Variant = subs[i].get("raw")
+			if not raw is Dictionary:
+				continue
+			var unlock: Variant = raw.get("UnlockDefenderId")
+			if Stats.is_number(unlock) and not _unlocks.has(int(unlock)):
+				_unlocks[int(unlock)] = code
+			var waves: Variant = raw.get("Waves")
+			for wave in (waves if waves is Array else []):
+				var items: Variant = wave.get("Enemy") if wave is Dictionary else null
+				for unit in (items if items is Array else []):
+					if not unit is Dictionary:
+						continue
+					var key: Variant = int(unit.EnemiesId) if Stats.is_number(unit.get("EnemiesId")) else unit.get("Name")
+					if key != null and not _first_seen.has(key):
+						_first_seen[key] = code
 
 
-func _on_tab_gui_input(event: InputEvent, tab_name: StringName) -> void:
-	var mouse_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
-	var touch: bool = event is InputEventScreenTouch and event.pressed \
-			and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
-	if mouse_click or touch:
-		(_tabs[tab_name][0] as Control).accept_event()
-		select_tab(tab_name)
+## stat -> highest value over every defender and enemy (supply: defenders only).
+func _stat_maxima() -> Dictionary:
+	var maxima := {}
+	for entry in _units(false) + _units(true):
+		for stat in Stats.STAT_KEYS:
+			var value: Variant = entry.get(Stats.STAT_KEYS[stat])
+			if Stats.is_number(value):
+				maxima[stat] = maxf(float(maxima.get(stat, 0.0)), float(value))
+	for entry in _units(false):
+		if Stats.is_number(entry.get("CreationHealth")):
+			maxima["supply"] = maxf(float(maxima.get("supply", 0.0)), float(entry.CreationHealth))
+	return maxima
 
 
-## Makes `tab_name` the active tab: its look and its page; the others inactive and hidden.
-func select_tab(tab_name: StringName) -> void:
-	if not _tabs.has(tab_name):
-		return
-	_active_tab = tab_name
-	for tab in _tabs:
-		var panel: Panel = _tabs[tab][0]
-		var active: bool = tab == tab_name
-		panel.add_theme_stylebox_override(&"panel", _tab_active_style if active else _tab_inactive_style)
-		for page: Control in _tabs[tab][1]:
-			page.visible = active
-	if scroll_container:
-		scroll_container.scroll_vertical = 0
-
-
-func _find_page_scroll() -> ScrollContainer:
-	var node := find_child(DEFENDER_PAGE, true, false)
-	while node and not node is ScrollContainer:
-		node = node.get_parent()
-	return node as ScrollContainer
-
-
-func get_active_tab() -> StringName:
-	return _active_tab
-
-
-# --- Back navigation -----------------------------------------------------------
-
-func _setup_menu_button() -> void:
-	if panel_menu == null:
-		push_warning("GameAdminPanel: no Panel_Menu node found; back navigation is unavailable.")
-		return
-	# Only the menu panel reacts; its label lets clicks through to it.
-	panel_menu.mouse_filter = Control.MOUSE_FILTER_STOP
-	panel_menu.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	panel_menu.gui_input.connect(_on_panel_menu_gui_input)
-
-
-func _on_panel_menu_gui_input(event: InputEvent) -> void:
-	# Touch arrives as an emulated left click (input_devices/pointing/emulate_mouse_from_touch);
-	# raw touch is handled only when that emulation is off, so a tap triggers once.
-	var mouse_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
-	var touch: bool = event is InputEventScreenTouch and event.pressed \
-			and not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true)
-	if mouse_click or touch:
-		panel_menu.accept_event()
-		go_back()
-
+# --- Helpers -----------------------------------------------------------------------
 
 func go_back() -> void:
 	if SceneManager.can_go_back():
@@ -176,130 +426,24 @@ func go_back() -> void:
 		SceneManager.change_scene(FALLBACK_SCENE)
 
 
-## (Re)loads GameLevels.json and rebuilds the Defender / Enemy pages. Safe to call again.
-func load_game_levels(reload := true) -> void:
-	level_data = GameLevelData.get_shared(reload)
-	if not level_data.ok:
-		handle_json_error(level_data.errors)
-	_populate_unit_pages()
-	populate_stage_list(find_child(STAGE_LIST, true, false), _document().get(KEY_LEVELS, []))
+func _set_visible(node_name: String, value: bool) -> void:
+	var node := find_child(node_name, true, false) as CanvasItem
+	if node:
+		node.visible = value
 
 
-# --- Defender / Enemy pages ---------------------------------------------------
-
-func _document() -> Dictionary:
-	return level_data.raw if level_data and level_data.raw is Dictionary else {}
-
-
-func _populate_unit_pages() -> void:
-	var document := _document()
-	populate_unit_page(find_child(DEFENDER_PAGE, true, false), document.get(KEY_DEFENDERS, []))
-	populate_unit_page(find_child(ENEMY_PAGE, true, false), document.get(KEY_ENEMIES, []))
+func _intel_text(node_name: String, text: String) -> void:
+	var label := intel.find_child(node_name, true, false) as Label if intel else null
+	if label:
+		label.text = text
 
 
-## Rebuilds `page` with one DefenderItem card per entry of `entries`.
-func populate_unit_page(page: Node, entries: Variant) -> void:
-	if page == null:
-		return
-	for child in page.get_children():
-		page.remove_child(child)
-		child.queue_free()
-	if not entries is Array:
-		return
-	for entry in entries:
-		if not entry is Dictionary:
-			continue
-		var holder := Control.new()
-		holder.name = "Item_%s" % str(entry.get("SceneName", "unit")).get_basename().validate_node_name()
-		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		page.add_child(holder)
-		var item := UNIT_ITEM_SCENE.instantiate()
-		holder.add_child(item)
-		# Height only: a card a few pixels wider than the page is clipped, not scrolled.
-		item.content_size_changed.connect(func(size: Vector2) -> void: holder.custom_minimum_size = Vector2(0.0, size.y))
-		item.setup(entry)
+static func _num(value: Variant, fallback := 0.0) -> float:
+	return float(value) if Stats.is_number(value) else fallback
 
 
-# --- Levels page ----------------------------------------------------------------
-
-## Rebuilds `list` with one StageItem card per entry of `levels`.
-func populate_stage_list(list: Node, levels: Variant) -> void:
-	if list == null:
-		push_warning("GameAdminPanel: no %s node found; the levels are not listed." % STAGE_LIST)
-		return
-	for child in list.get_children():
-		list.remove_child(child)
-		child.queue_free()
-	if not levels is Array:
-		return
-	for level in levels:
-		if not level is Dictionary:
-			continue
-		var item := STAGE_ITEM_SCENE.instantiate()
-		item.name = "StageItem_%d" % int(level.get("LevelId", list.get_child_count() + 1))
-		list.add_child(item)
-		item.setup(level)
-		item.pressed.connect(select_stage)
-	select_stage(list.get_child(0) if list.get_child_count() > 0 else null)
-
-
-## Makes `item` (a StageItem card) the selected stage and lists its sub-levels.
-func select_stage(item: Control) -> void:
-	_selected_stage = item
-	var list := item.get_parent() if item else find_child(STAGE_LIST, true, false)
-	if list:
-		for card in list.get_children():
-			if card.has_method("set_selected"):
-				card.set_selected(card == item)
-	var sub_levels: Variant = item.data.get(KEY_SUB_LEVELS, []) if item else []
-	populate_sub_level_list(_find_sub_level_list(), sub_levels)
-	if scroll_container and _active_tab == &"Panel_levels":
-		scroll_container.scroll_vertical = 0
-
-
-func get_selected_stage() -> Control:
-	return _selected_stage
-
-
-## The VBoxContainer_levels inside the scroll area (not the stage strip above it).
-func _find_sub_level_list() -> Node:
-	return scroll_container.find_child(LEVELS_PAGE, true, false) if scroll_container else null
-
-
-## Rebuilds `list` with one LevelsItem per entry of `sub_levels`.
-func populate_sub_level_list(list: Node, sub_levels: Variant) -> void:
-	if list == null:
-		push_warning("GameAdminPanel: no %s in the scroll area; the sub-levels are not listed." % LEVELS_PAGE)
-		return
-	for child in list.get_children():
-		list.remove_child(child)
-		child.queue_free()
-	if not sub_levels is Array:
-		return
-	var enemies_by_id := _enemies_by_id()
-	for i in sub_levels.size():
-		if not sub_levels[i] is Dictionary:
-			continue
-		var item := SUB_LEVEL_ITEM_SCENE.instantiate()
-		item.name = "LevelsItem_%d" % int(sub_levels[i].get("SublevelId", i + 1))
-		list.add_child(item)
-		item.setup(sub_levels[i], i, enemies_by_id)
-
-
-## EnemiesId (int) -> entry of the JSON "enemies" list.
-func _enemies_by_id() -> Dictionary:
-	var by_id := {}
-	var enemies: Variant = _document().get(KEY_ENEMIES, [])
-	if enemies is Array:
-		for enemy in enemies:
-			if enemy is Dictionary and (enemy.get("EnemiesId") is int or enemy.get("EnemiesId") is float):
-				by_id[int(enemy.EnemiesId)] = enemy
-	return by_id
-
-
-# --- Errors -------------------------------------------------------------------
-
-## Missing file or invalid JSON: the pages stay empty and the reason is logged.
-func handle_json_error(messages: PackedStringArray) -> void:
-	for message in messages:
-		push_error("GameAdminPanel: %s" % message)
+static func _scroll_of(node: Node) -> ScrollContainer:
+	var parent := node.get_parent() if node else null
+	while parent and not parent is ScrollContainer:
+		parent = parent.get_parent()
+	return parent as ScrollContainer

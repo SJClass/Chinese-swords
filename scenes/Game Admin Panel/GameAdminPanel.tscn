@@ -1,225 +1,804 @@
 [gd_scene format=3 uid="uid://xxtqv6u4rvtg"]
 
 [ext_resource type="Script" uid="uid://ctoi13i4y3ka2" path="res://Scripts/Game Admin Panel/game_admin_panel.gd" id="1_admin"]
-[ext_resource type="FontFile" uid="uid://di3jinslfyleg" path="res://Fonts/BlackOpsOne-Regular.ttf" id="2_kflqo"]
+[ext_resource type="PackedScene" uid="uid://cxvbqtpkoih2w" path="res://scenes/CommonBackground/CommonBackground.tscn" id="2_bg"]
 [ext_resource type="PackedScene" uid="uid://k0cacedpt8yw" path="res://scenes/Game Admin Panel/DefenderItem.tscn" id="3_fdk64"]
 [ext_resource type="PackedScene" uid="uid://5mbevfwwkl88" path="res://scenes/Game Admin Panel/StageItem.tscn" id="3_hiq3w"]
 [ext_resource type="PackedScene" uid="uid://dfm0tykl4w7ix" path="res://scenes/Game Admin Panel/LevelsItem.tscn" id="5_hiq3w"]
+[ext_resource type="Texture2D" uid="uid://ctjw4l12kettu" path="res://assets/Icons-weapons/MG.png" id="6_mg"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdk64"]
-bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+[sub_resource type="StyleBoxFlat" id="Backdrop"]
+bg_color = Color(0.0824, 0.0706, 0.0392, 0.72)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fy4ux"]
-bg_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-corner_radius_top_left = 30
-corner_radius_bottom_right = 30
+[sub_resource type="ButtonGroup" id="Tabs_group"]
+
+[sub_resource type="ButtonGroup" id="Filters_group"]
+
+[sub_resource type="ButtonGroup" id="Sort_group"]
+
+[sub_resource type="StyleBoxEmpty" id="Focus_empty"]
+
+[sub_resource type="StyleBoxFlat" id="Tab_normal"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4314, 0.502, 0.2588, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hiq3w"]
-bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+[sub_resource type="StyleBoxFlat" id="Tab_hover"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2392, 0.2588, 0.1412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Tab_pressed"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9529, 0.698, 0.2275, 1)
+corner_radius_top_left = 14
+corner_radius_bottom_right = 14
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Filter_normal"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.85)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.46666667, 0.54901963, 0.56078434, 0.57254905)
-corner_radius_top_left = 30
-corner_radius_bottom_right = 30
+border_color = Color(0.4314, 0.502, 0.2588, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
 corner_detail = 1
 
-[node name="GameAdminPanel" type="Node2D" unique_id=2093057195]
+[sub_resource type="StyleBoxFlat" id="Filter_hover"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2392, 0.2588, 0.1412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Filter_pressed"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7608, 0.6588, 0.4196, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9529, 0.9176, 0.8235, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="List_panel"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.82)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_right = 16
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Intel_panel"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.9)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 16
+corner_radius_bottom_right = 16
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_ground"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.5922, 0.7686, 0.349, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_air"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.4706, 0.651, 0.7843, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_both"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Chip_none"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.6627, 0.6392, 0.498, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Tag_outline"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1098, 0.0902, 0.0392, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7608, 0.6588, 0.4196, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_background"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+corner_radius_top_left = 4
+corner_radius_bottom_right = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Bar_fill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9098, 0.6039, 0.0353, 1)
+corner_radius_top_left = 4
+corner_radius_bottom_right = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Picture_frame"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1686, 0.1765, 0.098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3098, 0.3176, 0.1686, 1)
+corner_radius_top_left = 12
+corner_radius_bottom_right = 12
+corner_detail = 1
+
+
+[node name="GameAdminPanel" type="Node2D"]
 script = ExtResource("1_admin")
+chip_ground = SubResource("Chip_ground")
+chip_air = SubResource("Chip_air")
+chip_both = SubResource("Chip_both")
+chip_none = SubResource("Chip_none")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=2093057196]
+[node name="CommonBackground" parent="." instance=ExtResource("2_bg")]
 
-[node name="Panel" type="Panel" parent="UI" unique_id=930399423]
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="UI"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("Backdrop")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/Panel" unique_id=622493388]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 30
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer" unique_id=210372601]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer"]
 layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer_header" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Button_Menu" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header"]
+custom_minimum_size = Vector2(190, 66)
+layout_mode = 2
+size_flags_vertical = 4
+text = "‹ MENU"
+
+[node name="VBoxContainer_titles" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header"]
+layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/separation = 0
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1372892633]
-custom_minimum_size = Vector2(0, 80)
-custom_maximum_size = Vector2(-1, 80)
+[node name="Label_title" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header/VBoxContainer_titles"]
 layout_mode = 2
-size_flags_horizontal = 13
-size_flags_vertical = 3
-
-[node name="MarginContainer_title" type="MarginContainer" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=970753976]
-layout_mode = 2
-theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 100
-theme_override_constants/margin_bottom = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer_title" unique_id=76478075]
-layout_mode = 2
-
-[node name="Panel_Menu" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer_title/HBoxContainer" unique_id=131186516]
-custom_minimum_size = Vector2(200, 60)
-custom_maximum_size = Vector2(200, 60)
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer_title/HBoxContainer/Panel_Menu" unique_id=2089974355]
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 21.0
-theme_override_font_sizes/font_size = 30
-text = "     ‹ MENU"
-vertical_alignment = 1
-
-[node name="RichTextLabel" type="RichTextLabel" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer_title/HBoxContainer" unique_id=2104066437]
-visible = false
-custom_minimum_size = Vector2(500, 60)
-custom_maximum_size = Vector2(500, 60)
-layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("2_kflqo")
-theme_override_fonts/bold_font = ExtResource("2_kflqo")
-theme_override_font_sizes/normal_font_size = 30
-theme_override_font_sizes/bold_font_size = 30
-bbcode_enabled = true
-text = "[font_size=60][b]WAR [color=#e89a09]FIELD[/color][/b]
-"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label_title" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer_title/HBoxContainer" unique_id=1031727840]
-custom_minimum_size = Vector2(0, 60)
-custom_maximum_size = Vector2(-1, 60)
-layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
 theme_override_font_sizes/font_size = 40
-text = "   Stages and Levels
-"
-vertical_alignment = 2
+theme_override_colors/font_outline_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_constants/outline_size = 8
+text = "UNITS & TOWERS"
 
-[node name="Panel" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=632993146]
-custom_minimum_size = Vector2(600, 0)
-custom_maximum_size = Vector2(600, -1)
+[node name="Label_subtitle" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header/VBoxContainer_titles"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fdk64")
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_outline_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_constants/outline_size = 8
+text = "Field manual · every unit and mission in the game"
 
-[node name="Panel_Defender" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/Panel" unique_id=1984355646]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 80.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_fy4ux")
-
-[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/Panel/Panel_Defender" unique_id=894082099]
-layout_mode = 0
-offset_right = 199.0
-offset_bottom = 76.0
-theme_override_font_sizes/font_size = 25
-text = "Defender"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel_Enemy" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/Panel" unique_id=2048446451]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 0
-offset_left = 200.0
-offset_right = 400.0
-offset_bottom = 80.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_hiq3w")
-
-[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/Panel/Panel_Enemy" unique_id=1794593586]
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 79.0
-theme_override_font_sizes/font_size = 25
-text = "Enemy"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel_levels" type="Panel" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/Panel" unique_id=1248716850]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 0
-offset_left = 400.0
-offset_right = 600.0
-offset_bottom = 80.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_hiq3w")
-
-[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2/Panel/Panel_levels" unique_id=294595591]
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 79.0
-theme_override_font_sizes/font_size = 25
-text = "Levels"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Line2D" type="Line2D" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1929910095]
-position = Vector2(0, 80)
-points = PackedVector2Array(0, -2, 1720, -2)
-default_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
-
-[node name="VBoxContainer_levels" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1438148288]
+[node name="Control_spacer" type="Control" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels" unique_id=984375341]
+[node name="HBoxContainer_tabs" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header"]
 layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_right = 30
+size_flags_vertical = 4
+theme_override_constants/separation = 12
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels/MarginContainer" unique_id=824673864]
-custom_minimum_size = Vector2(0, 120)
-custom_maximum_size = Vector2(-1, 120)
+[node name="Button_tab_defenders" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header/HBoxContainer_tabs"]
+custom_minimum_size = Vector2(250, 66)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Tab_normal")
+theme_override_styles/hover = SubResource("Tab_hover")
+theme_override_styles/pressed = SubResource("Tab_pressed")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("Tabs_group")
+text = "DEFENDERS 23"
 
-[node name="HBoxContainer_stages" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels/MarginContainer/ScrollContainer" unique_id=1450753989]
-custom_minimum_size = Vector2(0, 120)
+[node name="Button_tab_enemies" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header/HBoxContainer_tabs"]
+custom_minimum_size = Vector2(250, 66)
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Tab_normal")
+theme_override_styles/hover = SubResource("Tab_hover")
+theme_override_styles/pressed = SubResource("Tab_pressed")
+toggle_mode = true
+button_group = SubResource("Tabs_group")
+text = "ENEMIES 23"
 
-[node name="StageItem" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels/MarginContainer/ScrollContainer/HBoxContainer_stages" unique_id=1011374637 instance=ExtResource("3_hiq3w")]
+[node name="Button_tab_missions" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_header/HBoxContainer_tabs"]
+custom_minimum_size = Vector2(250, 66)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Tab_normal")
+theme_override_styles/hover = SubResource("Tab_hover")
+theme_override_styles/pressed = SubResource("Tab_pressed")
+toggle_mode = true
+button_group = SubResource("Tabs_group")
+text = "MISSIONS 75"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/VBoxContainer_levels" unique_id=1610703721]
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=192855001]
+[node name="Page_units" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=995765115]
+[node name="VBoxContainer_list" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="HBoxContainer_filters" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label_show" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+text = "SHOW"
+vertical_alignment = 1
+
+[node name="Button_filter_all" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Filter_normal")
+theme_override_styles/hover = SubResource("Filter_hover")
+theme_override_styles/pressed = SubResource("Filter_pressed")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("Filters_group")
+text = "ALL"
+
+[node name="Button_filter_ground" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Filter_normal")
+theme_override_styles/hover = SubResource("Filter_hover")
+theme_override_styles/pressed = SubResource("Filter_pressed")
+toggle_mode = true
+button_group = SubResource("Filters_group")
+text = "GROUND"
+
+[node name="Button_filter_air" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Filter_normal")
+theme_override_styles/hover = SubResource("Filter_hover")
+theme_override_styles/pressed = SubResource("Filter_pressed")
+toggle_mode = true
+button_group = SubResource("Filters_group")
+text = "AIR"
+
+[node name="Button_filter_locked" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Filter_normal")
+theme_override_styles/hover = SubResource("Filter_hover")
+theme_override_styles/pressed = SubResource("Filter_pressed")
+toggle_mode = true
+button_group = SubResource("Filters_group")
+text = "LOCKED"
+
+[node name="Control_spacer" type="Control" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer_defenders" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=965464424]
+[node name="Label_sort" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+text = "SORT"
+vertical_alignment = 1
+
+[node name="Button_sort_rank" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Filter_normal")
+theme_override_styles/hover = SubResource("Filter_hover")
+theme_override_styles/pressed = SubResource("Filter_pressed")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("Sort_group")
+text = "RANK"
+
+[node name="Button_sort_name" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Filter_normal")
+theme_override_styles/hover = SubResource("Filter_hover")
+theme_override_styles/pressed = SubResource("Filter_pressed")
+toggle_mode = true
+button_group = SubResource("Sort_group")
+text = "NAME"
+
+[node name="Button_sort_file" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/HBoxContainer_filters"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("Focus_empty")
+theme_override_styles/normal = SubResource("Filter_normal")
+theme_override_styles/hover = SubResource("Filter_hover")
+theme_override_styles/pressed = SubResource("Filter_pressed")
+toggle_mode = true
+button_group = SubResource("Sort_group")
+text = "FILE ORDER"
+
+[node name="PanelContainer_list" type="PanelContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("List_panel")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/PanelContainer_list"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/PanelContainer_list/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="HFlowContainer_units" type="HFlowContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/PanelContainer_list/ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+
+[node name="DefenderItem" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/VBoxContainer_list/PanelContainer_list/ScrollContainer/MarginContainer/HFlowContainer_units" instance=ExtResource("3_fdk64")]
+layout_mode = 2
+
+[node name="PanelContainer_intel" type="PanelContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Intel_panel")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Label_intel_caption" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 16
+text = "INTEL"
+
+[node name="Label_intel_name" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 34
+text = "MG Nest"
+custom_minimum_size = Vector2(1, 0)
+autowrap_mode = 3
+
+[node name="HBoxContainer_tags" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label_role" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer_tags"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1098, 0.0902, 0.0392, 1)
+theme_override_font_sizes/font_size = 17
+text = "HITS GROUND"
+theme_override_styles/normal = SubResource("Chip_ground")
+vertical_alignment = 1
+
+[node name="Label_rank_info" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer_tags"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 17
+text = "RANK 1"
+theme_override_styles/normal = SubResource("Tag_outline")
+vertical_alignment = 1
+
+[node name="PanelContainer_picture" type="PanelContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Picture_frame")
+
+[node name="TextureRect_intel" type="TextureRect" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer_picture"]
+layout_mode = 2
+texture = ExtResource("6_mg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GridContainer_stats" type="GridContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="Label_damage_caption" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+text = "DAMAGE"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="ProgressBar_damage" type="ProgressBar" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_damage" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 18
+text = "8"
+custom_minimum_size = Vector2(90, 0)
+horizontal_alignment = 2
+
+[node name="Label_range_caption" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+text = "RANGE"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="ProgressBar_range" type="ProgressBar" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_range" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 18
+text = "0-360"
+custom_minimum_size = Vector2(90, 0)
+horizontal_alignment = 2
+
+[node name="Label_health_caption" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+text = "HEALTH"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="ProgressBar_health" type="ProgressBar" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_health" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 18
+text = "220"
+custom_minimum_size = Vector2(90, 0)
+horizontal_alignment = 2
+
+[node name="Label_prep_caption" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+text = "PREP TIME"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="ProgressBar_prep" type="ProgressBar" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_prep" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 18
+text = "8s"
+custom_minimum_size = Vector2(90, 0)
+horizontal_alignment = 2
+
+[node name="Label_supply_caption" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7608, 0.6588, 0.4196, 1)
+theme_override_font_sizes/font_size = 18
+text = "SUPPLY"
+custom_minimum_size = Vector2(110, 0)
+
+[node name="ProgressBar_supply" type="ProgressBar" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+
+[node name="Label_supply" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer/GridContainer_stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_font_sizes/font_size = 18
+text = "440"
+custom_minimum_size = Vector2(90, 0)
+horizontal_alignment = 2
+
+[node name="Label_origin" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.6039, 0.0353, 1)
+theme_override_font_sizes/font_size = 18
+text = "Unlocked by mission 1-1"
+custom_minimum_size = Vector2(1, 0)
+autowrap_mode = 3
+
+[node name="Label_strengths" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5922, 0.7686, 0.349, 1)
+theme_override_font_sizes/font_size = 18
+text = "+ Quick to build"
+custom_minimum_size = Vector2(1, 0)
+autowrap_mode = 3
+
+[node name="Label_weaknesses" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098, 0.4196, 0.3412, 1)
+theme_override_font_sizes/font_size = 18
+text = "- Cannot hit aircraft"
+custom_minimum_size = Vector2(1, 0)
+autowrap_mode = 3
+
+[node name="Label_description" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/Page_units/PanelContainer_intel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9529, 0.9176, 0.8235, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "The dependable workhorse."
+custom_minimum_size = Vector2(1, 0)
+autowrap_mode = 3
+
+[node name="Page_missions" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 20
+size_flags_vertical = 3
+theme_override_constants/separation = 14
 
-[node name="DefenderItem" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_defenders" unique_id=2090052385 instance=ExtResource("3_fdk64")]
-
-[node name="VBoxContainer_enemy" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=411577562]
-visible = false
+[node name="HBoxContainer_stages" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_missions"]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 12
 
-[node name="DefenderItem" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_enemy" unique_id=1579019608 instance=ExtResource("3_fdk64")]
-
-[node name="VBoxContainer_levels" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=892286904]
+[node name="StageItem" parent="UI/Panel/MarginContainer/VBoxContainer/Page_missions/HBoxContainer_stages" instance=ExtResource("3_hiq3w")]
 layout_mode = 2
 
-[node name="LevelsItem" parent="UI/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer_levels" unique_id=250194612 instance=ExtResource("5_hiq3w")]
+[node name="PanelContainer_missions" type="PanelContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_missions"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("List_panel")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_missions/PanelContainer_missions"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_missions/PanelContainer_missions/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer_missions" type="VBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/Page_missions/PanelContainer_missions/ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="LevelsItem" parent="UI/Panel/MarginContainer/VBoxContainer/Page_missions/PanelContainer_missions/ScrollContainer/MarginContainer/VBoxContainer_missions" instance=ExtResource("5_hiq3w")]
 layout_mode = 2

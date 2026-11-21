@@ -1,112 +1,181 @@
-extends Node2D
-## One card in the Game Admin Panel's Defender / Enemy pages (DefenderItem.tscn): shows
-## one entry of GameLevels.json "Defenders" or "enemies" (call setup(entry)).
-##
-##   WeaponName           -> Label_title             imageName -> TextureRect (Icons-weapons)
-##   Rank                 -> Value-Rank              ProgressBar_rank                (max 10)
-##   Health               -> Value-health            ProgressBar_health              (max 1000)
-##   creationTime         -> Value_creation_time     ProgressBar_time                (max 10)
-##   CreationHealth       -> Value_creation_health   ProgressBar_creation-health     (max 10)
-##   firingDamage         -> Value-Firing-damage     ProgressBar_damage              (max 50)
-##   minimum-firing-range -> Value-Minimum-range     ProgressBar_minimum_range       (max 500)
-##   maximum-firing-range -> Value-maximum-range     ProgressBar_maximum-range       (max 1000)
-##   target               -> Value_target            right-hand ProgressBar_creation-health
-##                                                   (air / ground = 50, both = 100, max 100)
-##   Description          -> Label_description
-## A key missing from the entry shows "-" and an empty bar.
-##
-## The root is a Node2D, so it takes no room in a container: content_size_changed
-## reports the card's size (the admin panel sizes a holder Control from it), and the
-## background Panel is stretched to the same size.
+extends PanelContainer
+## One unit card on the Units & Towers page (DefenderItem.tscn), for a GameLevels.json
+## "Defenders" or "enemies" entry (call setup()). Every look (StyleBox per state, chip
+## styles, colours, texts) is an exported value set in the scene; this script only
+## fills values. Nodes are found by name:
+##   Label_target   chip: what a defender can hit (target), or an enemy's own type
+##   Label_rank     "R<Rank>"
+##   Lock           shown on locked defenders (isEnabled false)
+##   TextureRect    res://assets/Icons-weapons/<imageName> (in Control_art)
+##   Label_name     WeaponName
+##   Stat rows      ProgressBar_<stat> / Label_<stat> for damage, range, health, prep:
+##                  the value against the highest one in the data (setup's
+##                  info.maxima); a missing value shows "-"
+##   Label_footer   defenders: SUPPLY <CreationHealth>, or the mission that unlocks a
+##                  locked one; enemies: what they attack
+## A tap (press and release in about the same place; a drag scrolls the list) emits
+## `tapped`; the page shows the unit's intel and calls set_selected().
 
-signal content_size_changed(size: Vector2)
+signal tapped(item: Control)
 
 const ICON_DIR := "res://assets/Icons-weapons/"
-const VALUES := "MarginContainer/VBoxContainer/HBoxContainer/"
-const LEFT_BARS := "MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer_ProgressBar/"
-const RIGHT_BARS := "MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer_ProgressBar/"
+const Stats := preload("res://Scripts/WeaponSelector/weapon_selector_item.gd")
+## A press that moves farther than this before release is a drag, not a tap.
+const TAP_SLOP := 14.0
 
-## JSON key -> [value label, progress bar, bar maximum].
-const FIELDS := {
-	"Rank": ["VBoxContainer2/Value-Rank", LEFT_BARS + "ProgressBar_rank", 10.0],
-	"Health": ["VBoxContainer2/Value-health", LEFT_BARS + "ProgressBar_health", 1000.0],
-	"creationTime": ["VBoxContainer2/Value_creation_time", LEFT_BARS + "ProgressBar_time", 10.0],
-	"CreationHealth": ["VBoxContainer2/Value_creation_health", LEFT_BARS + "ProgressBar_creation-health", 10.0],
-	"firingDamage": ["VBoxContainer4/Value-Firing-damage", RIGHT_BARS + "ProgressBar_damage", 500.0],
-	"minimum-firing-range": ["VBoxContainer4/Value-Minimum-range", RIGHT_BARS + "ProgressBar_minimum_range", 1000.0],
-	"maximum-firing-range": ["VBoxContainer4/Value-maximum-range", RIGHT_BARS + "ProgressBar_maximum-range", 1000.0],
-}
-const TARGET_LABEL := "VBoxContainer4/Value_target"
-const TARGET_BAR := RIGHT_BARS + "ProgressBar_creation-health"
-const TARGET_BAR_MAX := 100.0
-## "target" value -> [shown text, bar value].
-const TARGETS := {
-	"air": ["Air", 50.0],
-	"ground": ["Ground", 50.0],
-	"both": ["Air, Ground", 100.0],
-	"none": ["None", 0.0],
-}
+@export_group("Card styles")
+@export var style_normal: StyleBox
+@export var style_hover: StyleBox
+@export var style_selected: StyleBox
+@export var style_locked: StyleBox
 
-@onready var content: Control = $MarginContainer
-@onready var background: Control = $Panel
+@export_group("Target chip styles")
+@export var chip_ground: StyleBox
+@export var chip_air: StyleBox
+@export var chip_both: StyleBox
+@export var chip_none: StyleBox
 
-var data: Dictionary = {}
+@export_group("Colours")
+@export var locked_icon_modulate := Color(0.06, 0.06, 0.04, 0.9)
+@export var name_color := Color(0.9529, 0.9176, 0.8235, 1)
+@export var locked_text_color := Color(0.6627, 0.6392, 0.498, 1)
+@export var footer_color := Color(0.9098, 0.6039, 0.0353, 1)
+
+@export_group("Texts")
+## %s: CreationHealth.
+@export var text_cost := "SUPPLY %s"
+## %s: the mission that unlocks it ("1-4").
+@export var text_unlock := "UNLOCK %s"
+@export var text_locked := "LOCKED"
+## %s: what an enemy attacks.
+@export var text_attacks := "HITS %s"
+
+var entry: Dictionary = {}
+var is_enemy := false
+var is_selected := false
+## {maxima: {stat: highest}, unlock: "1-4"}
+var _info := {}
+var _hovered := false
+var _press_at: Variant = null
+
+
+func setup(unit: Dictionary, enemy: bool, info := {}) -> void:
+	entry = unit
+	is_enemy = enemy
+	_info = info
+	if is_node_ready():
+		_apply()
 
 
 func _ready() -> void:
-	content.resized.connect(_on_content_resized)
-	_on_content_resized.call_deferred()
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for child in find_children("*", "Control", true, false):
+		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gui_input.connect(_on_gui_input)
+	mouse_entered.connect(_set_hovered.bind(true))
+	mouse_exited.connect(_set_hovered.bind(false))
+	if not entry.is_empty():
+		_apply()
 
 
-## Fills the card from one Defenders / enemies entry.
-func setup(entry: Dictionary) -> void:
-	data = entry
-	_set_label("MarginContainer/VBoxContainer/Label_title", str(entry.get("WeaponName", entry.get("SceneName", ""))))
-	_set_label("MarginContainer/VBoxContainer/Label_description", str(entry.get("Description", "")))
-	var icon := get_node_or_null(VALUES + "TextureRect") as TextureRect
-	var image_name := str(entry.get("imageName", ""))
-	if icon and image_name != "" and ResourceLoader.exists(ICON_DIR + image_name):
-		icon.texture = load(ICON_DIR + image_name)
-	for key in FIELDS:
-		var field: Array = FIELDS[key]
-		var value: Variant = entry.get(key)
-		var is_number := value is int or value is float
-		_set_label(VALUES + field[0], _format(value) if is_number else "-")
-		_set_bar(field[1], float(value) if is_number else 0.0, field[2])
-	var target := str(entry.get("target", "")).strip_edges().to_lower()
-	var shown: Array = TARGETS.get(target, [target.capitalize() if target != "" else "-", 0.0])
-	_set_label(VALUES + TARGET_LABEL, shown[0])
-	_set_bar(TARGET_BAR, shown[1], TARGET_BAR_MAX)
+func is_locked() -> bool:
+	return not is_enemy and entry.get("isEnabled") != true
 
 
-func get_content_size() -> Vector2:
-	return content.size
+## The chip's kind: "ground" / "air" / "both" / "none".
+func target_kind() -> String:
+	var value := str(entry.get("type" if is_enemy else "target", "none")).to_lower()
+	return value if value in ["ground", "air", "both"] else "none"
 
 
-func _on_content_resized() -> void:
-	background.position = content.position
-	background.size = content.size
-	content_size_changed.emit(content.size)
+func set_selected(value: bool) -> void:
+	is_selected = value
+	if is_node_ready():
+		_apply_style()
 
 
-func _set_label(path: String, text: String) -> void:
-	var label := get_node_or_null(path) as Label
+func _apply() -> void:
+	var locked := is_locked()
+	var kind := target_kind()
+	var target := find_child("Label_target", true, false) as Label
+	if target:
+		target.text = kind.to_upper()
+		var chip: StyleBox = {"ground": chip_ground, "air": chip_air, "both": chip_both}.get(kind, chip_none)
+		if chip:
+			target.add_theme_stylebox_override("normal", chip)
+	_set_text("Label_rank", "R" + Stats.format_number(entry.get("Rank")))
+	_set_text("Label_name", str(entry.get("WeaponName", "-")))
+	var name_label := find_child("Label_name", true, false) as Label
+	if name_label:
+		name_label.add_theme_color_override("font_color", locked_text_color if locked else name_color)
+	var lock := find_child("Lock", true, false) as CanvasItem
+	if lock:
+		lock.visible = locked
+	var art := find_child("TextureRect", true, false) as TextureRect
+	if art:
+		var image_name: Variant = entry.get("imageName")
+		var path := ICON_DIR.path_join(image_name) if image_name is String and image_name != "" else ""
+		art.texture = load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+		art.modulate = locked_icon_modulate if locked else Color.WHITE
+	var maxima: Dictionary = _info.get("maxima", {})
+	for stat in Stats.STAT_KEYS:
+		var value: Variant = entry.get(Stats.STAT_KEYS[stat])
+		var bar := find_child("ProgressBar_" + stat, true, false) as Range
+		if bar:
+			bar.max_value = 1.0
+			bar.value = Stats.bar_ratio(value, maxima.get(stat, 0.0))
+		_set_text("Label_" + stat, Stats.format_number(value) + ("s" if stat == "prep" and Stats.is_number(value) else ""))
+	var footer := find_child("Label_footer", true, false) as Label
+	if footer:
+		if is_enemy:
+			footer.text = text_attacks % str(entry.get("target", "none")).to_upper()
+		elif locked:
+			var unlock := str(_info.get("unlock", ""))
+			footer.text = text_unlock % unlock if unlock != "" else text_locked
+		else:
+			footer.text = text_cost % Stats.format_number(entry.get("CreationHealth"))
+		footer.add_theme_color_override("font_color", locked_text_color if locked else footer_color)
+	_apply_style()
+
+
+func _apply_style() -> void:
+	var style: StyleBox = style_normal
+	if is_selected:
+		style = style_selected
+	elif is_locked():
+		style = style_locked
+	elif _hovered:
+		style = style_hover
+	if style:
+		add_theme_stylebox_override("panel", style)
+
+
+func _set_hovered(on: bool) -> void:
+	_hovered = on
+	_apply_style()
+
+
+func _on_gui_input(event: InputEvent) -> void:
+	var press: bool
+	if event is InputEventScreenTouch:
+		press = event.pressed
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.device != InputEvent.DEVICE_ID_EMULATION:
+		press = event.pressed
+	else:
+		return
+	if press:
+		_press_at = event.position
+		return
+	var is_tap: bool = _press_at != null and (event.position as Vector2).distance_to(_press_at) <= TAP_SLOP
+	_press_at = null
+	if is_tap:
+		accept_event()
+		tapped.emit(self)
+
+
+func _set_text(node_name: String, text: String) -> void:
+	var label := find_child(node_name, true, false) as Label
 	if label:
 		label.text = text
-	else:
-		push_warning("DefenderItem: no label at %s." % path)
-
-
-func _set_bar(path: String, value: float, maximum: float) -> void:
-	var bar := get_node_or_null(path) as ProgressBar
-	if bar == null:
-		push_warning("DefenderItem: no progress bar at %s." % path)
-		return
-	bar.min_value = 0.0
-	bar.max_value = maximum
-	bar.value = clampf(value, 0.0, maximum)
-
-
-func _format(value: Variant) -> String:
-	var number := float(value)
-	return str(int(number)) if is_equal_approx(number, roundf(number)) else str(snappedf(number, 0.01))
