@@ -83,7 +83,14 @@ func _finish() -> void:
 	if vehicle_scene and is_instance_valid(war_ground):
 		vehicle = vehicle_scene.instantiate() as Node2D
 		vehicle.rotation_degrees = vehicle_facing_degrees
-		vehicle.position = war_ground.to_local(landing_point)
+		# Something may have moved onto the landing point while it came down: set the
+		# vehicle on the nearest free tile instead of on top of it.
+		var spot: Variant = landing_point
+		if war_ground.has_method("find_free_spot_near"):
+			var free: Variant = war_ground.call("find_free_spot_near", landing_point, 48.0, 3)
+			if free != null:
+				spot = free
+		vehicle.position = war_ground.to_local(spot)
 		war_ground.add_child(vehicle)
 		if war_ground.has_signal("enemy_spawned"):
 			war_ground.emit_signal("enemy_spawned", vehicle, false)

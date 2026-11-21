@@ -76,6 +76,10 @@ func _is_engaging() -> bool:
 
 # --- Movement: stand still while fighting ----------------------------------
 
+func _is_holding_on_purpose() -> bool:
+	return _is_engaging()
+
+
 func _update_movement(delta: float) -> void:
 	if _is_engaging():
 		if move_state == MoveState.MOVING:

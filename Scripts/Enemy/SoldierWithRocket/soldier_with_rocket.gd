@@ -126,13 +126,21 @@ func _physics_process(delta: float) -> void:
 ## Walks only when the combat state allows it; stationary otherwise.
 func _update_movement(delta: float) -> void:
 	var marching := can_move and rocket_state == SoldierRocketState.WALKING
-	if marching:
+	if unsticking:
+		velocity = Vector2.ZERO  # UnstickMover moves it; legs keep walking
+	elif marching:
 		_move_forward()
 	else:
 		velocity = Vector2.ZERO
-	_update_make_way(delta)
+	if not unsticking:
+		_update_make_way(delta)
 	_keep_inside_battlefield()
-	_animate_body(delta, marching)
+	_animate_body(delta, marching or unsticking)
+
+
+## Only while walking (aiming, firing and reloading are standing still on purpose).
+func wants_to_advance() -> bool:
+	return state == State.ALIVE and can_move and rocket_state == SoldierRocketState.WALKING and _lane_target == null
 
 
 # --- Targeting -------------------------------------------------------------

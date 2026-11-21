@@ -81,6 +81,13 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 @export_range(0.0, 5.0, 0.05, "suffix:s") var lane_change_cooldown := 0.6
 ## Rows to either side the soldier may move to.
 @export_range(1, 6, 1) var lane_change_max_rows := 3
+## How far (in rows) making way may take it from the row it travels in (its home
+## row). Without this limit a soldier standing still (stopped to shoot) was pushed one
+## more row aside by every vehicle arriving behind it and walked straight up or down
+## the battlefield.
+@export_range(0, 3, 1) var max_rows_from_home := 1
+## Off its home row with no vehicle to make way for, it steps back once that row is free.
+@export var return_to_home_row := true
 
 @export_group("Walls")
 ## Ground obstacles (group "ground_obstacle", e.g. the SandBagWall) are never attacked
@@ -174,8 +181,16 @@ var _lane_target: Variant = null
 var _bumped_vehicle: Node2D
 var _make_way_check := 0.0
 var _make_way_cooldown := 0.0
+## The tile row it travels in (across its direction of travel); set shortly after it
+## enters (after an APC's deploy step), moved only by a wall bypass.
+var _home_row := 0
+var _has_home_row := false
+var _alive_time := 0.0
+const HOME_ROW_DELAY := 0.4
 ## Walls: the next check for a free row beside the wall, and the jump's hop.
 var _wall_check := 0.0
+## Set by UnstickMover while it eases this soldier into a free spot: marching pauses.
+var unsticking := false
 var _hop_tween: Tween
 ## Soldiers neither attack nor stop at members of this group; they jump round them.
 const GROUND_OBSTACLE_GROUP := &"ground_obstacle"
@@ -212,13 +227,22 @@ func _physics_process(delta: float) -> void:
 	_update_weapon(delta)
 
 	var marching := not (stop_to_fire and target != null)
-	if marching:
+	if unsticking:
+		velocity = Vector2.ZERO  # UnstickMover moves it; legs keep walking
+	elif marching:
 		_move_forward()
 	else:
 		velocity = Vector2.ZERO  # standing to shoot: report it (defenders lead by it)
-	_update_make_way(delta)
+	if not unsticking:
+		_update_make_way(delta)
 	_keep_inside_battlefield()
-	_animate_body(delta, marching)
+	_animate_body(delta, marching or unsticking)
+
+
+## For UnstickMover: the soldier means to march on (not standing to shoot, not already
+## stepping aside), so standing still for a while means something holds it up.
+func wants_to_advance() -> bool:
+	return state == State.ALIVE and not (stop_to_fire and target != null) and _lane_target == null
 
 
 ## Collisions may push a soldier sideways; across its direction of travel it always
@@ -290,12 +314,14 @@ func _try_wall_jump(forward: Vector2) -> void:
 	if point != null:
 		_lane_target = point
 		_make_way_cooldown = lane_change_cooldown
+		_set_home_row_at(point)  # past the wall it travels in this row
 		_play_jump_hop((point as Vector2).distance_to(global_position) / maxf(lane_change_speed, 1.0))
 
 
 ## The centre of the nearest row beside the wall (either side, the nearer wall edge
 ## first) that is clear of the wall, on the battlefield and free; null = wait. If the
-## first wall-free row on a side is taken, that side waits rather than looking further.
+## first wall-free row on a side is taken, that side waits rather than jumping over
+## whatever stands there (UnstickMover takes over if it never clears).
 func _find_wall_bypass(forward: Vector2) -> Variant:
 	var ground := get_parent() as TileMapLayer
 	if ground == null or ground.tile_set == null:
@@ -367,14 +393,22 @@ func _play_jump_hop(duration: float) -> void:
 ## Sidesteps into a free row while one is chosen; otherwise, now and then, checks whether
 ## a vehicle is held up by (or ran into) this soldier and picks a row out of its way.
 func _update_make_way(delta: float) -> void:
+	if not _has_home_row:
+		_alive_time += delta
+		if _alive_time >= HOME_ROW_DELAY and _lane_target == null:
+			_set_home_row_at(global_position)
 	if _lane_target != null:
-		var to: Vector2 = _lane_target - global_position
+		# Only across: the soldier keeps marching on meanwhile, so the row point's
+		# position along the road (fixed when it was chosen) must not pull it back.
+		var forward := -global_transform.y.normalized()
+		var across := forward.orthogonal()
+		var offset: float = (_lane_target - global_position).dot(across)
 		var step := lane_change_speed * delta
-		if to.length() <= step:
-			global_position = _lane_target
+		if absf(offset) <= step:
+			global_position += across * offset
 			_lane_target = null
 		else:
-			global_position += to.normalized() * step
+			global_position += across * signf(offset) * step
 		return
 	_make_way_cooldown = maxf(_make_way_cooldown - delta, 0.0)
 	_make_way_check -= delta
@@ -383,6 +417,7 @@ func _update_make_way(delta: float) -> void:
 	_make_way_check = MAKE_WAY_CHECK_INTERVAL
 	var vehicle := _find_blocked_vehicle()
 	if vehicle == null:
+		_try_return_home()
 		return
 	var target: Variant = _find_free_row(vehicle)
 	if target != null:
@@ -423,10 +458,17 @@ func _find_free_row(vehicle: Node2D) -> Variant:
 	var across := Vector2(0, 1) if horizontal else Vector2(1, 0)
 	var row_step := Vector2i(0, 1) if horizontal else Vector2i(1, 0)
 	var cell := ground.local_to_map(ground.to_local(global_position))
-	# The side away from the vehicle first (below it when level with it).
+	var row := cell.y if horizontal else cell.x
+	# The side away from the vehicle first (below it when level with it); off its home
+	# row, the side back towards it first.
 	var away := 1 if (global_position - vehicle.global_position).dot(across) >= 0.0 else -1
+	if _has_home_row and row != _home_row:
+		away = signi(_home_row - row)
 	for distance in range(1, lane_change_max_rows + 1):
 		for side in [away, -away]:
+			# Never further than max_rows_from_home from the row it travels in.
+			if _has_home_row and absi(row + distance * side - _home_row) > max_rows_from_home:
+				continue
 			var centre := ground.to_global(ground.map_to_local(cell + row_step * distance * side))
 			# Only move across: keep the current position along the direction of travel.
 			var point := global_position + across * (centre - global_position).dot(across)
@@ -462,6 +504,40 @@ func _is_free_row_point(point: Vector2, across: Vector2, forward: Vector2) -> bo
 	query.collision_mask = 1
 	query.exclude = [get_rid()]
 	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+## Off its home row, nothing to make way for: steps back into the home row once it
+## is free (on the field, out of every vehicle's path, nobody standing there).
+func _try_return_home() -> void:
+	if not return_to_home_row or not _has_home_row:
+		return
+	var ground := get_parent() as TileMapLayer
+	if ground == null or ground.tile_set == null:
+		return
+	var forward := -global_transform.y.normalized()
+	var horizontal := absf(forward.x) >= absf(forward.y)
+	var across := Vector2(0, 1) if horizontal else Vector2(1, 0)
+	var cell := ground.local_to_map(ground.to_local(global_position))
+	var row := cell.y if horizontal else cell.x
+	if row == _home_row:
+		return
+	var home_cell := Vector2i(cell.x, _home_row) if horizontal else Vector2i(_home_row, cell.y)
+	var centre := ground.to_global(ground.map_to_local(home_cell))
+	var point := global_position + across * (centre - global_position).dot(across)
+	if _is_free_row_point(point, across, forward):
+		_lane_target = point
+		_make_way_cooldown = lane_change_cooldown
+
+
+## Remembers the tile row of `point` (across the direction of travel) as the home row.
+func _set_home_row_at(point: Vector2) -> void:
+	var ground := get_parent() as TileMapLayer
+	if ground == null or ground.tile_set == null:
+		return
+	var forward := -global_transform.y.normalized()
+	var cell := ground.local_to_map(ground.to_local(point))
+	_home_row = cell.y if absf(forward.x) >= absf(forward.y) else cell.x
+	_has_home_row = true
 
 
 ## Half the soldier's collision size across its direction of travel (global px).
@@ -521,7 +597,18 @@ func _wrap_around_screen(forward: Vector2) -> void:
 	elif forward.y < 0.0 and pos.y < rect.position.y:
 		pos.y = rect.end.y
 
+	# Re-entering on the far side: only where nothing stands, else hold at the edge.
+	if pos.distance_to(global_position) > 8.0 and not _wrap_entry_clear(pos):
+		global_position = global_position.clamp(rect.position, rect.end)
+		return
 	global_position = pos
+
+
+## The far-side entry spot `point` is free (WarGround checks the row); true when there
+## is no WarGround to ask.
+func _wrap_entry_clear(point: Vector2) -> bool:
+	var ground := get_parent()
+	return ground == null or not ground.has_method("is_wrap_entry_clear") or ground.is_wrap_entry_clear(self, point)
 
 
 ## Bounds of the scene hosting this player, in global coordinates: the union of

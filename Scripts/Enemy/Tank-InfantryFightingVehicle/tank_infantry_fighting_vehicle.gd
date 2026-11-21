@@ -210,8 +210,42 @@ func _physics_process(delta: float) -> void:
 
 # --- Movement --------------------------------------------------------------
 
+## Set by UnstickMover while it eases this vehicle into a free row: driving pauses.
+var unsticking := false
+
+
+## For UnstickMover: stopped only because another enemy unit is in the way (not to
+## fight, see _is_holding_on_purpose, nor at a defender or wall).
+func wants_to_advance() -> bool:
+	return life_state == LifeState.ALIVE and move_state == MoveState.STOPPED \
+		and not _is_holding_on_purpose() and _held_by_unit()
+
+
+## Subclasses that stand still to fight return true while they do.
+func _is_holding_on_purpose() -> bool:
+	return false
+
+
+## For UnstickMover: something in the path check is another enemy unit, and nothing in
+## it is a defender, a wall or the sector (those are reasons to stop and fight).
+func _held_by_unit() -> bool:
+	var unit_ahead := false
+	for i in obstacle_cast.get_collision_count():
+		var other := obstacle_cast.get_collider(i) as Node
+		if other == null or other == self:
+			continue
+		if other is PhysicsBody2D and other.is_in_group(&"player"):
+			unit_ahead = true
+		else:
+			return false
+	return unit_ahead
+
+
 ## Forward along the node's local up. Only an obstacle ahead stops it.
 func _update_movement(_delta: float) -> void:
+	if unsticking:
+		velocity = Vector2.ZERO
+		return
 	var blocked := _check_forward_obstacle()
 	if blocked and move_state == MoveState.MOVING:
 		_stop_movement()
@@ -339,7 +373,18 @@ func _wrap_around_battlefield() -> void:
 		pos.y = clampf(pos.y, _bounds.position.y, _bounds.end.y)
 	else:
 		pos.x = clampf(pos.x, _bounds.position.x, _bounds.end.x)
+	# Re-entering on the far side: only where nothing stands, else hold at the edge.
+	if pos.distance_to(global_position) > 8.0 and not _wrap_entry_clear(pos):
+		global_position = global_position.clamp(_bounds.position, _bounds.end)
+		return
 	global_position = pos
+
+
+## The far-side entry spot `point` is free (WarGround checks the row); true when there
+## is no WarGround to ask.
+func _wrap_entry_clear(point: Vector2) -> bool:
+	var ground := get_parent()
+	return ground == null or not ground.has_method("is_wrap_entry_clear") or ground.is_wrap_entry_clear(self, point)
 
 
 ## Union of the painted area of every TileMapLayer in the hosting scene.

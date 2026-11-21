@@ -27,6 +27,8 @@ enum SpawnMode { TILE, METRIC }
 ## Every enemy this ground adds. `planned` = counted in get_total_planned_enemy_count().
 signal enemy_spawned(enemy: Node2D, planned: bool)
 
+## Frees ground enemies that other units hold up for good (see unstick_mover.gd).
+const UNSTICK_MOVER := preload("res://Scripts/War/unstick_mover.gd")
 const PLAYER_SCENE := preload("res://scenes/Enemy/Soldier/Soldier.tscn")
 const SOLDIER_WITH_ROCKET_SCENE := preload("res://scenes/Enemy/SoldierWithRocket/SoldierWithRocket.tscn")
 const TANK_INFANTRY_FIGHTING_VEHICLE_SCENE := preload("res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn")
@@ -68,6 +70,19 @@ const ENEMY_TYPES: Array[StringName] = [SOLDIER, SOLDIER_WITH_ROCKET, TANK_INFAN
 ## this many pixels are kept between their right-most visible pixel and the edge.
 @export_range(0.0, 256.0, 1.0, "suffix:px") var entry_margin := 16.0
 
+@export_category("Stuck Units")
+## A ground enemy that wants to advance but hasn't moved for this long is held up by
+## another enemy (or a wall it can't pass): it eases into a free tile next to it
+## (UnstickMover). Vehicles wait half as long again before they move aside, so the
+## lighter units give way first.
+@export_range(0.5, 10.0, 0.1, "suffix:s") var unstick_after := 2.5
+## Rows to either side a stuck unit may move to.
+@export_range(1, 4, 1) var unstick_max_rows := 2
+## Speed of the move aside (eased in and out, never a jump).
+@export_range(10.0, 300.0, 1.0, "suffix:px/s") var unstick_speed := 70.0
+## While every tile around it is taken, it waits and looks again this often.
+@export_range(0.1, 3.0, 0.05, "suffix:s") var unstick_retry := 0.5
+
 @export_category("Soldier With Rocket")
 ## Spawn rocket soldiers at all. Off = their timer never starts.
 @export var soldier_with_rocket_spawn_enabled := true
@@ -107,6 +122,11 @@ var _streams := {}
 
 
 func _ready() -> void:
+	# Every ground enemy that comes onto this ground (spawned, landed, deployed) gets
+	# an UnstickMover, which frees it when another unit holds it up for good.
+	child_entered_tree.connect(func(child: Node) -> void:
+		if child is CharacterBody2D and child.has_method("wants_to_advance"):
+			UNSTICK_MOVER.attach.call_deferred(child))
 	# Tyre / track / foot marks of moving enemies, on the ground under every unit.
 	var marks: Node2D = preload("res://Scripts/War/ground_marks.gd").new()
 	marks.name = "GroundMarks"
@@ -399,10 +419,79 @@ func _get_enemy_spawn_position() -> Variant:
 	return null
 
 
+## A new enemy is placed fully left of `local_point` (the entry edge, see _spawn_enemy),
+## in its row. The spot is clear when every ground enemy whose body reaches into that
+## row has driven at least spawn_clearance past the entry edge (and none is waiting
+## further left to come in), so a new one never appears on, or right behind, another.
 func _is_spawn_point_clear(local_point: Vector2) -> bool:
+	var half_row := (float(tile_set.tile_size.y) if tile_set else 64.0) * 0.45
 	for child in get_children():
-		if child is Node2D and child.is_in_group(&"player") and not child.is_queued_for_deletion() \
-				and child.position.distance_to(local_point) < spawn_clearance:
+		if not (child is Node2D and child.is_in_group(&"player")) or child.is_queued_for_deletion():
+			continue
+		var span := _unit_span(child)
+		if span.end.y < local_point.y - half_row or span.position.y > local_point.y + half_row:
+			continue  # another row
+		if span.position.x < local_point.x + spawn_clearance:
+			return false
+	return true
+
+
+## `unit`'s visible extent in this ground's coordinates (its body when it has no sprites).
+func _unit_span(unit: Node2D) -> Rect2:
+	var bounds := WeaponVisuals.get_visual_bounds(unit, true)
+	if not bounds.has_area():
+		bounds = Rect2(-24.0, -24.0, 48.0, 48.0)
+	return Rect2(unit.position + bounds.position, bounds.size)
+
+
+## Whether `unit` may re-enter the battlefield at `global_point` (it wraps round from
+## the far side): nothing in its row overlaps where it would be, spawn_clearance kept
+## either side. Units hold at the far edge until it is.
+func is_wrap_entry_clear(unit: Node2D, global_point: Vector2) -> bool:
+	var local_point := to_local(global_point)
+	var own := _unit_span(unit)
+	var size := own.size
+	var span := Rect2(local_point + (own.position - unit.position), size).grow_individual(spawn_clearance, 0.0, spawn_clearance, 0.0)
+	for child in get_children():
+		if child == unit or not (child is Node2D and child.is_in_group(&"player")) or child.is_queued_for_deletion():
+			continue
+		if span.intersects(_unit_span(child)):
+			return false
+	return true
+
+
+## The centre of the nearest free tile to `global_point` (itself first, then rings of
+## tiles around it, up to `max_rings`) on the battlefield, clear of ground units and
+## defenders by `clearance`; null when there is none. Used where a unit lands.
+func find_free_spot_near(global_point: Vector2, clearance := 40.0, max_rings := 3) -> Variant:
+	var field := get_battlefield_rect()
+	var tile := Vector2(tile_set.tile_size) * global_scale.abs() if tile_set else Vector2(64, 64)
+	var cell := local_to_map(to_local(global_point))
+	for ring in range(0, max_rings + 1):
+		for dx in range(-ring, ring + 1):
+			for dy in range(-ring, ring + 1):
+				if maxi(absi(dx), absi(dy)) != ring:
+					continue
+				var spot := to_global(map_to_local(cell + Vector2i(dx, dy)))
+				if field.has_area() and not field.grow(-tile.y * 0.25).has_point(spot):
+					continue
+				if _is_spot_free(spot, clearance):
+					return spot
+	return null
+
+
+func _is_spot_free(global_point: Vector2, clearance: float) -> bool:
+	var circle := CircleShape2D.new()
+	circle.radius = clearance
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = circle
+	query.transform = Transform2D(0.0, global_point)
+	query.collision_mask = 1 | 2
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	for hit in get_world_2d().direct_space_state.intersect_shape(query, 8):
+		var collider := hit.collider as CollisionObject2D
+		if collider and collider.collision_layer & (1 | 2) != 0:
 			return false
 	return true
 

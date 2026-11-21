@@ -212,7 +212,21 @@ func is_moving() -> bool:
 	return velocity.length() > 0.5
 
 
+## Set by UnstickMover while it eases this truck into a free row: driving pauses.
+var unsticking := false
+
+
+## For UnstickMover: standing behind another vehicle (no wall ahead, no lane change
+## running), so not moving means it is held up.
+func wants_to_advance() -> bool:
+	return life_state == LifeState.ALIVE and velocity.length() < 0.5 and is_nan(_lane_target) \
+		and _vehicle_ahead() != null and not _ground_obstacle_ahead()
+
+
 func _update_movement() -> void:
+	if unsticking:
+		velocity = Vector2.ZERO
+		return
 	var delta := get_physics_process_delta_time()
 	var forward := _forward()
 	var across := forward.orthogonal()
@@ -348,7 +362,18 @@ func _wrap_around_battlefield() -> void:
 		pos.y = clampf(pos.y, _bounds.position.y, _bounds.end.y)
 	else:
 		pos.x = clampf(pos.x, _bounds.position.x, _bounds.end.x)
+	# Re-entering on the far side: only where nothing stands, else hold at the edge.
+	if pos.distance_to(global_position) > 8.0 and not _wrap_entry_clear(pos):
+		global_position = global_position.clamp(_bounds.position, _bounds.end)
+		return
 	global_position = pos
+
+
+## The far-side entry spot `point` is free (WarGround checks the row); true when there
+## is no WarGround to ask.
+func _wrap_entry_clear(point: Vector2) -> bool:
+	var ground := get_parent()
+	return ground == null or not ground.has_method("is_wrap_entry_clear") or ground.is_wrap_entry_clear(self, point)
 
 
 func _compute_battlefield_bounds() -> Rect2:
