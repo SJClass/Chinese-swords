@@ -30,6 +30,12 @@ const DEFAULT_PROJECTILE := preload("res://scenes/Enemy/Soldier/rifle_bullet.tsc
 @export var bob_pixels := 1.5
 ## Played on the AnimationPlayer while the soldier isn't firing.
 @export var run_animation: StringName = &"run"
+## Ground speed (px/s) at which the walk animation's planted foot stays still on the
+## floor when the animation plays at normal speed (its stride / cycle length). The
+## walk animation then follows how fast the soldier really covers ground (walking,
+## held up, stepping aside, any walk_speed from the battlefield size or the JSON), and
+## the body sway, bob and footsteps follow the animation. 0 = normal speed, own pace.
+@export_range(0.0, 200.0, 0.5, "suffix:px/s") var stride_ground_speed := 0.0
 
 @export_group("Weapon")
 ## Opponents inside this radius (world pixels) are engaged. Keep it smaller than the
@@ -156,6 +162,10 @@ var _last_step := -1
 ## This soldier's own pace (steps per second) and the pace of its current step.
 var _pace := 0.0
 var _step_pace := 0.0
+## Ground actually covered per second (smoothed), for the walk animation's speed;
+## negative until measured.
+var _ground_speed := -1.0
+var _last_walk_pos := Vector2.ZERO
 ## This soldier's footsteps: a little louder or softer than the others' (weight, boots).
 var _footstep_level_db := 0.0
 var _bounds := Rect2()
@@ -557,11 +567,19 @@ func _half_size_across() -> float:
 func _animate_body(delta: float, marching: bool) -> void:
 	var sway := 0.0
 	var bob := 0.0
+	var synced := _sync_walk_animation(delta)
 	if marching:
-		_step_time += delta * _step_pace * TAU
-		# Shoulders roll left/right once per step pair; body bobs once per step.
+		if synced:
+			# One stride (two steps) per walk animation cycle, a footfall at its start
+			# and half-way, exactly when the frames plant a foot.
+			var length := maxf(animation_player.current_animation_length, 0.001)
+			_step_time = animation_player.current_animation_position / length * TAU * 2.0
+		else:
+			_step_time += delta * _step_pace * TAU
+		# Shoulders roll left/right once per step pair; body bobs once per step (not
+		# when synced: a bob along the way would slide the planted foot).
 		sway = deg_to_rad(sway_degrees) * sin(_step_time * 0.5)
-		bob = -bob_pixels * abs(sin(_step_time * 0.5))
+		bob = 0.0 if synced else -bob_pixels * abs(sin(_step_time * 0.5))
 		# A foot comes down each time the bob returns to the ground.
 		var step := floori(_step_time * 0.5 / PI)
 		if step != _last_step:
@@ -576,6 +594,45 @@ func _animate_body(delta: float, marching: bool) -> void:
 	sprite.rotation = _aim_rotation + sway
 	var recoil := Vector2(0.0, _recoil_offset).rotated(sprite.rotation)
 	sprite.position = sprite_base_pos + _hit_offset + recoil + Vector2(0, bob)
+
+
+## Name of the animation that shows the soldier walking.
+func _walk_animation_name() -> StringName:
+	return run_animation
+
+
+## While the walk animation plays (and stride_ground_speed is set), runs it as fast as
+## the soldier really covers ground, so a planted foot stays put on the floor: full
+## pace while walking, slowing to a stop when held up, faster while stepping aside.
+## Returns whether it did.
+func _sync_walk_animation(delta: float) -> bool:
+	var moved := global_position.distance_to(_last_walk_pos) / maxf(delta, 0.0001)
+	_last_walk_pos = global_position
+	if stride_ground_speed <= 0.0 or animation_player == null \
+			or animation_player.current_animation != _walk_animation_name():
+		_ground_speed = -1.0
+		return false
+	# Re-entering on the far side is a jump, not a step.
+	if moved < 400.0:
+		_ground_speed = moved if _ground_speed < 0.0 else lerpf(_ground_speed, moved, 1.0 - exp(-delta * 10.0))
+	animation_player.speed_scale = _walk_speed_scale(maxf(_ground_speed, 0.0))
+	return true
+
+
+## Walk animation speed for a ground speed (px/s); see stride_ground_speed.
+func _walk_speed_scale(ground_speed: float) -> float:
+	if stride_ground_speed <= 0.0:
+		return 1.0
+	return clampf(ground_speed / stride_ground_speed, 0.0, 4.0)
+
+
+## Starts the walk animation from a random point of the stride (soldiers don't march
+## in step), at the speed of walk_speed until _sync_walk_animation measures it.
+func _start_walk_animation(anim_name: StringName) -> void:
+	animation_player.speed_scale = _walk_speed_scale(walk_speed)
+	animation_player.play(anim_name)
+	if stride_ground_speed > 0.0:
+		animation_player.seek(randf() * animation_player.get_animation(anim_name).length, true)
 
 
 func _play_footstep() -> void:
@@ -812,9 +869,8 @@ func _find_animation_player() -> AnimationPlayer:
 func _play_run_animation() -> void:
 	if animation_player == null or not animation_player.has_animation(run_animation):
 		return
-	animation_player.speed_scale = 1.0
 	if animation_player.current_animation != run_animation:
-		animation_player.play(run_animation)
+		_start_walk_animation(run_animation)
 
 
 ## Restarts the rifle animation on its muzzle-flash frame for each shot, stretched so

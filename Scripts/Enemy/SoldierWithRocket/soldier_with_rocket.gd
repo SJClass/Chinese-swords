@@ -324,10 +324,17 @@ func _set_rocket_state(new_state: SoldierRocketState) -> void:
 func _play_animation(anim_name: StringName) -> bool:
 	if not animation_player.has_animation(anim_name):
 		return false
+	if anim_name == walk_animation:
+		_start_walk_animation(anim_name)  # Soldier.gd: speed follows the ground covered
+		return true
 	animation_player.speed_scale = 1.0
 	animation_player.play(anim_name)
 	animation_player.seek(0.0, true)
 	return true
+
+
+func _walk_animation_name() -> StringName:
+	return walk_animation
 
 
 ## Aim point on a target: its hit box centre when it has one.
