@@ -79,6 +79,10 @@ enum Filter { ALL, GROUND, AIR, SQUAD }
 @export var neutral_color := Color(0.7608, 0.6588, 0.4196, 1)
 ## Counter pictures of defenders that aren't in the squad.
 @export var counter_dim_modulate := Color(1, 1, 1, 0.4)
+## INTEL of an enemy that doesn't come in the mission (Count 0): its picture as a dark
+## silhouette and its name muted, like its card (WeaponSelectorItem's locked look).
+@export var detail_disabled_icon_modulate := Color(0.06, 0.06, 0.04, 0.9)
+@export var detail_disabled_title_color := Color(0.6627, 0.6392, 0.498, 1)
 
 @export_group("Texts")
 @export var text_too_many := "You can select a maximum of %d defenders.\nDeselect one before choosing another."
@@ -155,7 +159,13 @@ var _slot_entries: Array = []
 var _starting_supply := -1.0
 
 
+## The INTEL title's own colour, restored after a disabled enemy.
+var _detail_title_color := Color.WHITE
+
+
 func _ready() -> void:
+	if detail_title:
+		_detail_title_color = detail_title.get_theme_color("font_color")
 	if layout:
 		# A root Control only ever grows to fit its contents; keep it at the design size.
 		layout.minimum_size_changed.connect(_fit_layout, CONNECT_DEFERRED)
@@ -532,13 +542,17 @@ func _stat_maxima() -> Dictionary:
 
 ## Fills the intel panel with one Defenders / enemies entry.
 func show_details(entry: Dictionary, enemy := false) -> void:
+	# An enemy not in the mission: disabled look, as on its card.
+	var disabled := enemy and mission_count_of(entry) <= 0
 	if detail_title:
 		detail_title.text = str(entry.get("WeaponName", "-"))
+		detail_title.add_theme_color_override("font_color", detail_disabled_title_color if disabled else _detail_title_color)
 	if detail_icon:
 		var texture := _texture_of(entry)
 		if texture == null:
 			push_warning("WeaponSelector: no image for \"%s\" (imageName = %s)." % [entry.get("WeaponName", "?"), entry.get("imageName")])
 		detail_icon.texture = texture
+		detail_icon.modulate = detail_disabled_icon_modulate if disabled else Color.WHITE
 	if detail_role:
 		var key := "type" if enemy else "target"
 		var target := str(entry.get(key, "none")).to_lower()
