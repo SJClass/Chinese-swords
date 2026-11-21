@@ -24,6 +24,10 @@ extends Node2D
 
 ## Tiles were captured or released; `count` = captured tiles now.
 signal captured_changed(count: int)
+## An air-dropped soldier (meta "air_dropped") died; `tiles` = the tiles it captured.
+## WeaponPlacementManager lets the defenders whose clearing area touches them take
+## their whole clearing area back.
+signal dropped_soldier_died(tiles: Array[Vector2i])
 
 const ENEMY_GROUP := &"player"
 const AIR_GROUP := &"air_enemy"
@@ -78,6 +82,10 @@ func _physics_process(_delta: float) -> void:
 		var tile := grid_layer.local_to_map(grid_layer.to_local((unit as Node2D).global_position))
 		if not _trails.has(id):
 			_trails[id] = {"tile": tile, "dir": Vector2i.RIGHT, "radius": _radius_of(unit), "marked": false}
+			if unit.has_meta(&"air_dropped"):
+				_trails[id].captured = {}
+				if unit.has_signal("enemy_destroyed"):
+					unit.connect("enemy_destroyed", _on_dropped_soldier_destroyed.bind(_trails[id].captured), CONNECT_ONE_SHOT)
 		var trail: Dictionary = _trails[id]
 		var step: Vector2i = tile - (trail.tile as Vector2i)
 		if step != Vector2i.ZERO:
@@ -89,15 +97,27 @@ func _physics_process(_delta: float) -> void:
 		trail.marked = true
 		var radius: int = trail.radius
 		var across := Vector2i(trail.dir.y, trail.dir.x)
+		var own: Variant = trail.get("captured")
 		for along in range(-radius, front_tiles + 1):
 			for offset in range(-radius, radius + 1):
-				added = _capture(tile + trail.dir * along + across * offset) or added
+				var t: Vector2i = tile + trail.dir * along + across * offset
+				if _capture(t):
+					added = true
+					if own != null:
+						(own as Dictionary)[t] = true
 	for id in _trails.keys():
 		if not seen.has(id):
 			_trails.erase(id)
 	if added:
 		queue_redraw()
 		captured_changed.emit(_captured.size())
+
+
+func _on_dropped_soldier_destroyed(_enemy: Variant, own: Dictionary) -> void:
+	var tiles: Array[Vector2i] = []
+	for t in own:
+		tiles.append(t)
+	dropped_soldier_died.emit(tiles)
 
 
 ## Reach of `unit` (an enemy's sides / back, a defender's clearing on every side):

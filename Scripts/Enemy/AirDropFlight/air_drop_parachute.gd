@@ -148,6 +148,8 @@ func _spawn_soldier() -> Node2D:
 	var soldier := soldier_scene.instantiate() as Node2D
 	soldier.rotation_degrees = soldier_facing_degrees
 	soldier.position = war_ground.to_local(landing_point)
+	# CapturedArea: when it dies, nearby defenders take back the ground it captured.
+	soldier.set_meta(&"air_dropped", true)
 	war_ground.add_child(soldier)
 	# Counted like any other enemy (an extra one, outside the spawn plan).
 	if war_ground.has_signal("enemy_spawned"):

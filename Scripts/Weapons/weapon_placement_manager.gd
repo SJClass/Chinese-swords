@@ -602,6 +602,7 @@ func _create_captured_area() -> void:
 	_captured_area.is_blocked = func(tile: Vector2i) -> bool:
 		return _occupied.has(tile) and is_instance_valid(_occupied[tile])
 	_captured_area.is_inside = _is_battlefield_tile
+	_captured_area.dropped_soldier_died.connect(_on_dropped_soldier_died)
 	_captured_area.captured_changed.connect(func(_count: int) -> void:
 		captured_ratio_changed.emit(get_captured_ratio()))
 	_add_captured_area.call_deferred(container)
@@ -750,6 +751,40 @@ func _rule_not_occupied(data: WeaponData, tiles: Array[Vector2i]) -> String:
 
 ## Defenders that may be placed on captured ground (and that clear none of it).
 const CAPTURED_GROUND_DEFENDERS := ["Mine.tscn", "GroundMissile.tscn", "GroundMissileHeavy.tscn"]
+
+
+## An air-dropped soldier died: every defender whose clearing area (footprint + Rank
+## reach) touches a tile it captured clears its whole clearing area again. The
+## captured-ground weapons (Mine, GroundMissile, GroundMissileHeavy) never clear.
+func _on_dropped_soldier_died(tiles: Array[Vector2i]) -> void:
+	if tiles.is_empty() or not is_instance_valid(_captured_area):
+		return
+	var soldier_tiles := {}
+	for t in tiles:
+		soldier_tiles[t] = true
+	var footprints := {}  # weapon -> its tiles
+	for tile in _occupied:
+		var weapon: Variant = _occupied[tile]
+		if is_instance_valid(weapon):
+			if not footprints.has(weapon):
+				footprints[weapon] = [] as Array[Vector2i]
+			(footprints[weapon] as Array[Vector2i]).append(tile)
+	for weapon in footprints:
+		if String((weapon as Node).scene_file_path).get_file() in CAPTURED_GROUND_DEFENDERS:
+			continue
+		var footprint: Array[Vector2i] = footprints[weapon]
+		var reach := CapturedArea.tiles_for_rank(GameManager.get_unit_entry(String((weapon as Node).scene_file_path).get_file()).get("Rank"))
+		if _area_touches(footprint, reach, soldier_tiles):
+			_captured_area.release_around(footprint, weapon)
+
+
+static func _area_touches(footprint: Array[Vector2i], reach: int, tiles: Dictionary) -> bool:
+	for tile in footprint:
+		for dx in range(-reach, reach + 1):
+			for dy in range(-reach, reach + 1):
+				if tiles.has(tile + Vector2i(dx, dy)):
+					return true
+	return false
 
 
 ## Mine, GroundMissile and GroundMissileHeavy work on captured ground (by scene file).
