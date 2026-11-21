@@ -9,11 +9,11 @@
 [ext_resource type="Resource" uid="uid://dwqsytsi86ke" path="res://data/weapons/weapon_catalog.tres" id="8_4raj6"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/WinnigOrDefeat.tscn" id="9_result"]
 [ext_resource type="PackedScene" uid="uid://qmrxriaasjy5" path="res://scenes/ZGame/CapturedPanel.tscn" id="10_captured"]
+[ext_resource type="Texture2D" uid="uid://feksdo7clpn3" path="res://assets/UI/HUD/supply.svg" id="10_supply"]
+[ext_resource type="Texture2D" uid="uid://cohklq54jf0kt" path="res://assets/UI/HUD/skull.svg" id="11_skull"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/SpeedButton.tscn" id="11_speed"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/HqBar.tscn" id="12_hq"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/WaveBanner.tscn" id="13_banner"]
-[ext_resource type="Texture2D" uid="uid://feksdo7clpn3" path="res://assets/UI/HUD/supply.svg" id="10_supply"]
-[ext_resource type="Texture2D" uid="uid://cohklq54jf0kt" path="res://assets/UI/HUD/skull.svg" id="11_skull"]
 
 [sub_resource type="StyleBoxFlat" id="Budget_alert"]
 content_margin_left = 14.0
@@ -226,7 +226,7 @@ wave_text_current = Color(0.1098, 0.0902, 0.0392, 1)
 wave_text_done = Color(0.4314, 0.502, 0.2588, 1)
 wave_text_boss = Color(1, 0.5412, 0.4784, 1)
 
-[node name="BattlefieldLayer" type="CanvasLayer" parent="."]
+[node name="BattlefieldLayer" type="CanvasLayer" parent="." unique_id=465255235]
 layer = 0
 
 [node name="CommonBgTiles" parent="BattlefieldLayer" unique_id=628563930 instance=ExtResource("2_poh1g")]
@@ -513,11 +513,11 @@ offset_top = -50.0
 offset_right = 300.0
 offset_bottom = 0.0
 
-[node name="SpeedButton" parent="Screen" instance=ExtResource("11_speed")]
+[node name="SpeedButton" parent="Screen" unique_id=1283428651 instance=ExtResource("11_speed")]
 
-[node name="HqBar" parent="Screen" instance=ExtResource("12_hq")]
+[node name="HqBar" parent="Screen" unique_id=83762052 instance=ExtResource("12_hq")]
 
-[node name="WaveBanner" parent="Screen" instance=ExtResource("13_banner")]
+[node name="WaveBanner" parent="Screen" unique_id=752802348 instance=ExtResource("13_banner")]
 
 [node name="Panel_result" type="Panel" parent="Screen" unique_id=605933305]
 visible = false
@@ -603,7 +603,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "RESTART"
 
-[node name="Button_Settings" type="Button" parent="Screen/Panel_Pause/CenterContainer/PauseCard/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="Button_Settings" type="Button" parent="Screen/Panel_Pause/CenterContainer/PauseCard/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1439642789]
 custom_minimum_size = Vector2(460, 62)
 layout_mode = 2
 size_flags_horizontal = 4
