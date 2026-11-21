@@ -82,10 +82,31 @@ static func apply(unit: Node, entry: Dictionary) -> void:
 		for current in ["health", "current_health"]:
 			if current in unit and float(unit.get(current)) > 0.0:
 				unit.set(current, float(health))
+	# Battlefield size (BattlefieldLayout): ground travel speeds follow the crossing
+	# length, so a mission takes about as long on every size (enemies only).
+	var factor := BattlefieldLayout.speed_factor()
+	if not is_equal_approx(factor, 1.0) and _is_enemy(unit):
+		for property in TRAVEL_SPEEDS:
+			if property in unit and _is_number(unit.get(property)):
+				unit.set(property, float(unit.get(property)) * factor)
 	var fields: Dictionary = FIELDS.get(scene_name, {})
 	_set_stat(unit, fields.get("damage", ""), entry.get(KEY_DAMAGE))
 	_set_stat(unit, fields.get("min", ""), entry.get(KEY_MIN_RANGE))
 	_set_stat(unit, fields.get("max", ""), entry.get(KEY_MAX_RANGE))
+
+
+## Ground travel speeds (px/s) scaled by BattlefieldLayout.speed_factor().
+const TRAVEL_SPEEDS := ["walk_speed", "movement_speed"]
+
+
+static func _is_enemy(unit: Node) -> bool:
+	var manager := (Engine.get_main_loop() as SceneTree).root.get_node_or_null(^"GameManager")
+	if manager and manager.has_method("get_enemies"):
+		var scene := unit.scene_file_path.get_file()
+		for entry in manager.get_enemies():
+			if entry is Dictionary and entry.get("SceneName") == scene:
+				return true
+	return false
 
 
 static func _set_stat(unit: Node, property: String, value: Variant) -> void:

@@ -1,4 +1,8 @@
 {
+	"BattlefieldBase": {
+		"Rows": 14,
+		"Columns": 30
+	},
 	"Levels": [
 		{
 			"LevelId": 1000,

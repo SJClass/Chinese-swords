@@ -82,7 +82,20 @@ var _evaluation_queued := false
 var _validation_timer: Timer
 
 
+## In the game: rebuild the battlefield for Settings > Display > "Battlefield size"
+## (BattlefieldLayout) and draw it that much bigger. Off elsewhere (teaser, trailer).
+@export var use_battlefield_size_setting := false
+## The Control the battlefield fills on screen (game.tscn's field container), when
+## WarScene sits in its own CanvasLayer: the layer is scaled and placed onto it.
+@export var play_area_path: NodePath
+var play_area: Control
+
+
 func _ready() -> void:
+	if use_battlefield_size_setting:
+		BattlefieldLayout.apply(self)
+	else:
+		BattlefieldLayout.reset()
 	if war_ground == null:
 		war_ground = find_child("WarGround", true, false)
 	if war_sky == null:
@@ -117,6 +130,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if use_battlefield_size_setting:
+		BattlefieldLayout.reset()
 	_validation_timer.stop()
 
 
@@ -402,6 +417,9 @@ func _setup_battlefield_fit() -> void:
 	_surround_path = get_node_or_null("GroundSurroundPath") as TileMapLayer
 	_path_source = find_child("Path", true, false) as TileMapLayer
 	if _battlefield_view == null:
+		if get_parent() is CanvasLayer:
+			_fit_canvas_layer()
+			return
 		_centre_in_layout()
 		return
 	# Exactly the battlefield's visible rows (not the 4 px of the row below them).
@@ -416,6 +434,35 @@ func _setup_battlefield_fit() -> void:
 ## together, so gameplay doesn't change; enemies still enter from the screen's left
 ## edge (WarGround's entry edge follows the visible screen).
 var _authored_position := Vector2.ZERO
+
+
+## WarScene in its own CanvasLayer (game.tscn's BattlefieldLayer): the layer is scaled
+## by BattlefieldLayout.display_scale() and placed on the play area (centred across,
+## top-aligned), so the world keeps its 64 px tiles while everything is drawn bigger.
+## Node positions stay in world units (global_position is relative to the layer).
+func _fit_canvas_layer() -> void:
+	play_area = get_node_or_null(play_area_path) as Control
+	if play_area == null:
+		return
+	play_area.resized.connect(_place_canvas_layer)
+	_place_canvas_layer()
+	_place_canvas_layer.call_deferred()  # once the containers have their sizes
+
+
+func _place_canvas_layer() -> void:
+	var layer := get_parent() as CanvasLayer
+	if layer == null or not is_instance_valid(play_area):
+		return
+	var k := BattlefieldLayout.display_scale()
+	var field_width := float(BattlefieldLayout.current().x) * 64.0 * k
+	var area := play_area.get_global_rect()
+	layer.scale = Vector2(k, k)
+	var base_offset := Vector2(area.position.x + floorf(maxf(area.size.x - field_width, 0.0) * 0.5), area.position.y)
+	# A running screen shake keeps its own base; only move it when none is running.
+	if layer.has_meta(&"shake_base"):
+		layer.set_meta(&"shake_base", base_offset)
+	else:
+		layer.offset = base_offset
 
 
 func _centre_in_layout() -> void:

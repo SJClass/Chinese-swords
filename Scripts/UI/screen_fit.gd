@@ -10,7 +10,9 @@ const DESIGN_SIZE := Vector2(1920.0, 1080.0)
 ## The visible area of `node`'s viewport, in that viewport's canvas units.
 static func visible_rect(node: Node) -> Rect2:
 	var viewport := node.get_viewport()
-	return viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+	# The node's own canvas (a scaled CanvasLayer, e.g. the battlefield, included).
+	var canvas := (node as CanvasItem).get_canvas_transform() if node is CanvasItem else viewport.get_canvas_transform()
+	return canvas.affine_inverse() * viewport.get_visible_rect()
 
 
 ## Offset that centres the 1920x1080 design area inside the visible area (0,0 on a

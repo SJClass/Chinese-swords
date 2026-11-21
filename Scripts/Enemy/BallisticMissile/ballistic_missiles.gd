@@ -363,7 +363,7 @@ func _compute_battlefield_bounds() -> Rect2:
 		var rect: Rect2 = get_parent().get_battlefield_rect()
 		if rect.has_area():
 			return rect
-	return get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
+	return get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
 
 
 # --- Targeting ---------------------------------------------------------------------

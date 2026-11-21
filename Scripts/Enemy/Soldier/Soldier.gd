@@ -638,7 +638,7 @@ func _compute_scene_bounds() -> Rect2:
 			found = true
 
 	if not found:
-		bounds = get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
+		bounds = get_canvas_transform().affine_inverse() * get_viewport_rect()
 	return bounds
 
 

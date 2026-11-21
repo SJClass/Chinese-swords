@@ -212,7 +212,7 @@ corner_detail = 1
 
 [node name="Game" type="Node2D" unique_id=1699199360 node_paths=PackedStringArray("war_scene", "result_panel", "result_screen")]
 script = ExtResource("1_4c1ke")
-war_scene = NodePath("Screen/VBoxContainer/MarginContainer/WarScene")
+war_scene = NodePath("BattlefieldLayer/WarScene")
 result_panel = NodePath("Screen/Panel_result")
 result_screen = NodePath("Screen/Panel_result/WinnigOrDefeat")
 budget_style_alert = SubResource("Budget_alert")
@@ -226,13 +226,21 @@ wave_text_current = Color(0.1098, 0.0902, 0.0392, 1)
 wave_text_done = Color(0.4314, 0.502, 0.2588, 1)
 wave_text_boss = Color(1, 0.5412, 0.4784, 1)
 
-[node name="Screen" type="CanvasLayer" parent="." unique_id=1699199400]
+[node name="BattlefieldLayer" type="CanvasLayer" parent="."]
+layer = 0
 
-[node name="CommonBgTiles" parent="Screen" unique_id=628563930 instance=ExtResource("2_poh1g")]
+[node name="CommonBgTiles" parent="BattlefieldLayer" unique_id=628563930 instance=ExtResource("2_poh1g")]
 show_green_mud = false
 show_snow = true
 show_blocks = false
 show_vehicles = false
+
+[node name="WarScene" parent="BattlefieldLayer" unique_id=1025902711 instance=ExtResource("4_dxkep")]
+position = Vector2(0, -4)
+use_battlefield_size_setting = true
+play_area_path = NodePath("../../Screen/VBoxContainer/MarginContainer")
+
+[node name="Screen" type="CanvasLayer" parent="." unique_id=1699199400]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Screen" unique_id=1011173157]
 anchors_preset = -1
@@ -366,9 +374,6 @@ vertical_alignment = 1
 [node name="MarginContainer" type="MarginContainer" parent="Screen/VBoxContainer" unique_id=1251862911]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="WarScene" parent="Screen/VBoxContainer/MarginContainer" unique_id=1025902711 instance=ExtResource("4_dxkep")]
-position = Vector2(0, -4)
 
 [node name="WaveBar" type="PanelContainer" parent="Screen/VBoxContainer" unique_id=966600163]
 z_index = 10
@@ -678,7 +683,7 @@ horizontal_alignment = 1
 script = ExtResource("7_32w3t")
 catalog = ExtResource("8_4raj6")
 weapon_list = NodePath("../Screen/VBoxContainer/MarginContainer_Top_Menu/HBoxContainer2/VBoxContainer/ScrollContainer/HBoxContainer_wepons_list")
-placement_parent = NodePath("../Screen/VBoxContainer/MarginContainer/WarScene")
-defender_parent = NodePath("../Screen/VBoxContainer/MarginContainer/WarScene/WarGround")
-grid_layer = NodePath("../Screen/VBoxContainer/MarginContainer/WarScene/Background")
-path_layer = NodePath("../Screen/VBoxContainer/MarginContainer/WarScene/Path")
+placement_parent = NodePath("../BattlefieldLayer/WarScene")
+defender_parent = NodePath("../BattlefieldLayer/WarScene/WarGround")
+grid_layer = NodePath("../BattlefieldLayer/WarScene/Background")
+path_layer = NodePath("../BattlefieldLayer/WarScene/Path")

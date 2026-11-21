@@ -116,8 +116,7 @@ func _draw() -> void:
 
 ## The visible area aircraft fly in (as helicopter_gunship._sky_rect computes it).
 func get_sky_rect() -> Rect2:
-	var viewport := get_viewport()
-	return viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+	return get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
 
 
 ## Where defenders can be placed: the placement manager's area (the battlefield).

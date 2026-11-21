@@ -308,8 +308,7 @@ func _wrap_around() -> void:
 
 ## The visible battlefield (what the camera shows), in world coordinates.
 func _sky_rect() -> Rect2:
-	var viewport := get_viewport()
-	return viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+	return get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
 
 
 ## Hover bob, lean into turns, and a shadow that stays below-right of the airframe.

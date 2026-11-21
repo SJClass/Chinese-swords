@@ -527,7 +527,7 @@ func _entry_edge_x(area: Rect2i) -> float:
 	var field_left := area.position.x * tile_w
 	if not is_inside_tree():
 		return field_left
-	var viewport_to_local := global_transform.affine_inverse() * get_viewport().canvas_transform.affine_inverse()
+	var viewport_to_local := get_global_transform_with_canvas().affine_inverse()
 	var screen_left: float = (viewport_to_local * get_viewport().get_visible_rect()).position.x
 	return minf(field_left, screen_left)
 
@@ -568,7 +568,7 @@ func _get_spawn_area() -> Rect2i:
 func _visible_rows(area: Rect2i) -> Rect2i:
 	if not is_inside_tree() or tile_set == null:
 		return area
-	var viewport_to_local := global_transform.affine_inverse() * get_viewport().canvas_transform.affine_inverse()
+	var viewport_to_local := get_global_transform_with_canvas().affine_inverse()
 	var visible_area: Rect2 = viewport_to_local * get_viewport().get_visible_rect()
 	var tile_h := float(tile_set.tile_size.y)
 	var first := maxi(area.position.y, ceili(visible_area.position.y / tile_h - 0.001))
@@ -589,11 +589,17 @@ func _visible_rows(area: Rect2i) -> Rect2i:
 ## that holds WarScene (game.tscn's field container). Empty when WarScene isn't inside a
 ## Control (e.g. the teaser), which then goes by the screen alone.
 func _play_area_local() -> Rect2:
-	var holder := get_parent().get_parent() as Control if get_parent() else null
+	# WarScene in its own CanvasLayer knows its play area; otherwise it's the Control
+	# that holds WarScene.
+	var scene := get_parent()
+	var holder: Control = scene.get("play_area") as Control if scene and "play_area" in scene else null
+	if holder == null:
+		holder = scene.get_parent() as Control if scene else null
 	if holder == null or not holder.is_inside_tree():
 		return Rect2()
 	var rect := holder.get_global_rect()
-	var to_local := global_transform.affine_inverse()
+	# The holder is in screen (viewport) coordinates; this ground may be on a scaled layer.
+	var to_local := get_global_transform_with_canvas().affine_inverse()
 	return Rect2(to_local * rect.position, to_local.basis_xform(rect.size))
 
 

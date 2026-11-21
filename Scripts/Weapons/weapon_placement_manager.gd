@@ -378,6 +378,8 @@ func _create_placement_preview(data: WeaponData) -> void:
 	_drag_icon = WeaponVisuals.build_visual_copy(data.weapon_scene)
 	_drag_icon.name = "DragIcon"
 	_drag_icon.modulate.a = preview_opacity
+	# Same size as the battlefield draws it (BattlefieldLayer may be scaled up).
+	_drag_icon.scale *= grid_layer.get_canvas_transform().get_scale().x if grid_layer else 1.0
 	_drag_layer.add_child(_drag_icon)
 
 
@@ -483,8 +485,8 @@ func _screen_to_world(screen_position: Vector2) -> Variant:
 		if container.stretch:
 			local /= float(container.stretch_shrink)
 		point = local
-	var world_viewport := grid_layer.get_viewport()
-	var world := world_viewport.get_canvas_transform().affine_inverse() * point
+	# Screen -> world through the grid's own canvas (BattlefieldLayer's scale included).
+	var world := grid_layer.get_canvas_transform().affine_inverse() * point
 	if not _visible_world_rect().has_point(world):
 		return null
 	return world
@@ -536,8 +538,7 @@ func _build_viewport_chain() -> Array[SubViewportContainer]:
 
 
 func _visible_world_rect() -> Rect2:
-	var world_viewport := grid_layer.get_viewport()
-	return world_viewport.get_canvas_transform().affine_inverse() * world_viewport.get_visible_rect()
+	return grid_layer.get_canvas_transform().affine_inverse() * grid_layer.get_viewport().get_visible_rect()
 
 
 # --- Grid ------------------------------------------------------------------
@@ -696,7 +697,10 @@ func get_captured_ratio() -> float:
 	var total := _battlefield_tile_count()
 	if total == 0:
 		return 0.0
-	return clampf(float(_captured_area.get_captured_tiles().size()) / total, 0.0, 1.0)
+	# Against the BASE field's area (BattlefieldLayout): the same push gives the same
+	# share on every battlefield size.
+	var base_total := float(total) / maxf(BattlefieldLayout.capture_scale(), 0.001)
+	return clampf(float(_captured_area.get_captured_tiles().size()) / base_total, 0.0, 1.0)
 
 
 var _tile_count_rect := Rect2()

@@ -13,7 +13,8 @@ extends Node
 ##                   every player still on "Master" when it enters the tree moves to
 ##                   "SFX"), mute while the app is in the background, music during
 ##                   battles (BackgroundMusic), the star-lost warning (CapturedPanel)
-##   display/*       window mode, resolution, V-Sync, frame limit (desktop only, and
+##   display/*       battlefield size (BattlefieldLayout, next battle), window mode,
+##                   resolution, V-Sync, frame limit (desktop only, and
 ##                   only once the player has changed them), particle amounts (quality x
 ##                   particles, for CPU/GPU particles entering the tree), screen shake,
 ##                   CapturedArea tiles and GroundMarks visibility
@@ -45,6 +46,7 @@ const DEFAULTS := {
 	"display/screen_shake": 100,
 	"display/captured_tiles": true,
 	"display/track_marks": true,
+	"display/battlefield_size": 0,  # BattlefieldLayout.SIZES index (phones: MOBILE_DEFAULT)
 	"gameplay/pause_on_focus_loss": true,
 	"gameplay/battle_speed": 0,      # BATTLE_SPEEDS index: what every battle starts at
 	"accessibility/reduce_flashing": false,
@@ -104,9 +106,16 @@ func save() -> void:
 func reset_section(section: String) -> void:
 	for key in DEFAULTS:
 		if key.begins_with(section + "/"):
-			set_value(key, DEFAULTS[key])
+			set_value(key, _default_for(key))
 			if _config.has_section_key(section, key.get_slice("/", 1)):
 				_config.erase_section_key(section, key.get_slice("/", 1))
+
+
+## A key's default on this device (phones: bigger battlefield tiles).
+func _default_for(key: String) -> Variant:
+	if key == "display/battlefield_size" and OS.has_feature("mobile"):
+		return BattlefieldLayout.MOBILE_DEFAULT
+	return DEFAULTS.get(key)
 
 
 ## Multiplier for every screen shake: 0 with reduce motion, else the shake slider.
@@ -232,6 +241,8 @@ func _notification(what: int) -> void:
 
 func _load() -> void:
 	_values = DEFAULTS.duplicate()
+	# Phones and tablets start with bigger battlefield tiles (until the player picks).
+	_values["display/battlefield_size"] = _default_for("display/battlefield_size")
 	if _config.load(PATH) != OK:
 		_config = ConfigFile.new()
 		return

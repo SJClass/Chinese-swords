@@ -406,6 +406,19 @@ setting_key = "audio/star_warning"
 layout_mode = 2
 theme_override_constants/separation = 8
 
+[node name="Sec_Battlefield" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "BATTLEFIELD"
+
+[node name="Row_BattlefieldSize" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Battlefield size"
+description = "Rows x columns. Fewer, bigger tiles for small screens. Applies to the next battle."
+setting_key = "display/battlefield_size"
+options = PackedStringArray("14 x 30", "12 x 25", "11 x 23")
+
 [node name="Sec_Screen" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Display" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 0
