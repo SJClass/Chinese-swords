@@ -56,7 +56,7 @@ func set_health(share: float) -> void:
 func hide_for(seconds: float) -> void:
 	modulate.a = 0.0
 	_hidden_until = Time.get_ticks_msec() / 1000.0 + seconds
-	var back := create_tween()
+	var back := create_tween().set_ignore_time_scale(true)  # real seconds, like the banner
 	back.tween_interval(seconds)
 	back.tween_property(self, "modulate:a", 1.0, 0.25)
 

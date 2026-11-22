@@ -46,8 +46,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="ArrowTemplate" type="Polygon2D" parent="Arrows"]
+position = Vector2(8, 400)
+color = Color(0.8862745, 0.29411766, 0.2901961, 1)
+polygon = PackedVector2Array(0, -7.5, 18.7, -7.5, 18.7, -17, 34, 0, 18.7, 17, 18.7, 7.5, 0, 7.5)
+
 [node name="Banner" type="PanelContainer" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
