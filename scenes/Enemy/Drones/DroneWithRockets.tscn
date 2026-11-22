@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dfgcibpofpawh"]
 
 [ext_resource type="Script" uid="uid://bqupl7eo8ksyy" path="res://Scripts/Enemy/Drones/drone_with_rockets.gd" id="1_i5y3e"]
-[ext_resource type="Texture2D" uid="uid://cmd25j71ff8fd" path="res://assets/Enemy/Drones/gun_drone_sheet.png" id="2_i5y3e"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Drones/rocket_drone_sheet.png" id="2_i5y3e"]
 [ext_resource type="Texture2D" path="res://assets/Enemy/Drones/drone_rocket_loaded.png" id="3_vl0ro"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
 [ext_resource type="AudioStream" uid="uid://b4wngcfe7y3th" path="res://audio/vehicles/drone_with_gun_flight_loop.wav" id="5_rotor"]
