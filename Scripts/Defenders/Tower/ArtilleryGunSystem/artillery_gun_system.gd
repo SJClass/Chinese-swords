@@ -24,6 +24,7 @@ const DEFAULT_SHELL := preload("res://scenes/Defenders/Tower/ArtilleryGunSystem/
 	"WheeledHowitzer.tscn",
 	"RocketLaunchTruck.tscn",
 	"RailBotGun.tscn",
+	"RailBotHeavyGun.tscn",
 	"BallisticMissiles.tscn",
 	"ArmoredPersonnelCarrier.tscn",
 ]

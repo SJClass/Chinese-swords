@@ -43,6 +43,7 @@ const VEHICLE_SCENES: Array[PackedScene] = [
 	preload("res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn"),
 	preload("res://scenes/Enemy/RocketLaunchTruck/RocketLaunchTruck.tscn"),
 	preload("res://scenes/Enemy/RailBotGun/RailBotGun.tscn"),
+	preload("res://scenes/Enemy/RailBotHeavyGun/RailBotHeavyGun.tscn"),
 	preload("res://scenes/Enemy/ArmoredPersonnelCarrier/ArmoredPersonnelCarrier.tscn"),
 ]
 ## The airframe art points right; this node's nose is up (-Y).
