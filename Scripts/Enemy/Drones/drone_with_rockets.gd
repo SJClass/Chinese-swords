@@ -10,7 +10,7 @@ extends "res://Scripts/Enemy/Drones/drone_with_gun.gd"
 ## "player", target_group "defender", its speed, damage, lifetime and range margin.
 ## The two rockets on the rail (Sprite2D_rocket_1 / _2) are the ammunition: they are
 ## FIXED to the body and never rotated by code. Each launch takes the next loaded one;
-## the rocket leaves from that pylon with its picture (scud_missile.png, the same
+## the rocket leaves from that pylon with its picture (drone_rocket_flight.png, the same
 ## rocket with its exhaust lit, when set), nose along the drone's forward direction,
 ## then homes on the target (rocket.gd homing). Its explosion damages the hit
 ## defender (rocket_damage) and every other defender within rocket_blast_radius
@@ -19,7 +19,7 @@ extends "res://Scripts/Enemy/Drones/drone_with_gun.gd"
 ##   -> rocket homes -> explodes -> splash damage; the drone keeps flying.
 
 const DEFAULT_RPG_ROCKET := preload("res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn")
-const ROCKET_FLIGHT_TEXTURE := preload("res://assets/Defenders/Tower/AntiAirCraftMissile/scud_missile.png")
+const ROCKET_FLIGHT_TEXTURE := preload("res://assets/Enemy/Drones/drone_rocket_flight.png")
 const ROCKET_SLOT_NAMES := ["Sprite2D_rocket_1", "Sprite2D_rocket_2"]
 const DEFENDER_TARGET_GROUP := &"defender"
 
