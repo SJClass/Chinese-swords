@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c5xaqtyxv4frs" path="res://assets/Enemy/Helicopter Missile launcher/missile_pylon.png" id="1_g2x6r"]
 [ext_resource type="Script" uid="uid://c0wgprvcinn3l" path="res://Scripts/Enemy/Helicopter Missile launcher/helicopter_missile_launcher.gd" id="1_hpn00"]
 [ext_resource type="Texture2D" uid="uid://bjexcwm3qpemv" path="res://assets/Enemy/Helicopter Missile launcher/strike_heli_sheet.png" id="2_chws7"]
-[ext_resource type="Texture2D" uid="uid://bbafhqr7s2kyw" path="res://assets/Enemy/Helicopter Gunship/gunship_shadow.png" id="3_chws7"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Helicopter Missile launcher/missile_heli_shadow.png" id="3_chws7"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
