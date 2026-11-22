@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ZGame/SpeedButton.tscn" id="11_speed"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/HqBar.tscn" id="12_hq"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/WaveBanner.tscn" id="13_banner"]
+[ext_resource type="Script" path="res://Scripts/Game/hq_danger_edge.gd" id="hq_danger_script"]
 
 [sub_resource type="StyleBoxFlat" id="Budget_alert"]
 content_margin_left = 14.0
@@ -210,6 +211,18 @@ corner_radius_top_left = 50
 corner_radius_bottom_right = 50
 corner_detail = 1
 
+[sub_resource type="Gradient" id="HqDangerGradient"]
+offsets = PackedFloat32Array(0, 0.72, 1)
+colors = PackedColorArray(0.9, 0.12, 0.08, 0, 0.9, 0.12, 0.08, 0, 0.9, 0.12, 0.08, 0.6)
+
+[sub_resource type="GradientTexture2D" id="HqDangerTexture"]
+gradient = SubResource("HqDangerGradient")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.05, 0.5)
+
 [node name="Game" type="Node2D" unique_id=1699199360 node_paths=PackedStringArray("war_scene", "result_panel", "result_screen")]
 script = ExtResource("1_4c1ke")
 war_scene = NodePath("BattlefieldLayer/WarScene")
@@ -241,6 +254,18 @@ use_battlefield_size_setting = true
 play_area_path = NodePath("../../Screen/VBoxContainer/MarginContainer")
 
 [node name="Screen" type="CanvasLayer" parent="." unique_id=1699199400]
+
+[node name="HqDangerEdge" type="TextureRect" parent="Screen" unique_id=1735002001]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("HqDangerTexture")
+expand_mode = 1
+script = ExtResource("hq_danger_script")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Screen" unique_id=1011173157]
 anchors_preset = -1

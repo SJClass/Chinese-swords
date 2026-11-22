@@ -24,6 +24,11 @@ signal sector_damaged(current_damage: float, max_damage: float)
 signal sector_destroyed
 ## An enemy hit landed at `point` (global), on the upper half when `upper` is true.
 signal sector_hit(point: Vector2, upper: bool)
+## A building's AnimationPlayer `player_name` moved to a heavier damage stage `rank`
+## (1..3; the wall fires report 1). SectorFx follows it (smoke, sparks).
+signal stage_changed(player_name: String, rank: int)
+## The explosion player `player_name` played, its explosion sprite at `at` (global).
+signal building_exploded(player_name: String, at: Vector2)
 
 ## Enemies (soldiers, vehicles, rocket soldiers) are in this group.
 const ENEMY_GROUP := &"player"
@@ -207,12 +212,16 @@ func _play_stage_animation(player_name: String, animation: String) -> void:
 		if _explosions_played.has(player_name):
 			return
 		_explosions_played[player_name] = true
-	else:
-		var rank := _stage_rank(animation)
-		if rank <= _stage_ranks.get(player_name, 0):
-			return
-		_stage_ranks[player_name] = rank
+		player.play(animation)
+		var blast := player.get_parent().get_node_or_null(^"Sprite2D") as Node2D
+		building_exploded.emit(player_name, blast.global_position if blast else (player.get_parent() as Node2D).global_position)
+		return
+	var rank := _stage_rank(animation)
+	if rank <= _stage_ranks.get(player_name, 0):
+		return
+	_stage_ranks[player_name] = rank
 	player.play(animation)
+	stage_changed.emit(player_name, rank)
 	# The wall fires are hidden until their fire starts.
 	var fire := player.get_parent() as CanvasItem
 	if fire and (fire == fire_on_wall_top or fire == fire_on_wall_bottom):

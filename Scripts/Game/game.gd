@@ -817,6 +817,9 @@ func _setup_battle_hud() -> void:
 		return
 	if hq_bar:
 		hq_bar.call("watch", war_scene.get("sector"))
+	var danger_edge := get_node_or_null(^"Screen/HqDangerEdge")
+	if danger_edge:
+		danger_edge.call("watch", war_scene.get("sector"))
 	var director: Node = war_scene.get("wave_director")
 	if wave_banner and director:
 		director.connect("wave_started", func(index: int, _name: String) -> void: _announce_wave(index))
