@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ix2gwucam542" path="res://assets/Enemy/Ballistic missiles/Ballistic_missiles.png" id="1_8eu00"]
 [ext_resource type="Script" uid="uid://bybb020xwjdli" path="res://Scripts/Enemy/BallisticMissile/ballistic_missiles.gd" id="1_dt0l3"]
-[ext_resource type="Texture2D" uid="uid://s0fjp14hs2au" path="res://assets/Defenders/Tower/AntiAirDefenceSystem/sam_missile.png" id="2_dt0l3"]
+[ext_resource type="Texture2D" uid="uid://b652p2v7my6hn" path="res://assets/Enemy/Ballistic missiles/ballistic_v2_missile.png" id="2_dt0l3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hull"]
 size = Vector2(85, 305)
