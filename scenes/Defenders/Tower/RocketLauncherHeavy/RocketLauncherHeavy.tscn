@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dked1wbxsmyx2" path="res://Scripts/Defenders/Tower/RocketLauncherHeavy/rocket_launcher_heavy.gd" id="1_fj3hb"]
 [ext_resource type="Texture2D" uid="uid://ndu0borotwit" path="res://assets/Defenders/Tower/RocketLauncherHeavy/RocketLauncherHeavyBase.png" id="1_ijl7s"]
 [ext_resource type="Texture2D" uid="uid://8plas751ymgw" path="res://assets/Defenders/Tower/RocketLauncherHeavy/RocketLauncherHeavy.png" id="2_b5qu3"]
-[ext_resource type="Texture2D" uid="uid://d2nfw21f8euqn" path="res://assets/Defenders/Tower/Rocket Launcher/rocket.png" id="3_b5qu3"]
+[ext_resource type="Texture2D" path="res://assets/Defenders/Tower/RocketLauncherHeavy/rocket_heavy.png" id="3_b5qu3"]
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_launcher_launch"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 
