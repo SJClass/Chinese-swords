@@ -37,7 +37,7 @@ signal targets_locked(targets: Array[Node2D])
 signal missile_launched(missile: Node2D, launch_point: int, target: Node2D)
 
 const MISSILE_SCENE := preload("res://scenes/Enemy/Helicopter Missile launcher/Missile.tscn")
-const MISSILE_FLIGHT_TEXTURE := preload("res://assets/Enemy/Helicopter Missile launcher/missile_flight.png")
+const MISSILE_FLIGHT_TEXTURE := preload("res://assets/Enemy/JetFighter/jet_missile_flight.png")
 const LAUNCH_POINT_NAMES := ["Sprite2D_Missile_1", "Sprite2D_Missile_2", "Sprite2D_Missile_3", "Sprite2D_Missile_4"]
 ## A turret's target_domains bit for aircraft (turret.gd TARGET_AIR).
 const TARGET_AIR := 2

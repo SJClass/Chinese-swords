@@ -80,22 +80,22 @@ max_health = 480.0
 health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_missile_1" type="Sprite2D" parent="." unique_id=1102013826]
-position = Vector2(-52.5, -1.5)
+position = Vector2(-63.5, -20)
 scale = Vector2(1, 1.4)
 texture = ExtResource("1_g2x6r")
 
 [node name="Sprite2D_missile_2" type="Sprite2D" parent="." unique_id=677081222]
-position = Vector2(52.5, -1.5)
+position = Vector2(63.5, -20)
 scale = Vector2(1, 1.4)
 texture = ExtResource("1_g2x6r")
 
 [node name="Sprite2D_missile_3" type="Sprite2D" parent="." unique_id=1765171200]
-position = Vector2(-108, 2)
+position = Vector2(-85.5, -20)
 scale = Vector2(1, 1.4)
 texture = ExtResource("1_g2x6r")
 
 [node name="Sprite2D_missile_4" type="Sprite2D" parent="." unique_id=1770755543]
-position = Vector2(110, 1)
+position = Vector2(85.5, -20)
 scale = Vector2(1, 1.4)
 texture = ExtResource("1_g2x6r")
 
