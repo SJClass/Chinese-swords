@@ -6,8 +6,9 @@ extends CharacterBody2D
 ## It never stops: it drives forward (local up, -Y, like the other enemies) the whole
 ## time, firing and reloading included. It doesn't drive over other ground vehicles
 ## either: one in its path (its obstacle check) makes it steer into a free row beside
-## it (1..lane_change_max_rows away) and carry on; only with no free row does it slow to
-## the speed of the vehicle ahead and follow it. Soldiers step out of its way themselves.
+## it (1..lane_change_max_rows away) and carry on. While that vehicle is still in its
+## path (also during the row change, until it is clear) the truck never goes faster than
+## it; with no free row it just follows it. Soldiers step out of its way themselves.
 ## Its launcher is fixed facing forward: it only
 ## fires at a defender (any "defender" node, the sector included, as for the other
 ## enemies) that is within firing_range AND inside the forward cone (±fire_cone_degrees/2).
@@ -243,20 +244,21 @@ func _update_movement() -> void:
 		if _lane_check <= 0.0:
 			_lane_check = 0.25
 			_lane_target = _free_lane_across(blocker)
-	if not is_nan(_lane_target):
-		# Steer into the new row while driving on.
-		var offset := _lane_target - global_position.dot(across)
-		var step := lane_change_speed * delta
-		if absf(offset) <= step:
-			global_position += across * offset
-			_lane_target = NAN
-		else:
-			global_position += across * signf(offset) * step
-	elif blocker:
-		# No free row: follow the vehicle ahead at its speed instead of driving over it.
+	if blocker:
+		# A vehicle still in the path check (also while steering out from behind it):
+		# never go faster than it, so the truck can't drive over it.
 		var ahead_speed := maxf(blocker.get("velocity").dot(forward) if "velocity" in blocker else 0.0, 0.0)
 		speed = minf(speed, ahead_speed)
-	velocity = forward * speed
+	var lateral := 0.0
+	if not is_nan(_lane_target):
+		# Steer into the new row as part of the motion (not a jump in position).
+		var offset := _lane_target - global_position.dot(across)
+		if absf(offset) <= lane_change_speed * delta:
+			lateral = offset / delta
+			_lane_target = NAN
+		else:
+			lateral = signf(offset) * lane_change_speed
+	velocity = forward * speed + across * lateral
 	move_and_slide()
 	if loop_across_battlefield and _bounds.has_area():
 		_wrap_around_battlefield()
