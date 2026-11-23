@@ -16,8 +16,8 @@ extends Node2D
 ## Impact: one explosion (BallisticEffects.play_explosion) and one round of blast damage:
 ## every unit of target_group (on damage_mask) whose hit box is within blast_radius takes
 ## damage once, scaled by its distance from the centre (full at the centre,
-## min_damage_ratio at the edge); units in exclude_group are spared. The sector takes
-## sector_damage instead (scaled the same way). shooter_group says whose fire it is
+## min_damage_ratio at the edge); units in exclude_group are spared. The sector (HQ)
+## takes the same damage. shooter_group says whose fire it is
 ## ("player" = enemy fire, "defender" = the player's). The node frees itself once its
 ## trail has faded.
 
@@ -25,10 +25,8 @@ signal exploded(position: Vector2, hits: Array[Node])
 
 const MISSILE_Z := 45
 
-## Damage at the centre of the blast (defenders).
+## Damage at the centre of the blast (defenders and the sector alike).
 var damage := 260.0
-## Damage the sector takes at the centre of the blast (its health is a 0..100 scale).
-var sector_damage := 20.0
 var blast_radius := 200.0
 ## Share of the damage dealt at the edge of the blast.
 var min_damage_ratio := 0.25
@@ -192,8 +190,7 @@ func _apply_blast_damage() -> Array[Node]:
 		if unit == null or unit in hits:
 			continue
 		hits.append(unit)
-		var amount := sector_damage if _is_sector(unit) else damage
-		unit.take_damage(amount * damage_ratio_at(_distance_to(unit)), self)
+		unit.take_damage(damage * damage_ratio_at(_distance_to(unit)), self)
 	return hits
 
 
@@ -207,10 +204,6 @@ func damage_ratio_at(distance: float) -> float:
 func _distance_to(unit: Node) -> float:
 	var point: Vector2 = unit.get_aim_point_for(_impact_point) if unit.has_method("get_aim_point_for") else unit.global_position
 	return _impact_point.distance_to(point)
-
-
-func _is_sector(unit: Node) -> bool:
-	return "sector_max_damage" in unit
 
 
 ## The target owning a collider (it or a parent): in target_group, alive, damageable.

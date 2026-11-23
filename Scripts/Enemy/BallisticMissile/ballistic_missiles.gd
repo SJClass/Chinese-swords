@@ -70,10 +70,10 @@ const TARGET_SCRIPTS: Array[String] = [
 @export_category("Attack")
 ## Targets this close (to their nearest point) are detected, aimed at and fired on.
 @export_range(100.0, 4000.0, 10.0, "suffix:px") var firing_range := 950.0
-## Damage at the centre of each blast to defenders (scaled down with distance).
+## Damage at the centre of each blast (scaled down with distance), to defenders and to
+## the HQ alike (GameLevels.json "Damage"). A hit bigger than what the HQ has left
+## destroys it (defeat).
 @export_range(0.0, 5000.0, 1.0) var missile_damage := 260.0
-## Damage each blast does to the sector (its health is 0..100) at the centre.
-@export_range(0.0, 100.0, 0.5) var sector_damage := 20.0
 @export_range(20.0, 800.0, 1.0, "suffix:px") var blast_radius := 200.0
 ## Share of the damage dealt at the very edge of the blast.
 @export_range(0.0, 1.0, 0.01) var min_blast_damage_ratio := 0.25
@@ -472,7 +472,6 @@ func _lift_off(missile: Sprite2D) -> void:
 	flight.set_script(FLIGHT_SCRIPT)
 	flight.name = "BallisticMissile"
 	flight.damage = missile_damage
-	flight.sector_damage = sector_damage
 	flight.blast_radius = blast_radius
 	flight.min_damage_ratio = min_blast_damage_ratio
 	flight.flight_speed = missile_speed
