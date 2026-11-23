@@ -56,6 +56,8 @@ const DEFAULTS := {
 	"accessibility/reduce_motion": false,
 	"accessibility/result_speed": 1,  # Normal, Fast, Skip
 }
+## Kept by reset_section: not a preference (the first-launch question stays answered).
+const KEEP_ON_RESET: Array[String] = ["gameplay/difficulty_asked"]
 const RESOLUTIONS: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i.ZERO]
 const FRAME_LIMITS: Array[int] = [30, 60, 120, 0]
 const QUALITY_PARTICLES: Array[float] = [0.5, 0.75, 1.0]
@@ -108,7 +110,7 @@ func save() -> void:
 ## Every key of `section` ("audio", "display", …) back to its default.
 func reset_section(section: String) -> void:
 	for key in DEFAULTS:
-		if key.begins_with(section + "/"):
+		if key.begins_with(section + "/") and not key in KEEP_ON_RESET:
 			set_value(key, _default_for(key))
 			if _config.has_section_key(section, key.get_slice("/", 1)):
 				_config.erase_section_key(section, key.get_slice("/", 1))
