@@ -118,6 +118,7 @@ texture = ExtResource("1_ltgl0")
 
 [node name="Sprite2D_AirCraft" type="Sprite2D" parent="." unique_id=877578352]
 rotation = -1.5707964
+scale = Vector2(1.75, 1.75)
 texture = ExtResource("2_wrxvk")
 hframes = 10
 vframes = 8
