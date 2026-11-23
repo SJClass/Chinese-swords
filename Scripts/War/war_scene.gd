@@ -76,6 +76,9 @@ var Total_destroyed_enemy_health := 0.0
 ## The budget the current sub-level started with: its StartingBudget (else the
 ## default) plus its bonus.
 var starting_budget := 0.0
+## The HQ's damage limit before the difficulty mode (the mission's SectorMaxDamage, or
+## the sector's default): what the early-send bonus is a share of.
+var base_sector_max_damage := 0.0
 ## The most Supply one early send can pay, as a share of the sector's max damage (the
 ## mission's SectorMaxDamage). The bonus is paid per second skipped: skipping
 ## early_wave_bonus_full_seconds or more pays all of it, fewer seconds pay in
@@ -175,18 +178,22 @@ func load_selected_sublevel() -> int:
 	var mission := GameLevelData.resolve_active_sub_level()
 	var sub: Dictionary = mission.get("sub_level", {})
 	var from_json: float = float(sub.get("starting_budget", -1.0))
-	starting_budget = (from_json if from_json >= 0.0 else default_starting_budget) + float(sub.get("bonus", 0.0))
-	# The HQ's damage limit for this mission (SectorMaxDamage); missing = the sector's default.
+	starting_budget = Difficulty.supply((from_json if from_json >= 0.0 else default_starting_budget) + float(sub.get("bonus", 0.0)))
+	# The HQ's damage limit for this mission (SectorMaxDamage; missing = the sector's
+	# default), times the difficulty mode's HQ health.
 	var sector_max := float(sub.get("sector_max_damage", -1.0))
-	if sector_max > 0.0 and sector and sector.has_method("set_max_damage"):
-		sector.set_max_damage(sector_max)
+	if sector:
+		base_sector_max_damage = sector_max if sector_max > 0.0 else float(sector.get("sector_max_damage"))
+		if sector.has_method("set_max_damage"):
+			sector.set_max_damage(base_sector_max_damage * Difficulty.factor(Difficulty.HQ_HEALTH))
 	victory_possible = wave_director.configure(war_ground, mission)
 	if not victory_possible:
 		push_error("WarScene: can't start the mission: %s" % wave_director.error_message)
 		return 0
-	print("[Waves] Level %d (%s), SubLevel %d: %d waves, %d enemies, HQ max damage %s" % [mission.level.id, mission.level.name,
-		mission.sub_level.id, wave_director.waves.size(), wave_director.get_total_count(),
-		str(sector.get("sector_max_damage")) if sector else "?"])
+	print("[Waves] Level %d (%s), SubLevel %d, %s: %d waves, %d enemies, HQ max damage %s, Supply %d, wave gap %.1f s" % [
+		mission.level.id, mission.level.name, mission.sub_level.id, Difficulty.mode_name(),
+		wave_director.waves.size(), wave_director.get_total_count(),
+		str(sector.get("sector_max_damage")) if sector else "?", int(starting_budget), float(wave_director.wave_gap)])
 	return wave_director.get_total_count()
 
 
@@ -411,7 +418,11 @@ func get_early_wave_bonus() -> float:
 
 
 func _early_wave_bonus_for(seconds_skipped: float) -> float:
-	var max_damage := float(sector.get("sector_max_damage")) if sector and "sector_max_damage" in sector else 0.0
+	# The mission's own SectorMaxDamage, not the difficulty-scaled one: an easier mode
+	# (tougher HQ) doesn't pay a bigger bonus.
+	var max_damage := base_sector_max_damage
+	if max_damage <= 0.0:
+		max_damage = float(sector.get("sector_max_damage")) if sector and "sector_max_damage" in sector else 0.0
 	var share := clampf(seconds_skipped / maxf(early_wave_bonus_full_seconds, 0.001), 0.0, 1.0)
 	return roundf(early_wave_bonus_share * max_damage * share)
 

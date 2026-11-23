@@ -88,6 +88,8 @@ corner_radius_top_left = 8
 corner_radius_bottom_right = 8
 corner_detail = 1
 
+[sub_resource type="ButtonGroup" id="Difficulty_group"]
+
 [node name="GameLevels" type="Node2D"]
 script = ExtResource("1_0vmm6")
 
@@ -555,6 +557,54 @@ theme_override_colors/font_color = Color(0.851, 0.7882, 0.6275, 1)
 theme_override_font_sizes/font_size = 18
 text = "6%"
 vertical_alignment = 1
+
+[node name="HSeparator5" type="HSeparator" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Dossier_rule")
+
+[node name="Label_difficulty_title" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3412, 0.2902, 0.1569, 1)
+theme_override_font_sizes/font_size = 16
+text = "DIFFICULTY"
+
+[node name="HBoxContainer_difficulty" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Button_Recruit" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer/HBoxContainer_difficulty"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+toggle_mode = true
+button_group = SubResource("Difficulty_group")
+text = "RECRUIT"
+
+[node name="Button_Soldier" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer/HBoxContainer_difficulty"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+toggle_mode = true
+button_group = SubResource("Difficulty_group")
+text = "SOLDIER"
+
+[node name="Button_Veteran" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer/HBoxContainer_difficulty"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+toggle_mode = true
+button_group = SubResource("Difficulty_group")
+text = "VETERAN"
+
+[node name="Label_difficulty_hint" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3412, 0.2902, 0.1569, 1)
+theme_override_font_sizes/font_size = 16
+text = "Standard enemies, Supply and HQ."
+autowrap_mode = 3
 
 [node name="Control_spacer" type="Control" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer"]
 layout_mode = 2

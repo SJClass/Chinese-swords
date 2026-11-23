@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/GameLevels/difficulty_question.gd" id="1_q"]
+
+[sub_resource type="StyleBoxFlat" id="Backdrop"]
+bg_color = Color(0.03137255, 0.015686275, 0, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="Dialog_panel"]
+content_margin_left = 40.0
+content_margin_top = 30.0
+content_margin_right = 40.0
+content_margin_bottom = 30.0
+bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7607843, 0.65882355, 0.41960785, 1)
+corner_radius_top_left = 30
+corner_radius_bottom_right = 30
+corner_detail = 1
+
+[node name="DifficultyQuestion" type="Node2D"]
+script = ExtResource("1_q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel_background" type="Panel" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Backdrop")
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Panel_background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer_dialog" type="PanelContainer" parent="CanvasLayer/Panel_background/CenterContainer"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Dialog_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel_background/CenterContainer/PanelContainer_dialog"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label_title" type="Label" parent="CanvasLayer/Panel_background/CenterContainer/PanelContainer_dialog/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7607843, 0.65882355, 0.41960785, 1)
+theme_override_font_sizes/font_size = 36
+text = "NEW TO TOWER DEFENCE?"
+horizontal_alignment = 1
+
+[node name="Label_message" type="Label" parent="CanvasLayer/Panel_background/CenterContainer/PanelContainer_dialog/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Yes starts you on Recruit: weaker enemies and more Supply.
+You can change the difficulty on any mission briefing."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HBoxContainer_buttons" type="HBoxContainer" parent="CanvasLayer/Panel_background/CenterContainer/PanelContainer_dialog/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Button_Yes" type="Button" parent="CanvasLayer/Panel_background/CenterContainer/PanelContainer_dialog/VBoxContainer/HBoxContainer_buttons"]
+custom_minimum_size = Vector2(260, 72)
+layout_mode = 2
+theme_type_variation = &"ButtonPrimary"
+text = "YES"
+
+[node name="Button_No" type="Button" parent="CanvasLayer/Panel_background/CenterContainer/PanelContainer_dialog/VBoxContainer/HBoxContainer_buttons"]
+custom_minimum_size = Vector2(260, 72)
+layout_mode = 2
+text = "NO, I'VE PLAYED"

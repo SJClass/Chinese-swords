@@ -18,7 +18,8 @@ extends Node
 ##                   only once the player has changed them), particle amounts (quality x
 ##                   particles, for CPU/GPU particles entering the tree), screen shake,
 ##                   CapturedArea tiles and GroundMarks visibility
-##   gameplay/*      pause the battle when the app loses focus, default battle speed (game.gd)
+##   gameplay/*      pause the battle when the app loses focus, default battle speed (game.gd),
+##                   difficulty mode (Difficulty, picked on the mission briefing)
 ##   accessibility/* reduce flashing / motion, result screen animation speed
 
 signal changed(key: String, value: Variant)
@@ -49,6 +50,8 @@ const DEFAULTS := {
 	"display/battlefield_size": 0,  # BattlefieldLayout.SIZES index (phones: MOBILE_DEFAULT)
 	"gameplay/pause_on_focus_loss": true,
 	"gameplay/battle_speed": 0,      # BATTLE_SPEEDS index: what every battle starts at
+	"gameplay/difficulty": 1,        # Difficulty.Mode: Recruit, Soldier, Veteran
+	"gameplay/difficulty_asked": false,  # the first-launch "New to tower defence?" answered
 	"accessibility/reduce_flashing": false,
 	"accessibility/reduce_motion": false,
 	"accessibility/result_speed": 1,  # Normal, Fast, Skip

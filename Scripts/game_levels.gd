@@ -23,6 +23,10 @@ extends Node2D
 ##                          (TextureRect_reward / Label_reward: the defender that
 ##                          UnlockDefenderId unlocks), the best result (Best_star1..3,
 ##                          Label_best_note) and the saved debrief (HBoxContainer_debrief)
+##   Button_Recruit /       the difficulty mode (Difficulty, saved in Settings) for every
+##   Button_Soldier /       battle; Label_difficulty_hint says what it changes, and
+##   Button_Veteran         Label_supply follows it. The first time this page opens, a
+##                          question ("New to tower defence?") picks Recruit or Soldier.
 ##   Button_Select_Weapons  hands the chosen mission to the game and opens the weapon
 ##                          selector (through the global SceneManager)
 
@@ -44,6 +48,9 @@ const DIALOG_SCENE := preload("res://scenes/WeaponSelector/DialogBoxOfWeponSelec
 ## scene transition's fade.
 const DIALOG_LAYER := 20
 const ICON_DIR := "res://assets/Icons-weapons/"
+const DIFFICULTY_QUESTION_SCENE := preload("res://scenes/GameLevels/DifficultyQuestion.tscn")
+## Difficulty.Mode -> its picker button.
+const DIFFICULTY_BUTTONS: Array[String] = ["Button_Recruit", "Button_Soldier", "Button_Veteran"]
 
 @export_group("Colours")
 @export var status_color := Color(0.7608, 0.6588, 0.4196, 1)
@@ -77,6 +84,12 @@ const ICON_DIR := "res://assets/Icons-weapons/"
 @export var text_not_played := "  NOT PLAYED YET"
 @export var text_played := "  BEST SO FAR"
 @export var text_no_mission := "NO MISSION CHOSEN"
+## Label_difficulty_hint per Difficulty.Mode.
+@export var text_difficulty_hints: Array[String] = [
+	"Weaker enemies, more Supply, a tougher HQ, longer breaks.",
+	"Standard enemies, Supply and HQ.",
+	"Stronger enemies, less Supply, a weaker HQ, short breaks.",
+]
 
 @onready var menu_button: BaseButton = find_child("Button_Menu", true, false) as BaseButton
 @onready var select_button: BaseButton = find_child("Button_Select_Weapons", true, false) as BaseButton
@@ -96,6 +109,9 @@ var _stage_items: Array[Control] = []
 var _sub_level_items: Array[Control] = []
 ## The open message dialog, if any.
 var _dialog: Node
+## The mission shown in the briefing (to refresh it when the difficulty changes).
+var _briefing_sub: Dictionary = {}
+var _briefing_tile: Control
 
 
 func _ready() -> void:
@@ -103,8 +119,10 @@ func _ready() -> void:
 	_connect_button(menu_button, go_back, "Button_Menu")
 	_connect_button(select_button, start_game, "Button_Select_Weapons")
 	_setup_settings_button()
+	_setup_difficulty()
 	_clear_design_placeholders()
 	load_game_levels()
+	_ask_difficulty_once.call_deferred()
 
 
 # --- Data --------------------------------------------------------------------
@@ -334,6 +352,8 @@ func _choose_sub_level(item: Control) -> void:
 
 ## Fills the dossier with one normalised sub-level (empty: nothing chosen).
 func show_briefing(sub: Dictionary, tile: Control = null) -> void:
+	_briefing_sub = sub
+	_briefing_tile = tile
 	var has_mission := not sub.is_empty() and tile != null
 	if select_button:
 		select_button.disabled = not has_mission
@@ -348,7 +368,7 @@ func show_briefing(sub: Dictionary, tile: Control = null) -> void:
 	_set_dossier_text("Label_waves", str((sub.get("waves", []) as Array).size()))
 	_set_dossier_text("Label_hostiles", str(int(sub.get("total_enemies", 0))))
 	var budget := float(sub.get("starting_budget", -1.0))
-	_set_dossier_text("Label_supply", str(int(budget + float(sub.get("bonus", 0.0)))) if budget >= 0.0 else "-")
+	_set_dossier_text("Label_supply", str(int(Difficulty.supply(budget + float(sub.get("bonus", 0.0))))) if budget >= 0.0 else "-")
 	var hostiles := _hostile_counts(sub)
 	_set_dossier_text("Label_ground", text_ground % hostiles.ground)
 	_set_dossier_text("Label_air", text_air % hostiles.air)
@@ -432,6 +452,57 @@ func _set_dossier_text(node_name: String, text: String) -> void:
 	var label := _dossier(node_name) as Label
 	if label:
 		label.text = text
+
+
+# --- Difficulty ------------------------------------------------------------------
+
+func _setup_difficulty() -> void:
+	for mode in DIFFICULTY_BUTTONS.size():
+		var button := _dossier(DIFFICULTY_BUTTONS[mode]) as BaseButton
+		if button == null:
+			push_warning("GameLevels: no %s node found; that difficulty can't be picked." % DIFFICULTY_BUTTONS[mode])
+			continue
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.toggled.connect(func(on: bool) -> void:
+			if on:
+				_set_difficulty(mode))
+		MenuButtonFX.attach(button)
+	_show_difficulty()
+
+
+func _set_difficulty(mode: int) -> void:
+	if mode != Difficulty.current():
+		Difficulty.set_current(mode)
+	_show_difficulty()
+	if _briefing_tile != null:
+		show_briefing(_briefing_sub, _briefing_tile)
+
+
+## The picker and its hint for the saved mode.
+func _show_difficulty() -> void:
+	var mode := Difficulty.current()
+	# Every button, not just the new one: set_pressed_no_signal doesn't release the rest
+	# of the ButtonGroup.
+	for i in DIFFICULTY_BUTTONS.size():
+		var button := _dossier(DIFFICULTY_BUTTONS[i]) as BaseButton
+		if button:
+			button.set_pressed_no_signal(i == mode)
+	_set_dossier_text("Label_difficulty_hint", text_difficulty_hints[mode] if mode < text_difficulty_hints.size() else "")
+
+
+## The first time this page opens: "New to tower defence?" Yes = Recruit, No = Soldier
+## (Difficulty.SETTING_ASKED keeps it from coming back; the picker changes it later).
+func _ask_difficulty_once() -> void:
+	if not Settings.get_value(Difficulty.SETTING_ASKED):
+		var question := DIFFICULTY_QUESTION_SCENE.instantiate()
+		var layer := question.find_child("CanvasLayer", true, false) as CanvasLayer
+		if layer:
+			layer.layer = DIALOG_LAYER
+		question.answered.connect(func(new_player: bool) -> void:
+			Settings.set_value(Difficulty.SETTING_ASKED, true)
+			_set_difficulty(Difficulty.Mode.RECRUIT if new_player else Difficulty.Mode.SOLDIER)
+			Settings.save())
+		add_child(question)
 
 
 # --- Helpers -------------------------------------------------------------------

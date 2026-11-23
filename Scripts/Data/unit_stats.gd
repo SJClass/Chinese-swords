@@ -14,6 +14,7 @@ class_name UnitStats
 ##                            without it the reward is its max_health
 ##   Rank, target          -> not applied: Rank has no gameplay effect, and what a
 ##                            unit can shoot at is built into its script.
+## Enemies' Health and firingDamage are multiplied by the difficulty mode (Difficulty).
 ## A unit missing from FIELDS only gets its Health. A key that is absent or not a
 ## number is left at the scene value.
 
@@ -80,30 +81,39 @@ const FIELDS := {
 ## Sets `unit`'s stats from its JSON entry (see the table above).
 static func apply(unit: Node, entry: Dictionary) -> void:
 	var scene_name := unit.scene_file_path.get_file()
+	var is_enemy := _is_enemy(unit)
+	# Difficulty mode (Difficulty): enemies' health and damage only.
+	var health_factor := Difficulty.factor(Difficulty.ENEMY_HEALTH) if is_enemy else 1.0
+	var damage_factor := Difficulty.factor(Difficulty.ENEMY_DAMAGE) if is_enemy else 1.0
 	var health: Variant = entry.get(KEY_HEALTH)
 	if _is_number(health) and float(health) > 0.0 and "max_health" in unit:
-		unit.set("max_health", float(health))
+		var max_health := float(health) * health_factor
+		unit.set("max_health", max_health)
 		# Units that filled their health before entering the tree start full again.
 		for current in ["health", "current_health"]:
 			if current in unit and float(unit.get(current)) > 0.0:
-				unit.set(current, float(health))
+				unit.set(current, max_health)
 	# Battlefield size (BattlefieldLayout): ground travel speeds follow the crossing
 	# length, so a mission takes about as long on every size (enemies only).
 	var factor := BattlefieldLayout.speed_factor()
-	if not is_equal_approx(factor, 1.0) and _is_enemy(unit):
+	if not is_equal_approx(factor, 1.0) and is_enemy:
 		for property in TRAVEL_SPEEDS:
 			if property in unit and _is_number(unit.get(property)):
 				unit.set(property, float(unit.get(property)) * factor)
 	var fields: Dictionary = FIELDS.get(scene_name, {})
-	_set_stat(unit, fields.get("damage", ""), entry.get(KEY_DAMAGE))
+	var damage: Variant = entry.get(KEY_DAMAGE)
+	if _is_number(damage) and damage_factor != 1.0:
+		damage = float(damage) * damage_factor
+	_set_stat(unit, fields.get("damage", ""), damage)
 	_set_stat(unit, fields.get("min", ""), entry.get(KEY_MIN_RANGE))
 	_set_stat(unit, fields.get("max", ""), entry.get(KEY_MAX_RANGE))
 
 
 ## Supply paid when `unit` (an enemy) is destroyed: its JSON "Bounty" when that is a
-## number of 0 or more, otherwise its max_health (the rule for every enemy without a
-## "Bounty"). Lets an enemy pay more or less than its health, e.g. a fragile suicide
-## drone that is worth shooting down.
+## number of 0 or more, otherwise its JSON Health (the rule for every enemy without a
+## "Bounty"; its max_health when the JSON has none). Lets an enemy pay more or less
+## than its health, e.g. a fragile suicide drone that is worth shooting down. The JSON
+## Health, not max_health, so the difficulty mode never changes the bounty.
 static func bounty_of(unit: Node) -> float:
 	if unit == null:
 		return 0.0
@@ -115,6 +125,9 @@ static func bounty_of(unit: Node) -> float:
 			var bounty: Variant = (entry as Dictionary).get(KEY_BOUNTY)
 			if _is_number(bounty) and float(bounty) >= 0.0:
 				return float(bounty)
+			var health: Variant = (entry as Dictionary).get(KEY_HEALTH)
+			if _is_number(health) and float(health) > 0.0:
+				return float(health)
 	return float(unit.get("max_health")) if "max_health" in unit else 0.0
 
 
@@ -138,6 +151,9 @@ static func _set_stat(unit: Node, property: String, value: Variant) -> void:
 	if not property in unit:
 		push_warning("UnitStats: %s has no property %s; its JSON value is not applied." % [unit.scene_file_path.get_file(), property])
 		return
+	# A scaled (difficulty) value for an int property: rounded, at least 1 when it was.
+	if unit.get(property) is int and value is float:
+		value = maxi(roundi(value), 1) if float(value) > 0.0 else roundi(value)
 	unit.set(property, value)
 
 

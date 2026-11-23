@@ -517,7 +517,7 @@ func _read_missions() -> void:
 				_unlocks[unlock] = code
 			if active.get("ok", false) and active.level.id == level.id and active.sub_level.id == sub.id:
 				var budget := float(sub.get("starting_budget", -1.0))
-				_starting_supply = budget + float(sub.get("bonus", 0.0)) if budget >= 0.0 else -1.0
+				_starting_supply = Difficulty.supply(budget + float(sub.get("bonus", 0.0))) if budget >= 0.0 else -1.0
 				brief = text_mission % [str(level.get("name", "")).to_upper(), code,
 						(sub.get("waves", []) as Array).size(), int(sub.get("total_enemies", 0)),
 						ItemScript.format_number(_starting_supply) if _starting_supply >= 0.0 else "-"]

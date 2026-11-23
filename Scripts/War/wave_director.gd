@@ -51,6 +51,8 @@ enum WaveState { NOT_STARTED, SPAWNING, WAITING_FOR_CLEAR, COMPLETED }
 @export_range(0.2, 1.0, 0.05) var spawn_window := 0.75
 ## Pause between a wave ending and the next one starting.
 @export var wave_gap := 8.0
+## wave_gap as set in the scene, before the difficulty mode (taken on the first configure).
+var _base_wave_gap := -1.0
 ## Time to place defenders before the first wave (0 = the first wave starts at once).
 @export var deployment_time := 20.0
 ## Print every spawn and death (wave starts/ends are always printed).
@@ -105,6 +107,10 @@ func configure(ground: Node, mission: Dictionary) -> bool:
 		error_message = mission.get("error", "no mission selected")
 		return false
 	var sub: Dictionary = mission.sub_level
+	# Difficulty mode: the gap between waves (8 s base -> 12 / 8 / 5 s).
+	if _base_wave_gap < 0.0:
+		_base_wave_gap = wave_gap
+	wave_gap = _base_wave_gap * Difficulty.factor(Difficulty.WAVE_GAP)
 	level_id = int(sub.level_id)
 	sub_level_id = int(sub.id)
 	waves = sub.waves
