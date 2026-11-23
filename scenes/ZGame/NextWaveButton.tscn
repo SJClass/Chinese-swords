@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Game/next_wave_button.gd" id="1_script"]
+
+[node name="NextWaveButton" type="Button"]
+z_index = 11
+custom_minimum_size = Vector2(230, 58)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -78.0
+offset_top = -29.0
+offset_right = 152.0
+offset_bottom = 29.0
+grow_vertical = 2
+rotation = -1.5707964
+pivot_offset = Vector2(115, 29)
+tooltip_text = "Send the next wave now for a Supply bonus"
+theme_override_colors/font_disabled_color = Color(0.9529, 0.9176, 0.8235, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.09, 0.04, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "NEXT WAVE IN 8s
+SEND NOW +250"
+script = ExtResource("1_script")

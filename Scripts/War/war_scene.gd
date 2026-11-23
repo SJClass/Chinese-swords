@@ -28,6 +28,8 @@ signal enemy_count_changed(remaining: int, total: int)
 signal destroyed_enemy_health_changed(total: float)
 ## The level is over. Emitted once. `won` = game_winning.
 signal game_finished(won: bool)
+## The player sent the next wave early and was paid `amount` Supply for it.
+signal early_wave_bonus(amount: float)
 
 const ENEMY_GROUP := &"player"
 ## Safety-net scan interval (seconds). Events check immediately as well.
@@ -74,6 +76,14 @@ var Total_destroyed_enemy_health := 0.0
 ## The budget the current sub-level started with: its StartingBudget (else the
 ## default) plus its bonus.
 var starting_budget := 0.0
+## The most Supply one early send can pay, as a share of the sector's max damage (the
+## mission's SectorMaxDamage). The bonus is paid per second skipped: skipping
+## early_wave_bonus_full_seconds or more pays all of it, fewer seconds pay in
+## proportion (see send_next_wave_now).
+@export_range(0.0, 1.0, 0.01) var early_wave_bonus_share := 0.10
+## Seconds of countdown that must be skipped for the full bonus (the deployment phase
+## is this long, so starting wave 1 at once pays all of it; an 8 s gap pays 40%).
+@export_range(1.0, 120.0, 1.0, "suffix:s") var early_wave_bonus_full_seconds := 20.0
 
 ## Runs the selected mission's waves (GameLevels.json); the only source of enemies.
 var wave_director: Node
@@ -366,6 +376,44 @@ func record_level_completion() -> void:
 func add_destroyed_enemy_health(amount: float) -> void:
 	if amount > 0.0:
 		_set_destroyed_enemy_health(Total_destroyed_enemy_health + amount)
+
+
+# --- Sending the next wave early ----------------------------------------------------
+
+## Starts the next wave now (deployment phase, gap between waves, or a wave whose
+## enemies are all out) and pays the early bonus into the budget:
+## early_wave_bonus_share x the sector's max damage x (seconds skipped /
+## early_wave_bonus_full_seconds, at most 1). Returns the Supply paid, or -1 when the
+## wave can't be sent (still spawning, last wave, game over).
+func send_next_wave_now() -> float:
+	if game_result != GameResult.NONE or wave_director == null or not wave_director.has_method("send_next_wave_now"):
+		return -1.0
+	# The seconds left are read before sending: sending ends the countdown.
+	var seconds_skipped := float(wave_director.get_countdown().get("seconds", 0.0))
+	if float(wave_director.send_next_wave_now()) < 0.0:
+		return -1.0
+	var bonus := _early_wave_bonus_for(seconds_skipped)
+	add_destroyed_enemy_health(bonus)
+	early_wave_bonus.emit(bonus)
+	_log("Next wave sent %.1f s early: +%.0f budget" % [seconds_skipped, bonus])
+	_queue_evaluation()
+	return bonus
+
+
+## The Supply send_next_wave_now() would pay right now (0 when it can't be sent).
+func get_early_wave_bonus() -> float:
+	if wave_director == null or not wave_director.has_method("get_countdown"):
+		return 0.0
+	var countdown: Dictionary = wave_director.get_countdown()
+	if not countdown.get("can_send", false):
+		return 0.0
+	return _early_wave_bonus_for(float(countdown.get("seconds", 0.0)))
+
+
+func _early_wave_bonus_for(seconds_skipped: float) -> float:
+	var max_damage := float(sector.get("sector_max_damage")) if sector and "sector_max_damage" in sector else 0.0
+	var share := clampf(seconds_skipped / maxf(early_wave_bonus_full_seconds, 0.001), 0.0, 1.0)
+	return roundf(early_wave_bonus_share * max_damage * share)
 
 
 ## Whether a defender with this health cost could be claimed right now.

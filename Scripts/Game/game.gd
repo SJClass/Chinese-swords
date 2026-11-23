@@ -831,6 +831,7 @@ func _setup_battle_hud() -> void:
 		# The first wave may already have started while WarScene got ready.
 		if int(director.get("current_wave")) >= 0:
 			_announce_wave.call_deferred(int(director.get("current_wave")))
+	_setup_next_wave_button(director)
 	var tint := HealthBarTint.new()
 	tint.name = "HealthBarTint"
 	add_child(tint)
@@ -850,6 +851,77 @@ func _announce_wave(index: int) -> void:
 	wave_banner.call("show_wave", index, total, enemies)
 	if hq_bar:
 		hq_bar.call("hide_for", float(wave_banner.call("banner_time")))
+
+
+# --- Next wave: countdown, "send now" button, deployment phase ---------------------
+
+## The countdown / "send next wave now" button (NextWaveButton.tscn). Added here, not in
+## game.tscn, so the scene stays as designed; its size, place and font are in its own
+## scene. WaveDirector owns the countdown, WarScene pays the early bonus.
+const NEXT_WAVE_BUTTON := preload("res://scenes/ZGame/NextWaveButton.tscn")
+var next_wave_button: Button
+## The button's offsets as designed in its scene (left, top, right, bottom):
+## _place_next_wave_button() moves it from there.
+var _next_wave_offsets := Vector4.ZERO
+
+
+func _setup_next_wave_button(director: Node) -> void:
+	var screen := get_node_or_null(^"Screen")
+	if screen == null or director == null or not war_scene.has_method("send_next_wave_now"):
+		return
+	next_wave_button = NEXT_WAVE_BUTTON.instantiate() as Button
+	screen.add_child(next_wave_button)
+	next_wave_button.call("watch", war_scene)
+	next_wave_button.pressed.connect(_on_next_wave_pressed)
+	MenuButtonFX.attach(next_wave_button)
+	_next_wave_offsets = Vector4(next_wave_button.offset_left, next_wave_button.offset_top,
+		next_wave_button.offset_right, next_wave_button.offset_bottom)
+	get_viewport().size_changed.connect(_place_next_wave_button)
+	# Deferred: the battlefield is laid out for the screen first.
+	_place_next_wave_button.call_deferred()
+	if director.has_signal("countdown_started"):
+		director.connect("countdown_started", _on_wave_countdown_started)
+		# The deployment countdown may already be running while WarScene got ready.
+		var countdown: Dictionary = director.call("get_countdown")
+		if countdown.get("kind", "none") == "deploy":
+			_on_wave_countdown_started.call_deferred("deploy", float(countdown.get("seconds", 0.0)))
+
+
+## Keeps the button on the left edge (inside the screen's safe area) and level with the
+## middle of the play area: its scene puts it at the middle of the screen, and the
+## battlefield sits a little higher, between the top bar and the bottom strip.
+func _place_next_wave_button() -> void:
+	if next_wave_button == null or not is_instance_valid(next_wave_button):
+		return
+	var inset := ScreenFit.safe_margins(self)
+	var shift_y := 0.0
+	var ground: Node = war_scene.get("war_ground") if war_scene else null
+	if ground is CanvasItem and ground.has_method("get_battlefield_rect"):
+		var item := ground as CanvasItem
+		# The battlefield's centre (WarGround's global space) in screen coordinates.
+		var rect: Rect2 = ground.call("get_battlefield_rect")
+		var local_centre: Vector2 = item.get_global_transform().affine_inverse() * rect.get_center()
+		var on_screen: Vector2 = item.get_global_transform_with_canvas() * local_centre
+		shift_y = on_screen.y - get_viewport().get_visible_rect().size.y * 0.5
+	next_wave_button.offset_left = _next_wave_offsets.x + inset.x
+	next_wave_button.offset_right = _next_wave_offsets.z + inset.x
+	next_wave_button.offset_top = _next_wave_offsets.y + shift_y
+	next_wave_button.offset_bottom = _next_wave_offsets.w + shift_y
+
+
+## Deployment phase before the first wave: announced in the wave banner's box.
+func _on_wave_countdown_started(kind: String, seconds: float) -> void:
+	if kind != "deploy" or result_shown or wave_banner == null:
+		return
+	wave_banner.call("show_message", "DEPLOY DEFENCES", "FIRST WAVE IN %d s" % roundi(seconds))
+	if hq_bar:
+		hq_bar.call("hide_for", float(wave_banner.call("banner_time")))
+
+
+func _on_next_wave_pressed() -> void:
+	if get_tree().paused or result_shown or war_scene == null:
+		return
+	war_scene.call("send_next_wave_now")
 
 
 # --- Battle speed ----------------------------------------------------------------

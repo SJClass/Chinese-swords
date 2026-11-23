@@ -2,25 +2,37 @@ extends Node
 ## Runs the waves of the selected mission (GameLevels.json → Level → SubLevel →
 ## Waves → Enemy). WarScene owns it; WarGround does the actual placing.
 ##
-## For each wave, in JSON order:
+## begin() opens with a deployment phase: deployment_time seconds to place defenders
+## before the first wave. Then, for each wave, in JSON order:
 ##   start_wave()   build the spawn queue: exactly `Count` of every `Name`
 ##                  (shuffled, so types mix), start the 60 s wave timer
 ##   spawning       one enemy at a time at WarGround's entry positions; intervals
 ##                  are spread so the whole queue is out well before the time limit
 ##   next wave when  a) every enemy of the wave was spawned AND destroyed, or
-##                   b) the wave time ran out: what is still queued is dropped,
-##                      living enemies stay on the battlefield (still tracked)
+##                   b) the wave time ran out: what is still queued is NOT dropped,
+##                      it joins the front of the next wave's queue (on the last
+##                      wave it just keeps spawning); living enemies stay on the
+##                      battlefield (still tracked), or
+##                   c) the player sends it early (send_next_wave_now)
+##   between two waves: wave_gap seconds
 ##   after the last wave: all_waves_completed (victory is still WarScene's call:
 ##                        it also waits for every living enemy to be gone)
 ##
+## get_countdown() tells the HUD how long until the next wave and whether it may be
+## sent now; send_next_wave_now() starts it at once and returns the share of the
+## countdown that was skipped (WarScene turns that into a Supply bonus).
+##
 ## Every wave keeps its own tally (expected / spawned / alive / destroyed /
-## dropped). An enemy is counted once: its instance id is removed the first time
-## it dies or leaves the tree. Timers are children of this node, so pausing the
+## dropped / carried). An enemy is counted once: its instance id is removed the first
+## time it dies or leaves the tree. Timers are children of this node, so pausing the
 ## game pauses the waves and restarting the scene starts fresh.
 
 signal wave_started(index: int, wave_name: String)
 signal wave_completed(index: int, reason: String)
 signal all_waves_completed
+## A countdown to the next wave started: `kind` is "deploy" (before the first wave) or
+## "gap" (between two waves), `seconds` its length.
+signal countdown_started(kind: String, seconds: float)
 ## A SubLevel was loaded: its counters start at 0 (total_enemy = its totalEneny).
 signal sublevel_started(total_enemy: int)
 ## An enemy was added to the battlefield / died (each enemy once). The counts are
@@ -38,7 +50,9 @@ enum WaveState { NOT_STARTED, SPAWNING, WAITING_FOR_CLEAR, COMPLETED }
 ## ...shortened when needed so the whole wave is out within this share of its time.
 @export_range(0.2, 1.0, 0.05) var spawn_window := 0.75
 ## Pause between a wave ending and the next one starting.
-@export var wave_gap := 2.0
+@export var wave_gap := 8.0
+## Time to place defenders before the first wave (0 = the first wave starts at once).
+@export var deployment_time := 20.0
 ## Print every spawn and death (wave starts/ends are always printed).
 @export var debug_waves := false
 
@@ -62,6 +76,13 @@ var dead_enemy_count := 0
 var wave_stats: Array[Dictionary] = []
 
 var _queue: Array[PackedScene] = []
+## Enemies a timed-out wave had not spawned yet; they open the next wave's queue.
+var _carry: Array[PackedScene] = []
+## The running countdown on _gap_timer: "deploy" or "gap" ("" = none) and its full length.
+var _countdown_kind := ""
+var _countdown_total := 0.0
+## Set by send_next_wave_now() so the wave it ends is followed at once, without the gap.
+var _send_early := false
 var _enemy_wave := {}
 var _scene_cache := {}
 var _spawn_timer: Timer
@@ -92,7 +113,7 @@ func configure(ground: Node, mission: Dictionary) -> bool:
 		error_message = "Level %d, SubLevel %d has no waves." % [level_id, sub_level_id]
 		return false
 	for i in waves.size():
-		wave_stats.append({"name": waves[i].name, "expected": 0, "spawned": 0, "alive": {}, "destroyed": 0, "dropped": 0})
+		wave_stats.append({"name": waves[i].name, "expected": 0, "spawned": 0, "alive": {}, "destroyed": 0, "dropped": 0, "carried": 0})
 		for unit in waves[i].units:
 			if _scene_for(unit, i) != null:
 				wave_stats[i].expected += int(unit.count)
@@ -113,24 +134,47 @@ func reset_wave_state() -> void:
 	current_wave = -1
 	wave_state = WaveState.NOT_STARTED
 	_queue.clear()
+	_carry.clear()
+	_countdown_kind = ""
+	_countdown_total = 0.0
+	_send_early = false
 	_enemy_wave.clear()
 	for timer in [_spawn_timer, _wave_timer, _gap_timer]:
 		if timer:
 			timer.stop()
 
 
-## Starts the first wave.
+## Starts the mission: the deployment countdown, then the first wave.
 func begin() -> void:
-	if valid and current_wave == -1:
+	if not valid or current_wave != -1 or not _gap_timer.is_stopped():
+		return
+	if deployment_time > 0.0:
+		_start_countdown("deploy", deployment_time)
+	else:
 		start_wave(0)
+
+
+## Counts down to the next wave on _gap_timer (its timeout starts current_wave + 1).
+func _start_countdown(kind: String, seconds: float) -> void:
+	_countdown_kind = kind
+	_countdown_total = seconds
+	_gap_timer.start(seconds)
+	countdown_started.emit(kind, seconds)
 
 
 func start_wave(index: int) -> void:
 	if not valid or index >= waves.size() or index == current_wave:
 		return
+	_gap_timer.stop()
+	_countdown_kind = ""
 	current_wave = index
 	wave_state = WaveState.SPAWNING
-	_queue = _build_queue(index)
+	# What the previous wave could not spawn in time comes first, then this wave's own.
+	var queue: Array[PackedScene] = []
+	queue.append_array(_carry)
+	queue.append_array(_build_queue(index))
+	_carry.clear()
+	_queue = queue
 	var wave: Dictionary = waves[index]
 	print("[Waves] Level %d / SubLevel %d: %s started (%s) — %d enemies" % [level_id, sub_level_id, wave.name,
 		", ".join(wave.units.map(func(u): return "%s x%d" % [u.scene.get_basename(), u.count])), _queue.size()])
@@ -219,12 +263,21 @@ func _check_wave_complete() -> void:
 func _on_wave_timeout() -> void:
 	if wave_state != WaveState.SPAWNING and wave_state != WaveState.WAITING_FOR_CLEAR:
 		return
-	# Time is up: stop this wave's spawning; its living enemies stay in play.
-	wave_stats[current_wave].dropped = _queue.size()
+	# Time is up; the wave's living enemies stay in play. Nothing is dropped:
 	if not _queue.is_empty():
-		push_warning("[Waves] %s ran out of time with %d enemies not yet spawned; they are skipped." \
-			% [wave_stats[current_wave].name, _queue.size()])
-	_queue.clear()
+		if current_wave + 1 >= waves.size():
+			# Last wave: no later wave to hand the rest to, so it keeps spawning past the
+			# limit and ends when everything is out and destroyed.
+			return
+		# What is still queued joins the next wave (its count moves with it, so the
+		# mission's totals stay the same).
+		_carry = _queue.duplicate()
+		wave_stats[current_wave].carried = _carry.size()
+		wave_stats[current_wave].expected = int(wave_stats[current_wave].expected) - _carry.size()
+		wave_stats[current_wave + 1].expected = int(wave_stats[current_wave + 1].expected) + _carry.size()
+		print("[Waves] %s ran out of time with %d enemies not yet spawned; they join the next wave." \
+			% [wave_stats[current_wave].name, _carry.size()])
+		_queue.clear()
 	complete_wave("time limit")
 
 
@@ -244,10 +297,53 @@ func complete_wave(reason: String) -> void:
 
 
 func advance_to_next_wave() -> void:
-	if current_wave + 1 < waves.size():
-		_gap_timer.start(wave_gap)
-	else:
+	if current_wave + 1 >= waves.size():
 		complete_sublevel()
+	elif _send_early or wave_gap <= 0.0:
+		_send_early = false
+		start_wave(current_wave + 1)
+	else:
+		_start_countdown("gap", wave_gap)
+
+
+# --- Countdown and sending a wave early -------------------------------------------
+
+## How long until the next wave, for the HUD:
+##   kind        "deploy" (before the first wave), "gap" (between two waves), "wave" (the
+##               running wave's time limit) or "none" (no next wave, or nothing running)
+##   seconds     time left;  total = the countdown's full length
+##   can_send    whether send_next_wave_now() would start the next wave right now (not
+##               while the running wave is still spawning)
+##   next_index  the wave that comes next (0-based)
+func get_countdown() -> Dictionary:
+	var next_index := current_wave + 1
+	var none := {"kind": "none", "seconds": 0.0, "total": 0.0, "can_send": false, "next_index": next_index}
+	if not valid or finished or next_index >= waves.size():
+		return none
+	if not _gap_timer.is_stopped():
+		return {"kind": _countdown_kind, "seconds": _gap_timer.time_left, "total": _countdown_total,
+			"can_send": true, "next_index": next_index}
+	if (wave_state == WaveState.SPAWNING or wave_state == WaveState.WAITING_FOR_CLEAR) and not _wave_timer.is_stopped():
+		return {"kind": "wave", "seconds": _wave_timer.time_left, "total": wave_duration,
+			"can_send": wave_state == WaveState.WAITING_FOR_CLEAR, "next_index": next_index}
+	return none
+
+
+## Starts the next wave now instead of waiting for the countdown. Returns the share of
+## the countdown that was skipped (0..1: 1 = sent the moment the countdown began), or
+## -1 when it can't be sent (still spawning, no next wave, mission over).
+func send_next_wave_now() -> float:
+	var countdown := get_countdown()
+	if not countdown.can_send:
+		return -1.0
+	var share := clampf(float(countdown.seconds) / maxf(float(countdown.total), 0.001), 0.0, 1.0)
+	if countdown.kind == "wave":
+		# The running wave is all out; end it here and follow it at once (no gap).
+		_send_early = true
+		complete_wave("sent early")
+	else:
+		start_wave(int(countdown.next_index))
+	return share
 
 
 func _on_gap_timeout() -> void:
@@ -265,6 +361,8 @@ func complete_sublevel() -> void:
 ## Stops every timer (the game is over).
 func stop() -> void:
 	_queue.clear()
+	_carry.clear()
+	_countdown_kind = ""
 	for timer in [_spawn_timer, _wave_timer, _gap_timer]:
 		timer.stop()
 

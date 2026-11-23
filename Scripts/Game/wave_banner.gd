@@ -42,8 +42,22 @@ func _ready() -> void:
 
 ## Wave `index` (0-based) of `total` starts with `enemies` enemies.
 func show_wave(index: int, total: int, enemies: int) -> void:
-	title_label.text = "WAVE %d / %d" % [index + 1, maxi(total, index + 1)]
-	subtitle_label.text = ("INCOMING · %d ENEMIES" % enemies) if enemies > 0 else "INCOMING"
+	_show_banner("WAVE %d / %d" % [index + 1, maxi(total, index + 1)],
+		("INCOMING · %d ENEMIES" % enemies) if enemies > 0 else "INCOMING")
+	# Entry arrows for the enemies that come in now.
+	_clear_arrows()
+	_arrows_until = Time.get_ticks_msec() / 1000.0 + arrow_time
+
+
+## Any other two-line announcement in the same box (e.g. the deployment phase before
+## the first wave); no entry arrows.
+func show_message(title: String, subtitle: String) -> void:
+	_show_banner(title, subtitle)
+
+
+func _show_banner(title: String, subtitle: String) -> void:
+	title_label.text = title
+	subtitle_label.text = subtitle
 	if _banner_tween and _banner_tween.is_valid():
 		_banner_tween.kill()
 	banner.visible = true
@@ -56,9 +70,6 @@ func show_wave(index: int, total: int, enemies: int) -> void:
 	_banner_tween.tween_interval(show_time)
 	_banner_tween.tween_property(banner, "modulate:a", 0.0, 0.3)
 	_banner_tween.tween_callback(func() -> void: banner.visible = false)
-	# Entry arrows for the enemies that come in now.
-	_clear_arrows()
-	_arrows_until = Time.get_ticks_msec() / 1000.0 + arrow_time
 
 
 ## Total time the banner is up (the HQ bar hides this long).
