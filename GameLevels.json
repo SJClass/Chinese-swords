@@ -3023,11 +3023,11 @@
 						}
 					],
 					"IsCompleted": true,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"Stars": 2,
+					"EnemiesDestroyed": 150,
+					"DefendersDeployed": 81,
+					"DefendersLost": 33,
+					"GroundCaptured": 22,
 					"UnlockDefenderId": 110,
 					"SectorMaxDamage": 2300
 				},
@@ -9016,7 +9016,7 @@
 									"Count": 2
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9097,7 +9097,7 @@
 									"Count": 3
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9178,7 +9178,7 @@
 									"Count": 3
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9259,7 +9259,7 @@
 									"Count": 2
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9356,7 +9356,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -9437,7 +9437,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9518,7 +9518,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9599,7 +9599,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9701,7 +9701,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -9782,7 +9782,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9863,7 +9863,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -9944,7 +9944,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -10046,7 +10046,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -10132,7 +10132,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -10218,7 +10218,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -10304,7 +10304,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -10406,7 +10406,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -10497,7 +10497,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -10588,7 +10588,7 @@
 									"Count": 2
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -10679,7 +10679,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -10786,7 +10786,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -10803,7 +10803,7 @@
 								{
 									"EnemiesId": 205,
 									"Name": "DroneWithRockets.tscn",
-									"Count": 0
+									"Count": 3
 								},
 								{
 									"EnemiesId": 206,
@@ -10813,12 +10813,12 @@
 								{
 									"EnemiesId": 210,
 									"Name": "SuicideLightDrone.tscn",
-									"Count": 0
+									"Count": 3
 								},
 								{
 									"EnemiesId": 209,
 									"Name": "HelicopterMissileLauncher.tscn",
-									"Count": 3
+									"Count": 0
 								},
 								{
 									"EnemiesId": 215,
@@ -10828,7 +10828,7 @@
 								{
 									"EnemiesId": 213,
 									"Name": "JetBomber.tscn",
-									"Count": 3
+									"Count": 0
 								}
 							]
 						},
@@ -10877,7 +10877,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -10968,7 +10968,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -11059,7 +11059,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -11106,12 +11106,12 @@
 							]
 						}
 					],
-					"IsCompleted": false,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"IsCompleted": true,
+					"Stars": 3,
+					"EnemiesDestroyed": 175,
+					"DefendersDeployed": 82,
+					"DefendersLost": 25,
+					"GroundCaptured": 2,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 5000
 				},
@@ -11166,7 +11166,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 4
 								},
@@ -11262,7 +11262,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -11358,7 +11358,7 @@
 									"Count": 2
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -11454,7 +11454,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -11506,12 +11506,12 @@
 							]
 						}
 					],
-					"IsCompleted": false,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"IsCompleted": true,
+					"Stars": 2,
+					"EnemiesDestroyed": 176,
+					"DefendersDeployed": 57,
+					"DefendersLost": 28,
+					"GroundCaptured": 28,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 5100
 				},
@@ -11566,7 +11566,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 4
 								},
@@ -11662,7 +11662,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -11758,7 +11758,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -11854,7 +11854,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -11906,12 +11906,12 @@
 							]
 						}
 					],
-					"IsCompleted": false,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"IsCompleted": true,
+					"Stars": 3,
+					"EnemiesDestroyed": 175,
+					"DefendersDeployed": 87,
+					"DefendersLost": 39,
+					"GroundCaptured": 14,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 5200
 				},
@@ -11966,7 +11966,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 4
 								},
@@ -12067,7 +12067,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -12168,7 +12168,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -12269,7 +12269,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -12326,12 +12326,12 @@
 							]
 						}
 					],
-					"IsCompleted": false,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"IsCompleted": true,
+					"Stars": 3,
+					"EnemiesDestroyed": 175,
+					"DefendersDeployed": 84,
+					"DefendersLost": 31,
+					"GroundCaptured": 18,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 5300
 				},
@@ -12386,7 +12386,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 3
 								},
@@ -12487,7 +12487,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -12588,7 +12588,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -12689,7 +12689,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -12746,12 +12746,12 @@
 							]
 						}
 					],
-					"IsCompleted": false,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"IsCompleted": true,
+					"Stars": 3,
+					"EnemiesDestroyed": 175,
+					"DefendersDeployed": 67,
+					"DefendersLost": 30,
+					"GroundCaptured": 7,
 					"UnlockDefenderId": 120,
 					"SectorMaxDamage": 5400
 				},
@@ -12806,7 +12806,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 3
 								},
@@ -12912,7 +12912,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -13018,7 +13018,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -13124,7 +13124,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -13186,12 +13186,12 @@
 							]
 						}
 					],
-					"IsCompleted": false,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"IsCompleted": true,
+					"Stars": 1,
+					"EnemiesDestroyed": 175,
+					"DefendersDeployed": 61,
+					"DefendersLost": 46,
+					"GroundCaptured": 48,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 5500
 				},
@@ -13246,7 +13246,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 3
 								},
@@ -13352,7 +13352,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -13458,7 +13458,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -13564,7 +13564,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -13626,12 +13626,12 @@
 							]
 						}
 					],
-					"IsCompleted": false,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"IsCompleted": true,
+					"Stars": 2,
+					"EnemiesDestroyed": 155,
+					"DefendersDeployed": 70,
+					"DefendersLost": 28,
+					"GroundCaptured": 23,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 5600
 				},
@@ -13686,7 +13686,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 3
 								},
@@ -13792,7 +13792,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -13898,7 +13898,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -14004,7 +14004,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -14066,12 +14066,12 @@
 							]
 						}
 					],
-					"IsCompleted": false,
-					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"IsCompleted": true,
+					"Stars": 3,
+					"EnemiesDestroyed": 155,
+					"DefendersDeployed": 92,
+					"DefendersLost": 48,
+					"GroundCaptured": 15,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 5700
 				},
@@ -14126,7 +14126,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 3
 								},
@@ -14232,7 +14232,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -14338,7 +14338,7 @@
 									"Count": 8
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -14444,7 +14444,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -14566,7 +14566,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 3
 								},
@@ -14672,7 +14672,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -14778,7 +14778,7 @@
 									"Count": 8
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -14884,7 +14884,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -15013,7 +15013,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -15124,7 +15124,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -15235,7 +15235,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -15346,7 +15346,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -15473,7 +15473,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -15584,7 +15584,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -15695,7 +15695,7 @@
 									"Count": 10
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -15806,7 +15806,7 @@
 									"Count": 8
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 8
 								},
@@ -15933,7 +15933,7 @@
 									"Count": 3
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 2
 								},
@@ -16044,7 +16044,7 @@
 									"Count": 3
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -16155,7 +16155,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -16266,7 +16266,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 4
 								},
@@ -16393,7 +16393,7 @@
 									"Count": 3
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 2
 								},
@@ -16514,7 +16514,7 @@
 									"Count": 3
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -16635,7 +16635,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -16756,7 +16756,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 4
 								},
@@ -16893,7 +16893,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -17014,7 +17014,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -17135,7 +17135,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -17256,7 +17256,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -17393,7 +17393,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -17514,7 +17514,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -17635,7 +17635,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -17756,7 +17756,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -17893,7 +17893,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -18014,7 +18014,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -18135,7 +18135,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -18256,7 +18256,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -18393,7 +18393,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -18514,7 +18514,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -18635,7 +18635,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -18756,7 +18756,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -18893,7 +18893,7 @@
 									"Count": 1
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 1
 								},
@@ -19014,7 +19014,7 @@
 									"Count": 1
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 1
 								},
@@ -19135,7 +19135,7 @@
 									"Count": 2
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 2
 								},
@@ -19256,7 +19256,7 @@
 									"Count": 2
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 2
 								},
@@ -19393,7 +19393,7 @@
 									"Count": 3
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 3
 								},
@@ -19514,7 +19514,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -19635,7 +19635,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 4
 								},
@@ -19756,7 +19756,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -19893,7 +19893,7 @@
 									"Count": 3
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 4
 								},
@@ -20014,7 +20014,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -20135,7 +20135,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -20256,7 +20256,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -20393,7 +20393,7 @@
 									"Count": 4
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 4
 								},
@@ -20514,7 +20514,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -20635,7 +20635,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -20756,7 +20756,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -20893,7 +20893,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -21014,7 +21014,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -21135,7 +21135,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -21256,7 +21256,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 0
 								},
@@ -21393,7 +21393,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -21514,7 +21514,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -21635,7 +21635,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -21756,7 +21756,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -21893,7 +21893,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -22014,7 +22014,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -22135,7 +22135,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -22256,7 +22256,7 @@
 									"Count": 0
 								},
 								{
-									"EnemiesId": 217,
+									"EnemiesId": 218,
 									"Name": "WheeledHowitzer.tscn",
 									"Count": 5
 								},
@@ -22530,7 +22530,7 @@
 			"imageName": "MG-Power.png",
 			"Description": "Upgraded single heavy machine gun that turns all the way round and leads moving targets.",
 			"perks": [
-				"• Range: up to 320 px (5 tiles)",
+				"• Range: up to 360 px (5.6 tiles)",
 				"• Fire rate: 5 shots per second",
 				"• Firing arc: 360°",
 				"• Turn speed: 220° per second, aims ahead of moving targets",
@@ -22564,7 +22564,7 @@
 			],
 			"creationTime": 10,
 			"isEnabled": true,
-			"isSelected": true,
+			"isSelected": false,
 			"Health": 320,
 			"Rank": 2,
 			"CreationHealth": 400,
@@ -22606,7 +22606,7 @@
 			"imageName": "MG-heavy-artillery.png",
 			"Description": "Fortified twin heavy machine gun that turns all the way round and fires heavy rounds from alternating barrels.",
 			"perks": [
-				"• Range: up to 320 px (5 tiles)",
+				"• Range: up to 360 px (5.6 tiles)",
 				"• Fire rate: 2 shots every 2.8 s (left and right barrel)",
 				"• Firing arc: 360°",
 				"• Turn speed: 220° per second, aims ahead of moving targets",
@@ -22639,7 +22639,7 @@
 			],
 			"creationTime": 11,
 			"isEnabled": true,
-			"isSelected": false,
+			"isSelected": true,
 			"Health": 400,
 			"Rank": 3,
 			"CreationHealth": 460,
@@ -22690,7 +22690,7 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": true,
+			"isSelected": false,
 			"Health": 410,
 			"Rank": 3,
 			"CreationHealth": 500,
@@ -22738,7 +22738,7 @@
 				"• Turn speed: 150° per second",
 				"• Targets heavy vehicles first, then light vehicles and soldiers"
 			],
-			"creationTime": 12,
+			"creationTime": 16,
 			"isEnabled": true,
 			"isSelected": true,
 			"Health": 480,
@@ -22789,7 +22789,7 @@
 				"• Shell speed: 1100 px/s, splash 60 px for 25 damage",
 				"• Targets vehicles only, never soldiers"
 			],
-			"creationTime": 14,
+			"creationTime": 15,
 			"isEnabled": true,
 			"isSelected": false,
 			"Health": 530,
@@ -22869,7 +22869,7 @@
 				"• Targets: jets, bombers, transport aircraft and ballistic missiles"
 			],
 			"creationTime": 18,
-			"isEnabled": false,
+			"isEnabled": true,
 			"isSelected": false,
 			"Health": 900,
 			"Rank": 5,
@@ -22921,7 +22921,7 @@
 			],
 			"creationTime": 14,
 			"isEnabled": true,
-			"isSelected": false,
+			"isSelected": true,
 			"Health": 500,
 			"Rank": 5,
 			"CreationHealth": 500,
