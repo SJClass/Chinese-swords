@@ -70,6 +70,10 @@ const KEY_UNITS := "Enemy"
 const KEY_UNIT_NAME := "Name"
 const KEY_UNIT_COUNT := "Count"
 const MAX_STARS := 3
+## Optional, on a Level: the stars the player needs in the PREVIOUS stage before this
+## stage opens (see is_stage_unlocked). Missing = DEFAULT_STARS_TO_UNLOCK.
+const KEY_STARS_TO_UNLOCK := "StarsToUnlock"
+const DEFAULT_STARS_TO_UNLOCK := 35
 
 ## Enemy scene file names used in the JSON -> project scene paths (for the game).
 const ENEMY_SCENE_PATHS := {
@@ -242,13 +246,51 @@ func get_stage_progress(level_index: int) -> Dictionary:
 
 
 ## Progression, derived from IsCompleted: the first stage that isn't fully cleared
-## is the current one (-1 when every stage is cleared).
+## is the current one (-1 when every stage is cleared). It may still be locked by the
+## star gate: see is_stage_unlocked.
 func get_current_stage_index() -> int:
 	for i in levels.size():
 		var progress := get_stage_progress(i)
 		if progress.cleared < progress.total:
 			return i
 	return -1
+
+
+## Stars the player needs in the stage before `level_index` to open it: the Level's
+## StarsToUnlock, else DEFAULT_STARS_TO_UNLOCK; never more than that stage can give.
+## 0 for the first stage.
+func get_stars_to_unlock(level_index: int) -> int:
+	if level_index <= 0 or level_index >= levels.size():
+		return 0
+	var wanted := int(get_level(level_index).get("stars_to_unlock", -1))
+	if wanted < 0:
+		wanted = DEFAULT_STARS_TO_UNLOCK
+	return mini(wanted, int(get_stage_progress(level_index - 1).max_stars))
+
+
+## Whether the player may play stage `level_index`:
+##   - the first stage always;
+##   - a stage with a cleared mission always (a stage that was played never locks again);
+##   - otherwise every mission of the previous stage must be cleared AND that stage
+##     must have at least get_stars_to_unlock() stars.
+func is_stage_unlocked(level_index: int) -> bool:
+	if level_index <= 0:
+		return level_index == 0 and not levels.is_empty()
+	if level_index >= levels.size():
+		return false
+	if int(get_stage_progress(level_index).cleared) > 0:
+		return true
+	var previous := get_stage_progress(level_index - 1)
+	return int(previous.cleared) >= int(previous.total) and int(previous.stars) >= get_stars_to_unlock(level_index)
+
+
+## True when stage `level_index` is closed only by the star count: the previous stage
+## is fully cleared but has too few stars.
+func is_stage_star_locked(level_index: int) -> bool:
+	if level_index <= 0 or level_index >= levels.size() or is_stage_unlocked(level_index):
+		return false
+	var previous := get_stage_progress(level_index - 1)
+	return int(previous.cleared) >= int(previous.total)
 
 
 ## Project path of an enemy scene named in the JSON ("Soldier.tscn"), or "" if unknown.
@@ -317,6 +359,14 @@ func _normalize_level(source: Dictionary, where: String) -> Dictionary:
 	level.name = _require(source, KEY_LEVEL_NAME, TYPE_STRING, where, level, "")
 	if source.get(KEY_LEVEL_NAME) is String and level.name.strip_edges() == "":
 		_invalid(where, "%s is empty" % KEY_LEVEL_NAME, level)
+	# Optional, never blocks the stage: -1 = not set (DEFAULT_STARS_TO_UNLOCK applies).
+	level.stars_to_unlock = -1
+	if source.has(KEY_STARS_TO_UNLOCK):
+		var wanted: Variant = source[KEY_STARS_TO_UNLOCK]
+		if (wanted is int or wanted is float) and is_finite(float(wanted)) and float(wanted) >= 0.0:
+			level.stars_to_unlock = int(wanted)
+		else:
+			warnings.append("%s: %s should be a number >= 0, found %s; the default %d is used." % [where, KEY_STARS_TO_UNLOCK, JSON.stringify(wanted), DEFAULT_STARS_TO_UNLOCK])
 	var subs: Variant = _require(source, KEY_SUB_LEVELS, TYPE_ARRAY, where, level, [])
 	for i in subs.size():
 		var sub_where := "%s, Sub Level %d" % [where, i + 1]

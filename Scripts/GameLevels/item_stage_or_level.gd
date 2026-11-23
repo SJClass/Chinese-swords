@@ -49,6 +49,9 @@ const STAGE_ICON_DIR := "res://assets/Icons-stages/"
 ## stars, max stars
 @export var text_stars := "%d / %d"
 @export var text_locked := "LOCKED"
+## A stage locked only by the star count: stars the player has in the stage before,
+## stars needed (progress keys star_gate_have / star_gate_need, set by game_levels.gd).
+@export var text_locked_stars := "%d / %d STARS"
 @export var text_no_missions := "NO MISSIONS"
 @export var text_unnamed := "(unnamed)"
 
@@ -153,6 +156,8 @@ func _apply_progress(locked: bool) -> void:
 	var color := footer_progress_color
 	if locked:
 		footer_label.text = text_locked
+		if _progress.has("star_gate_need"):
+			footer_label.text = text_locked_stars % [int(_progress.get("star_gate_have", 0)), int(_progress.get("star_gate_need", 0))]
 		color = locked_text_color
 	elif total == 0:
 		footer_label.text = text_no_missions

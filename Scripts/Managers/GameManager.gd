@@ -368,9 +368,9 @@ func _read_json(path: String, required: bool) -> Dictionary:
 	return {"ok": true, "value": _whole_numbers_as_int(json.data)}
 
 
-## Applies every IsCompleted = true, every unlocked defender (isEnabled = true) and
-## the saved weapon selection (isSelected of each defender) from the saved copy to the
-## loaded configuration.
+## Applies every IsCompleted = true (with that mission's saved Stars and victory debrief
+## numbers), every unlocked defender (isEnabled = true) and the saved weapon selection
+## (isSelected of each defender) from the saved copy to the loaded configuration.
 func _apply_saved_progress() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
@@ -382,11 +382,23 @@ func _apply_saved_progress() -> void:
 	for level in _list(saved.value, GameLevelData.KEY_LEVELS):
 		for sub in _list(level, GameLevelData.KEY_SUB_LEVELS):
 			if sub is Dictionary and sub.get(GameLevelData.KEY_COMPLETED) == true:
-				completed["%s:%s" % [level.get(GameLevelData.KEY_LEVEL_ID), sub.get(GameLevelData.KEY_SUB_LEVEL_ID)]] = true
+				completed["%s:%s" % [level.get(GameLevelData.KEY_LEVEL_ID), sub.get(GameLevelData.KEY_SUB_LEVEL_ID)]] = sub
+	# A cleared mission also brings back its best result: the stars (the stage star
+	# gate counts them) and the victory debrief numbers, where the save has them.
+	var result_keys: Array = [GameLevelData.KEY_STARS] + GameLevelData.VICTORY_STAT_KEYS
 	for level in _list(document, GameLevelData.KEY_LEVELS):
 		for sub in _list(level, GameLevelData.KEY_SUB_LEVELS):
-			if sub is Dictionary and completed.has("%s:%s" % [level.get(GameLevelData.KEY_LEVEL_ID), sub.get(GameLevelData.KEY_SUB_LEVEL_ID)]):
-				sub[GameLevelData.KEY_COMPLETED] = true
+			if not sub is Dictionary:
+				continue
+			var id := "%s:%s" % [level.get(GameLevelData.KEY_LEVEL_ID), sub.get(GameLevelData.KEY_SUB_LEVEL_ID)]
+			if not completed.has(id):
+				continue
+			sub[GameLevelData.KEY_COMPLETED] = true
+			var saved_sub: Dictionary = completed[id]
+			for key in result_keys:
+				var value: Variant = saved_sub.get(key)
+				if value is int or value is float:
+					sub[key] = value
 	for saved_defender in _list(saved.value, KEY_DEFENDERS):
 		if saved_defender is Dictionary and saved_defender.get(KEY_DEFENDER_ENABLED) == true and saved_defender.get(KEY_DEFENDER_ID) is int:
 			var defender := _find_defender(saved_defender[KEY_DEFENDER_ID])

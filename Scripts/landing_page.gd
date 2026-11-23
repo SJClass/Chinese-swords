@@ -39,6 +39,8 @@ const ICON_DIR := "res://assets/Icons-weapons/"
 @export var text_brief := "%d waves · %d hostiles"
 @export var text_air := "Aircraft expected"
 @export var text_no_mission := "ALL MISSIONS CLEARED"
+## The next stage is still locked by the star count: stars missing, the stage to replay.
+@export var text_star_gate := "EARN %d MORE STARS IN %s"
 ## cleared, total
 @export var text_campaign := "%d / %d"
 ## stars, max stars
@@ -59,6 +61,9 @@ const ICON_DIR := "res://assets/Icons-weapons/"
 
 ## {stage, sub, level, data} of the next mission, or {} when there's none.
 var _next := {}
+## Set when the next mission's stage is locked by the star count (then _next is {}):
+## {missing: stars still needed, previous: the stage to replay, in capitals}.
+var _star_gate := {}
 
 
 func _ready() -> void:
@@ -91,7 +96,13 @@ func _make_menu_entry(button: BaseButton, action: Callable) -> void:
 
 ## The next mission straight into the weapon selector.
 func continue_campaign() -> void:
-	if SceneManager.is_transitioning or not prepare_continue():
+	if SceneManager.is_transitioning:
+		return
+	if not _star_gate.is_empty():
+		# The next stage needs more stars: to the mission map, to replay missions.
+		SceneManager.change_scene(LEVELS_SCENE)
+		return
+	if not prepare_continue():
 		return
 	SceneManager.change_scene(WEAPON_SELECTOR_SCENE)
 
@@ -109,7 +120,11 @@ func prepare_continue() -> bool:
 
 func _fill_mission_cards() -> void:
 	GameManager.reload_level_data()
-	var data := GameLevelData.get_shared()
+	_show_mission_cards(GameLevelData.get_shared())
+
+
+## Fills the cards from `data` (the campaign as loaded).
+func _show_mission_cards(data: GameLevelData) -> void:
 	if data == null or not data.ok:
 		_set_text("Label_mission", text_no_mission)
 		if button_continue:
@@ -132,10 +147,24 @@ func _fill_mission_cards() -> void:
 		bar.max_value = maxi(total, 1)
 		bar.value = cleared
 	_next = _next_mission(data)
+	_star_gate = {}
+	if not _next.is_empty() and not data.is_stage_unlocked(int(_next.stage)):
+		# The first uncleared mission opens a stage the star count still locks.
+		var stage := int(_next.stage)
+		var previous_name := str(data.get_level(stage - 1).get("name", "")).strip_edges()
+		_star_gate = {
+			"missing": maxi(data.get_stars_to_unlock(stage) - int(data.get_stage_progress(stage - 1).stars), 0),
+			"previous": previous_name.to_upper() if previous_name != "" else "STAGE %d" % stage,
+		}
+		_next = {}
 	if button_continue:
 		button_continue.text = text_continue if cleared > 0 else text_start
-		button_continue.disabled = _next.is_empty()
-	if _next.is_empty():
+		button_continue.disabled = _next.is_empty() and _star_gate.is_empty()
+	if not _star_gate.is_empty():
+		_set_text("Label_mission", text_star_gate % [int(_star_gate.missing), str(_star_gate.previous)])
+		_set_text("Label_brief", "")
+		_set_text("Label_air", "")
+	elif _next.is_empty():
 		_set_text("Label_mission", text_no_mission)
 		_set_text("Label_brief", "")
 		_set_text("Label_air", "")

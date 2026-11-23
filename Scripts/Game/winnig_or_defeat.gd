@@ -23,7 +23,8 @@ extends Control
 ## Victory stars come from the ground the enemy captured (stats.ground_captured, 0..1:
 ## CapturedArea's red tiles / battlefield tiles): up to three_star_max_captured (20%)
 ## = 3 stars, up to two_star_max_captured (40%) = 2, up to one_star_max_captured (70%)
-## = 1, more = no stars (the three stars slam in dark).
+## = 1, more = minimum_victory_stars (1: every victory is worth a star; 0 would let
+## the three stars slam in dark).
 ##
 ## Run the scene on its own (F6) to preview it: it plays a sample victory; Restart
 ## replays the victory, Back plays the defeat.
@@ -44,8 +45,11 @@ signal back_pressed
 @export_range(0.0, 1.0, 0.01) var three_star_max_captured := 0.20
 ## ... for 2 stars.
 @export_range(0.0, 1.0, 0.01) var two_star_max_captured := 0.40
-## ... for 1 star; more than this earns no stars.
+## ... for 1 star; more than this earns minimum_victory_stars.
 @export_range(0.0, 1.0, 0.01) var one_star_max_captured := 0.70
+## The least a victory is worth, however much ground was lost. Stages open on a star
+## count (GameLevelData.is_stage_unlocked), so a cleared mission should never count 0.
+@export_range(0, 3, 1) var minimum_victory_stars := 1
 @export var star_on: Texture2D = preload("res://assets/UI/Result/star_on.svg")
 @export var star_off: Texture2D = preload("res://assets/UI/Result/star_off.svg")
 
@@ -446,8 +450,8 @@ func stars_for(captured: float) -> int:
 	if captured <= two_star_max_captured:
 		return 2
 	if captured <= one_star_max_captured:
-		return 1
-	return 0
+		return maxi(1, minimum_victory_stars)
+	return minimum_victory_stars
 
 
 ## Pops `node` in: from `from_scale` down past its size and back, fading in.

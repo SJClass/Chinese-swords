@@ -38,6 +38,11 @@ const LevelIcon := preload("res://Scripts/GameLevels/level_icon.gd")
 const FALLBACK_SCENE := "res://scenes/LandingPage.tscn"
 const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
 const SETTINGS_SCENE := "res://scenes/Settings/Settings.tscn"
+## The weapon selector's message dialog, reused to say why a stage is locked by stars.
+const DIALOG_SCENE := preload("res://scenes/WeaponSelector/DialogBoxOfWeponSelector.tscn")
+## Canvas layer the dialog is shown on here: above this page's UI layer, below the
+## scene transition's fade.
+const DIALOG_LAYER := 20
 const ICON_DIR := "res://assets/Icons-weapons/"
 
 @export_group("Colours")
@@ -53,6 +58,12 @@ const ICON_DIR := "res://assets/Icons-weapons/"
 @export var text_stage_heading := "STAGE %02d · %s"
 ## cleared, total, stars, max stars
 @export var text_stage_status := "%d / %d CLEARED · %d / %d STARS"
+## Added to the status of a cleared stage whose stars don't open the next one yet:
+## stars missing, next stage's name.
+@export var text_stars_missing := " · %d MORE STARS OPEN %s"
+## The dialog on a stage locked by the star count: this stage, stars needed, previous
+## stage, stars the player has there, stars missing. Two lines fit the dialog.
+@export var text_star_gate := "%s needs %d stars from %s.\nYou have %d. Replay missions to earn %d more."
 @export var text_operation := "OPERATION %s"
 ## stage name, state ("NEXT MISSION")
 @export var text_operation_info := "%s · %s"
@@ -83,6 +94,8 @@ var selected_stage_index := -1
 var selected_sub_level_index := -1
 var _stage_items: Array[Control] = []
 var _sub_level_items: Array[Control] = []
+## The open message dialog, if any.
+var _dialog: Node
 
 
 func _ready() -> void:
@@ -155,7 +168,12 @@ func populate_stages() -> void:
 func create_stage_item(index: int, stage: Dictionary) -> Control:
 	var item := STAGE_ITEM_SCENE.instantiate()
 	stage_list.add_child(item)
-	item.set_stage(index, stage, level_data.get_stage_progress(index))
+	var progress := level_data.get_stage_progress(index)
+	if level_data.is_stage_star_locked(index):
+		# Locked only by the star count: the card shows "have / needed" in its footer.
+		progress["star_gate_have"] = int(level_data.get_stage_progress(index - 1).stars)
+		progress["star_gate_need"] = level_data.get_stars_to_unlock(index)
+	item.set_stage(index, stage, progress)
 	item.set_state(get_stage_state(index))
 	item.selected.connect(_on_stage_item_selected)
 	_stage_items.append(item)
@@ -163,8 +181,11 @@ func create_stage_item(index: int, stage: Dictionary) -> Control:
 
 
 ## Progression from IsCompleted: finished stages are COMPLETED, the first unfinished
-## one is CURRENT, everything after it is LOCKED.
+## one is CURRENT, everything after it is LOCKED. The first unfinished stage is LOCKED
+## too while the stage before it has too few stars (GameLevelData.is_stage_unlocked).
 func get_stage_state(index: int) -> int:
+	if not level_data.is_stage_unlocked(index):
+		return StageItem.State.LOCKED
 	var progress := level_data.get_stage_progress(index)
 	if progress.cleared >= progress.total:
 		var current := level_data.get_current_stage_index()
@@ -172,17 +193,45 @@ func get_stage_state(index: int) -> int:
 	return StageItem.State.CURRENT if index == level_data.get_current_stage_index() else StageItem.State.LOCKED
 
 
-## The current stage (or the last one when all are done).
+## The current stage (or the last one when all are done). When the current stage is
+## still locked by the star count, the stage before it: the one to replay.
 func _initial_stage_index() -> int:
 	var current := level_data.get_current_stage_index()
+	if current > 0 and not level_data.is_stage_unlocked(current):
+		return current - 1
 	return current if current >= 0 else level_data.levels.size() - 1
 
 
 func _on_stage_item_selected(item: Control) -> void:
 	if item.state == StageItem.State.LOCKED:
 		item.deny()
+		if level_data.is_stage_star_locked(item.stage_index):
+			_show_star_gate_dialog(item.stage_index)
 		return
 	select_stage(item.stage_index)
+
+
+## Why a stage locked by the star count is closed, in the weapon selector's message
+## dialog (closes on the next tap).
+func _show_star_gate_dialog(index: int) -> void:
+	var need := level_data.get_stars_to_unlock(index)
+	var have := int(level_data.get_stage_progress(index - 1).stars)
+	if is_instance_valid(_dialog):
+		_dialog.queue_free()
+	_dialog = DIALOG_SCENE.instantiate()
+	# This page's panels are on a CanvasLayer of their own (UI), at the dialog's default
+	# layer: lift the dialog above it, so it is seen and takes the tap that closes it.
+	var layer := _dialog.find_child("CanvasLayer", true, false) as CanvasLayer
+	if layer:
+		layer.layer = DIALOG_LAYER
+	add_child(_dialog)
+	_dialog.show_message(text_star_gate % [_stage_title(index), need, _stage_title(index - 1), have, maxi(need - have, 0)])
+
+
+## A stage's name in capitals, or "STAGE n" when it has none.
+func _stage_title(index: int) -> String:
+	var stage_name := str(level_data.get_level(index).get("name", "")).strip_edges()
+	return stage_name.to_upper() if stage_name != "" else "STAGE %d" % (index + 1)
 
 
 func select_stage(index: int) -> void:
@@ -217,7 +266,12 @@ func populate_sub_levels(stage_index: int, stage: Dictionary) -> void:
 	if broken > 0:
 		_set_status("%d / %d CLEARED · %d MISSION%s WITH DATA ERRORS" % [progress.cleared, progress.total, broken, "" if broken == 1 else "S"], true)
 	else:
-		_set_status(text_stage_status % [progress.cleared, progress.total, progress.stars, progress.max_stars], false)
+		var status := text_stage_status % [progress.cleared, progress.total, progress.stars, progress.max_stars]
+		# Cleared, but its stars don't open the next stage yet: say how many are missing.
+		if level_data.is_stage_star_locked(stage_index + 1):
+			var missing := level_data.get_stars_to_unlock(stage_index + 1) - int(progress.stars)
+			status += text_stars_missing % [maxi(missing, 0), _stage_title(stage_index + 1)]
+		_set_status(status, false)
 	# Ready to play: the next mission, or the last one when the stage is finished
 	# (never one whose data is broken).
 	var preferred := next if next >= 0 else sub_levels.size() - 1
