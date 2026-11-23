@@ -11,12 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://3a3pvia6144m" path="res://assets/environment/SectorDetails/SmallFire/small_fire_sheet.png" id="13_nyirw"]
 [ext_resource type="Resource" path="res://audio/effects/sector_destroyed.tres" id="fx_sector_destroyed"]
 [ext_resource type="Resource" path="res://audio/effects/sector_hit.tres" id="fx_sector_hit"]
+[ext_resource type="Script" uid="uid://bo174qwviuqg7" path="res://Scripts/War/sector_fx.gd" id="hq_fx_script"]
+[ext_resource type="Texture2D" uid="uid://2y25ufjnpe8q" path="res://assets/environment/SectorDetails/Pad/hazard_stripe.png" id="hq_hazard_tex"]
+[ext_resource type="Texture2D" uid="uid://dlod7euaqw08" path="res://assets/environment/SectorDetails/Pad/concrete_pad.png" id="hq_pad_tex"]
+[ext_resource type="Script" uid="uid://difcako5hi3yy" path="res://Scripts/War/sector_smoke.gd" id="hq_smoke_script"]
 [ext_resource type="Script" uid="uid://bnc0yar3m1tjg" path="res://Scripts/War/sector.gd" id="sector_script"]
 [ext_resource type="Script" uid="uid://cqxanmk65n7kt" path="res://Scripts/War/war_scene.gd" id="war_scene_script"]
-[ext_resource type="Texture2D" path="res://assets/environment/SectorDetails/Pad/concrete_pad.png" id="hq_pad_tex"]
-[ext_resource type="Texture2D" path="res://assets/environment/SectorDetails/Pad/hazard_stripe.png" id="hq_hazard_tex"]
-[ext_resource type="Script" path="res://Scripts/War/sector_fx.gd" id="hq_fx_script"]
-[ext_resource type="Script" path="res://Scripts/War/sector_smoke.gd" id="hq_smoke_script"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u3dck"]
 texture = ExtResource("2_0bbpv")
@@ -1270,8 +1270,6 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.55, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="HqSoftDisc"]
 gradient = SubResource("HqSoftGradient")
-width = 64
-height = 64
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
@@ -1279,10 +1277,6 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="Curve" id="HqSmokeScale"]
 _data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 1.9), 0.0, 0.0, 0, 0]
 point_count = 3
-
-[sub_resource type="Curve" id="HqDustScale"]
-_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
-point_count = 2
 
 [sub_resource type="Gradient" id="HqEmberRamp"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -1292,12 +1286,15 @@ colors = PackedColorArray(1, 0.85, 0.4, 1, 1, 0.5, 0.15, 0.9, 0.8, 0.2, 0.05, 0)
 offsets = PackedFloat32Array(0, 0.5, 1)
 colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.65, 0.2, 1, 1, 0.3, 0.05, 0)
 
+[sub_resource type="Curve" id="HqDustScale"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="Gradient" id="HqDustRamp"]
 offsets = PackedFloat32Array(0, 0.2, 1)
 colors = PackedColorArray(0.85, 0.8, 0.72, 0, 0.8, 0.76, 0.7, 0.6, 0.7, 0.68, 0.64, 0)
 
 [sub_resource type="Gradient" id="HqZapRamp"]
-offsets = PackedFloat32Array(0, 1)
 colors = PackedColorArray(0.85, 0.95, 1, 1, 0.5, 0.8, 1, 0)
 
 [node name="WarScene" type="Node2D" unique_id=1025902711 node_paths=PackedStringArray("war_ground", "war_sky", "sector")]
@@ -1367,7 +1364,6 @@ offset_bottom = 833.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_abwdy")
 
 [node name="HqPad" type="Control" parent="WarGround/Area2D_sector/Panel" unique_id=1735001001]
-layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 
@@ -1607,10 +1603,9 @@ position = Vector2(22, 690)
 position = Vector2(97, 40)
 emitting = false
 amount = 4
+texture = SubResource("HqSoftDisc")
 lifetime = 3.4
 randomness = 0.3
-local_coords = false
-texture = SubResource("HqSoftDisc")
 emission_shape = 3
 emission_rect_extents = Vector2(40, 30)
 direction = Vector2(-0.919, -0.394)
@@ -1629,9 +1624,8 @@ stage_player = "AnimationPlayer_fuel"
 [node name="Embers" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/Smoke/Smoke_fuel" unique_id=1735001111]
 emitting = false
 amount = 10
-lifetime = 1.1
-local_coords = false
 texture = SubResource("HqSoftDisc")
+lifetime = 1.1
 emission_shape = 3
 emission_rect_extents = Vector2(40, 30)
 direction = Vector2(-0.919, -0.394)
@@ -1647,10 +1641,9 @@ color_ramp = SubResource("HqEmberRamp")
 position = Vector2(55, 209)
 emitting = false
 amount = 4
+texture = SubResource("HqSoftDisc")
 lifetime = 3.4
 randomness = 0.3
-local_coords = false
-texture = SubResource("HqSoftDisc")
 emission_shape = 3
 emission_rect_extents = Vector2(35, 40)
 direction = Vector2(-0.919, -0.394)
@@ -1669,9 +1662,8 @@ stage_player = "AnimationPlayer_radar"
 [node name="Embers" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/Smoke/Smoke_radar" unique_id=1735001113]
 emitting = false
 amount = 10
-lifetime = 1.1
-local_coords = false
 texture = SubResource("HqSoftDisc")
+lifetime = 1.1
 emission_shape = 3
 emission_rect_extents = Vector2(35, 40)
 direction = Vector2(-0.919, -0.394)
@@ -1687,10 +1679,9 @@ color_ramp = SubResource("HqEmberRamp")
 position = Vector2(82, 408)
 emitting = false
 amount = 4
+texture = SubResource("HqSoftDisc")
 lifetime = 3.4
 randomness = 0.3
-local_coords = false
-texture = SubResource("HqSoftDisc")
 emission_shape = 3
 emission_rect_extents = Vector2(40, 60)
 direction = Vector2(-0.919, -0.394)
@@ -1709,9 +1700,8 @@ stage_player = "AnimationPlayer_barreck"
 [node name="Embers" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/Smoke/Smoke_barreck" unique_id=1735001115]
 emitting = false
 amount = 10
-lifetime = 1.1
-local_coords = false
 texture = SubResource("HqSoftDisc")
+lifetime = 1.1
 emission_shape = 3
 emission_rect_extents = Vector2(40, 60)
 direction = Vector2(-0.919, -0.394)
@@ -1727,10 +1717,9 @@ color_ramp = SubResource("HqEmberRamp")
 position = Vector2(60, 633)
 emitting = false
 amount = 4
+texture = SubResource("HqSoftDisc")
 lifetime = 3.4
 randomness = 0.3
-local_coords = false
-texture = SubResource("HqSoftDisc")
 emission_shape = 3
 emission_rect_extents = Vector2(25, 60)
 direction = Vector2(-0.919, -0.394)
@@ -1749,9 +1738,8 @@ stage_player = "AnimationPlayer_antenna"
 [node name="Embers" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/Smoke/Smoke_antenna" unique_id=1735001117]
 emitting = false
 amount = 10
-lifetime = 1.1
-local_coords = false
 texture = SubResource("HqSoftDisc")
+lifetime = 1.1
 emission_shape = 3
 emission_rect_extents = Vector2(25, 60)
 direction = Vector2(-0.919, -0.394)
@@ -1767,10 +1755,9 @@ color_ramp = SubResource("HqEmberRamp")
 position = Vector2(74, 796)
 emitting = false
 amount = 4
+texture = SubResource("HqSoftDisc")
 lifetime = 3.4
 randomness = 0.3
-local_coords = false
-texture = SubResource("HqSoftDisc")
 emission_shape = 3
 emission_rect_extents = Vector2(35, 40)
 direction = Vector2(-0.919, -0.394)
@@ -1789,9 +1776,8 @@ stage_player = "AnimationPlayer_radar_2"
 [node name="Embers" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/Smoke/Smoke_radar_2" unique_id=1735001119]
 emitting = false
 amount = 10
-lifetime = 1.1
-local_coords = false
 texture = SubResource("HqSoftDisc")
+lifetime = 1.1
 emission_shape = 3
 emission_rect_extents = Vector2(35, 40)
 direction = Vector2(-0.919, -0.394)
@@ -1807,10 +1793,9 @@ color_ramp = SubResource("HqEmberRamp")
 position = Vector2(10, 110)
 emitting = false
 amount = 4
+texture = SubResource("HqSoftDisc")
 lifetime = 3.4
 randomness = 0.3
-local_coords = false
-texture = SubResource("HqSoftDisc")
 emission_shape = 3
 emission_rect_extents = Vector2(12, 170)
 direction = Vector2(-0.919, -0.394)
@@ -1832,9 +1817,8 @@ embers_from = 0
 [node name="Embers" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/Smoke/Smoke_fire_top" unique_id=1735001121]
 emitting = false
 amount = 10
-lifetime = 1.1
-local_coords = false
 texture = SubResource("HqSoftDisc")
+lifetime = 1.1
 emission_shape = 3
 emission_rect_extents = Vector2(12, 170)
 direction = Vector2(-0.919, -0.394)
@@ -1850,10 +1834,9 @@ color_ramp = SubResource("HqEmberRamp")
 position = Vector2(8, 668)
 emitting = false
 amount = 4
+texture = SubResource("HqSoftDisc")
 lifetime = 3.4
 randomness = 0.3
-local_coords = false
-texture = SubResource("HqSoftDisc")
 emission_shape = 3
 emission_rect_extents = Vector2(12, 170)
 direction = Vector2(-0.919, -0.394)
@@ -1875,9 +1858,8 @@ embers_from = 0
 [node name="Embers" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/Smoke/Smoke_fire_bottom" unique_id=1735001123]
 emitting = false
 amount = 10
-lifetime = 1.1
-local_coords = false
 texture = SubResource("HqSoftDisc")
+lifetime = 1.1
 emission_shape = 3
 emission_rect_extents = Vector2(12, 170)
 direction = Vector2(-0.919, -0.394)
@@ -1897,10 +1879,10 @@ position = Vector2(20, 440)
 [node name="Sparks" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/HitEffect" unique_id=1735001125]
 emitting = false
 amount = 14
+texture = SubResource("HqSoftDisc")
 lifetime = 0.45
 one_shot = true
 explosiveness = 1.0
-texture = SubResource("HqSoftDisc")
 direction = Vector2(-1, 0)
 spread = 70.0
 gravity = Vector2(0, 0)
@@ -1914,11 +1896,10 @@ color_ramp = SubResource("HqSparkRamp")
 
 [node name="Dust" type="CPUParticles2D" parent="WarGround/Area2D_sector/SectorFx/HitEffect" unique_id=1735001126]
 emitting = false
-amount = 8
+texture = SubResource("HqSoftDisc")
 lifetime = 1.2
 one_shot = true
 explosiveness = 0.9
-texture = SubResource("HqSoftDisc")
 emission_shape = 1
 emission_sphere_radius = 6.0
 direction = Vector2(-1, 0)
@@ -1942,11 +1923,10 @@ texture = SubResource("HqSoftDisc")
 z_index = 40
 position = Vector2(54, 508)
 emitting = false
-amount = 8
+texture = SubResource("HqSoftDisc")
 lifetime = 0.3
 one_shot = true
 explosiveness = 1.0
-texture = SubResource("HqSoftDisc")
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 80.0
@@ -1959,8 +1939,8 @@ color_ramp = SubResource("HqZapRamp")
 
 [node name="DestroyFlash" type="Sprite2D" parent="WarGround/Area2D_sector/SectorFx" unique_id=1735001129]
 visible = false
-z_index = 41
 modulate = Color(1, 0.97, 0.88, 0.85)
+z_index = 41
 position = Vector2(62, 442)
 scale = Vector2(12, 12)
 texture = SubResource("HqSoftDisc")
