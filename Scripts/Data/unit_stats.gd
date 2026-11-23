@@ -10,6 +10,8 @@ class_name UnitStats
 ##   minimum-firing-range  -> its minimum range property (FIELDS[scene].min)
 ##   maximum-firing-range  -> its maximum range property (FIELDS[scene].max)
 ##   CreationHealth        -> a defender's placement cost (WeaponPlacementManager)
+##   Bounty (optional)     -> an enemy's kill reward (WarScene, via bounty_of);
+##                            without it the reward is its max_health
 ##   Rank, target          -> not applied: Rank has no gameplay effect, and what a
 ##                            unit can shoot at is built into its script.
 ## A unit missing from FIELDS only gets its Health. A key that is absent or not a
@@ -19,6 +21,8 @@ const KEY_HEALTH := "Health"
 const KEY_DAMAGE := "firingDamage"
 const KEY_MIN_RANGE := "minimum-firing-range"
 const KEY_MAX_RANGE := "maximum-firing-range"
+## Optional, enemies only: the Supply paid for destroying it (see bounty_of).
+const KEY_BOUNTY := "Bounty"
 
 ## SceneName -> which property each JSON key sets. Only the properties the unit's
 ## script really uses for that stat (several scripts also carry unused leftovers
@@ -94,6 +98,24 @@ static func apply(unit: Node, entry: Dictionary) -> void:
 	_set_stat(unit, fields.get("damage", ""), entry.get(KEY_DAMAGE))
 	_set_stat(unit, fields.get("min", ""), entry.get(KEY_MIN_RANGE))
 	_set_stat(unit, fields.get("max", ""), entry.get(KEY_MAX_RANGE))
+
+
+## Supply paid when `unit` (an enemy) is destroyed: its JSON "Bounty" when that is a
+## number of 0 or more, otherwise its max_health (the rule for every enemy without a
+## "Bounty"). Lets an enemy pay more or less than its health, e.g. a fragile suicide
+## drone that is worth shooting down.
+static func bounty_of(unit: Node) -> float:
+	if unit == null:
+		return 0.0
+	var tree := Engine.get_main_loop() as SceneTree
+	var manager: Node = tree.root.get_node_or_null(^"GameManager") if tree else null
+	if manager and manager.has_method("get_unit_entry"):
+		var entry: Variant = manager.get_unit_entry(unit.scene_file_path.get_file())
+		if entry is Dictionary:
+			var bounty: Variant = (entry as Dictionary).get(KEY_BOUNTY)
+			if _is_number(bounty) and float(bounty) >= 0.0:
+				return float(bounty)
+	return float(unit.get("max_health")) if "max_health" in unit else 0.0
 
 
 ## Ground travel speeds (px/s) scaled by BattlefieldLayout.speed_factor().

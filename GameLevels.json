@@ -22360,12 +22360,12 @@
 				"• Turn speed: 150° per second",
 				"• Bullet speed: 900 px/s, spread ±1°"
 			],
-			"creationTime": 5,
+			"creationTime": 4,
 			"isEnabled": true,
 			"isSelected": false,
-			"Health": 150,
+			"Health": 180,
 			"Rank": 1,
-			"CreationHealth": 300,
+			"CreationHealth": 200,
 			"firingDamage": 6,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 340,
@@ -22390,7 +22390,7 @@
 			"isSelected": false,
 			"Health": 220,
 			"Rank": 1,
-			"CreationHealth": 440,
+			"CreationHealth": 350,
 			"firingDamage": 8,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 360,
@@ -22406,7 +22406,7 @@
 			"perks": [
 				"• Trigger radius: 64 px (1 tile)",
 				"• Blast radius: 102 px (1.6 tiles)",
-				"• Blast damage: 200 at the centre, falling to 60 at the edge",
+				"• Blast damage: 250 at the centre, falling to 60 at the edge",
 				"• Single use; enemies cannot see or target it"
 			],
 			"creationTime": 2,
@@ -22429,7 +22429,7 @@
 			"Description": "Laser turret that holds a continuous beam on one ground enemy, burning it every moment it stays locked.",
 			"perks": [
 				"• Range: up to 370 px (5.8 tiles)",
-				"• Beam damage: 30 per second, applied every 0.1 s",
+				"• Beam damage: 55 per second, applied every 0.1 s",
 				"• Lock-on time: 0.1 s",
 				"• Turn speed: 180° per second",
 				"• Beam stops at the first enemy in its path"
@@ -22440,7 +22440,7 @@
 			"Health": 250,
 			"Rank": 1,
 			"CreationHealth": 460,
-			"firingDamage": 35,
+			"firingDamage": 55,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 370,
 			"target": "ground"
@@ -22455,7 +22455,7 @@
 			"perks": [
 				"• Effect radius: 36 px",
 				"• Light tanks slowed to 5% speed, heavy tanks to 60%",
-				"• Damage: 15 per second to each tank on it",
+				"• Damage: 5 per second to light tanks, 15 per second to heavy tanks",
 				"• Wears down 2 per second per tank (×0.3 light, ×1.6 heavy)",
 				"• Affects: IFV, Para Tank, Heavy Tank, Howitzer, Wheeled Howitzer",
 				"• Does not block soldiers; enemies cannot target it"
@@ -22486,7 +22486,7 @@
 				"• Catches only Drone with Gun and Drone with Rockets",
 				"• Caught drones fall to the ground over 1.2 s"
 			],
-			"creationTime": 2,
+			"creationTime": 4,
 			"isEnabled": true,
 			"isSelected": false,
 			"Health": 300,
@@ -22511,12 +22511,12 @@
 				"• Turn speed: 130° per second",
 				"• Bullet speed: 900 px/s, spread ±1°"
 			],
-			"creationTime": 15,
+			"creationTime": 16,
 			"isEnabled": true,
 			"isSelected": false,
-			"Health": 310,
+			"Health": 450,
 			"Rank": 2,
-			"CreationHealth": 440,
+			"CreationHealth": 900,
 			"firingDamage": 25,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 480,
@@ -22536,15 +22536,15 @@
 				"• Turn speed: 220° per second, aims ahead of moving targets",
 				"• Bullet speed: 900 px/s, spread ±2.5°"
 			],
-			"creationTime": 10,
+			"creationTime": 16,
 			"isEnabled": true,
 			"isSelected": false,
-			"Health": 300,
+			"Health": 450,
 			"Rank": 2,
-			"CreationHealth": 440,
+			"CreationHealth": 900,
 			"firingDamage": 30,
 			"minimum-firing-range": 0,
-			"maximum-firing-range": 320,
+			"maximum-firing-range": 360,
 			"target": "ground"
 		},
 		{
@@ -22562,12 +22562,12 @@
 				"• Turn speed: 180° per second",
 				"• Cannot hit enemies closer than its minimum range"
 			],
-			"creationTime": 12,
+			"creationTime": 10,
 			"isEnabled": true,
 			"isSelected": true,
 			"Health": 320,
 			"Rank": 2,
-			"CreationHealth": 500,
+			"CreationHealth": 400,
 			"firingDamage": 75,
 			"minimum-firing-range": 200,
 			"maximum-firing-range": 600,
@@ -22612,15 +22612,15 @@
 				"• Turn speed: 220° per second, aims ahead of moving targets",
 				"• Bullet speed: 900 px/s, spread ±2.5°"
 			],
-			"creationTime": 10,
+			"creationTime": 12,
 			"isEnabled": true,
 			"isSelected": false,
 			"Health": 380,
 			"Rank": 3,
-			"CreationHealth": 440,
+			"CreationHealth": 600,
 			"firingDamage": 125,
 			"minimum-firing-range": 0,
-			"maximum-firing-range": 320,
+			"maximum-firing-range": 360,
 			"target": "ground"
 		},
 		{
@@ -22631,9 +22631,9 @@
 			"imageName": "LaserDefenseTower.png",
 			"Description": "Targeting tower that locks a red laser on one enemy, then fires an instant rail shot at it.",
 			"perks": [
-				"• Range: up to 300 px (4.7 tiles)",
+				"• Range: up to 340 px (5.3 tiles)",
 				"• Shot cycle: 0.6 s lock, 0.4 s charge, 0.4 s cooldown (about 1 shot per 1.4 s)",
-				"• Rail damage: 45 per shot, instant hit",
+				"• Rail damage: 75 per shot, instant hit",
 				"• Turn speed: 180° per second",
 				"• Hits ground units and drones, gunship helicopters and suicide drones"
 			],
@@ -22645,7 +22645,7 @@
 			"CreationHealth": 460,
 			"firingDamage": 75,
 			"minimum-firing-range": 0,
-			"maximum-firing-range": 300,
+			"maximum-firing-range": 340,
 			"target": "both"
 		},
 		{
@@ -22656,7 +22656,7 @@
 			"imageName": "AntiAirCraftMissile.png",
 			"Description": "Guided-missile launcher that fires two homing missiles at once, at up to two aircraft.",
 			"perks": [
-				"• Range: up to 490 px (7.7 tiles)",
+				"• Range: up to 600 px (9.4 tiles)",
 				"• Missiles per volley: 2, at up to 2 targets",
 				"• Reload: 4 s",
 				"• Missile speed: 120 px/s at launch, up to 520 px/s",
@@ -22669,9 +22669,9 @@
 			"Health": 400,
 			"Rank": 3,
 			"CreationHealth": 500,
-			"firingDamage": 70,
+			"firingDamage": 110,
 			"minimum-firing-range": 0,
-			"maximum-firing-range": 490,
+			"maximum-firing-range": 600,
 			"target": "air"
 		},
 		{
@@ -22682,7 +22682,7 @@
 			"imageName": "hover_rail_icon.png",
 			"Description": "Electromagnetic railgun that charges its rails, then fires one very fast slug at a ground enemy.",
 			"perks": [
-				"• Range: up to 420 px (6.6 tiles)",
+				"• Range: up to 480 px (7.5 tiles)",
 				"• Fire rate: 1 shot every 2.8 s (charge about 1.5 s)",
 				"• Slug speed: 1800 px/s, spread ±0.5°",
 				"• Turn speed: 220° per second, aims ahead of moving targets",
@@ -22693,10 +22693,10 @@
 			"isSelected": true,
 			"Health": 410,
 			"Rank": 3,
-			"CreationHealth": 700,
+			"CreationHealth": 500,
 			"firingDamage": 150,
 			"minimum-firing-range": 0,
-			"maximum-firing-range": 420,
+			"maximum-firing-range": 480,
 			"target": "ground"
 		},
 		{
@@ -22717,7 +22717,7 @@
 			"isSelected": true,
 			"Health": 1000,
 			"Rank": 3,
-			"CreationHealth": 1000,
+			"CreationHealth": 600,
 			"firingDamage": 0,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 0,
@@ -22743,7 +22743,7 @@
 			"isSelected": true,
 			"Health": 480,
 			"Rank": 4,
-			"CreationHealth": 800,
+			"CreationHealth": 600,
 			"firingDamage": 90,
 			"minimum-firing-range": 200,
 			"maximum-firing-range": 650,
@@ -22760,7 +22760,7 @@
 				"• Missiles: 1",
 				"• Missile speed: 650 px/s",
 				"• Blast radius: 170 px (2.7 tiles)",
-				"• Blast damage: 250 at the centre, a quarter at the edge",
+				"• Blast damage: 300 at the centre, a quarter at the edge",
 				"• Placed anywhere, even on the road; takes no tile"
 			],
 			"creationTime": 20,
@@ -22794,7 +22794,7 @@
 			"isSelected": false,
 			"Health": 530,
 			"Rank": 4,
-			"CreationHealth": 500,
+			"CreationHealth": 400,
 			"firingDamage": 150,
 			"minimum-firing-range": 200,
 			"maximum-firing-range": 600,
@@ -22820,7 +22820,7 @@
 			"isSelected": true,
 			"Health": 460,
 			"Rank": 4,
-			"CreationHealth": 500,
+			"CreationHealth": 700,
 			"firingDamage": 50,
 			"minimum-firing-range": 200,
 			"maximum-firing-range": 600,
@@ -22873,7 +22873,7 @@
 			"isSelected": false,
 			"Health": 900,
 			"Rank": 5,
-			"CreationHealth": 1800,
+			"CreationHealth": 1200,
 			"firingDamage": 100,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 600,
@@ -22912,7 +22912,7 @@
 			"imageName": "HeavyArtilleryGunSystem.png",
 			"Description": "Long-range heavy howitzer with a narrow arc that shells enemy vehicles and low transport aircraft.",
 			"perks": [
-				"• Range: 400–1000 px (6.2–15.6 tiles)",
+				"• Range: 400–800 px (6.2–12.5 tiles)",
 				"• Fire rate: 1 shell every 5 s",
 				"• Firing arc: 40° (20° each side)",
 				"• Turn speed: 60° per second",
@@ -22927,7 +22927,7 @@
 			"CreationHealth": 500,
 			"firingDamage": 250,
 			"minimum-firing-range": 400,
-			"maximum-firing-range": 1000,
+			"maximum-firing-range": 800,
 			"target": "both"
 		}
 	],
@@ -23024,10 +23024,10 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 320,
+			"Health": 400,
 			"Rank": 1,
 			"CreationHealth": 0,
-			"firingDamage": 8,
+			"firingDamage": 6,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 260,
 			"target": "ground"
@@ -23116,7 +23116,7 @@
 			"Description": "Light tank delivered by the Heavy Lift Tiltrotor that drives forward and fires on the move.",
 			"perks": [
 				"• Range: up to 260 px (4.1 tiles)",
-				"• Base speed: 40 px/s",
+				"• Base speed: 50 px/s",
 				"• Fires on the move: 2 shells per second",
 				"• Turret arc: 120°, turns 90° per second",
 				"• Shell speed: 400 px/s",
@@ -23124,10 +23124,10 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 320,
+			"Health": 240,
 			"Rank": 2,
 			"CreationHealth": 0,
-			"firingDamage": 8,
+			"firingDamage": 10,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 260,
 			"target": "ground"
@@ -23200,6 +23200,7 @@
 			"isEnabled": false,
 			"isSelected": false,
 			"Health": 120,
+			"Bounty": 200,
 			"Rank": 3,
 			"CreationHealth": 0,
 			"firingDamage": 150,
@@ -23215,7 +23216,7 @@
 			"imageName": "HowitzerGunTanker.png",
 			"Description": "Tracked self-propelled howitzer that stops to fire homing rounds and has a machine gun for close defenders.",
 			"perks": [
-				"• Range: 150–450 px (2.3–7 tiles)",
+				"• Range: 200–550 px (3.1–8.6 tiles)",
 				"• Base speed: 20 px/s",
 				"• Main gun: 1 homing round every 4 s, stops to fire",
 				"• Turret arc: 360°, turns 25° per second",
@@ -23224,12 +23225,12 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 800,
+			"Health": 650,
 			"Rank": 3,
 			"CreationHealth": 0,
 			"firingDamage": 100,
-			"minimum-firing-range": 150,
-			"maximum-firing-range": 450,
+			"minimum-firing-range": 200,
+			"maximum-firing-range": 550,
 			"target": "ground"
 		},
 		{
@@ -23265,7 +23266,7 @@
 			"imageName": "JetBomber.png",
 			"Description": "Heavy bomber that flies straight and drops bombs on the defenders under its path.",
 			"perks": [
-				"• Range: up to 300 px (4.7 tiles)",
+				"• Bombs land within 120 px (1.9 tiles) of a defender under its path",
 				"• Flight speed: 105 px/s",
 				"• Bombs: 4 per load, 0.41 s apart; reload 8 s",
 				"• Bomb blast radius: 90 px",
@@ -23279,7 +23280,7 @@
 			"CreationHealth": 0,
 			"firingDamage": 50,
 			"minimum-firing-range": 0,
-			"maximum-firing-range": 300,
+			"maximum-firing-range": 120,
 			"target": "ground"
 		},
 		{
@@ -23374,6 +23375,7 @@
 			"isEnabled": false,
 			"isSelected": false,
 			"Health": 220,
+			"Bounty": 300,
 			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 200,
@@ -23389,8 +23391,8 @@
 			"imageName": "WheeledHowitzer.png",
 			"Description": "8x8 armoured howitzer truck that stops to fire homing rounds and has a machine gun for close defenders.",
 			"perks": [
-				"• Range: 150–450 px (2.3–7 tiles)",
-				"• Base speed: 30 px/s",
+				"• Range: 150–500 px (2.3–7.8 tiles)",
+				"• Base speed: 35 px/s",
 				"• Main gun: 1 homing round every 4 s, stops to fire",
 				"• Turret arc: 360°, turns 25° per second",
 				"• Close gun: 4 shots per second, 2 damage, 110 px reach",
@@ -23398,12 +23400,12 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 800,
+			"Health": 550,
 			"Rank": 4,
 			"CreationHealth": 0,
-			"firingDamage": 100,
+			"firingDamage": 80,
 			"minimum-firing-range": 150,
-			"maximum-firing-range": 450,
+			"maximum-firing-range": 500,
 			"target": "ground"
 		},
 		{
@@ -23426,7 +23428,7 @@
 			"Health": 1000,
 			"Rank": 5,
 			"CreationHealth": 0,
-			"firingDamage": 260,
+			"firingDamage": 200,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 950,
 			"target": "ground"
@@ -23447,7 +23449,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 450,
+			"Health": 600,
 			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 50,
@@ -23487,7 +23489,7 @@
 			"imageName": "stealth_bomber_icon_512.png",
 			"Description": "Flying-wing bomber that crosses the field fast and drops bombs on the defenders under its path.",
 			"perks": [
-				"• Range: up to 300 px (4.7 tiles)",
+				"• Bombs land within 120 px (1.9 tiles) of a defender under its path",
 				"• Flight speed: 200 px/s",
 				"• Bombs: 4 per load, 0.41 s apart; reload 8 s",
 				"• Bomb blast radius: 90 px",
@@ -23496,12 +23498,12 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 450,
+			"Health": 320,
 			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 50,
 			"minimum-firing-range": 0,
-			"maximum-firing-range": 300,
+			"maximum-firing-range": 120,
 			"target": "ground"
 		}
 	]

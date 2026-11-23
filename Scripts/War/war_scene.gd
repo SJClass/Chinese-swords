@@ -240,14 +240,15 @@ func _on_enemy_spawned(enemy: Node2D, planned: bool) -> void:
 
 
 ## Death confirmed (the explosion may still play): the enemy's wave counts it now,
-## and its maximum health is added to the defender budget. enemy_destroyed fires
+## and its bounty is added to the defender budget: its GameLevels.json "Bounty" when
+## it has one, otherwise its maximum health (UnitStats.bounty_of). enemy_destroyed fires
 ## once per enemy (also for a drone caught by a DronCatcher net) and is connected
 ## once (CONNECT_ONE_SHOT), so each enemy is credited exactly once; an enemy that
 ## only leaves the battlefield (_on_enemy_tree_exited) earns nothing.
 func _on_enemy_destroyed(enemy: Variant) -> void:
 	_log("Death reported: %s" % (enemy.name if is_instance_valid(enemy) else "?"))
 	if is_instance_valid(enemy) and "max_health" in enemy:
-		var reward := float(enemy.get("max_health"))
+		var reward := UnitStats.bounty_of(enemy as Node)
 		add_destroyed_enemy_health(reward)
 		if enemy is Node2D and reward > 0.0:
 			enemy_reward.emit(reward, (enemy as Node2D).global_position)
