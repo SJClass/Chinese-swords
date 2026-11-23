@@ -60,6 +60,9 @@ const KEY_STARTING_BUDGET := "StartingBudget"
 ## Optional: extra budget on top of StartingBudget (the sub-level starts with both).
 ## Missing, null or empty = no bonus.
 const KEY_BONUS := "bonus"
+## Optional: the damage the protected sector (HQ, Area2D_sector) can take in this
+## sub-level before it is destroyed. Missing or invalid = the sector's scene default.
+const KEY_SECTOR_MAX_DAMAGE := "SectorMaxDamage"
 const KEY_WAVES := "Waves"
 const KEY_WAVE_NAME := "WaveName"
 const KEY_WAVE_ENEMIES := "numberOfEnemy"
@@ -368,6 +371,14 @@ func _normalize_sub_level(source: Dictionary, where: String, level_id: Variant) 
 			sub.bonus = float(bonus)
 		else:
 			warnings.append("%s: %s should be a number >= 0, found %s; no bonus is added." % [where, KEY_BONUS, JSON.stringify(bonus)])
+	# Optional, never blocks the mission: -1 = not set (the sector keeps its scene default).
+	sub.sector_max_damage = -1.0
+	if source.has(KEY_SECTOR_MAX_DAMAGE):
+		var max_damage: Variant = source[KEY_SECTOR_MAX_DAMAGE]
+		if (max_damage is int or max_damage is float) and max_damage > 0:
+			sub.sector_max_damage = float(max_damage)
+		else:
+			warnings.append("%s: %s should be a number > 0, found %s; the sector's default is used." % [where, KEY_SECTOR_MAX_DAMAGE, JSON.stringify(max_damage)])
 	var waves: Variant = _require(source, KEY_WAVES, TYPE_ARRAY, where, sub, [])
 	var wave_sum := 0
 	for i in waves.size():

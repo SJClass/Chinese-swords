@@ -166,12 +166,17 @@ func load_selected_sublevel() -> int:
 	var sub: Dictionary = mission.get("sub_level", {})
 	var from_json: float = float(sub.get("starting_budget", -1.0))
 	starting_budget = (from_json if from_json >= 0.0 else default_starting_budget) + float(sub.get("bonus", 0.0))
+	# The HQ's damage limit for this mission (SectorMaxDamage); missing = the sector's default.
+	var sector_max := float(sub.get("sector_max_damage", -1.0))
+	if sector_max > 0.0 and sector and sector.has_method("set_max_damage"):
+		sector.set_max_damage(sector_max)
 	victory_possible = wave_director.configure(war_ground, mission)
 	if not victory_possible:
 		push_error("WarScene: can't start the mission: %s" % wave_director.error_message)
 		return 0
-	print("[Waves] Level %d (%s), SubLevel %d: %d waves, %d enemies" % [mission.level.id, mission.level.name,
-		mission.sub_level.id, wave_director.waves.size(), wave_director.get_total_count()])
+	print("[Waves] Level %d (%s), SubLevel %d: %d waves, %d enemies, HQ max damage %s" % [mission.level.id, mission.level.name,
+		mission.sub_level.id, wave_director.waves.size(), wave_director.get_total_count(),
+		str(sector.get("sector_max_damage")) if sector else "?"])
 	return wave_director.get_total_count()
 
 

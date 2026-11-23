@@ -260,6 +260,18 @@ func get_aim_point_for(from: Vector2) -> Vector2:
 		clampf(from.y, center.y - half.y + inset.y, center.y + half.y - inset.y))
 
 
+## Sets the damage the sector can take (the mission's SectorMaxDamage from
+## GameLevels.json, applied by WarScene). Values <= 0 are ignored (the exported default
+## stays). Damage already taken is kept, capped at the new maximum.
+func set_max_damage(value: float) -> void:
+	if value <= 0.0:
+		return
+	sector_max_damage = value
+	sector_damage = minf(sector_damage, sector_max_damage)
+	_update_damage_bar()
+	sector_damaged.emit(sector_damage, sector_max_damage)
+
+
 ## Damage taken in percent: 0 = untouched, 100 = destroyed.
 func get_damage_percent() -> float:
 	return sector_damage / sector_max_damage * 100.0 if sector_max_damage > 0.0 else 100.0
