@@ -122,6 +122,8 @@ var warnings: PackedStringArray = []
 
 var _level_ids := {}
 var _sub_level_ids := {}
+## The last SectorMaxDamage seen while parsing (sub-levels in JSON order); -1 = none yet.
+var _last_sector_max := -1.0
 
 
 ## The level data loaded once and shared by everyone (admin panel, game). The
@@ -168,6 +170,7 @@ func parse(text: String) -> void:
 	warnings.clear()
 	_level_ids.clear()
 	_sub_level_ids.clear()
+	_last_sector_max = -1.0
 	var json := JSON.new()
 	if json.parse(text) != OK:
 		errors.append("Invalid JSON in %s, line %d: %s" % [path, json.get_error_line() + 1, json.get_error_message()])
@@ -421,14 +424,17 @@ func _normalize_sub_level(source: Dictionary, where: String, level_id: Variant) 
 			sub.bonus = float(bonus)
 		else:
 			warnings.append("%s: %s should be a number >= 0, found %s; no bonus is added." % [where, KEY_BONUS, JSON.stringify(bonus)])
-	# Optional, never blocks the mission: -1 = not set (the sector keeps its scene default).
-	sub.sector_max_damage = -1.0
+	# Optional, never blocks the mission. Missing (or invalid) = the previous sub-level's
+	# value (JSON order: levels, then their sub-levels); -1 when no earlier sub-level has
+	# one (the sector keeps its scene default).
+	sub.sector_max_damage = _last_sector_max
 	if source.has(KEY_SECTOR_MAX_DAMAGE):
 		var max_damage: Variant = source[KEY_SECTOR_MAX_DAMAGE]
 		if (max_damage is int or max_damage is float) and max_damage > 0:
 			sub.sector_max_damage = float(max_damage)
+			_last_sector_max = sub.sector_max_damage
 		else:
-			warnings.append("%s: %s should be a number > 0, found %s; the sector's default is used." % [where, KEY_SECTOR_MAX_DAMAGE, JSON.stringify(max_damage)])
+			warnings.append("%s: %s should be a number > 0, found %s; the previous sub-level's value is used." % [where, KEY_SECTOR_MAX_DAMAGE, JSON.stringify(max_damage)])
 	var waves: Variant = _require(source, KEY_WAVES, TYPE_ARRAY, where, sub, [])
 	var wave_sum := 0
 	for i in waves.size():
