@@ -2,7 +2,7 @@ extends CanvasLayer
 ## Settings page (scenes/Settings/Settings.tscn). Every line is a SettingRow node under
 ## Window/HBox/Main/Scroll/Pages/Page_<Tab>, editable in the editor; the rows read and
 ## write the Settings autoload themselves. This script switches tabs, saves, resets a
-## tab to its defaults and runs the DATA tab.
+## tab to its defaults, locks the rows of LOCKED_WHILE_ON and runs the DATA tab.
 ##
 ## Opened two ways:
 ##   - as a page (landing page, levels page): SceneManager.change_scene(SCENE);
@@ -24,6 +24,10 @@ const SECTIONS := {"Audio": "audio", "Display": "display", "Gameplay": "gameplay
 @onready var button_reset: Button = $Root/Window/HBox/Main/Footer/HBox/Button_Reset
 @onready var button_apply: Button = $Root/Window/HBox/Main/Footer/HBox/Button_Apply
 
+## Rows that only count while a toggle is OFF: row (under Pages) -> that toggle's
+## Settings key. While the toggle is ON the row is dimmed and can't be changed.
+const LOCKED_WHILE_ON := {"Page_Gameplay/Row_IntroVideo": "gameplay/intro_random"}
+
 var is_overlay := false
 var current_tab := "Audio"
 var _reset_armed := false
@@ -44,6 +48,10 @@ func _ready() -> void:
 	for button in [button_back, button_reset, button_apply]:
 		MenuButtonFX.attach(button)
 	_setup_data_tab()
+	var settings := get_node_or_null(^"/root/Settings")
+	if settings:
+		settings.connect("changed", _update_locks.unbind(2))
+	_update_locks()
 	show_tab(current_tab)
 
 
@@ -95,6 +103,15 @@ func _reset_tab() -> void:
 	_settings_call("reset_section", [section])
 	for row in _rows(pages.get_node("Page_" + current_tab)):
 		row.call("refresh")
+
+
+## Locks / unlocks the rows of LOCKED_WHILE_ON to match their toggles.
+func _update_locks() -> void:
+	var settings := get_node_or_null(^"/root/Settings")
+	for path: String in LOCKED_WHILE_ON:
+		var row := pages.get_node_or_null(path)
+		if row and settings:
+			row.set("locked", bool(settings.call("get_value", LOCKED_WHILE_ON[path])))
 
 
 # --- DATA tab ----------------------------------------------------------------------

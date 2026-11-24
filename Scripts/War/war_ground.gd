@@ -500,6 +500,8 @@ func _is_spot_free(global_point: Vector2, clearance: float) -> bool:
 ## trimmed to the rows that are on screen. Enemies wrap along their direction of
 ## travel and are kept inside it across it.
 func get_battlefield_rect() -> Rect2:
+	if battlefield_override.has_area():
+		return global_transform * battlefield_override
 	var cells := _visible_rows(get_used_rect())
 	var tile_size := Vector2(tile_set.tile_size) if tile_set else Vector2(64, 64)
 	return global_transform * Rect2(Vector2(cells.position) * tile_size, Vector2(cells.size) * tile_size)
@@ -565,6 +567,10 @@ func _get_spawn_area() -> Rect2i:
 ## screen" changes from shot to shot: they turn the trimming off and use the whole
 ## painted battlefield.
 var trim_battlefield_to_screen := true
+## A staged scene can fight over a larger area than the painted field (the promo's
+## wide-open battlefield): a rect here (local to this ground) replaces the battlefield.
+## Empty (the default) = the painted field, as in the game.
+var battlefield_override := Rect2()
 
 
 ## `area` trimmed to the rows that are playable: completely on screen and, in the game,

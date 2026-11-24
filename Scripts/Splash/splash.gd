@@ -1,10 +1,12 @@
 extends Node2D
-## Opening splash (scenes/Splash/Splash.tscn, the project's main scene): plays the
-## cinematic intro (scenes/Teaser/Teaser.tscn, the same scene as the teaser
-## video, without its "COMING SOON / STAY TUNED" lines), then (or on any tap / click /
+## Opening splash (scenes/Splash/Splash.tscn, the project's main scene): plays one of the
+## cinematic intros (INTROS: the same scenes as the teaser videos, without their
+## "COMING SOON / STAY TUNED" lines), then (or on any tap / click /
 ## key once its opening title has played: the title itself can't be skipped) opens the
 ## landing page through SceneManager and clears the back-history, so the splash is
 ## never returned to.
+## Which intro: a random one each start, or, with Settings "Random intro video" off, the
+## one chosen there ("Intro video", Intro video two unless changed).
 ## Its end card is a picture of the landing page whose menu fades in before the hand-over:
 ## clicking one of those menu items opens that item's page directly (as the landing page
 ## would), instead of only skipping to the landing page and needing a second click.
@@ -22,19 +24,42 @@ const MENU := [
 	["Button_Quit", QUIT],
 ]
 const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
-const TEASER_SCENE := preload("res://scenes/Teaser/Teaser.tscn")
+## The intros, in the order of the "Intro video" setting (gameplay/intro_video):
+## Intro video one, Intro video two. They share one interface (quit_at_end,
+## show_coming_soon, intro_done, landing, finished), so one more is one more line here
+## and one more option on the Settings row.
+const INTROS: Array[String] = [
+	"res://scenes/Teaser/Teaser.tscn",
+	"res://scenes/Teaser/Teaser2.tscn",
+]
+const SETTING_RANDOM := "gameplay/intro_random"
+const SETTING_VIDEO := "gameplay/intro_video"
 
 var teaser: Node
 var _leaving := false
 
 
 func _ready() -> void:
-	teaser = TEASER_SCENE.instantiate()
+	teaser = (load(INTROS[_pick_intro()]) as PackedScene).instantiate()
 	teaser.set("quit_at_end", false)  # the splash moves on instead of quitting
 	teaser.set("show_coming_soon", false)  # an intro: no "COMING SOON / STAY TUNED"
 	add_child(teaser)
 	if teaser.has_signal("finished"):
-		teaser.connect("finished", _leave.bind(true))
+		teaser.connect("finished", _on_teaser_finished)
+
+
+## The INTROS index to play: a random one, or the chosen one when random is off.
+func _pick_intro() -> int:
+	if Settings.get_value(SETTING_RANDOM):
+		return randi() % INTROS.size()
+	return clampi(int(Settings.get_value(SETTING_VIDEO)), 0, INTROS.size() - 1)
+
+
+## The intro played to its end. An intro whose last frame is the landing page itself
+## (the first teaser's `landing`) hands over instantly; any other ends on its own card
+## and fades over like a skip.
+func _on_teaser_finished() -> void:
+	_leave(teaser != null and teaser.get("landing") != null)
 
 
 func _unhandled_input(event: InputEvent) -> void:

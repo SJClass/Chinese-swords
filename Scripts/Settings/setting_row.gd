@@ -64,6 +64,16 @@ enum Kind { SECTION, SLIDER, TOGGLE, CHOICE, KEY, INFO, ACTION }
 ## Rows marked coming_soon.
 @export var coming_soon_modulate := Color(1, 1, 1, 0.55)
 
+## Set by the page (not in the Inspector): the row still shows its value, dimmed, but
+## can't be changed (a choice that only counts while another toggle is off).
+var locked := false:
+	set(value):
+		if locked == value:
+			return
+		locked = value
+		_refresh_layout()
+		refresh()
+
 var _choices: Array[Button] = []
 var _updating := false
 
@@ -139,10 +149,15 @@ func _refresh_layout() -> void:
 		_style_segment(button)
 		button.disabled = coming_soon
 	_build_choices()
-	modulate = coming_soon_modulate if coming_soon and not heading else Color.WHITE
-	for control in [$HBox/Slider, $HBox/Action]:
-		control.mouse_filter = Control.MOUSE_FILTER_IGNORE if coming_soon else Control.MOUSE_FILTER_STOP
-	$HBox/Slider.editable = not coming_soon
+	var blocked := coming_soon or locked
+	modulate = coming_soon_modulate if blocked and not heading else Color.WHITE
+	# A locked row keeps its buttons enabled (so the chosen one still looks chosen) and
+	# only stops taking the mouse.
+	var buttons: Array = [$HBox/Switch/Button_off, $HBox/Switch/Button_on, $HBox/Slider, $HBox/Action]
+	buttons.append_array(_choices)
+	for control: Control in buttons:
+		control.mouse_filter = Control.MOUSE_FILTER_IGNORE if blocked else Control.MOUSE_FILTER_STOP
+	$HBox/Slider.editable = not blocked
 
 
 func _build_choices() -> void:
@@ -212,7 +227,7 @@ func _on_switch_pressed(on: bool) -> void:
 
 func _write(value: Variant) -> void:
 	var settings := _settings()
-	if settings and setting_key != "" and not coming_soon:
+	if settings and setting_key != "" and not coming_soon and not locked:
 		settings.call("set_value", setting_key, value)
 
 

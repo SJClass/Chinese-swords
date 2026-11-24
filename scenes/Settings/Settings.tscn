@@ -569,6 +569,26 @@ title = "Show damage numbers"
 description = "Damage shown as numbers on hits."
 coming_soon = true
 
+[node name="Sec_Intro" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 0
+title = "INTRO VIDEO"
+
+[node name="Row_IntroRandom" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Random intro video"
+description = "Play Intro video one or Intro video two at random when the game starts."
+setting_key = "gameplay/intro_random"
+
+[node name="Row_IntroVideo" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 3
+title = "Intro video"
+description = "The intro that plays when Random intro video is off."
+setting_key = "gameplay/intro_video"
+options = PackedStringArray("Intro video one", "Intro video two")
+
 [node name="Sec_Help" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 0

@@ -19,7 +19,8 @@ extends Node
 ##                   particles, for CPU/GPU particles entering the tree), screen shake,
 ##                   CapturedArea tiles and GroundMarks visibility
 ##   gameplay/*      pause the battle when the app loses focus, default battle speed (game.gd),
-##                   difficulty mode (Difficulty, picked on the mission briefing)
+##                   difficulty mode (Difficulty, picked on the mission briefing),
+##                   the intro the splash plays (a random one, or the chosen one)
 ##   accessibility/* reduce flashing / motion, result screen animation speed
 
 signal changed(key: String, value: Variant)
@@ -54,6 +55,8 @@ const DEFAULTS := {
 	"gameplay/battle_speed": 0,      # BATTLE_SPEEDS index: what every battle starts at
 	"gameplay/difficulty": 1,        # Difficulty.Mode: Recruit, Soldier, Veteran
 	"gameplay/difficulty_asked": false,  # the first-launch "New to tower defence?" answered
+	"gameplay/intro_random": true,   # the splash plays one of its intro videos at random
+	"gameplay/intro_video": 1,       # with random off: Intro video one, Intro video two (splash.gd INTROS)
 	"accessibility/reduce_flashing": false,
 	"accessibility/reduce_motion": false,
 	"accessibility/radio_captions": true,  # BattleVoice shows each radio line as text
