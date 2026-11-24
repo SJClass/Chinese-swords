@@ -191,7 +191,7 @@ func load_selected_sublevel() -> int:
 		push_error("WarScene: can't start the mission: %s" % wave_director.error_message)
 		return 0
 	print("[Waves] Level %d (%s), SubLevel %d, %s: %d waves, %d enemies, HQ max damage %s, Supply %d, wave gap %.1f s" % [
-		mission.level.id, mission.level.name, mission.sub_level.id, Difficulty.mode_name(),
+		mission.level.id, mission.level.name, mission.sub_level.id, Difficulty.mode_label(),
 		wave_director.waves.size(), wave_director.get_total_count(),
 		str(sector.get("sector_max_damage")) if sector else "?", int(starting_budget), float(wave_director.wave_gap)])
 	return wave_director.get_total_count()

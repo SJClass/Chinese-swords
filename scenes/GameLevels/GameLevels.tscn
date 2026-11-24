@@ -573,31 +573,34 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="Button_Recruit" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer/HBoxContainer_difficulty"]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 toggle_mode = true
 button_group = SubResource("Difficulty_group")
-text = "RECRUIT"
+text = "RECRUIT
+EASY"
 
 [node name="Button_Soldier" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer/HBoxContainer_difficulty"]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 toggle_mode = true
 button_group = SubResource("Difficulty_group")
-text = "SOLDIER"
+text = "SOLDIER
+MEDIUM"
 
 [node name="Button_Veteran" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer/HBoxContainer_difficulty"]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 toggle_mode = true
 button_group = SubResource("Difficulty_group")
-text = "VETERAN"
+text = "VETERAN
+HARD"
 
 [node name="Label_difficulty_hint" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/HBoxContainer_body/PanelContainer_dossier/VBoxContainer"]
 layout_mode = 2

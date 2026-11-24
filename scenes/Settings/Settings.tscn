@@ -532,7 +532,7 @@ kind = 3
 title = "Difficulty"
 setting_key = "gameplay/difficulty"
 description = "Enemy strength, Supply, HQ health and breaks between waves."
-options = PackedStringArray("Recruit", "Soldier", "Veteran")
+options = PackedStringArray("Recruit (Easy)", "Soldier (Medium)", "Veteran (Hard)")
 
 [node name="Row_ConfirmPlacing" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2

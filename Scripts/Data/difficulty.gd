@@ -21,6 +21,8 @@ const SETTING := "gameplay/difficulty"
 const SETTING_ASKED := "gameplay/difficulty_asked"
 const DEFAULT := Mode.SOLDIER
 const NAMES: Array[String] = ["RECRUIT", "SOLDIER", "VETERAN"]
+## The plain meaning of each mode, shown with its name.
+const LEVELS: Array[String] = ["EASY", "MEDIUM", "HARD"]
 
 const ENEMY_HEALTH := &"enemy_health"
 const ENEMY_DAMAGE := &"enemy_damage"
@@ -52,6 +54,12 @@ static func set_current(mode: int) -> void:
 
 static func mode_name(mode: int = -1) -> String:
 	return NAMES[clampi(current() if mode < 0 else mode, 0, NAMES.size() - 1)]
+
+
+## Name and plain meaning, e.g. "RECRUIT (EASY)".
+static func mode_label(mode: int = -1) -> String:
+	var m := clampi(current() if mode < 0 else mode, 0, NAMES.size() - 1)
+	return "%s (%s)" % [NAMES[m], LEVELS[m]]
 
 
 ## The current mode's multiplier for `lever` (1.0 for an unknown lever).

@@ -60,7 +60,7 @@ horizontal_alignment = 1
 [node name="Label_message" type="Label" parent="CanvasLayer/Panel_background/CenterContainer/PanelContainer_dialog/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Yes starts you on Recruit: weaker enemies and more Supply.
+text = "Yes starts you on Recruit (easy): weaker enemies and more Supply.
 You can change the difficulty on any mission briefing."
 horizontal_alignment = 1
 autowrap_mode = 3
