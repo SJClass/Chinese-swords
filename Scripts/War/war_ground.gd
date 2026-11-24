@@ -561,12 +561,18 @@ func _get_spawn_area() -> Rect2i:
 	return _visible_rows(get_used_rect())
 
 
+## Staged scenes (teaser, trailer) move and zoom their own camera, so "the rows on
+## screen" changes from shot to shot: they turn the trimming off and use the whole
+## painted battlefield.
+var trim_battlefield_to_screen := true
+
+
 ## `area` trimmed to the rows that are playable: completely on screen and, in the game,
 ## with their centre inside the play area between the menus (_play_area_local). The
 ## painted ground can be taller than that (e.g. a row continued under the top menu),
 ## and enemies keep to their spawn row, so a hidden row must never be used.
 func _visible_rows(area: Rect2i) -> Rect2i:
-	if not is_inside_tree() or tile_set == null:
+	if not trim_battlefield_to_screen or not is_inside_tree() or tile_set == null:
 		return area
 	var viewport_to_local := get_global_transform_with_canvas().affine_inverse()
 	var visible_area: Rect2 = viewport_to_local * get_viewport().get_visible_rect()

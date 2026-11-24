@@ -201,6 +201,9 @@ func _ready() -> void:
 	_view.add_child(war_scene)
 	war_scene.stop_all_enemy_spawning()
 	war_scene.set("victory_possible", false)
+	# The camera here zooms and pans: the battlefield is the whole painted ground, not
+	# just the rows on screen at the moment (units would be squeezed into those).
+	war_scene.war_ground.set("trim_battlefield_to_screen", false)
 	if war_scene.sector:
 		war_scene.sector.set("sector_max_damage", 1.0e9)
 	for node in get_tree().get_nodes_in_group(&"player") + get_tree().get_nodes_in_group(&"defender"):
