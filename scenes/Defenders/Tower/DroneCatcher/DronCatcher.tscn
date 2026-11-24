@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cem5fhcymcyqy" path="res://assets/Defenders/Tower/DroneCatcher/catcher_turret_sheet.png" id="2_0rhb2"]
 [ext_resource type="Script" uid="uid://cm4oja0h7k7c1" path="res://Scripts/Defenders/Tower/DroneCatcher/drone_catcher.gd" id="3_catcher"]
 [ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="4_destroyed"]
+[ext_resource type="Resource" path="res://audio/effects/net_launch.tres" id="u10_net"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -70,6 +71,7 @@ attack_range = 300.0
 target_domains = 2
 barrel_direction_degrees = -90.0
 fire_rate = 0.4
+fire_sound_effect = ExtResource("u10_net")
 destroyed_sound_effect = ExtResource("4_destroyed")
 recoil_amount = 3.0
 recoil_kick_degrees = 0.0

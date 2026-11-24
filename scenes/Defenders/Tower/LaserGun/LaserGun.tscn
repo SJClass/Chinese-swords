@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://4eaeqtvtvdjv" path="res://Scripts/Defenders/Tower/LaserGun/laser_gun.gd" id="3_script"]
 [ext_resource type="PackedScene" uid="uid://bohegwq0v4dld" path="res://scenes/Defenders/Tower/LaserGun/Laser.tscn" id="4_laser"]
 [ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
+[ext_resource type="Resource" path="res://audio/effects/laser_fire.tres" id="u10_laser_fire"]
+[ext_resource type="AudioStream" path="res://audio/weapons/laser/laser_hum.wav" id="u10_laser_hum"]
 
 [sub_resource type="Animation" id="Animation_q2tmc"]
 resource_name = "ActiveBase"
@@ -147,6 +149,8 @@ projectile_speed = 10.0
 spread_degrees = 0.0
 effective_range = 2.5
 firing_point = NodePath("Sprite2D_Base/Sprite2D_Gun/FiringPoint")
+fire_sound_effect = ExtResource("u10_laser_fire")
+beam_hum_sound = ExtResource("u10_laser_hum")
 destroyed_sound_effect = ExtResource("5_destroyed")
 recoil_amount = 0.0
 recoil_kick_degrees = 0.0

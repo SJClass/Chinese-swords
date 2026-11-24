@@ -1,6 +1,8 @@
 class_name BattleVoice
 extends Node
-## Radio voice callouts during a battle ("Here they come!", "Tanks! Tanks!", …). Made
+## Radio voice callouts during a battle ("Here they come!", "Tanks! Tanks!", …), each
+## also shown as a short caption at the top of the screen (U10: every alarm has a
+## visual; the caption shows even with the Voice volume at 0). Made
 ## by Game (game.gd) and pointed at its WarScene with watch(). Clips live in
 ## res://assets/Audio/Voice/<event>_<n>.wav and play on the "Voice" bus (volume:
 ## Settings > Audio > Voice).
@@ -33,12 +35,26 @@ extends Node
 const VOICE_DIR := "res://assets/Audio/Voice/"
 const BUS := &"Voice"
 
-## Event -> number of clips (<event>_1.wav .. <event>_N.wav).
-const CLIPS := {
-	&"deploy": 4, &"wave_start": 4, &"early_send": 4, &"aircraft": 4, &"armour": 3,
-	&"paratroopers": 3, &"flank": 3, &"hq_hit": 2, &"hq_critical": 4, &"big_kill": 4,
-	&"defender_placed": 3, &"defender_lost": 3, &"no_supply": 2, &"wave_cleared": 3,
-	&"last_wave": 3, &"victory": 3, &"defeat": 3,
+## Event -> what each clip says (<event>_1.wav is the first line, …); also the
+## radio caption shown on screen.
+const LINES := {
+	&"deploy": ["Dig in, men!", "Set up the defences!", "Get those guns in place!", "We've got time, use it!"],
+	&"wave_start": ["Here they come!", "Contact front!", "Enemy wave inbound!", "Stand to! Stand to!"],
+	&"early_send": ["Bring it on!", "Go go go!", "Push maximum!", "Let's finish this!"],
+	&"aircraft": ["Aircraft! Take cover!", "Bandits overhead!", "Air raid! Air raid!", "Get those AA guns up!"],
+	&"armour": ["Armour incoming!", "Tanks! Tanks!", "Heavy armour on the road!"],
+	&"paratroopers": ["Paratroopers!", "They're dropping behind us!", "Watch the skies!"],
+	&"flank": ["Flanking left!", "They're coming around the side!", "Watch the flank!"],
+	&"hq_hit": ["HQ is under fire!", "They've hit the command post!"],
+	&"hq_critical": ["HQ is taking a beating!", "Hold the line!", "We can't take much more!", "Don't let them through!"],
+	&"big_kill": ["Target down!", "Got him!", "Splash one!", "Tank destroyed!"],
+	&"defender_placed": ["In position!", "Gun's ready!", "Ready to fire!"],
+	&"defender_lost": ["We lost a gun!", "Man down!", "Position overrun!"],
+	&"no_supply": ["No supplies, sir!", "We need more supply!"],
+	&"wave_cleared": ["Wave repelled!", "They're falling back!", "Reload and regroup!"],
+	&"last_wave": ["This is it, final push!", "Everything they've got!", "Last stand, men!"],
+	&"victory": ["Sector secured!", "We held the line!", "Victory!"],
+	&"defeat": ["HQ has fallen!", "Fall back! Fall back!", "We've lost the sector!"],
 }
 ## Higher cuts in over lower; equal or lower waits for the cooldown.
 const PRIORITY := {
@@ -61,6 +77,12 @@ const PARATROOPER_SCENES := ["AirDropFlight.tscn", "ParaTank.tscn", "HeavyLiftTi
 @export var repeat_gap := 12.0
 ## Logs each line to the output (for testing).
 @export var debug_log := false
+## Seconds a radio caption stays on screen (then fades).
+@export var caption_time := 2.5
+@export var caption_color := Color(0.9098, 0.6039, 0.0353, 1)
+@export var caption_font_size := 30
+## Caption distance from the top of the screen.
+@export var caption_top := 150.0
 
 var _player: AudioStreamPlayer
 var _streams := {}
@@ -76,6 +98,8 @@ var _director: Node
 var _finished := false
 var _hq_steps := 0
 var _wave_seen := {}
+var _caption: Label
+var _caption_tween: Tween
 
 
 func _ready() -> void:
@@ -85,9 +109,10 @@ func _ready() -> void:
 	_player.volume_db = volume_db
 	_player.finished.connect(_on_line_finished)
 	add_child(_player)
-	for event in CLIPS:
+	_build_caption()
+	for event in LINES:
 		var clips: Array[AudioStream] = []
-		for i in int(CLIPS[event]):
+		for i in (LINES[event] as Array).size():
 			var path := VOICE_DIR + "%s_%d.wav" % [event, i + 1]
 			if ResourceLoader.exists(path):
 				clips.append(load(path) as AudioStream)
@@ -142,7 +167,7 @@ func watch(war_scene: Node, placement_manager: Node = null) -> void:
 
 ## Asks for a line of `event`; the most important request of this frame plays.
 func say(event: StringName) -> void:
-	if _finished or not _streams.has(event) or (_streams[event] as Array).is_empty():
+	if _finished or not _streams.has(event) or (_streams[event] as Array).size() != (LINES[event] as Array).size():
 		return
 	if _pending == &"" or int(PRIORITY.get(event, 0)) > int(PRIORITY.get(_pending, 0)):
 		if _pending == &"":
@@ -174,8 +199,44 @@ func _flush() -> void:
 	_last_priority = priority
 	_player.stream = clips[index]
 	_player.play()
+	_show_caption(String(LINES[event][index]))
 	if debug_log:
 		print("[Voice] %.1f s  %s_%d" % [now, event, index + 1])
+
+
+## The line as text at the top of the screen, so a muted or hard-of-hearing player
+## gets the same warning (Settings > Accessibility > Radio captions).
+func _show_caption(text: String) -> void:
+	if _caption == null or not bool(Settings.get_value("accessibility/radio_captions")):
+		return
+	_caption.text = "RADIO  ·  " + text.to_upper()
+	if _caption_tween:
+		_caption_tween.kill()
+	_caption.modulate.a = 1.0
+	_caption.visible = true
+	_caption_tween = create_tween()
+	_caption_tween.tween_interval(caption_time)
+	_caption_tween.tween_property(_caption, "modulate:a", 0.0, 0.4)
+	_caption_tween.tween_callback(_caption.hide)
+
+
+func _build_caption() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "RadioCaption"
+	layer.layer = 12
+	add_child(layer)
+	_caption = Label.new()
+	_caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_caption.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_caption.position.y = caption_top
+	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_caption.add_theme_color_override("font_color", caption_color)
+	_caption.add_theme_color_override("font_outline_color", Color(0.06, 0.05, 0.02, 1))
+	_caption.add_theme_constant_override("outline_size", 8)
+	_caption.add_theme_font_size_override("font_size", caption_font_size)
+	_caption.visible = false
+	layer.add_child(_caption)
 
 
 func _on_line_finished() -> void:

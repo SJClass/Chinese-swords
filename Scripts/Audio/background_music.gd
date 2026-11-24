@@ -28,6 +28,8 @@ const NON_BATTLE_SCENES: Array[String] = [
 
 ## Loudness of the music itself (the bus volume is the player's setting on top).
 @export_range(-40.0, 6.0, 0.5, "suffix:dB") var music_volume_db := -8.0
+## In battles the music sits this much lower, under the gunfire (U10).
+@export_range(-30.0, 0.0, 0.5, "suffix:dB") var battle_volume_offset_db := -8.0
 @export_range(0.0, 10.0, 0.1, "suffix:s") var fade_in_time := 2.5
 @export_range(0.0, 10.0, 0.1, "suffix:s") var fade_out_time := 1.5
 
@@ -112,10 +114,11 @@ func _on_scene_changed() -> void:
 	# Settings "Battle music during waves" keeps it playing in battles too.
 	var settings := get_node_or_null(^"/root/Settings")
 	var battle_music: bool = settings != null and bool(settings.call("get_value", "audio/battle_music"))
-	if _is_battle(get_tree().current_scene) and not battle_music:
+	var in_battle := _is_battle(get_tree().current_scene)
+	if in_battle and not battle_music:
 		_fade_out()
 	else:
-		_fade_in()
+		_fade_in(music_volume_db + (battle_volume_offset_db if in_battle else 0.0))
 
 
 func _on_setting_changed(key: String, _value: Variant) -> void:
@@ -140,7 +143,9 @@ func _has_war_scene(node: Node) -> bool:
 
 
 ## Starts (the first time) or resumes where it paused, fading in.
-func _fade_in() -> void:
+func _fade_in(target_db := NAN) -> void:
+	if is_nan(target_db):
+		target_db = music_volume_db
 	if player.stream == null:
 		return
 	# A paused player reports playing = false: unpause it rather than play() from 0.
@@ -148,7 +153,7 @@ func _fade_in() -> void:
 		player.stream_paused = false
 	elif not player.playing:
 		player.play()
-	_fade_to(music_volume_db, fade_in_time)
+	_fade_to(target_db, fade_in_time)
 
 
 ## Fades out and pauses, keeping its place for the way back to the menus.

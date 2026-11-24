@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ciph01grny4a0" path="res://assets/Defenders/Tower/AntiAirDefenceSystem/sam_launcher_sheet.png" id="3_bqneg"]
 [ext_resource type="Texture2D" uid="uid://bwggklk8l52d4" path="res://assets/Defenders/Tower/AntiAirDefenceSystem/sam_reload_sheet.png" id="4_ljxh7"]
 [ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
+[ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="u10_aa_fire"]
 
 [sub_resource type="Animation" id="Animation_5crm5"]
 resource_name = "Active_Launch"
@@ -220,6 +221,7 @@ aiming_speed = 160.0
 attack_range = 500.0
 target_domains = 2
 barrel_direction_degrees = -90.0
+fire_sound_effect = ExtResource("u10_aa_fire")
 destroyed_sound_effect = ExtResource("5_destroyed")
 recoil_amount = 2.0
 recoil_kick_degrees = 0.0

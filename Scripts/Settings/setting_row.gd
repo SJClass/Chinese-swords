@@ -166,6 +166,7 @@ func _build_choices() -> void:
 		_style_segment(button)
 		button.toggled.connect(func(on: bool) -> void:
 			if on and not _updating:
+				MenuButtonFX.play_click()
 				_write(i))
 		box.add_child(button)
 		_choices.append(button)
@@ -203,6 +204,7 @@ func _on_slider_changed(value: float) -> void:
 
 
 func _on_switch_pressed(on: bool) -> void:
+	MenuButtonFX.play_click()
 	_show_switch(on)
 	if not _updating:
 		_write(on)

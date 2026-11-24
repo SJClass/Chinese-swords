@@ -38,7 +38,7 @@ const DEFAULTS := {
 	"audio/ui": 100,
 	"audio/voice": 100,
 	"audio/mute_in_background": true,
-	"audio/battle_music": false,
+	"audio/battle_music": true,   # quiet music in battles (BackgroundMusic battle offset)
 	"audio/star_warning": true,
 	"display/window_mode": 1,       # Windowed, Fullscreen, Borderless
 	"display/resolution": 2,        # RESOLUTIONS index (windowed only)
@@ -56,6 +56,7 @@ const DEFAULTS := {
 	"gameplay/difficulty_asked": false,  # the first-launch "New to tower defence?" answered
 	"accessibility/reduce_flashing": false,
 	"accessibility/reduce_motion": false,
+	"accessibility/radio_captions": true,  # BattleVoice shows each radio line as text
 	"accessibility/result_speed": 1,  # Normal, Fast, Skip
 }
 ## Kept by reset_section: not a preference (the first-launch question stays answered).

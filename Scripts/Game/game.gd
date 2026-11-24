@@ -837,6 +837,10 @@ func _setup_battle_hud() -> void:
 	voice.name = "BattleVoice"
 	add_child(voice)
 	voice.watch(war_scene, _placement_manager())
+	# Only the nearest few engine / rotor loops are heard (EngineLoopLimiter).
+	var engines := EngineLoopLimiter.new()
+	engines.name = "EngineLoopLimiter"
+	add_child(engines)
 	var tint := HealthBarTint.new()
 	tint.name = "HealthBarTint"
 	add_child(tint)

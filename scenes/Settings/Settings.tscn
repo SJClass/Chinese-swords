@@ -716,6 +716,13 @@ title = "Reduce screen shake and motion"
 description = "Turns off screen shake and calms motion effects."
 setting_key = "accessibility/reduce_motion"
 
+[node name="Row_RadioCaptions" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 2
+title = "Radio captions"
+description = "Show each battle radio call as text at the top of the screen."
+setting_key = "accessibility/radio_captions"
+
 [node name="Row_ResultSpeed" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Accessibility" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 3

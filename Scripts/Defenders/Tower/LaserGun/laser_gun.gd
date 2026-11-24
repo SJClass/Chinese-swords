@@ -50,6 +50,10 @@ signal laser_state_changed(state: LaserState)
 @export_range(0.02, 0.5, 0.01, "suffix:s") var damage_tick := 0.1
 ## Physics layers the beam ray stops at (1 = enemy bodies).
 @export_flags_2d_physics var beam_collision_mask := 1
+## Quiet loop while the beam is on (the crack each time it starts is the turret's
+## fire_sound_effect). Empty = silent.
+@export var beam_hum_sound: AudioStream
+@export_range(-40.0, 6.0, 0.5, "suffix:dB") var beam_hum_volume_db := -12.0
 
 @export_group("Animations")
 ## Plays the base animations (Idle / ActiveBase).
@@ -70,6 +74,7 @@ var shooter_group: StringName = DEFENDER_GROUP
 var _locked_target: Node2D
 var _lock_time := 0.0
 var _damage_time := 0.0
+var _hum_player: AudioStreamPlayer2D
 
 
 func _init() -> void:
@@ -104,6 +109,19 @@ func _ready() -> void:
 		gun_idle_animation = &"idleGun"
 	if laser_beam == null:
 		push_warning("%s: no laser_beam assigned; the laser can't fire." % name)
+	if beam_hum_sound:
+		_hum_player = AudioStreamPlayer2D.new()
+		_hum_player.name = "BeamHum"
+		# The hum is written as a seamless loop: loop the whole of it.
+		if beam_hum_sound is AudioStreamWAV and beam_hum_sound.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+			beam_hum_sound.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			beam_hum_sound.loop_begin = 0
+			beam_hum_sound.loop_end = int(beam_hum_sound.get_length() * beam_hum_sound.mix_rate)
+		_hum_player.stream = beam_hum_sound
+		_hum_player.volume_db = beam_hum_volume_db
+		_hum_player.max_distance = 2000.0
+		_hum_player.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+		add_child(_hum_player)
 	_enter_state(LaserState.IDLE)
 
 
@@ -149,8 +167,14 @@ func _enter_state(new_state: LaserState) -> void:
 	if new_state == LaserState.FIRING:
 		_is_firing = true
 		_damage_time = 0.0
+		if not was_firing:
+			_play_fire_sound()
+			if _hum_player and not _hum_player.playing:
+				_hum_player.play()
 	elif was_firing:
 		_is_firing = false
+		if _hum_player:
+			_hum_player.stop()
 		if laser_beam:
 			laser_beam.stop()
 		firing_stopped.emit()
