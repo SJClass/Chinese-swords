@@ -136,7 +136,9 @@ func deploy_troops() -> void:
 	troops_deployed.emit(spots.size())
 	for i in spots.size():
 		if i == 0:
-			_spawn_soldier(scenes[i], spots[i], facing, ground, door)
+			# Deferred: the hit that triggers this arrives inside a physics callback (a
+			# bullet's collision), where a new body can't set up its shapes yet.
+			_spawn_soldier.call_deferred(scenes[i], spots[i], facing, ground, door)
 		else:
 			# Paused with the game; the APC's wreck outlasts the last one.
 			get_tree().create_timer(i * deploy_interval, false, true).timeout.connect(
