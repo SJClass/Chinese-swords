@@ -130,7 +130,7 @@ var _delta_tween: Tween
 
 func _ready() -> void:
 	_lift_panels_above_battlefield()
-	_keep_pause_button_in_safe_area()
+	_keep_hud_in_frame()
 	level_config = GameLevelData.get_active_sub_level()
 	if not level_config.is_empty():
 		print_verbose("Game: mission %s (stage %s), %d waves, %d enemies" % [level_config.id, level_config.level_id, level_config.waves.size(), level_config.total_enemies])
@@ -892,7 +892,6 @@ func _setup_next_wave_button(director: Node) -> void:
 	MenuButtonFX.attach(next_wave_button)
 	_next_wave_offsets = Vector4(next_wave_button.offset_left, next_wave_button.offset_top,
 		next_wave_button.offset_right, next_wave_button.offset_bottom)
-	get_viewport().size_changed.connect(_place_next_wave_button)
 	# Deferred: the battlefield is laid out for the screen first.
 	_place_next_wave_button.call_deferred()
 	if director.has_signal("countdown_started"):
@@ -903,13 +902,12 @@ func _setup_next_wave_button(director: Node) -> void:
 			_on_wave_countdown_started.call_deferred("deploy", float(countdown.get("seconds", 0.0)))
 
 
-## Keeps the button on the left edge (inside the screen's safe area) and level with the
+## Keeps the button on the left edge of the HUD frame (_fit_hud) and level with the
 ## middle of the play area: its scene puts it at the middle of the screen, and the
 ## battlefield sits a little higher, between the top bar and the bottom strip.
 func _place_next_wave_button() -> void:
 	if next_wave_button == null or not is_instance_valid(next_wave_button):
 		return
-	var inset := ScreenFit.safe_margins(self)
 	var shift_y := 0.0
 	var ground: Node = war_scene.get("war_ground") if war_scene else null
 	if ground is CanvasItem and ground.has_method("get_battlefield_rect"):
@@ -919,8 +917,8 @@ func _place_next_wave_button() -> void:
 		var local_centre: Vector2 = item.get_global_transform().affine_inverse() * rect.get_center()
 		var on_screen: Vector2 = item.get_global_transform_with_canvas() * local_centre
 		shift_y = on_screen.y - get_viewport().get_visible_rect().size.y * 0.5
-	next_wave_button.offset_left = _next_wave_offsets.x + inset.x
-	next_wave_button.offset_right = _next_wave_offsets.z + inset.x
+	next_wave_button.offset_left = _next_wave_offsets.x + _hud_left
+	next_wave_button.offset_right = _next_wave_offsets.z + _hud_left
 	next_wave_button.offset_top = _next_wave_offsets.y + shift_y
 	next_wave_button.offset_bottom = _next_wave_offsets.w + shift_y
 
@@ -1107,27 +1105,52 @@ func _on_back_pressed() -> void:
 		SceneManager.go_back()
 
 
-# --- Screen safe area ---------------------------------------------------------
+# --- HUD frame -------------------------------------------------------------------
 
-## The pause button sits in the top-right corner; on phones with a notch or rounded
-## corners it moves in by the device's safe-area inset (zero on desktop and Web).
-var _pause_button_offsets := Vector4.ZERO
+## Like the Weapon Selector, the battle screen keeps its HUD inside one centred frame:
+## the 1920-wide design area (ScreenFit.design_offset), moved further in where the
+## device's safe area (notch, rounded corners) needs more. On a wider phone the
+## strips either side show only the battlefield's surrounding ground, so nothing sits
+## under the screen's corners. The top bar / wave bar (Screen/VBoxContainer) narrow
+## to the frame, so the play area, and with it the battlefield, centres inside it too
+## (WarScene follows play_area.resized). Offsets in the scenes are the design; the
+## frame margins are added to them here.
+var _hud_left := 0.0
+var _hud_right := 0.0
+var _hud_items: Array[Control] = []
+var _hud_offsets: Array[Vector2] = []  # each item's designed offset_left / offset_right
 
 
-func _keep_pause_button_in_safe_area() -> void:
-	if close_button == null:
+func _keep_hud_in_frame() -> void:
+	for path in [^"Screen/VBoxContainer", ^"Screen/CapturedPanel", ^"Screen/SpeedButton"]:
+		var item := get_node_or_null(path) as Control
+		if item:
+			_hud_items.append(item)
+			_hud_offsets.append(Vector2(item.offset_left, item.offset_right))
+	get_viewport().size_changed.connect(_fit_hud)
+	_fit_hud()
+
+
+func _fit_hud() -> void:
+	var screen := get_node_or_null(^"Screen/VBoxContainer") as Control
+	if screen == null:
 		return
-	_pause_button_offsets = Vector4(close_button.offset_left, close_button.offset_top, close_button.offset_right, close_button.offset_bottom)
-	get_viewport().size_changed.connect(_apply_safe_area)
-	_apply_safe_area()
-
-
-func _apply_safe_area() -> void:
+	var rect := ScreenFit.visible_rect(screen)
+	var design := ScreenFit.design_offset(screen)
 	var inset := ScreenFit.safe_margins(self)
-	close_button.offset_left = _pause_button_offsets.x - inset.z
-	close_button.offset_right = _pause_button_offsets.z - inset.z
-	close_button.offset_top = _pause_button_offsets.y + inset.y
-	close_button.offset_bottom = _pause_button_offsets.w + inset.y
+	_hud_left = maxf(design.x - rect.position.x, inset.x)
+	_hud_right = maxf(rect.end.x - (design.x + ScreenFit.DESIGN_SIZE.x), inset.z)
+	for i in _hud_items.size():
+		var item := _hud_items[i]
+		if not is_instance_valid(item):
+			continue
+		# Stretched across (the bars) moves both edges in; a corner item moves with its side.
+		var on_left := item.anchor_left < 0.5
+		var on_right := item.anchor_right > 0.5
+		item.offset_left = _hud_offsets[i].x + (_hud_left if on_left else -_hud_right)
+		item.offset_right = _hud_offsets[i].y + (_hud_left if not on_right else -_hud_right)
+	if next_wave_button:
+		_place_next_wave_button()
 
 
 static func _close_button_for(label: Label) -> Control:

@@ -230,7 +230,6 @@ var _alarm: ColorRect
 var _warning: Label
 var _caption: Label
 var _name_tag: Label
-var _bars: Array[ColorRect] = []
 var _vignette: Control
 ## The landing page shown as the end card (created when it is shown).
 var landing: Node
@@ -977,7 +976,6 @@ func _run_beats() -> void:
 	_beat(1.6, func():
 		create_tween().set_ignore_time_scale().tween_property(_caption, "modulate:a", 0.0, 0.3)
 		create_tween().set_ignore_time_scale().tween_property(_black, "color:a", 0.0, 0.7))
-	_beat(1.7, _show_bars)
 	_beat(2.25, _warning_pulse)
 	_beat(2.7, _warning_pulse)
 	_beat(4.55, func(): create_tween().set_ignore_time_scale().tween_property(_name_tag, "modulate:a", 0.0, 0.1))
@@ -994,8 +992,6 @@ func _run_beats() -> void:
 	_beat(13.8, func(): create_tween().set_ignore_time_scale().tween_property(_white, "color:a", 1.0, 0.2))
 	_beat(end_card_at, func():
 		Engine.time_scale = 1.0
-		for bar in _bars:
-			bar.visible = false
 		_show_end_card())
 	if not show_coming_soon:
 		_beat(end_card_at + 1.5, _reveal_landing_menu)
@@ -1024,12 +1020,6 @@ func _type_caption(text: String) -> void:
 			_caption.visible_characters = count
 			if text[count - 1] != " ":
 				_play_sound(SFX + "type_key.ogg", -6.0, randf_range(0.9, 1.15)), 0, text.length(), 0.7)
-
-
-func _show_bars() -> void:
-	for bar in _bars:
-		create_tween().set_ignore_time_scale().tween_property(bar, "custom_minimum_size:y", 92.0, 0.5) \
-			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 func _warning_pulse() -> void:
@@ -1106,15 +1096,7 @@ func _build_overlay() -> void:
 	_warning.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_warning.grow_vertical = Control.GROW_DIRECTION_BOTH
 	layer.add_child(_warning)
-	# letterbox bars (grow in after the opening caption)
-	for top in [true, false]:
-		var bar := _full_rect(Color.BLACK)
-		bar.set_anchors_preset(Control.PRESET_TOP_WIDE if top else Control.PRESET_BOTTOM_WIDE)
-		bar.grow_vertical = Control.GROW_DIRECTION_END if top else Control.GROW_DIRECTION_BEGIN
-		bar.custom_minimum_size = Vector2(0, 0)
-		layer.add_child(bar)
-		_bars.append(bar)
-	# roll-call name tag, lower left above the bottom bar
+	# roll-call name tag, lower left
 	_name_tag = _overlay_label("", 46, CREAM, 10, OUTLINE)
 	_name_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_name_tag.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)

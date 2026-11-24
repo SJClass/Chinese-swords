@@ -268,10 +268,9 @@ expand_mode = 1
 script = ExtResource("hq_danger_script")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Screen" unique_id=1011173157]
-anchors_preset = -1
-anchor_right = 0.998
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 3.8399658
 
 [node name="MarginContainer_Top_Menu" type="MarginContainer" parent="Screen/VBoxContainer" unique_id=1349372907]
 z_index = 10

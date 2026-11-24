@@ -241,7 +241,6 @@ var _black: ColorRect
 var _flash: ColorRect
 var _caption: Label
 var _opening: Label
-var _bars: Array[ColorRect] = []
 var _card_shown := false
 var _limiter: AudioEffectHardLimiter
 var _music: AudioStreamPlayer
@@ -564,7 +563,7 @@ func _apply_view() -> void:
 	_view.transform = Transform2D(0.0, Vector2.ONE * zoom, 0.0, screen * 0.5 - cam_position * zoom + jolt)
 
 
-# --- Overlay: bars, captions, opening, title card --------------------------------------
+# --- Overlay: captions, opening, title card --------------------------------------
 
 func _build_overlay() -> void:
 	_overlay = CanvasLayer.new()
@@ -576,15 +575,8 @@ func _build_overlay() -> void:
 	_overlay.add_child(root)
 	var screen := get_viewport().get_visible_rect().size
 	var unit := screen.y / 1080.0
-	for top in [true, false]:  # cinema bars
-		var bar := ColorRect.new()
-		bar.color = Color.BLACK
-		bar.size = Vector2(screen.x, 86.0 * unit)
-		bar.position = Vector2(0, 0.0 if top else screen.y - 86.0 * unit)
-		root.add_child(bar)
-		_bars.append(bar)
 	_caption = _label(root, 54.0 * unit, ORANGE)
-	_caption.position = Vector2(70.0 * unit, screen.y - 86.0 * unit - 96.0 * unit)
+	_caption.position = Vector2(70.0 * unit, screen.y - 136.0 * unit)
 	_caption.modulate.a = 0.0
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 1, 1, 0)
@@ -644,8 +636,6 @@ func _show_caption(text: String) -> void:
 ## shows COMING SOON / STAY TUNED where the menu would be.
 func _show_end_card() -> void:
 	_caption.visible = false
-	for bar in _bars:
-		bar.visible = false
 	_flash.color.a = 0.95
 	_shake = 0.0
 	# The battle is over: the whole staged battlefield goes at once (its units, what they
