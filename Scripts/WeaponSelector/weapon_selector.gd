@@ -46,7 +46,8 @@ extends Node2D
 ##   Button_Deploy        saves the selection (isSelected, to GameLevels.json through
 ##                        GameManager, when it changed) and starts the game (game.tscn)
 ##                        in this page's place, so going back from the game returns to
-##                        Game Levels
+##                        Game Levels; with an empty squad it shows text_none_selected
+##                        in DialogBoxOfWeponSelector instead
 ##
 ## Screens of another shape (stretch aspect "expand"): the page's 1920x1080 layout
 ## (VBoxContainer2) stays centred and its dark backdrop (Panel) covers the whole screen.
@@ -85,6 +86,7 @@ enum Filter { ALL, GROUND, AIR, SQUAD }
 @export var detail_disabled_title_color := Color(0.6627, 0.6392, 0.498, 1)
 
 @export_group("Texts")
+@export var text_none_selected := "Your squad is empty.\nSelect at least one defender before you deploy."
 @export var text_too_many := "You can select a maximum of %d defenders.\nDeselect one before choosing another."
 ## stage name, mission "1-3", waves, enemies, supply
 @export var text_mission := "%s · MISSION %s · %d WAVES · %d ENEMIES · SUPPLY %s"
@@ -675,6 +677,9 @@ func _show_counters(entry: Dictionary, enemy: bool) -> void:
 ## page in the history (the game's Back leads to Game Levels).
 func start_game() -> void:
 	if SceneManager.is_transitioning:
+		return
+	if selected_defender_count() < 1:
+		show_message(text_none_selected)
 		return
 	if selected_defender_count() > MAX_SELECTED_DEFENDERS:
 		show_message(text_too_many % MAX_SELECTED_DEFENDERS)
