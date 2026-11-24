@@ -71,6 +71,7 @@ func _ready() -> void:
 	if quit:
 		quit.visible = Settings.is_desktop()
 	_set_text("Label_version", "v " + _version())
+	_keep_in_safe_area()
 	_fill_mission_cards()
 	if preview_only:
 		return
@@ -271,3 +272,49 @@ func _set_text(node_name: String, text: String) -> void:
 static func _version() -> String:
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	return version if version != "" else "dev"
+
+
+# --- Screen safe area ---------------------------------------------------------
+
+## The menu column and bottom bar keep their backgrounds to the screen edges; their
+## content moves in by the device's safe-area insets (notch, rounded corners, home
+## indicator) so the buttons and cards are never cropped on phones (as GameLevels).
+var _menu_style: StyleBox
+var _bar_style: StyleBox
+var _menu_panel: Control
+var _base := {}
+
+
+func _keep_in_safe_area() -> void:
+	_menu_panel = find_child("PanelContainer_menu", true, false) as Control
+	var bar := find_child("PanelContainer_bar", true, false) as Control
+	if _menu_panel == null or bar == null:
+		return
+	_menu_style = _menu_panel.get_theme_stylebox("panel").duplicate()
+	_bar_style = bar.get_theme_stylebox("panel").duplicate()
+	_menu_panel.add_theme_stylebox_override("panel", _menu_style)
+	bar.add_theme_stylebox_override("panel", _bar_style)
+	_base = {
+		"menu_left": _menu_style.content_margin_left,
+		"menu_bottom": _menu_style.content_margin_bottom,
+		"menu_width": _menu_panel.custom_minimum_size.x,
+		"bar_right": _bar_style.content_margin_right,
+		"bar_bottom": _bar_style.content_margin_bottom,
+	}
+	get_viewport().size_changed.connect(_apply_safe_area)
+	_apply_safe_area()
+
+
+func _apply_safe_area() -> void:
+	apply_insets(ScreenFit.safe_margins(self))
+
+
+## Insets as left / top / right / bottom in canvas units (a parameter for tests).
+func apply_insets(inset: Vector4) -> void:
+	if _menu_style == null:
+		return
+	_menu_style.content_margin_left = _base.menu_left + inset.x
+	_menu_style.content_margin_bottom = _base.menu_bottom + inset.w
+	_menu_panel.custom_minimum_size.x = _base.menu_width + inset.x
+	_bar_style.content_margin_right = _base.bar_right + inset.z
+	_bar_style.content_margin_bottom = _base.bar_bottom + inset.w
