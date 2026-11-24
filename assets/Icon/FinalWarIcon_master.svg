@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><pattern id="hazard" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="80" height="80" fill="#f0b429"/><rect width="40" height="80" fill="#1c1c1c"/></pattern><clipPath id="r"><rect width="1024" height="1024" rx="200"/></clipPath></defs><g clip-path="url(#r)"><rect width="1024" height="1024" fill="#1d2224"/><rect width="1024" height="1024" fill="url(#hazard)" opacity=".9"/><svg x="60" y="60" width="904" height="904" viewBox="0 0 1024 1024"><defs><linearGradient id="olive_in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b33"/><stop offset="1" stop-color="#2f3818"/></linearGradient>
+<linearGradient id="amber_in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#e08a12"/></linearGradient>
+<linearGradient id="steel_in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9196"/><stop offset="1" stop-color="#4a4f54"/></linearGradient>
+<radialGradient id="fire_in" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#ffb030"/><stop offset=".7" stop-color="#d9480f"/><stop offset="1" stop-color="#5a1405" stop-opacity="0"/></radialGradient>
+<pattern id="hazard_in" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="80" height="80" fill="#f0b429"/><rect width="40" height="80" fill="#1c1c1c"/></pattern>
+<filter id="sh_in" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter><clipPath id="r_in"><rect width="1024" height="1024" rx="200"/></clipPath></defs><g clip-path="url(#r_in)"><rect width="1024" height="1024" fill="url(#olive_in)"/>
+<circle cx="512" cy="512" r="420" fill="none" stroke="#c9b98a" stroke-width="18" stroke-dasharray="40 26" opacity=".7"/>
+<g fill="#2a2015" filter="url(#sh_in)">
+ <g transform="rotate(-34 512 560)"><rect x="70" y="540" width="860" height="36" rx="10"/><rect x="70" y="526" width="250" height="70" rx="22" fill="#7a5530"/><rect x="900" y="546" width="80" height="14"/><rect x="560" y="576" width="40" height="40" rx="6"/></g>
+ <g transform="rotate(34 512 560)"><rect x="70" y="540" width="860" height="36" rx="10"/><rect x="70" y="526" width="250" height="70" rx="22" fill="#7a5530"/><rect x="900" y="546" width="80" height="14"/><rect x="560" y="576" width="40" height="40" rx="6"/></g>
+</g>
+<g filter="url(#sh_in)">
+ <path d="M240 560 C240 330 380 230 512 230 C644 230 784 330 784 560 Z" fill="#4b5a2a" stroke="#1f2610" stroke-width="16"/>
+ <path d="M190 560 H834 C834 610 800 630 760 630 H264 C224 630 190 610 190 560 Z" fill="#3a4620" stroke="#1f2610" stroke-width="16"/>
+ <path d="M330 330 C380 280 440 265 512 262" stroke="#7d8c4d" stroke-width="22" fill="none" stroke-linecap="round"/>
+</g>
+<rect x="290" y="700" width="444" height="150" rx="20" fill="#1c1c1c" stroke="#f0b429" stroke-width="12"/>
+<text x="512" y="808" text-anchor="middle" font-family="Black Ops One" font-size="110" fill="#f0b429">FW</text></g></svg></g></svg>
