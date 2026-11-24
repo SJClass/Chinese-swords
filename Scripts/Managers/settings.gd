@@ -9,7 +9,7 @@ extends Node
 ##   Settings.shake_factor()                   # 0..1, for every screen shake
 ##
 ## What each value drives:
-##   audio/*         bus volumes Master / Music / SFX / UI (SFX and UI are created here;
+##   audio/*         bus volumes Master / Music / SFX / UI / Voice (SFX, UI and Voice are created here;
 ##                   every player still on "Master" when it enters the tree moves to
 ##                   "SFX"), mute while the app is in the background, music during
 ##                   battles (BackgroundMusic), the star-lost warning (CapturedPanel)
@@ -28,6 +28,7 @@ const PATH := "user://settings.cfg"
 const BUS_SFX := &"SFX"
 const BUS_UI := &"UI"
 const BUS_MUSIC := &"Music"
+const BUS_VOICE := &"Voice"
 
 ## Key -> default. Ints for sliders (0..100) and choices (option index), bools for toggles.
 const DEFAULTS := {
@@ -35,6 +36,7 @@ const DEFAULTS := {
 	"audio/music": 100,
 	"audio/sfx": 100,
 	"audio/ui": 100,
+	"audio/voice": 100,
 	"audio/mute_in_background": true,
 	"audio/battle_music": false,
 	"audio/star_warning": true,
@@ -80,6 +82,7 @@ func _ready() -> void:
 	_load()
 	_ensure_bus(BUS_SFX)
 	_ensure_bus(BUS_UI)
+	_ensure_bus(BUS_VOICE)
 	get_tree().node_added.connect(_on_node_added)
 	_apply_audio()
 	_apply_display()
@@ -169,6 +172,7 @@ func _apply_audio() -> void:
 	_set_bus_volume(BUS_MUSIC, get_value("audio/music"))
 	_set_bus_volume(BUS_SFX, get_value("audio/sfx"))
 	_set_bus_volume(BUS_UI, get_value("audio/ui"))
+	_set_bus_volume(BUS_VOICE, get_value("audio/voice"))
 
 
 func _set_bus_volume(bus_name: StringName, percent: Variant) -> void:

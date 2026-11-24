@@ -832,6 +832,11 @@ func _setup_battle_hud() -> void:
 		if int(director.get("current_wave")) >= 0:
 			_announce_wave.call_deferred(int(director.get("current_wave")))
 	_setup_next_wave_button(director)
+	# Radio callouts (BattleVoice): waves, aircraft, HQ hits, kills, victory / defeat.
+	var voice := BattleVoice.new()
+	voice.name = "BattleVoice"
+	add_child(voice)
+	voice.watch(war_scene, _placement_manager())
 	var tint := HealthBarTint.new()
 	tint.name = "HealthBarTint"
 	add_child(tint)

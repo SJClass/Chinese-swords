@@ -369,6 +369,13 @@ title = "Sound effects"
 description = "Weapons, explosions and vehicles."
 setting_key = "audio/sfx"
 
+[node name="Row_Voice" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 1
+title = "Radio voice"
+description = "Battle radio callouts. 0 turns them off."
+setting_key = "audio/voice"
+
 [node name="Row_Ui" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Audio" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 1
