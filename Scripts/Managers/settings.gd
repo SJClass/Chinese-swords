@@ -55,6 +55,8 @@ const DEFAULTS := {
 	"gameplay/battle_speed": 0,      # BATTLE_SPEEDS index: what every battle starts at
 	"gameplay/difficulty": 1,        # Difficulty.Mode: Recruit, Soldier, Veteran
 	"gameplay/difficulty_asked": false,  # the first-launch "New to tower defence?" answered
+	"gameplay/tutorial": true,       # training in missions 1-1 and 1-2 (TutorialDirector)
+	"gameplay/tutorial_seen": 0,     # bit per training order already shown
 	"gameplay/intro_random": true,   # the splash plays one of its intro videos at random
 	"gameplay/intro_video": 1,       # with random off: Intro video one, Intro video two (splash.gd INTROS)
 	"accessibility/reduce_flashing": false,
@@ -63,7 +65,7 @@ const DEFAULTS := {
 	"accessibility/result_speed": 1,  # Normal, Fast, Skip
 }
 ## Kept by reset_section: not a preference (the first-launch question stays answered).
-const KEEP_ON_RESET: Array[String] = ["gameplay/difficulty_asked"]
+const KEEP_ON_RESET: Array[String] = ["gameplay/difficulty_asked", "gameplay/tutorial_seen"]
 const RESOLUTIONS: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i.ZERO]
 const FRAME_LIMITS: Array[int] = [30, 60, 120, 0]
 const QUALITY_PARTICLES: Array[float] = [0.5, 0.75, 1.0]
@@ -158,6 +160,9 @@ static func is_desktop() -> bool:
 # --- Applying ----------------------------------------------------------------------
 
 func _apply(key: String) -> void:
+	# Training switched back on: every order shows again.
+	if key == "gameplay/tutorial" and bool(get_value(key)):
+		set_value("gameplay/tutorial_seen", 0)
 	var section := key.get_slice("/", 0)
 	if section == "audio":
 		_apply_audio()

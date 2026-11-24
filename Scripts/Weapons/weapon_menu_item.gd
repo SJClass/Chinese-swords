@@ -36,6 +36,8 @@ signal weapon_placement_invalid(weapon_data: WeaponData, reason: String)
 signal placement_cancel_requested(weapon_data: WeaponData)
 ## Pressed while the defender budget doesn't cover health_cost (the HUD flashes the budget).
 signal unaffordable_pressed(weapon_data: WeaponData, cost: float)
+## Pressed while still preparing (nothing happens; the training explains it).
+signal preparing_pressed(weapon_data: WeaponData)
 
 enum WeaponState { LOCKED, PREPARING, READY, SELECTED, PLACING, WAITING }
 
@@ -304,6 +306,8 @@ func _gui_input(event: InputEvent) -> void:
 	if state == WeaponState.PLACING:
 		placement_cancel_requested.emit(weapon_data)
 		return
+	if state == WeaponState.PREPARING:
+		preparing_pressed.emit(weapon_data)
 	if not _affordable and (state == WeaponState.READY or state == WeaponState.WAITING):
 		_shake()
 		unaffordable_pressed.emit(weapon_data, health_cost)

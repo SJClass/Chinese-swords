@@ -501,6 +501,8 @@ func _ask_difficulty_once() -> void:
 		question.answered.connect(func(new_player: bool) -> void:
 			Settings.set_value(Difficulty.SETTING_ASKED, true)
 			_set_difficulty(Difficulty.Mode.RECRUIT if new_player else Difficulty.Mode.SOLDIER)
+			# Players who have played tower defence before skip the training.
+			Settings.set_value("gameplay/tutorial", new_player)
 			Settings.save())
 		add_child(question)
 

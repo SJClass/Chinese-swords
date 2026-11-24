@@ -160,6 +160,13 @@ func begin() -> void:
 		start_wave(0)
 
 
+## Freezes (true) or resumes the running countdown (deployment or gap). The
+## training in mission 1-1 holds the deployment until the first gun is placed.
+func hold_countdown(hold: bool) -> void:
+	if _gap_timer:
+		_gap_timer.paused = hold
+
+
 ## Counts down to the next wave on _gap_timer (its timeout starts current_wave + 1).
 func _start_countdown(kind: String, seconds: float) -> void:
 	_countdown_kind = kind

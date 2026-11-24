@@ -30,6 +30,9 @@ signal destroyed_enemy_health_changed(total: float)
 signal game_finished(won: bool)
 ## The player sent the next wave early and was paid `amount` Supply for it.
 signal early_wave_bonus(amount: float)
+## A ground enemy got past the defences (walked off the far edge): it is removed,
+## pays nothing and did `damage` to the HQ.
+signal enemy_escaped(enemy: Node, damage: float)
 
 const ENEMY_GROUP := &"player"
 ## Safety-net scan interval (seconds). Events check immediately as well.
@@ -87,6 +90,12 @@ var base_sector_max_damage := 0.0
 ## Seconds of countdown that must be skipped for the full bonus (the deployment phase
 ## is this long, so starting wave 1 at once pays all of it; an 8 s gap pays 40%).
 @export_range(1.0, 120.0, 1.0, "suffix:s") var early_wave_bonus_full_seconds := 20.0
+
+## A ground enemy that walks off the far edge damages the HQ by its own weapon
+## damage (its firingDamage, as the difficulty mode set it) times this.
+@export_range(0.0, 50.0, 0.5) var escape_damage_shots := 3.0
+## Least HQ damage for an escaped enemy (for units with little or no weapon damage).
+@export_range(0.0, 1000.0, 1.0) var escape_damage_min := 5.0
 
 ## Runs the selected mission's waves (GameLevels.json); the only source of enemies.
 var wave_director: Node
@@ -272,6 +281,34 @@ func _on_enemy_destroyed(enemy: Variant) -> void:
 	if is_instance_valid(enemy) and is_inside_tree():
 		wave_director.on_enemy_destroyed(enemy.get_instance_id())
 	_queue_evaluation()
+
+
+## A ground enemy reached the far edge of the battlefield (it used to wrap round to
+## the start): it damages the HQ, earns nothing and is removed (its wave counts it
+## through _on_enemy_tree_exited). Aircraft keep wrapping and never come here.
+## Called by the enemy itself (EnemyEscape.escape); safe to call more than once.
+func on_enemy_escaped(enemy: Node) -> void:
+	if not is_instance_valid(enemy) or enemy.has_meta(&"escaped") or game_result != GameResult.NONE:
+		return
+	enemy.set_meta(&"escaped", true)
+	var damage := escape_damage_for(enemy)
+	_log("Escaped: %s, HQ damage %.0f" % [enemy.name, damage])
+	if sector and sector.has_method("take_damage") and damage > 0.0:
+		sector.take_damage(damage, enemy)
+	enemy_escaped.emit(enemy, damage)
+	enemy.queue_free()
+	_queue_evaluation()
+
+
+## HQ damage of `enemy` getting through: its weapon damage x escape_damage_shots, at
+## least escape_damage_min.
+func escape_damage_for(enemy: Node) -> float:
+	var weapon := 0.0
+	var fields: Dictionary = UnitStats.FIELDS.get(enemy.scene_file_path.get_file(), {})
+	var property: String = fields.get("damage", "")
+	if property != "" and property in enemy:
+		weapon = float(enemy.get(property))
+	return maxf(weapon * escape_damage_shots, escape_damage_min)
 
 
 ## Left the battlefield (freed, or removed without dying): counted once as well.

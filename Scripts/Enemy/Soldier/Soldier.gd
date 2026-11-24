@@ -641,6 +641,10 @@ func _play_footstep() -> void:
 
 
 func _wrap_around_screen(forward: Vector2) -> void:
+	# Off the far (right) edge: it got past the defences (EnemyEscape), no wrap.
+	if forward.x > 0.0 and global_position.x > _bounds.end.x:
+		EnemyEscape.escape(self)
+		return
 	var rect := _bounds
 	var pos := global_position
 

@@ -837,6 +837,13 @@ func _setup_battle_hud() -> void:
 	voice.name = "BattleVoice"
 	add_child(voice)
 	voice.watch(war_scene, _placement_manager())
+	# Training in missions 1-1 and 1-2 (TutorialDirector); frees itself elsewhere.
+	var training := TutorialDirector.new()
+	training.name = "TutorialDirector"
+	var screen_layer := get_node_or_null(^"Screen") as CanvasLayer
+	training.layer = screen_layer.layer if screen_layer else 5
+	add_child(training)
+	training.watch(self, war_scene, _placement_manager())
 	# Only the nearest few engine / rotor loops are heard (EngineLoopLimiter).
 	var engines := EngineLoopLimiter.new()
 	engines.name = "EngineLoopLimiter"
