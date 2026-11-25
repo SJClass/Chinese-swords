@@ -28,12 +28,15 @@ extends Node2D
 ## edge. The decoration layers (blocks, vehicles) stay as designed.
 ##
 ## Which ground shows:
-##   - in the editor and by default: `tile_map` (Inspector → Layers), background_GreenMud;
-##   - at runtime, with `follow_player_setting` on: the player's choice on the Settings
-##     screen (Settings "display/tile_map", an index into TILE_MAPS), live;
-##   - set_tile_map("background_desert") from another script takes over from the
-##     setting (the battle and the mission map pass the Stage's "TileMap" from
-##     GameLevels.json); set_tile_map("") gives it back.
+##   - in the editor, and wherever nothing else decides: `tile_map` (Inspector →
+##     Layers), background_GreenMud;
+##   - set_tile_map("background_desert") from another script: that ground (the battle
+##     and the mission map pass the Stage's "TileMap" from GameLevels.json);
+##     set_tile_map("") takes it back;
+##   - at runtime, with `follow_player_setting` on, the Settings screen decides between
+##     the two (Settings "display/tile_map_mode"): BY STAGE = as above, DEFAULT = the one
+##     ground the player picked ("display/tile_map", an index into TILE_MAPS) on every
+##     screen and in every battle, whatever the Stage names. Both apply live.
 ## The decoration layers can be shown or hidden per instance (Inspector → Layers).
 
 const LAYER_GREEN_MUD := "background_GreenMud"
@@ -54,6 +57,10 @@ const TILE_MAPS: Array[String] = [LAYER_GREEN_MUD, LAYER_YELLOW_LAWN_MUD,
 		LAYER_YELLOW_LAWN_ROCKS, LAYER_DESERT, LAYER_SNOW, LAYER_PLAIN]
 const DEFAULT_TILE_MAP := LAYER_GREEN_MUD
 const SETTING_KEY := "display/tile_map"
+## Settings choice: where the ground comes from.
+const MODE_KEY := "display/tile_map_mode"
+const MODE_BY_STAGE := 0
+const MODE_DEFAULT := 1
 ## The plain ground's only tile.
 const PLAIN_TILE := Vector2i.ZERO
 
@@ -66,15 +73,15 @@ const ATLAS_SOURCE := 0
 const CALIBRATION_SIZE := 96
 
 @export_group("Layers")
-## The ground shown (one of TILE_MAPS). At runtime the player's setting or a Stage's
-## "TileMap" can replace it (see follow_player_setting and set_tile_map()).
+## The ground shown (one of TILE_MAPS). At runtime a Stage's "TileMap" or the player's
+## own ground can replace it (see set_tile_map() and follow_player_setting).
 @export_enum("background_GreenMud", "background_yellowishGreenlawn_Mud", "Background_green_lawn_withrocks",
 		"background_desert", "background_snow", "Background_plain") var tile_map: String = DEFAULT_TILE_MAP:
 	set(value):
 		tile_map = value if value in TILE_MAPS else DEFAULT_TILE_MAP
 		_apply_layer_visibility()
-## At runtime, show the ground the player chose on the Settings screen (and change with
-## it). Off: `tile_map` above stays, unless a script calls set_tile_map().
+## At runtime, obey the Settings screen: with "Default" chosen there, show the player's
+## ground instead of anything else. Off: only `tile_map` above and set_tile_map() count.
 @export var follow_player_setting := true
 ## Shows the `blocks` layer.
 @export var show_blocks := true:
@@ -102,8 +109,10 @@ var _noise: FastNoiseLite
 var _threshold := 0.0
 ## `tile_map` as set in the Inspector (what shows when nothing else decides).
 var _own_tile_map := DEFAULT_TILE_MAP
-## A script chose the ground (set_tile_map): the player's setting no longer applies.
-var _held := false
+## The ground a script asked for (set_tile_map), "" = none.
+var _stage_tile_map := ""
+## _ready has read the Inspector's `tile_map` (requests made earlier wait for it).
+var _started := false
 
 
 func _ready() -> void:
@@ -113,26 +122,26 @@ func _ready() -> void:
 	if Engine.is_editor_hint() or background == null:
 		return
 	_own_tile_map = tile_map
+	_started = true
 	var settings := get_node_or_null("/root/Settings")
 	if settings and settings.has_signal("changed"):
 		settings.connect("changed", _on_setting_changed)
-	if not _held:
-		tile_map = _fallback_tile_map()
+	_refresh_tile_map()
 	get_viewport().size_changed.connect(_fill.call_deferred)
 	_fill.call_deferred()
 
 
-## Shows the ground named `map_name` (a TILE_MAPS name; capitals don't matter) and
-## keeps it whatever the player's setting is. "" or an unknown name (warned about)
-## hands the choice back: the player's setting, or this node's own `tile_map`.
+## Asks for the ground named `map_name` (a TILE_MAPS name; capitals don't matter), e.g.
+## a Stage's "TileMap". It shows unless the player chose "Default" on the Settings
+## screen. "" or an unknown name (warned about) takes the request back.
 ## Returns true when `map_name` was a known ground.
 func set_tile_map(map_name: String) -> bool:
 	var found := find_tile_map(map_name)
 	if found == "" and map_name.strip_edges() != "":
 		push_warning("CommonBgTiles: unknown tile map \"%s\"; use one of: %s." % [map_name, ", ".join(TILE_MAPS)])
-	_held = found != ""
-	tile_map = found if _held else _fallback_tile_map()
-	return _held
+	_stage_tile_map = found
+	_refresh_tile_map()
+	return found != ""
 
 
 ## The TILE_MAPS name matching `map_name` without regard to capitals, or "".
@@ -144,25 +153,41 @@ static func find_tile_map(map_name: String) -> String:
 	return ""
 
 
-## The ground the player chose on the Settings screen (the default without Settings).
+## The ground the player picked on the Settings screen (the first one without Settings).
 func player_tile_map() -> String:
-	var settings := get_node_or_null("/root/Settings") if is_inside_tree() else null
-	if settings == null or not settings.has_method("get_value"):
-		return DEFAULT_TILE_MAP
-	var index: Variant = settings.call("get_value", SETTING_KEY)
+	var index: Variant = _setting(SETTING_KEY)
 	if not (index is int or index is float):
 		return DEFAULT_TILE_MAP
 	return TILE_MAPS[clampi(int(index), 0, TILE_MAPS.size() - 1)]
 
 
-## What shows when no script holds a ground.
-func _fallback_tile_map() -> String:
-	return player_tile_map() if follow_player_setting else _own_tile_map
+## True when the player chose "Default" (one ground everywhere) on the Settings screen.
+func uses_player_tile_map() -> bool:
+	var mode: Variant = _setting(MODE_KEY)
+	return follow_player_setting and (mode is int or mode is float) and int(mode) == MODE_DEFAULT
+
+
+func _setting(key: String) -> Variant:
+	var settings := get_node_or_null("/root/Settings") if is_inside_tree() else null
+	return settings.call("get_value", key) if settings and settings.has_method("get_value") else null
+
+
+## Shows what the rules above give: the player's ground ("Default"), else the ground a
+## script asked for, else this node's own.
+func _refresh_tile_map() -> void:
+	if Engine.is_editor_hint() or not _started:
+		return
+	if uses_player_tile_map():
+		tile_map = player_tile_map()
+	elif _stage_tile_map != "":
+		tile_map = _stage_tile_map
+	else:
+		tile_map = _own_tile_map
 
 
 func _on_setting_changed(key: String, _value: Variant) -> void:
-	if key == SETTING_KEY and not _held and follow_player_setting:
-		tile_map = player_tile_map()
+	if key == SETTING_KEY or key == MODE_KEY:
+		_refresh_tile_map()
 
 
 ## Shows the chosen ground only, and applies the decoration toggles (once the scene's

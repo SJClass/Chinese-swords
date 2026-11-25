@@ -75,7 +75,8 @@ const MAX_STARS := 3
 const KEY_STARS_TO_UNLOCK := "StarsToUnlock"
 ## Optional, on a Level (stage): the ground of its battles, a tile map layer of
 ## CommonBGTiles.tscn by node name ("background_desert", "Background_plain", …). Without
-## it the player's default ground (Settings "display/tile_map") is used.
+## it the scene's own ground (background_GreenMud) is used. A player who chose "Default"
+## for the ground on the Settings screen sees their own ground instead.
 const KEY_TILE_MAP := "TileMap"
 const DEFAULT_STARS_TO_UNLOCK := 35
 
@@ -374,7 +375,7 @@ func _normalize_level(source: Dictionary, where: String) -> Dictionary:
 			level.stars_to_unlock = int(wanted)
 		else:
 			warnings.append("%s: %s should be a number >= 0, found %s; the default %d is used." % [where, KEY_STARS_TO_UNLOCK, JSON.stringify(wanted), DEFAULT_STARS_TO_UNLOCK])
-	# Optional, never blocks the stage: "" = not set (the player's default ground).
+	# Optional, never blocks the stage: "" = not set (the ground scene's own default).
 	level.tile_map = ""
 	if source.has(KEY_TILE_MAP):
 		var map_name: Variant = source[KEY_TILE_MAP]

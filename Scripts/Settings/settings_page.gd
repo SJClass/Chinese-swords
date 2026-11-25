@@ -28,6 +28,10 @@ const SECTIONS := {"Audio": "audio", "Display": "display", "Gameplay": "gameplay
 ## Settings key. While the toggle is ON the row is dimmed and can't be changed.
 const LOCKED_WHILE_ON := {"Page_Gameplay/Row_IntroVideo": "gameplay/intro_random"}
 
+## Rows shown only while a choice has one value: row (under Pages) -> [Settings key,
+## value]. The ground list shows once "Default" is chosen for the ground.
+const SHOWN_WHILE := {"Page_Display/Row_TileMap": ["display/tile_map_mode", 1]}
+
 var is_overlay := false
 var current_tab := "Audio"
 var _reset_armed := false
@@ -105,13 +109,21 @@ func _reset_tab() -> void:
 		row.call("refresh")
 
 
-## Locks / unlocks the rows of LOCKED_WHILE_ON to match their toggles.
+## Locks / unlocks the rows of LOCKED_WHILE_ON to match their toggles, and shows /
+## hides the rows of SHOWN_WHILE to match their choices.
 func _update_locks() -> void:
 	var settings := get_node_or_null(^"/root/Settings")
 	for path: String in LOCKED_WHILE_ON:
 		var row := pages.get_node_or_null(path)
 		if row and settings:
 			row.set("locked", bool(settings.call("get_value", LOCKED_WHILE_ON[path])))
+	for path: String in SHOWN_WHILE:
+		var row := pages.get_node_or_null(path) as CanvasItem
+		if row and settings:
+			var was := row.visible
+			row.visible = settings.call("get_value", SHOWN_WHILE[path][0]) == SHOWN_WHILE[path][1]
+			if row.visible and not was:
+				row.call("refresh")
 
 
 # --- DATA tab ----------------------------------------------------------------------

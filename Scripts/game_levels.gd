@@ -266,8 +266,8 @@ func select_stage(index: int) -> void:
 	populate_sub_levels(index, stage)
 
 
-## The page's ground follows the selected Stage: its "TileMap" (GameLevels.json), or
-## the player's default ground when the Stage names none.
+## The page's ground follows the selected Stage's "TileMap" (GameLevels.json), unless
+## the player chose "Default" for the ground on the Settings screen.
 func _show_stage_ground(stage: Dictionary) -> void:
 	var ground := get_node_or_null("Content/CommonBgTiles")
 	if ground and ground.has_method("set_tile_map"):
