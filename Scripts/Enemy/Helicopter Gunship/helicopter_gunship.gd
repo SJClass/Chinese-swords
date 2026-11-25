@@ -391,6 +391,10 @@ func _drop_target() -> void:
 	var had := target != null
 	target = null
 	_was_in_firing_range = false
+	# Dropped mid-frame (e.g. on wrapping to the other edge): no longer aiming or
+	# attacking, so nothing later in the frame fires at a target that is gone.
+	if state == State.AIMING or state == State.ATTACKING:
+		state = State.FLYING
 	if had:
 		target_lost.emit()
 
@@ -455,7 +459,7 @@ func _gun_aim_error(gun: Sprite2D) -> float:
 ## The guns fire one after the other while the target is in firing range; a gun
 ## that isn't pointing at it yet skips its turn.
 func _update_firing(delta: float) -> void:
-	if state != State.ATTACKING or guns.is_empty() or projectile_scene == null:
+	if state != State.ATTACKING or not is_instance_valid(target) or guns.is_empty() or projectile_scene == null:
 		_fire_timer = 0.0
 		return
 	_fire_timer -= delta
