@@ -127,6 +127,24 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
 
+[sub_resource type="LabelSettings" id="LS_button_next"]
+font = ExtResource("2_font")
+font_size = 42
+font_color = Color(0.1098, 0.0902, 0.0392, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button_next"]
+content_margin_left = 40.0
+content_margin_top = 8.0
+content_margin_right = 40.0
+content_margin_bottom = 8.0
+bg_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+skew = Vector2(0.25, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9529, 0.8392, 0.4196, 1)
+
 [sub_resource type="Gradient" id="Gradient_dot"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
@@ -623,6 +641,17 @@ mouse_filter = 0
 theme_override_styles/normal = SubResource("SB_button")
 text = "BACK"
 label_settings = SubResource("LS_button")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_next" type="Label" parent="Column/ButtonsSlot/Buttons"]
+custom_minimum_size = Vector2(380, 96)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 0
+theme_override_styles/normal = SubResource("SB_button_next")
+text = "NEXT ›"
+label_settings = SubResource("LS_button_next")
 horizontal_alignment = 1
 vertical_alignment = 1
 

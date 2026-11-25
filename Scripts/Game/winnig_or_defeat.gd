@@ -1,7 +1,9 @@
 extends Control
 ## End-of-mission screen (WinnigOrDefeat.tscn): a military style VICTORY or DEFEAT
 ## sequence over the frozen battlefield. game.gd calls play(won, stats) when WarScene
-## reports game_finished; Restart / Back emit restart_pressed / back_pressed.
+## reports game_finished; Restart / Back / Next emit restart_pressed / back_pressed /
+## next_pressed. Next shows only on a victory with has_next set (game.gd sets it when
+## the following mission can be played).
 ##
 ## Every element is a node of the scene, laid out in the editor (all visible there in
 ## their final state); this script only colours and animates them:
@@ -12,7 +14,7 @@ extends Control
 ##     TitleSlot   Title: one LetterSlot/Letter per character, made from the template
 ##     Subtitle    types out              StampSlot/Stamp   rubber stamp slams in
 ##     Stats       four debrief values, count up
-##     ButtonsSlot/Buttons  Label_restart, Label_back
+##     ButtonsSlot/Buttons  Label_restart, Label_back, Label_next
 ##   Loops   Embers + ConfettiRain (victory), Smoke + Ash (defeat), running all along
 ##   Bursts  templates Sparks / Confetti / StampDust, copied for every burst
 ##   Flash   red alarm flashes (defeat)
@@ -27,10 +29,11 @@ extends Control
 ## the three stars slam in dark).
 ##
 ## Run the scene on its own (F6) to preview it: it plays a sample victory; Restart
-## replays the victory, Back plays the defeat.
+## and Next replay the victory, Back plays the defeat.
 
 signal restart_pressed
 signal back_pressed
+signal next_pressed
 
 @export_group("Texts")
 @export var victory_title := "VICTORY"
@@ -115,6 +118,10 @@ signal back_pressed
 @onready var buttons: HBoxContainer = $Column/ButtonsSlot/Buttons
 @onready var label_restart: Label = $Column/ButtonsSlot/Buttons/Label_restart
 @onready var label_back: Label = $Column/ButtonsSlot/Buttons/Label_back
+@onready var label_next: Label = $Column/ButtonsSlot/Buttons/Label_next
+
+## Set before play(): NEXT shows on a victory only when there is a mission to go on to.
+var has_next := false
 @onready var embers: CPUParticles2D = $Loops/Embers
 @onready var confetti_rain: CPUParticles2D = $Loops/ConfettiRain
 @onready var smoke: CPUParticles2D = $Loops/Smoke
@@ -148,6 +155,7 @@ func _ready() -> void:
 		template.emitting = false
 	_make_button(label_restart, restart_pressed)
 	_make_button(label_back, back_pressed)
+	_make_button(label_next, next_pressed)
 	resized.connect(_layout_loops)
 	_reset()
 	if get_tree().current_scene == self:
@@ -271,6 +279,7 @@ func _show_stats(stats: Dictionary, captured: float) -> void:
 
 
 func _show_buttons() -> void:
+	label_next.visible = won and has_next
 	buttons.visible = true
 	buttons.position.y = 20.0
 	var tween := _tween().set_parallel()
@@ -368,6 +377,7 @@ func _reset() -> void:
 	stats_box.modulate.a = 0.0
 	buttons.visible = false
 	buttons.modulate.a = 0.0
+	label_next.visible = false
 	title_box.position = Vector2.ZERO
 	title_box.modulate.a = 1.0
 	if _title_settings:
@@ -559,6 +569,8 @@ const PREVIEW_STATS := {"enemies_destroyed": 48, "defenders_deployed": 9, "defen
 
 
 func _start_preview() -> void:
+	has_next = true
 	restart_pressed.connect(func() -> void: play(true, PREVIEW_STATS))
+	next_pressed.connect(func() -> void: play(true, PREVIEW_STATS))
 	back_pressed.connect(func() -> void: play(false, {"enemies_destroyed": 31, "defenders_deployed": 7, "defenders_lost": 7, "ground_captured": 0.68}))
 	play(true, PREVIEW_STATS)

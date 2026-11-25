@@ -138,6 +138,8 @@ func _ready() -> void:
 	if result_screen:
 		result_screen.connect("restart_pressed", _on_restart_pressed)
 		result_screen.connect("back_pressed", _on_back_pressed)
+		if result_screen.has_signal("next_pressed"):
+			result_screen.connect("next_pressed", _on_next_pressed)
 	else:
 		push_warning("Game: result_screen (WinnigOrDefeat) is not set; the result has no Restart / Back.")
 	_track_defenders()
@@ -391,6 +393,8 @@ func show_game_result() -> void:
 	if game_winning and result_screen and result_screen.has_method("stars_for"):
 		stats["stars"] = int(result_screen.call("stars_for", float(stats.ground_captured)))
 		_save_victory_result(stats)
+	if result_screen and "has_next" in result_screen:
+		result_screen.set("has_next", game_winning and not next_mission().is_empty())
 	if result_screen:
 		result_screen.call("play", game_winning, stats)
 	_play_result_sound()
@@ -1103,6 +1107,41 @@ func _on_restart_pressed() -> void:
 func _on_back_pressed() -> void:
 	if SceneManager.can_go_back():
 		SceneManager.go_back()
+
+
+const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
+
+
+## NEXT (victory): the following mission becomes the active one and its Weapon
+## Selector opens in the game's place, so the selector's Back leads to the mission map.
+func _on_next_pressed() -> void:
+	if SceneManager.is_transitioning:
+		return
+	var next := next_mission()
+	if next.is_empty():
+		return
+	GameLevelData.set_active_sub_level(int(next.level_id), int(next.sub_level_id))
+	SceneManager.replace_scene(WEAPON_SELECTOR_SCENE)
+
+
+## The mission right after this one in GameLevels.json order (the next of the stage,
+## else the first of the next stage) as {level_id, sub_level_id}, or {} when there is
+## none, it isn't valid or its stage is still locked (star gate).
+func next_mission() -> Dictionary:
+	var director: Node = war_scene.get("wave_director") if war_scene else null
+	if director == null:
+		return {}
+	var data := GameLevelData.get_shared()
+	var found := false
+	for stage in data.levels.size():
+		var level: Dictionary = data.levels[stage]
+		for sub in level.get("sub_levels", []):
+			if found:
+				if not sub.get("valid", true) or not data.is_stage_unlocked(stage):
+					return {}
+				return {"level_id": int(level.id), "sub_level_id": int(sub.id)}
+			found = int(level.id) == int(director.level_id) and int(sub.id) == int(director.sub_level_id)
+	return {}
 
 
 # --- HUD frame -------------------------------------------------------------------
