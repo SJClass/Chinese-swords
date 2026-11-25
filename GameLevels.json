@@ -8,6 +8,7 @@
 			"LevelId": 1000,
 			"LevelName": "BOOT CAMP",
 			"levelIcon": "stage_01_bootcamp.png",
+			"TileMap":"background_desert",
 			"SubLevel": [
 				{
 					"totalEneny": 30,
@@ -1665,6 +1666,7 @@
 			"LevelId": 2000,
 			"LevelName": "DUSTLINE",
 			"levelIcon": "stage_02_dustline.png",
+			"TileMap":"background_snow",
 			"SubLevel": [
 				{
 					"totalEneny": 105,
@@ -4597,6 +4599,7 @@
 			"LevelId": 3000,
 			"LevelName": "IRONWOOD",
 			"levelIcon": "stage_03_ironwood.png",
+			"TileMap":"background_GreenMud",
 			"SubLevel": [
 				{
 					"totalEneny": 130,
@@ -8964,6 +8967,7 @@
 			"LevelId": 4000,
 			"LevelName": "FROSTPASS",
 			"levelIcon": "stage_04_frostpass.png",
+			"TileMap":"background_yellowishGreenlawn_Mud",
 			"SubLevel": [
 				{
 					"totalEneny": 129,
@@ -14961,6 +14965,7 @@
 			"LevelId": 5000,
 			"LevelName": "LAST STAND",
 			"levelIcon": "stage_05_last_stand.png",
+			"TileMap":"Background_green_lawn_withrocks",
 			"SubLevel": [
 				{
 					"totalEneny": 183,
