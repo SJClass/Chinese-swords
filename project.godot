@@ -26,6 +26,7 @@ Settings="*res://Scripts/Managers/settings.gd"
 WebQuality="*res://Scripts/Platform/web_quality.gd"
 SceneManager="*res://Scripts/global_scene_manager.gd"
 GameManager="*res://Scripts/Managers/GameManager.gd"
+Ads="*res://Scripts/Platform/ads.gd"
 
 [display]
 
@@ -38,7 +39,7 @@ window/dpi/allow_hidpi.web=false
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/finalwar_web_export/plugin.cfg")
+enabled=PackedStringArray("res://addons/admob/plugin.cfg", "res://addons/finalwar_web_export/plugin.cfg")
 
 [gui]
 

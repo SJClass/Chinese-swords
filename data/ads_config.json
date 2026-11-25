@@ -1,0 +1,14 @@
+{
+  "_note": "Ad unit IDs for Ads (Scripts/Platform/ads.gd). These are Google's public TEST units: swap in your own from the AdMob console before release. The app IDs live in Project Settings > admob/android/app_id and admob/ios/app_id (the AdMob plugin writes them into the manifest / Info.plist; they default to Google's test app IDs).",
+  "enabled": true,
+  "android": {
+    "rewarded": "ca-app-pub-3940256099942544/5224354917",
+    "interstitial": "ca-app-pub-3940256099942544/1033173712"
+  },
+  "ios": {
+    "rewarded": "ca-app-pub-3940256099942544/1712485313",
+    "interstitial": "ca-app-pub-3940256099942544/4411468910"
+  },
+  "rewarded_supply_bonus": 0.25,
+  "interstitial_every_missions": 3
+}

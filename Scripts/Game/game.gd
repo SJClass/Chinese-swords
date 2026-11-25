@@ -154,6 +154,8 @@ func _ready() -> void:
 		result_screen.connect("back_pressed", _on_back_pressed)
 		if result_screen.has_signal("next_pressed"):
 			result_screen.connect("next_pressed", _on_next_pressed)
+		if result_screen.has_signal("rewarded_pressed"):
+			result_screen.connect("rewarded_pressed", _on_rewarded_pressed)
 	else:
 		push_warning("Game: result_screen (WinnigOrDefeat) is not set; the result has no Restart / Back.")
 	_track_defenders()
@@ -409,6 +411,11 @@ func show_game_result() -> void:
 		_save_victory_result(stats)
 	if result_screen and "has_next" in result_screen:
 		result_screen.set("has_next", game_winning and not next_mission().is_empty())
+	var ads := _ads()
+	if ads:
+		ads.call("mission_finished")
+	if result_screen and "has_rewarded" in result_screen:
+		result_screen.set("has_rewarded", not game_winning and ads != null and bool(ads.call("is_rewarded_ready")))
 	if result_screen:
 		result_screen.call("play", game_winning, stats)
 	_play_result_sound()
@@ -1115,12 +1122,47 @@ func _hide_pause_panel() -> void:
 # --- Result panel --------------------------------------------------------------
 
 func _on_restart_pressed() -> void:
-	SceneManager.restart_current_scene()
+	_leave_result(SceneManager.restart_current_scene)
 
 
 func _on_back_pressed() -> void:
 	if SceneManager.can_go_back():
-		SceneManager.go_back()
+		_leave_result(SceneManager.go_back)
+
+
+## The Ads autoload, or null (not in the project).
+func _ads() -> Node:
+	return get_node_or_null("/root/Ads")
+
+
+## Leaving the result screen: Ads may show an interstitial first (when one is due),
+## then `go` runs. Only one press counts.
+var _leaving := false
+
+func _leave_result(go: Callable) -> void:
+	if _leaving or SceneManager.is_transitioning:
+		return
+	_leaving = true
+	var ads := _ads()
+	if ads:
+		ads.call("maybe_show_interstitial", go)
+	else:
+		go.call()
+
+
+## RETRY +25% (defeat): a rewarded ad; once earned, this mission restarts with the
+## bonus Supply (Ads.take_supply_bonus, applied by WarScene). Closed early: nothing.
+func _on_rewarded_pressed() -> void:
+	var ads := _ads()
+	if _leaving or ads == null:
+		return
+	ads.call("show_rewarded", func() -> void: ads.call("grant_supply_bonus"),
+		func(earned: bool) -> void:
+			if earned:
+				_leaving = true
+				SceneManager.restart_current_scene()
+			elif result_screen and "has_rewarded" in result_screen:
+				result_screen.get("label_rewarded").visible = bool(ads.call("is_rewarded_ready")))
 
 
 const WEAPON_SELECTOR_SCENE := "res://scenes/WeaponSelector/WeaponSelector.tscn"
@@ -1134,8 +1176,9 @@ func _on_next_pressed() -> void:
 	var next := next_mission()
 	if next.is_empty():
 		return
-	GameLevelData.set_active_sub_level(int(next.level_id), int(next.sub_level_id))
-	SceneManager.replace_scene(WEAPON_SELECTOR_SCENE)
+	_leave_result(func() -> void:
+		GameLevelData.set_active_sub_level(int(next.level_id), int(next.sub_level_id))
+		SceneManager.replace_scene(WEAPON_SELECTOR_SCENE))
 
 
 ## The mission right after this one in GameLevels.json order (the next of the stage,

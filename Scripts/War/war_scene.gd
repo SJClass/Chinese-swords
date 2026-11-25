@@ -188,6 +188,10 @@ func load_selected_sublevel() -> int:
 	var sub: Dictionary = mission.get("sub_level", {})
 	var from_json: float = float(sub.get("starting_budget", -1.0))
 	starting_budget = Difficulty.supply((from_json if from_json >= 0.0 else default_starting_budget) + float(sub.get("bonus", 0.0)))
+	# A rewarded retry (Ads) adds its share once, on top of everything else.
+	var ads := get_node_or_null("/root/Ads")
+	if ads:
+		starting_budget = roundf(starting_budget * (1.0 + float(ads.call("take_supply_bonus"))))
 	# The HQ's damage limit for this mission (SectorMaxDamage; missing = the sector's
 	# default), times the difficulty mode's HQ health.
 	var sector_max := float(sub.get("sector_max_damage", -1.0))

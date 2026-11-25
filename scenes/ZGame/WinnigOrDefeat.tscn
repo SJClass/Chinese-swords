@@ -655,6 +655,18 @@ label_settings = SubResource("LS_button_next")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Label_rewarded" type="Label" parent="Column/ButtonsSlot/Buttons"]
+visible = false
+custom_minimum_size = Vector2(380, 96)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 0
+theme_override_styles/normal = SubResource("SB_button_next")
+text = "RETRY +25% ▶"
+label_settings = SubResource("LS_button_next")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Bursts" type="Node2D" parent="."]
 
 [node name="Sparks" type="CPUParticles2D" parent="Bursts"]

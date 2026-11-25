@@ -67,6 +67,7 @@ const DEFAULTS := {
 	"accessibility/reduce_motion": false,
 	"accessibility/radio_captions": true,  # BattleVoice shows each radio line as text
 	"accessibility/result_speed": 1,  # Normal, Fast, Skip
+	"ads/missions_since_interstitial": 0,  # Ads: finished missions since the last interstitial
 }
 ## Kept by reset_section: not a preference (the first-launch question stays answered).
 const KEEP_ON_RESET: Array[String] = ["gameplay/difficulty_asked", "gameplay/tutorial_seen"]
