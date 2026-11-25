@@ -128,10 +128,23 @@ var _budget_alert_tween: Tween
 var _delta_tween: Tween
 
 
+## The battle's ground: the active Stage's "TileMap" (GameLevels.json Levels[]), or,
+## when the Stage names none, the player's default ground (CommonBgTiles follows the
+## Settings screen by itself).
+func _apply_stage_tile_map() -> void:
+	var ground := get_node_or_null("BattlefieldLayer/CommonBgTiles")
+	if ground == null or not ground.has_method("set_tile_map"):
+		return
+	var mission := GameLevelData.resolve_active_sub_level()
+	var level: Dictionary = mission.level if mission.ok else {}
+	ground.call("set_tile_map", str(level.get("tile_map", "")))
+
+
 func _ready() -> void:
 	_lift_panels_above_battlefield()
 	_keep_hud_in_frame()
 	level_config = GameLevelData.get_active_sub_level()
+	_apply_stage_tile_map()
 	if not level_config.is_empty():
 		print_verbose("Game: mission %s (stage %s), %d waves, %d enemies" % [level_config.id, level_config.level_id, level_config.waves.size(), level_config.total_enemies])
 	result_panel.visible = false

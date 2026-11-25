@@ -73,6 +73,10 @@ const MAX_STARS := 3
 ## Optional, on a Level: the stars the player needs in the PREVIOUS stage before this
 ## stage opens (see is_stage_unlocked). Missing = DEFAULT_STARS_TO_UNLOCK.
 const KEY_STARS_TO_UNLOCK := "StarsToUnlock"
+## Optional, on a Level (stage): the ground of its battles, a tile map layer of
+## CommonBGTiles.tscn by node name ("background_desert", "Background_plain", …). Without
+## it the player's default ground (Settings "display/tile_map") is used.
+const KEY_TILE_MAP := "TileMap"
 const DEFAULT_STARS_TO_UNLOCK := 35
 
 ## Enemy scene file names used in the JSON -> project scene paths (for the game).
@@ -370,6 +374,14 @@ func _normalize_level(source: Dictionary, where: String) -> Dictionary:
 			level.stars_to_unlock = int(wanted)
 		else:
 			warnings.append("%s: %s should be a number >= 0, found %s; the default %d is used." % [where, KEY_STARS_TO_UNLOCK, JSON.stringify(wanted), DEFAULT_STARS_TO_UNLOCK])
+	# Optional, never blocks the stage: "" = not set (the player's default ground).
+	level.tile_map = ""
+	if source.has(KEY_TILE_MAP):
+		var map_name: Variant = source[KEY_TILE_MAP]
+		if map_name is String:
+			level.tile_map = (map_name as String).strip_edges()
+		else:
+			warnings.append("%s: %s should be a tile map name (text), found %s; the default ground is used." % [where, KEY_TILE_MAP, JSON.stringify(map_name)])
 	var subs: Variant = _require(source, KEY_SUB_LEVELS, TYPE_ARRAY, where, level, [])
 	for i in subs.size():
 		var sub_where := "%s, Sub Level %d" % [where, i + 1]

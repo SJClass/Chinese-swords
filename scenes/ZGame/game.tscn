@@ -243,8 +243,6 @@ wave_text_boss = Color(1, 0.5412, 0.4784, 1)
 layer = 0
 
 [node name="CommonBgTiles" parent="BattlefieldLayer" unique_id=628563930 instance=ExtResource("2_poh1g")]
-show_green_mud = false
-show_snow = true
 show_blocks = false
 show_vehicles = false
 

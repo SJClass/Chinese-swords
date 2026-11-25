@@ -262,7 +262,16 @@ func select_stage(index: int) -> void:
 	var stage: Dictionary = level_data.levels[index]
 	if stage_name_label:
 		stage_name_label.text = text_stage_heading % [index + 1, str(stage.name).to_upper() if stage.name != "" else "(UNNAMED)"]
+	_show_stage_ground(stage)
 	populate_sub_levels(index, stage)
+
+
+## The page's ground follows the selected Stage: its "TileMap" (GameLevels.json), or
+## the player's default ground when the Stage names none.
+func _show_stage_ground(stage: Dictionary) -> void:
+	var ground := get_node_or_null("Content/CommonBgTiles")
+	if ground and ground.has_method("set_tile_map"):
+		ground.call("set_tile_map", str(stage.get("tile_map", "")))
 
 
 # --- Sub-levels ----------------------------------------------------------------

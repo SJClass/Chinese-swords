@@ -13,7 +13,9 @@ extends Node
 ##                   every player still on "Master" when it enters the tree moves to
 ##                   "SFX"), mute while the app is in the background, music during
 ##                   battles (BackgroundMusic), the star-lost warning (CapturedPanel)
-##   display/*       battlefield size (BattlefieldLayout, next battle), window mode,
+##   display/*       battlefield size (BattlefieldLayout, next battle), the ground behind
+##                   the menus and in battles of a Stage without its own "TileMap"
+##                   (CommonBgTiles, which listens to `changed`), window mode,
 ##                   resolution, V-Sync, frame limit (desktop only, and
 ##                   only once the player has changed them), particle amounts (quality x
 ##                   particles, for CPU/GPU particles entering the tree), screen shake,
@@ -51,6 +53,7 @@ const DEFAULTS := {
 	"display/captured_tiles": true,
 	"display/track_marks": true,
 	"display/battlefield_size": 0,  # BattlefieldLayout.SIZES index (phones: MOBILE_DEFAULT)
+	"display/tile_map": 0,          # common_bg_tiles.gd TILE_MAPS index (0 = background_GreenMud)
 	"gameplay/pause_on_focus_loss": true,
 	"gameplay/battle_speed": 0,      # BATTLE_SPEEDS index: what every battle starts at
 	"gameplay/difficulty": 1,        # Difficulty.Mode: Recruit, Soldier, Veteran

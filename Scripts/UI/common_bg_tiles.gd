@@ -2,14 +2,16 @@
 extends Node2D
 ## Shared menu background (CommonBGTiles.tscn): a ground floor with patches.
 ##
-## Five ground layers share one layout, each with its own small tile sheet (64 px tiles,
-## in assets/environment/tiles/Background):
+## Six ground layers, one shown at a time (`tile_map`). Five share one layout, each with
+## its own small tile sheet (64 px tiles, in assets/environment/tiles/Background):
 ##   background_GreenMud                 green lawn + mud      grass_mud_atlas.png
 ##   background_yellowishGreenlawn_Mud   yellowish lawn + mud  yellow_lawn_mud_atlas.png
 ##   Background_green_lawn_withrocks     yellowish lawn + mud + rocks
 ##                                                             yellow_lawn_rocks_atlas.png
 ##   background_desert                   sand + packed gravel  desert_atlas.png
 ##   background_snow                     snow + frozen dirt    snow_atlas.png
+## The sixth, Background_plain, is one plain tile on every cell
+## (Background_with_stroke(Dark).png); it has no patches.
 ## Every sheet has the same layout, and its tiles all share the same pixels along their
 ## edges, so any tile fits any neighbour without seams ("ground" = lawn / sand / snow,
 ## "patch" = mud / gravel / dirt):
@@ -24,20 +26,36 @@ extends Node2D
 ## saves the floor of the 1920x1080 design area; at runtime the whole visible area
 ## (screens of any shape) is generated the same way, so the ground continues edge to
 ## edge. The decoration layers (blocks, vehicles) stay as designed.
-## Each layer can be shown or hidden per instance (Inspector → Layers); the toggles
-## also apply live in the editor. Show one ground at a time: where several are shown,
-## the one lowest in the scene tree (drawn last) covers the others.
+##
+## Which ground shows:
+##   - in the editor and by default: `tile_map` (Inspector → Layers), background_GreenMud;
+##   - at runtime, with `follow_player_setting` on: the player's choice on the Settings
+##     screen (Settings "display/tile_map", an index into TILE_MAPS), live;
+##   - set_tile_map("background_desert") from another script takes over from the
+##     setting (the battle and the mission map pass the Stage's "TileMap" from
+##     GameLevels.json); set_tile_map("") gives it back.
+## The decoration layers can be shown or hidden per instance (Inspector → Layers).
 
 const LAYER_GREEN_MUD := "background_GreenMud"
 const LAYER_YELLOW_LAWN_MUD := "background_yellowishGreenlawn_Mud"
 const LAYER_YELLOW_LAWN_ROCKS := "Background_green_lawn_withrocks"
 const LAYER_DESERT := "background_desert"
 const LAYER_SNOW := "background_snow"
+const LAYER_PLAIN := "Background_plain"
 const LAYER_BLOCKS := "blocks"
 const LAYER_VEHICLES := "vehicles"
-## Layers painted by `paint` (same tile layout on each).
+## Layers painted by `paint` with the shared ground/patch layout.
 const GROUND_LAYERS: Array[String] = [LAYER_GREEN_MUD, LAYER_YELLOW_LAWN_MUD,
 		LAYER_YELLOW_LAWN_ROCKS, LAYER_DESERT, LAYER_SNOW]
+## Every ground (the layers' node names), in the order of the "Ground" choice on the
+## Settings screen: Settings "display/tile_map" is an index into this list, and
+## GameLevels.json names one of them in a Stage's "TileMap".
+const TILE_MAPS: Array[String] = [LAYER_GREEN_MUD, LAYER_YELLOW_LAWN_MUD,
+		LAYER_YELLOW_LAWN_ROCKS, LAYER_DESERT, LAYER_SNOW, LAYER_PLAIN]
+const DEFAULT_TILE_MAP := LAYER_GREEN_MUD
+const SETTING_KEY := "display/tile_map"
+## The plain ground's only tile.
+const PLAIN_TILE := Vector2i.ZERO
 
 ## Tile sheet layout (see above).
 const GRASS_VARIANTS := 4
@@ -48,31 +66,16 @@ const ATLAS_SOURCE := 0
 const CALIBRATION_SIZE := 96
 
 @export_group("Layers")
-## Shows the `background_GreenMud` layer (green lawn with mud).
-@export var show_green_mud := true:
+## The ground shown (one of TILE_MAPS). At runtime the player's setting or a Stage's
+## "TileMap" can replace it (see follow_player_setting and set_tile_map()).
+@export_enum("background_GreenMud", "background_yellowishGreenlawn_Mud", "Background_green_lawn_withrocks",
+		"background_desert", "background_snow", "Background_plain") var tile_map: String = DEFAULT_TILE_MAP:
 	set(value):
-		show_green_mud = value
+		tile_map = value if value in TILE_MAPS else DEFAULT_TILE_MAP
 		_apply_layer_visibility()
-## Shows the `background_yellowishGreenlawn_Mud` layer (yellowish lawn with mud).
-@export var show_yellow_lawn_mud := false:
-	set(value):
-		show_yellow_lawn_mud = value
-		_apply_layer_visibility()
-## Shows the `Background_green_lawn_withrocks` layer (yellowish lawn, mud and rocks).
-@export var show_yellow_lawn_rocks := false:
-	set(value):
-		show_yellow_lawn_rocks = value
-		_apply_layer_visibility()
-## Shows the `background_desert` layer (sand with packed gravel).
-@export var show_desert := false:
-	set(value):
-		show_desert = value
-		_apply_layer_visibility()
-## Shows the `background_snow` layer (snow with frozen dirt).
-@export var show_snow := false:
-	set(value):
-		show_snow = value
-		_apply_layer_visibility()
+## At runtime, show the ground the player chose on the Settings screen (and change with
+## it). Off: `tile_map` above stays, unless a script calls set_tile_map().
+@export var follow_player_setting := true
 ## Shows the `blocks` layer.
 @export var show_blocks := true:
 	set(value):
@@ -97,6 +100,10 @@ const CALIBRATION_SIZE := 96
 
 var _noise: FastNoiseLite
 var _threshold := 0.0
+## `tile_map` as set in the Inspector (what shows when nothing else decides).
+var _own_tile_map := DEFAULT_TILE_MAP
+## A script chose the ground (set_tile_map): the player's setting no longer applies.
+var _held := false
 
 
 func _ready() -> void:
@@ -105,21 +112,74 @@ func _ready() -> void:
 	# extra cells of a larger screen.
 	if Engine.is_editor_hint() or background == null:
 		return
+	_own_tile_map = tile_map
+	var settings := get_node_or_null("/root/Settings")
+	if settings and settings.has_signal("changed"):
+		settings.connect("changed", _on_setting_changed)
+	if not _held:
+		tile_map = _fallback_tile_map()
 	get_viewport().size_changed.connect(_fill.call_deferred)
 	_fill.call_deferred()
 
 
-## Applies the toggles to their layers (once the scene's children exist).
+## Shows the ground named `map_name` (a TILE_MAPS name; capitals don't matter) and
+## keeps it whatever the player's setting is. "" or an unknown name (warned about)
+## hands the choice back: the player's setting, or this node's own `tile_map`.
+## Returns true when `map_name` was a known ground.
+func set_tile_map(map_name: String) -> bool:
+	var found := find_tile_map(map_name)
+	if found == "" and map_name.strip_edges() != "":
+		push_warning("CommonBgTiles: unknown tile map \"%s\"; use one of: %s." % [map_name, ", ".join(TILE_MAPS)])
+	_held = found != ""
+	tile_map = found if _held else _fallback_tile_map()
+	return _held
+
+
+## The TILE_MAPS name matching `map_name` without regard to capitals, or "".
+static func find_tile_map(map_name: String) -> String:
+	var wanted := map_name.strip_edges().to_lower()
+	for candidate in TILE_MAPS:
+		if candidate.to_lower() == wanted:
+			return candidate
+	return ""
+
+
+## The ground the player chose on the Settings screen (the default without Settings).
+func player_tile_map() -> String:
+	var settings := get_node_or_null("/root/Settings") if is_inside_tree() else null
+	if settings == null or not settings.has_method("get_value"):
+		return DEFAULT_TILE_MAP
+	var index: Variant = settings.call("get_value", SETTING_KEY)
+	if not (index is int or index is float):
+		return DEFAULT_TILE_MAP
+	return TILE_MAPS[clampi(int(index), 0, TILE_MAPS.size() - 1)]
+
+
+## What shows when no script holds a ground.
+func _fallback_tile_map() -> String:
+	return player_tile_map() if follow_player_setting else _own_tile_map
+
+
+func _on_setting_changed(key: String, _value: Variant) -> void:
+	if key == SETTING_KEY and not _held and follow_player_setting:
+		tile_map = player_tile_map()
+
+
+## Shows the chosen ground only, and applies the decoration toggles (once the scene's
+## children exist).
 func _apply_layer_visibility() -> void:
 	if not is_node_ready():
 		return
-	for layer_visible: Array in [[LAYER_GREEN_MUD, show_green_mud],
-			[LAYER_YELLOW_LAWN_MUD, show_yellow_lawn_mud], [LAYER_YELLOW_LAWN_ROCKS, show_yellow_lawn_rocks],
-			[LAYER_DESERT, show_desert], [LAYER_SNOW, show_snow],
-			[LAYER_BLOCKS, show_blocks], [LAYER_VEHICLES, show_vehicles]]:
-		var layer := get_node_or_null(NodePath(layer_visible[0])) as CanvasItem
-		if layer:
-			layer.visible = layer_visible[1]
+	for layer_name in TILE_MAPS:
+		_set_layer_visible(layer_name, layer_name == tile_map)
+	_set_layer_visible(LAYER_BLOCKS, show_blocks)
+	_set_layer_visible(LAYER_VEHICLES, show_vehicles)
+
+
+func _set_layer_visible(layer_name: String, on: bool) -> void:
+	var layer := get_node_or_null(NodePath(layer_name)) as CanvasItem
+	if layer:
+		layer.visible = on
 
 
 ## Paints the floor on every cell of the visible area (+1 tile margin).
@@ -133,13 +193,19 @@ func _fill() -> void:
 
 
 ## Paints the floor on `cells` (map coordinates) of every ground layer (hidden ones
-## too, so a toggle shows a complete floor at once).
+## too, so a change of ground shows a complete floor at once).
 func paint(cells: Rect2i) -> void:
 	var layers: Array[TileMapLayer] = []
 	for layer_name in GROUND_LAYERS:
 		var layer := get_node_or_null(layer_name) as TileMapLayer
 		if layer and layer.tile_set:
 			layers.append(layer)
+	# The plain ground: its one tile on every cell.
+	var plain := get_node_or_null(LAYER_PLAIN) as TileMapLayer
+	if plain and plain.tile_set:
+		for y in cells.size.y:
+			for x in cells.size.x:
+				plain.set_cell(cells.position + Vector2i(x, y), ATLAS_SOURCE, PLAIN_TILE)
 	if layers.is_empty():
 		return
 	_prepare_noise()
