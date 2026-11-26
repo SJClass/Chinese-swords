@@ -79,7 +79,7 @@ mouse_filter = 2
 [node name="Caption" type="Label" parent="VBox/Top" unique_id=753735403]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "GROUND CAPTURED"
+text = "GROUND HELD"
 label_settings = SubResource("LS_caption")
 vertical_alignment = 1
 

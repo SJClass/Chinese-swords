@@ -310,7 +310,7 @@ func _point_at(id: int) -> void:
 		1:
 			var card := _first_ready_card()
 			if card:
-				_drag_glove(_centre_of(card), get_viewport().get_visible_rect().size * Vector2(0.45, 0.5))
+				_drag_glove(_centre_of(card), get_viewport().get_visible_rect().size * Vector2(0.75, 0.5))  # on the blue (own) ground
 				_ring_around(card)
 		3:
 			_tap_glove(game.get("budget_panel") if game else null)

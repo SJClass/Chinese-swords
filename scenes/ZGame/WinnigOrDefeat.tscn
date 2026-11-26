@@ -602,7 +602,7 @@ horizontal_alignment = 1
 
 [node name="Caption" type="Label" parent="Column/Stats/GroundCaptured/VBox"]
 layout_mode = 2
-text = "GROUND CAPTURED"
+text = "GROUND HELD"
 label_settings = SubResource("LS_stat_caption")
 horizontal_alignment = 1
 

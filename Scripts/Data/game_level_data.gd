@@ -60,6 +60,9 @@ const KEY_STARTING_BUDGET := "StartingBudget"
 ## Optional: extra budget on top of StartingBudget (the sub-level starts with both).
 ## Missing, null or empty = no bonus.
 const KEY_BONUS := "bonus"
+## Optional: columns of ground each side holds at the start (red from the left, blue
+## from the right). Missing = the campaign rule (WeaponPlacementManager.start_ground_columns).
+const KEY_START_GROUND := "StartGround"
 ## Optional: the damage the protected sector (HQ, Area2D_sector) can take in this
 ## sub-level before it is destroyed. Missing or invalid = the sector's scene default.
 const KEY_SECTOR_MAX_DAMAGE := "SectorMaxDamage"
@@ -437,6 +440,14 @@ func _normalize_sub_level(source: Dictionary, where: String, level_id: Variant) 
 			sub.bonus = float(bonus)
 		else:
 			warnings.append("%s: %s should be a number >= 0, found %s; no bonus is added." % [where, KEY_BONUS, JSON.stringify(bonus)])
+	# Optional starting ground per side (columns): -1 when not set (the campaign rule).
+	sub.start_ground = -1
+	if source.has(KEY_START_GROUND):
+		var ground: Variant = source[KEY_START_GROUND]
+		if (ground is int or ground is float) and int(ground) >= 1:
+			sub.start_ground = int(ground)
+		else:
+			warnings.append("%s: %s should be a whole number >= 1, found %s; the campaign rule is used." % [where, KEY_START_GROUND, JSON.stringify(ground)])
 	# Optional, never blocks the mission. Missing (or invalid) = the previous sub-level's
 	# value (JSON order: levels, then their sub-levels); -1 when no earlier sub-level has
 	# one (the sector keeps its scene default).

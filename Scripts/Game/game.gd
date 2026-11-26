@@ -407,7 +407,7 @@ func show_game_result() -> void:
 	result_panel.visible = true
 	var stats := _mission_stats()
 	if game_winning and result_screen and result_screen.has_method("stars_for"):
-		stats["stars"] = int(result_screen.call("stars_for", float(stats.ground_captured)))
+		stats["stars"] = int(result_screen.call("stars_for", float(stats.ground_held)))
 		_save_victory_result(stats)
 	if result_screen and "has_next" in result_screen:
 		result_screen.set("has_next", game_winning and not next_mission().is_empty())
@@ -448,16 +448,17 @@ func _track_defenders() -> void:
 			_deployed_defenders.append(weapon))
 
 
-## Bottom-left HUD (CapturedPanel): ground captured and the stars it would earn,
-## updated on every change WeaponPlacementManager reports.
+## Bottom-left HUD (CapturedPanel): the ground the defenders hold (blue share) and the
+## stars it would earn, updated on every change WeaponPlacementManager reports.
 @onready var captured_panel: Control = get_node_or_null("Screen/CapturedPanel")
 
 
 func _connect_captured_panel() -> void:
 	var manager := _placement_manager()
-	if captured_panel == null or manager == null or not manager.has_signal("captured_ratio_changed"):
+	if captured_panel == null or manager == null or not manager.has_signal("held_ratio_changed"):
 		return
-	manager.connect("captured_ratio_changed", _on_captured_ratio_changed)
+	manager.connect("held_ratio_changed", _on_captured_ratio_changed)
+	_on_captured_ratio_changed(float(manager.call("get_held_ratio")))
 
 
 func _on_captured_ratio_changed(ratio: float) -> void:
@@ -488,6 +489,7 @@ func _mission_stats() -> Dictionary:
 		"defenders_deployed": _deployed_defenders.size(),
 		"defenders_lost": lost,
 		"ground_captured": float(manager.call("get_captured_ratio")) if manager and manager.has_method("get_captured_ratio") else 0.0,
+		"ground_held": float(manager.call("get_held_ratio")) if manager and manager.has_method("get_held_ratio") else 0.0,
 	}
 
 

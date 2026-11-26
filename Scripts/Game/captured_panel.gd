@@ -1,12 +1,12 @@
 extends PanelContainer
-## Bottom-left battle HUD (CapturedPanel.tscn): how much of the battlefield the enemy
-## has captured (CapturedArea's red tiles) and the victory stars that would earn now.
+## Bottom-left battle HUD (CapturedPanel.tscn): how much of the game area the defenders
+## hold (CapturedArea's blue tiles) and the victory stars that would earn now.
 ##
-##   GROUND CAPTURED        ★★☆
+##   GROUND HELD            ★★☆
 ##   [Tiles: 20, 5% each]   14%
 ##
 ## game.gd calls set_ratio(ratio, stars) whenever WeaponPlacementManager reports a
-## change (captured_ratio_changed); the stars come from WinnigOrDefeat.stars_for(), so
+## change (held_ratio_changed); the stars come from WinnigOrDefeat.stars_for(), so
 ## the thresholds live in one place. When the rating drops, the lost star pops off and
 ## goes dark, the panel shakes and flashes red and alert_sound plays; when a defender
 ## wins ground back and the rating rises, the star refills with a small pop.
@@ -61,10 +61,11 @@ func _ready() -> void:
 	flash.color.a = 0.0
 	if percent_label.label_settings:
 		percent_label.label_settings = percent_label.label_settings.duplicate()  # this panel's own colour
-	set_ratio(0.0, 3)
+	set_ratio(0.0, 0)
+	_ratio = -1.0  # the first real value (the mission's starting ground) shows without a pop
 
 
-## Shows `ratio` (0..1 of the battlefield captured) and the `stars` it would earn.
+## Shows `ratio` (0..1 of the game area held) and the `stars` it would earn.
 func set_ratio(ratio: float, star_count: int) -> void:
 	ratio = clampf(ratio, 0.0, 1.0)
 	star_count = clampi(star_count, 0, stars.size())

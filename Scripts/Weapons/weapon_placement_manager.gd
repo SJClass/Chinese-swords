@@ -41,6 +41,8 @@ signal placement_invalid(data: WeaponData, reason: String)
 signal weapon_removed(weapon: Node2D, tiles: Array[Vector2i])
 ## The share of the battlefield the enemy holds changed (get_captured_ratio(), 0..1).
 signal captured_ratio_changed(ratio: float)
+## The defenders' share of the game area changed (get_held_ratio(), 0..1): the stars.
+signal held_ratio_changed(ratio: float)
 ## A card was pressed while the defender budget can't pay for it (cost = its creation cost).
 signal weapon_unaffordable(data: WeaponData, cost: float)
 
@@ -96,8 +98,9 @@ const GROUP := &"weapon_placement_manager"
 @export var valid_color := Color(0.45, 1.0, 0.45)
 @export var invalid_color := Color(1.0, 0.35, 0.3)
 @export_range(0.1, 1.0, 0.05) var preview_opacity := 0.7
-## Show the ground captured by the enemy (CapturedArea): red tiles where ground
-## enemies have moved, cleared when a defender is placed there.
+## Show the ground each side holds (CapturedArea): red where the enemy holds it, blue
+## where the defenders do (most defenders may only be placed on blue). Off = no
+## ground rule at all.
 @export var show_captured_area := true
 
 var _selected: WeaponData
@@ -605,6 +608,8 @@ func _create_captured_area() -> void:
 	_captured_area.dropped_soldier_died.connect(_on_dropped_soldier_died)
 	_captured_area.captured_changed.connect(func(_count: int) -> void:
 		captured_ratio_changed.emit(get_captured_ratio()))
+	_captured_area.ground_changed.connect(func() -> void:
+		held_ratio_changed.emit(get_held_ratio()))
 	_add_captured_area.call_deferred(container)
 
 
@@ -623,6 +628,85 @@ func _add_captured_area(container: Node) -> void:
 	container.add_child(_captured_area)
 	var marks := container.get_node_or_null("GroundMarks")
 	container.move_child(_captured_area, marks.get_index() + 1 if marks else 0)
+	_seed_ground()
+
+
+# --- Starting ground (red / blue) -------------------------------------------------
+
+## Columns each side holds when the campaign starts (mission 1-1: half the base field
+## each), one fewer every mission after that (campaign order), never below
+## START_GROUND_MIN: 1-1 = 14, 1-2 = 13 ... 1-13 and every later mission = 2.
+const START_GROUND_FIRST := 14
+const START_GROUND_MIN := 2
+
+
+## Columns of the BASE field each side starts with in the active mission: its
+## GameLevels.json "StartGround" when set, else the campaign rule above.
+func start_ground_columns() -> int:
+	var active := GameLevelData.get_active_sub_level()
+	if not active.is_empty() and int(active.get("start_ground", -1)) >= 1:
+		return int(active.start_ground)
+	var index := _campaign_index(active)
+	if index < 1:
+		return START_GROUND_MIN
+	return maxi(START_GROUND_MIN, START_GROUND_FIRST + 1 - index)
+
+
+## 1 for the first mission of the campaign (GameLevels.json order: stages, then their
+## missions), 2 for the next ...; 0 when the mission isn't found.
+static func _campaign_index(active: Dictionary) -> int:
+	var data := GameLevelData.get_shared()
+	if active.is_empty() or data == null:
+		return 0
+	var index := 0
+	for level in data.levels:
+		for sub in level.get("sub_levels", []):
+			index += 1
+			if int(sub.id) == int(active.id) and int(level.id) == int(active.level_id):
+				return index
+	return 0
+
+
+## The battlefield's tiles as a rect (first tile, size); empty when there is none.
+func _field_tile_rect() -> Rect2i:
+	var area := get_placement_rect()
+	if not area.has_area() or grid_layer == null:
+		return Rect2i()
+	var half := _tile_size() * 0.5
+	var first := grid_layer.local_to_map(grid_layer.to_local(area.position + half))
+	var last := grid_layer.local_to_map(grid_layer.to_local(area.end - half))
+	var top_left := Vector2i(mini(first.x, last.x), mini(first.y, last.y))
+	return Rect2i(top_left, (first - last).abs() + Vector2i.ONE)
+
+
+## Paints the mission's starting ground: red columns from the game area's left edge
+## (the enemy staging columns included), blue from its right edge (the HQ strip's
+## edge; base field: 28 columns). The widths are written
+## for the base field (BattlefieldLayout.base_size) and scaled to the size in play;
+## when both sides meet (1-1) they split the field between them.
+func _seed_ground(attempt := 0) -> void:
+	if not is_instance_valid(_captured_area):
+		return
+	var field := _field_tile_rect()
+	if field.size.x < 2:
+		if attempt < 30:  # the battlefield isn't laid out yet
+			get_tree().process_frame.connect(_seed_ground.bind(attempt + 1), CONNECT_ONE_SHOT)
+		return
+	# Smaller battlefield sizes keep the same share of the field.
+	var base := BattlefieldLayout.base_size()
+	var played := BattlefieldLayout.active if BattlefieldLayout.active != Vector2i.ZERO else base
+	# The game area stops at the HQ strip (BattlefieldLayout.RIGHT_COLUMNS from the map's
+	# right edge): the field's column under the barbed wire belongs to neither side.
+	field.size.x = mini(field.size.x, played.x - BattlefieldLayout.RIGHT_COLUMNS - field.position.x)
+	var columns := start_ground_columns()
+	var scaled := maxi(START_GROUND_MIN, roundi(float(columns) * played.x / maxf(1.0, base.x)))
+	var enemy := scaled
+	var defender := scaled
+	if enemy + defender >= field.size.x or columns >= START_GROUND_FIRST:
+		enemy = field.size.x / 2
+		defender = field.size.x - enemy
+	_captured_area.seed(field, enemy, defender)
+	print_verbose("Ground: field %d x %d tiles, start %d red / %d blue columns" % [field.size.x, field.size.y, enemy, defender])
 
 
 func _create_drag_layer() -> void:
@@ -690,19 +774,32 @@ func get_placement_rect() -> Rect2:
 	return Rect2()
 
 
-## Share of the battlefield's tiles (0..1) the enemy holds right now (CapturedArea's
-## red tiles); 0 when there is no captured-area overlay or no battlefield. The
-## result screen rates a victory from it.
+## Share (0..1) of the game area the defenders hold (blue tiles / the game area's
+## tiles, CapturedArea.field): what victory stars are rated on. 0 before the start
+## ground is painted.
+func get_held_ratio() -> float:
+	if not is_instance_valid(_captured_area):
+		return 0.0
+	var total := _captured_area.get_field_tile_count()
+	if total <= 0:
+		return 0.0
+	return clampf(float(_captured_area.get_held_tiles().size()) / total, 0.0, 1.0)
+
+
+## Share (0..1) of the ground the enemy did NOT hold at the start that it holds now:
+## (red tiles now - red tiles at the start) / (battlefield tiles - red tiles at the
+## start), never below 0. Every mission starts at 0; saved with a victory as its
+## GroundCaptured debrief value. Both counts come from the field in play, so the same push gives
+## the same share on every battlefield size.
 func get_captured_ratio() -> float:
 	if not is_instance_valid(_captured_area) or grid_layer == null:
 		return 0.0
 	var total := _battlefield_tile_count()
-	if total == 0:
+	var start := _captured_area.start_captured_count
+	if total - start <= 0:
 		return 0.0
-	# Against the BASE field's area (BattlefieldLayout): the same push gives the same
-	# share on every battlefield size.
-	var base_total := float(total) / maxf(BattlefieldLayout.capture_scale(), 0.001)
-	return clampf(float(_captured_area.get_captured_tiles().size()) / base_total, 0.0, 1.0)
+	var gained := _captured_area.get_captured_tiles().size() - start
+	return clampf(float(gained) / float(total - start), 0.0, 1.0)
 
 
 var _tile_count_rect := Rect2()
@@ -749,7 +846,8 @@ func _rule_not_occupied(data: WeaponData, tiles: Array[Vector2i]) -> String:
 	return ""
 
 
-## Defenders that may be placed on captured ground (and that clear none of it).
+## Defenders that may be placed anywhere, captured ground included (and that take no
+## ground).
 const CAPTURED_GROUND_DEFENDERS := ["Mine.tscn", "GroundMissile.tscn", "GroundMissileHeavy.tscn"]
 
 
@@ -793,14 +891,18 @@ func _works_on_captured_ground(data: WeaponData) -> bool:
 		and String(data.weapon_scene.resource_path).get_file() in CAPTURED_GROUND_DEFENDERS
 
 
-## Every other defender needs ground the enemy hasn't captured (CapturedArea).
+## Every other defender needs the defenders' own ground: all of its footprint tiles
+## blue (CapturedArea.is_held). The captured-ground weapons (CAPTURED_GROUND_DEFENDERS:
+## mines, ground missiles) may go anywhere (red, blue or neutral).
 func _rule_not_captured(data: WeaponData, tiles: Array[Vector2i]) -> String:
 	if not is_instance_valid(_captured_area) or _works_on_captured_ground(data):
 		return ""
 	for tile in tiles:
-		if _captured_area.is_captured(tile):
-			return "captured ground"
+		if not _captured_area.is_held(tile):
+			return "captured ground" if _captured_area.is_captured(tile) else "not your ground"
 	return ""
+
+
 
 
 func _rule_not_blocked(data: WeaponData, tiles: Array[Vector2i]) -> String:
@@ -906,7 +1008,8 @@ func _place_weapon(data: WeaponData, tile: Vector2i) -> Node2D:
 	container.add_child(weapon)
 	if data.get_rules().occupies_tiles:
 		_register_occupied_tile(_footprint_tiles(data, tile), weapon)
-	# Takes back the ground around it (Rank reach); the captured-ground weapons don't.
+	# Takes the ground around it (Rank reach: red and neutral turn blue); the
+	# captured-ground weapons don't.
 	if is_instance_valid(_captured_area) and not _works_on_captured_ground(data):
 		_captured_area.release_around(_footprint_tiles(data, tile), weapon)
 	_consume_weapon(data)

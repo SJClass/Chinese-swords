@@ -1,14 +1,21 @@
 class_name CapturedArea
 extends Node2D
-## Ground captured by the enemy: every grid tile a ground enemy has moved across is
-## drawn as a semi-transparent red tile with rounded corners, inset by tile_gap so
-## neighbouring tiles stay apart (the colours match the red "invalid" placement
-## tile, TileHighlight). A captured tile stays red until a defender clears it:
-## WeaponPlacementManager calls release_around() with each placed defender, which
-## frees a square around its footprint whose reach comes from the defender's Rank
-## (tiles_for_rank, the same rule as the enemies, on every side: Rank 1 clears 1 tile
-## around it, Rank 2-3 two, Rank 4+ three). Mine, GroundMissile and
-## GroundMissileHeavy clear nothing (WeaponPlacementManager doesn't call it for them).
+## The ground each side holds: RED tiles for the enemy, BLUE tiles for the defenders
+## (every other battlefield tile is neutral). Each tile is drawn as a semi-transparent
+## tile with rounded corners, inset by tile_gap so neighbouring tiles stay apart (red
+## matches the "invalid" placement tile, TileHighlight).
+##
+## Start (seed): a mission opens with a red block of columns on the field's left edge
+## and a blue block on its right edge (WeaponPlacementManager works out the widths).
+##
+## Enemies take ground: every tile a ground enemy moves across turns red, neutral or
+## blue alike (never a tile under a defender, is_blocked).
+## Defenders take ground: WeaponPlacementManager calls release_around() with each
+## placed defender, which turns a square around its footprint blue, whose reach comes
+## from the defender's Rank (tiles_for_rank, the same rule as the enemies, on every
+## side: Rank 1 one tile around it, Rank 2-3 two, Rank 4+ three). The captured-ground
+## weapons (WeaponPlacementManager.CAPTURED_GROUND_DEFENDERS) take nothing.
+## Most defenders may only be placed on blue tiles (is_held).
 ##
 ## WeaponPlacementManager creates it inside WarGround, right after GroundMarks, at the
 ## default z_index: WarGround's own tiles are drawn first and every unit (a later child)
@@ -22,8 +29,10 @@ extends Node2D
 ## ground enemies capture: an enemy whose JSON "type" is Air never does. Tiles outside the battlefield (is_inside) and tiles that already hold
 ## a defender (is_blocked) are never marked.
 
-## Tiles were captured or released; `count` = captured tiles now.
+## Tiles changed hands; `count` = red (enemy) tiles now.
 signal captured_changed(count: int)
+## Any red or blue tile changed (the star rating follows the blue share).
+signal ground_changed
 ## An air-dropped soldier (meta "air_dropped") died; `tiles` = the tiles it captured.
 ## WeaponPlacementManager lets the defenders whose clearing area touches them take
 ## their whole clearing area back.
@@ -33,6 +42,8 @@ const ENEMY_GROUP := &"player"
 const AIR_GROUP := &"air_enemy"
 
 @export var tile_color := Color(1.0, 0.35, 0.3)
+## The defenders' ground (blue).
+@export var held_color := Color(0.3, 0.6, 1.0)
 @export_range(0.0, 1.0, 0.01) var fill_alpha := 0.18
 @export_range(0.0, 1.0, 0.01) var outline_alpha := 0.55
 @export_range(0, 10, 1, "suffix:px") var outline_width := 3
@@ -57,12 +68,17 @@ var is_blocked: Callable
 ## in grid_layer.
 var is_inside: Callable
 
-## tile (Vector2i) -> true
+## Red tiles: tile (Vector2i) -> true.
 var _captured := {}
+## Blue tiles: tile (Vector2i) -> true. A tile is never in both.
+var _held := {}
+## Red tiles right after seed(): what the enemy held before the battle began.
+var start_captured_count := 0
+## The game area seed() painted (first tile, size): blue is only ever gained inside it.
+var field := Rect2i()
 ## Per unit (instance id): {"tile": last tile, "dir": direction it left it in
 ## (Vector2i), "radius": side / back reach from its Rank}.
 var _trails := {}
-var _style: StyleBoxFlat
 
 
 func _physics_process(_delta: float) -> void:
@@ -111,6 +127,7 @@ func _physics_process(_delta: float) -> void:
 	if added:
 		queue_redraw()
 		captured_changed.emit(_captured.size())
+		ground_changed.emit()
 
 
 func _on_dropped_soldier_destroyed(_enemy: Variant, own: Dictionary) -> void:
@@ -155,6 +172,7 @@ func _capture(tile: Vector2i) -> bool:
 	if is_blocked.is_valid() and is_blocked.call(tile):
 		return false
 	_captured[tile] = true
+	_held.erase(tile)
 	return true
 
 
@@ -180,18 +198,68 @@ func release_around(tiles: Array[Vector2i], defender: Node) -> void:
 	release_tiles(area)
 
 
-## These tiles are no longer captured.
+## These tiles (the battlefield ones) become the defenders' ground (blue).
 func release_tiles(tiles: Array[Vector2i]) -> void:
 	var changed := false
+	var red_changed := false
 	for tile in tiles:
-		changed = _captured.erase(tile) or changed
+		if _held.has(tile) or not _inside(tile) or (field.has_area() and not field.has_point(tile)):
+			continue
+		red_changed = _captured.erase(tile) or red_changed
+		_held[tile] = true
+		changed = true
 	if changed:
 		queue_redraw()
+		ground_changed.emit()
+	if red_changed:
 		captured_changed.emit(_captured.size())
+
+
+## The start of a mission: `enemy_columns` columns from the left edge of `field`
+## (first / last tile, inclusive) red, `defender_columns` from its right edge blue,
+## full height. Clears whatever was there; start_captured_count = the red tiles.
+func seed(area: Rect2i, enemy_columns: int, defender_columns: int) -> void:
+	_captured.clear()
+	_held.clear()
+	field = area
+	var left := field.position.x
+	var right := field.end.x - 1
+	for y in range(field.position.y, field.end.y):
+		for i in mini(enemy_columns, field.size.x):
+			var t := Vector2i(left + i, y)
+			if _inside(t):
+				_captured[t] = true
+		for i in mini(defender_columns, field.size.x):
+			var t := Vector2i(right - i, y)
+			if _inside(t) and not _captured.has(t):
+				_held[t] = true
+	start_captured_count = _captured.size()
+	queue_redraw()
+	captured_changed.emit(_captured.size())
+	ground_changed.emit()
 
 
 func is_captured(tile: Vector2i) -> bool:
 	return _captured.has(tile)
+
+
+## A blue tile: the defenders' ground, where most defenders may be placed.
+func is_held(tile: Vector2i) -> bool:
+	return _held.has(tile)
+
+
+func get_held_tiles() -> Array:
+	return _held.keys()
+
+
+## Tiles of the game area seed() painted (0 before it).
+func get_field_tile_count() -> int:
+	var count := 0
+	for x in range(field.position.x, field.end.x):
+		for y in range(field.position.y, field.end.y):
+			if _inside(Vector2i(x, y)):
+				count += 1
+	return count
 
 
 func get_captured_tiles() -> Array:
@@ -199,13 +267,17 @@ func get_captured_tiles() -> Array:
 
 
 func _draw() -> void:
-	if grid_layer == null or not is_instance_valid(grid_layer) or _captured.is_empty():
+	if grid_layer == null or not is_instance_valid(grid_layer) or (_captured.is_empty() and _held.is_empty()):
 		return
-	var style := _tile_style()
+	_draw_tiles(_held, _tile_style(held_color))
+	_draw_tiles(_captured, _tile_style(tile_color))
+
+
+func _draw_tiles(tiles: Dictionary, style: StyleBoxFlat) -> void:
 	# Grid space -> this node's space (the layers need not share a transform).
 	var to_here := get_global_transform().affine_inverse() * grid_layer.get_global_transform()
 	var half := Vector2(grid_layer.tile_set.tile_size) * 0.5
-	for tile: Vector2i in _captured:
+	for tile: Vector2i in tiles:
 		var center := grid_layer.map_to_local(tile)
 		var top_left := to_here * (center - half)
 		var rect := Rect2(top_left, to_here * (center + half) - top_left).abs().grow(-tile_gap * 0.5)
@@ -213,12 +285,17 @@ func _draw() -> void:
 			style.draw(get_canvas_item(), rect)
 
 
-func _tile_style() -> StyleBoxFlat:
-	if _style == null:
-		_style = StyleBoxFlat.new()
-		_style.anti_aliasing = true
-	_style.bg_color = Color(tile_color, fill_alpha)
-	_style.border_color = Color(tile_color, outline_alpha)
-	_style.set_border_width_all(outline_width)
-	_style.set_corner_radius_all(corner_radius)
-	return _style
+## One rounded tile style per colour (red, blue).
+var _styles := {}
+
+func _tile_style(color: Color) -> StyleBoxFlat:
+	var style: StyleBoxFlat = _styles.get(color)
+	if style == null:
+		style = StyleBoxFlat.new()
+		style.anti_aliasing = true
+		_styles[color] = style
+	style.bg_color = Color(color, fill_alpha)
+	style.border_color = Color(color, outline_alpha)
+	style.set_border_width_all(outline_width)
+	style.set_corner_radius_all(corner_radius)
+	return style

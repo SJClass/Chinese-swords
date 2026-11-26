@@ -24,11 +24,11 @@ extends Control
 ## containers reset their children's scale whenever they re-layout; Column's own
 ## children only fade (modulate / visible_ratio), never hide, so nothing shifts.
 ##
-## Victory stars come from the ground the enemy captured (stats.ground_captured, 0..1:
-## CapturedArea's red tiles / battlefield tiles): up to three_star_max_captured (20%)
-## = 3 stars, up to two_star_max_captured (40%) = 2, up to one_star_max_captured (70%)
-## = 1, more = minimum_victory_stars (1: every victory is worth a star; 0 would let
-## the three stars slam in dark).
+## Victory stars come from the ground the defenders hold at the end (stats.ground_held,
+## 0..1: blue tiles / the game area's tiles, WeaponPlacementManager.get_held_ratio):
+## more than three_star_min_held (70%) = 3 stars, more than two_star_min_held (50%) =
+## 2, more than one_star_min_held (30%) = 1, else 0 (the three stars slam in dark).
+## The 4th debrief value (GROUND HELD) is the same share.
 ##
 ## Run the scene on its own (F6) to preview it: it plays a sample victory; Restart
 ## and Next replay the victory, Back plays the defeat.
@@ -47,15 +47,12 @@ signal rewarded_pressed
 @export var defeat_stamp := "MISSION FAILED"
 
 @export_group("Star rating")
-## Ground captured (share of the battlefield) for 3 stars: this much or less.
-@export_range(0.0, 1.0, 0.01) var three_star_max_captured := 0.20
+## Ground held (the defenders' share of the game area) for 3 stars: more than this.
+@export_range(0.0, 1.0, 0.01) var three_star_min_held := 0.70
 ## ... for 2 stars.
-@export_range(0.0, 1.0, 0.01) var two_star_max_captured := 0.40
-## ... for 1 star; more than this earns minimum_victory_stars.
-@export_range(0.0, 1.0, 0.01) var one_star_max_captured := 0.70
-## The least a victory is worth, however much ground was lost. Stages open on a star
-## count (GameLevelData.is_stage_unlocked), so a cleared mission should never count 0.
-@export_range(0, 3, 1) var minimum_victory_stars := 1
+@export_range(0.0, 1.0, 0.01) var two_star_min_held := 0.50
+## ... for 1 star; this much or less earns none.
+@export_range(0.0, 1.0, 0.01) var one_star_min_held := 0.30
 @export var star_on: Texture2D = preload("res://assets/UI/Result/star_on.svg")
 @export var star_off: Texture2D = preload("res://assets/UI/Result/star_off.svg")
 
@@ -170,8 +167,8 @@ func _ready() -> void:
 
 
 ## Plays the victory (`won`) or defeat sequence. `stats`: enemies_destroyed,
-## defenders_deployed, defenders_lost (ints), ground_captured (0..1) and optionally
-## stars (1..3, else worked out from ground_captured).
+## defenders_deployed, defenders_lost (ints), ground_held (0..1) and optionally
+## stars (0..3, else worked out from ground_held).
 func play(is_win: bool, stats: Dictionary = {}) -> void:
 	won = is_win
 	var settings := get_node_or_null(^"/root/Settings")
@@ -181,8 +178,8 @@ func play(is_win: bool, stats: Dictionary = {}) -> void:
 	visible = true
 	_apply_palette()
 	_build_title(victory_title if won else defeat_title)
-	var captured := clampf(float(stats.get("ground_captured", 0.0)), 0.0, 1.0)
-	var star_count := int(stats.get("stars", stars_for(captured)))
+	var held := clampf(float(stats.get("ground_held", 0.0)), 0.0, 1.0)
+	var star_count := int(stats.get("stars", stars_for(held)))
 	_layout_loops()
 
 	_sequence = _tween().set_parallel()
@@ -215,7 +212,7 @@ func play(is_win: bool, stats: Dictionary = {}) -> void:
 
 	_at(t, _type_subtitle)
 	_at(t + 0.7, _slam_stamp)
-	_at(t + 1.2, _show_stats.bind(stats, captured))
+	_at(t + 1.2, _show_stats.bind(stats, held))
 	_at(t + buttons_delay, _show_buttons)
 
 
@@ -276,13 +273,13 @@ func _slam_stamp() -> void:
 		_burst(stamp_dust_template, _center_of(stamp), victory_stamp_color if won else defeat_stamp_color, 20))
 
 
-func _show_stats(stats: Dictionary, captured: float) -> void:
+func _show_stats(stats: Dictionary, held: float) -> void:
 	var tween := _tween().set_parallel()
 	tween.tween_property(stats_box, "modulate:a", 1.0, 0.3)
 	_count_up(tween, stat_enemies, int(stats.get("enemies_destroyed", 0)), "")
 	_count_up(tween, stat_deployed, int(stats.get("defenders_deployed", 0)), "")
 	_count_up(tween, stat_lost, int(stats.get("defenders_lost", 0)), "")
-	_count_up(tween, stat_captured, roundi(captured * 100.0), "%")
+	_count_up(tween, stat_captured, roundi(held * 100.0), "%")
 
 
 func _show_buttons() -> void:
@@ -462,15 +459,16 @@ func _build_title(text: String) -> void:
 		_letters.append(label)
 
 
-## Victory stars for this share of ground captured (0..1); game.gd saves the result.
-func stars_for(captured: float) -> int:
-	if captured <= three_star_max_captured:
+## Victory stars for this share of the game area held (0..1); game.gd saves the
+## result. 0 is possible, even on a victory.
+func stars_for(held: float) -> int:
+	if held > three_star_min_held:
 		return 3
-	if captured <= two_star_max_captured:
+	if held > two_star_min_held:
 		return 2
-	if captured <= one_star_max_captured:
-		return maxi(1, minimum_victory_stars)
-	return minimum_victory_stars
+	if held > one_star_min_held:
+		return 1
+	return 0
 
 
 ## Pops `node` in: from `from_scale` down past its size and back, fading in.
@@ -574,7 +572,7 @@ func _make_button(label: Label, pressed_signal: Signal) -> void:
 
 # --- Preview (scene run on its own) ------------------------------------------------
 
-const PREVIEW_STATS := {"enemies_destroyed": 48, "defenders_deployed": 9, "defenders_lost": 2, "ground_captured": 0.06}
+const PREVIEW_STATS := {"enemies_destroyed": 48, "defenders_deployed": 9, "defenders_lost": 2, "ground_held": 0.78}
 
 
 func _start_preview() -> void:
@@ -583,5 +581,5 @@ func _start_preview() -> void:
 	rewarded_pressed.connect(func() -> void: play(true, PREVIEW_STATS))
 	restart_pressed.connect(func() -> void: play(true, PREVIEW_STATS))
 	next_pressed.connect(func() -> void: play(true, PREVIEW_STATS))
-	back_pressed.connect(func() -> void: play(false, {"enemies_destroyed": 31, "defenders_deployed": 7, "defenders_lost": 7, "ground_captured": 0.68}))
+	back_pressed.connect(func() -> void: play(false, {"enemies_destroyed": 31, "defenders_deployed": 7, "defenders_lost": 7, "ground_held": 0.12}))
 	play(true, PREVIEW_STATS)
