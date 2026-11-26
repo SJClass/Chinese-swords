@@ -8,7 +8,7 @@
 			"LevelId": 1000,
 			"LevelName": "BOOT CAMP",
 			"levelIcon": "stage_01_bootcamp.png",
-			"TileMap":"background_desert",
+			"TileMap": "background_desert",
 			"SubLevel": [
 				{
 					"totalEneny": 30,
@@ -61,10 +61,10 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
+					"IsCompleted": false,
+					"Stars": 0,
+					"EnemiesDestroyed": 30,
+					"DefendersDeployed": 11,
 					"DefendersLost": 0,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": 101,
@@ -121,12 +121,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 50,
-					"DefendersDeployed": 5,
+					"DefendersDeployed": 10,
 					"DefendersLost": 0,
-					"GroundCaptured": 42,
+					"GroundCaptured": 3,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 200
 				},
@@ -196,11 +196,11 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 80,
+					"DefendersDeployed": 32,
+					"DefendersLost": 9,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": 102,
 					"SectorMaxDamage": 300
@@ -276,12 +276,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 100,
+					"DefendersDeployed": 31,
+					"DefendersLost": 17,
+					"GroundCaptured": 2,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 400
 				},
@@ -371,12 +371,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 60,
+					"DefendersDeployed": 26,
+					"DefendersLost": 15,
+					"GroundCaptured": 11,
 					"UnlockDefenderId": 103,
 					"SectorMaxDamage": 500
 				},
@@ -471,12 +471,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 70,
+					"DefendersDeployed": 28,
+					"DefendersLost": 18,
+					"GroundCaptured": 13,
 					"UnlockDefenderId": 104,
 					"SectorMaxDamage": 600
 				},
@@ -591,11 +591,11 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 71,
+					"DefendersDeployed": 60,
+					"DefendersLost": 13,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": 106,
 					"SectorMaxDamage": 700
@@ -711,12 +711,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 70,
+					"DefendersDeployed": 20,
+					"DefendersLost": 5,
+					"GroundCaptured": 5,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 800
 				},
@@ -831,12 +831,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 125,
+					"DefendersDeployed": 50,
+					"DefendersLost": 25,
+					"GroundCaptured": 10,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 900
 				},
@@ -951,12 +951,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 125,
+					"DefendersDeployed": 77,
+					"DefendersLost": 53,
+					"GroundCaptured": 17,
 					"UnlockDefenderId": 105,
 					"SectorMaxDamage": 1000
 				},
@@ -1091,12 +1091,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 110,
-					"DefendersDeployed": 57,
-					"DefendersLost": 26,
-					"GroundCaptured": 12,
+					"DefendersDeployed": 86,
+					"DefendersLost": 56,
+					"GroundCaptured": 13,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1100
 				},
@@ -1231,12 +1231,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 125,
+					"DefendersDeployed": 91,
+					"DefendersLost": 80,
+					"GroundCaptured": 58,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1200
 				},
@@ -1371,12 +1371,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 125,
-					"DefendersDeployed": 57,
-					"DefendersLost": 19,
-					"GroundCaptured": 16,
+					"DefendersDeployed": 71,
+					"DefendersLost": 64,
+					"GroundCaptured": 32,
 					"UnlockDefenderId": 107,
 					"SectorMaxDamage": 1300
 				},
@@ -1511,12 +1511,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 150,
+					"DefendersDeployed": 105,
+					"DefendersLost": 86,
+					"GroundCaptured": 40,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1400
 				},
@@ -1651,12 +1651,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 200,
-					"DefendersDeployed": 72,
+					"DefendersDeployed": 74,
 					"DefendersLost": 32,
-					"GroundCaptured": 14,
+					"GroundCaptured": 2,
 					"UnlockDefenderId": 109,
 					"SectorMaxDamage": 1500
 				}
@@ -1666,7 +1666,7 @@
 			"LevelId": 2000,
 			"LevelName": "DUSTLINE",
 			"levelIcon": "stage_02_dustline.png",
-			"TileMap":"background_snow",
+			"TileMap": "background_snow",
 			"SubLevel": [
 				{
 					"totalEneny": 105,
@@ -1819,12 +1819,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 105,
+					"DefendersDeployed": 71,
+					"DefendersLost": 40,
+					"GroundCaptured": 12,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1600
 				},
@@ -1979,12 +1979,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 105,
+					"DefendersDeployed": 53,
+					"DefendersLost": 44,
+					"GroundCaptured": 19,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1700
 				},
@@ -2139,12 +2139,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 100,
+					"DefendersDeployed": 78,
+					"DefendersLost": 61,
+					"GroundCaptured": 33,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1800
 				},
@@ -2299,12 +2299,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 150,
+					"DefendersDeployed": 86,
+					"DefendersLost": 62,
+					"GroundCaptured": 40,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1900
 				},
@@ -2464,12 +2464,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 145,
+					"DefendersDeployed": 70,
+					"DefendersLost": 26,
+					"GroundCaptured": 1,
 					"UnlockDefenderId": 108,
 					"SectorMaxDamage": 2000
 				},
@@ -2644,11 +2644,11 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 144,
+					"DefendersDeployed": 55,
+					"DefendersLost": 15,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 2100
@@ -2824,12 +2824,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 150,
+					"DefendersDeployed": 65,
+					"DefendersLost": 28,
+					"GroundCaptured": 3,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 2200
 				},
@@ -3024,12 +3024,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 150,
-					"DefendersDeployed": 81,
-					"DefendersLost": 33,
-					"GroundCaptured": 22,
+					"DefendersDeployed": 107,
+					"DefendersLost": 66,
+					"GroundCaptured": 25,
 					"UnlockDefenderId": 110,
 					"SectorMaxDamage": 2300
 				},
@@ -3224,12 +3224,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 150,
+					"DefendersDeployed": 85,
+					"DefendersLost": 36,
+					"GroundCaptured": 7,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 2400
 				},
@@ -3444,12 +3444,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
+					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 151,
+					"DefendersDeployed": 97,
+					"DefendersLost": 83,
+					"GroundCaptured": 41,
 					"UnlockDefenderId": 111,
 					"SectorMaxDamage": 2500
 				},
@@ -3664,8 +3664,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 170,
 					"DefendersDeployed": 72,
 					"DefendersLost": 49,
@@ -3884,8 +3884,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 175,
 					"DefendersDeployed": 83,
 					"DefendersLost": 49,
@@ -4104,8 +4104,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 175,
 					"DefendersDeployed": 87,
 					"DefendersLost": 49,
@@ -4344,8 +4344,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 180,
 					"DefendersDeployed": 68,
 					"DefendersLost": 41,
@@ -4584,8 +4584,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 170,
 					"DefendersDeployed": 67,
 					"DefendersLost": 52,
@@ -4599,7 +4599,7 @@
 			"LevelId": 3000,
 			"LevelName": "IRONWOOD",
 			"levelIcon": "stage_03_ironwood.png",
-			"TileMap":"background_GreenMud",
+			"TileMap": "background_GreenMud",
 			"SubLevel": [
 				{
 					"totalEneny": 130,
@@ -4662,7 +4662,7 @@
 									"Count": 5
 								},
 								{
-									"EnemiesId": 209,
+									"EnemiesId": 1209,
 									"Name": "HelicopterMissileLauncher.tscn",
 									"Count": 1
 								}
@@ -4852,8 +4852,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 130,
 					"DefendersDeployed": 41,
 					"DefendersLost": 11,
@@ -5112,8 +5112,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 130,
 					"DefendersDeployed": 48,
 					"DefendersLost": 11,
@@ -5392,8 +5392,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 130,
 					"DefendersDeployed": 49,
 					"DefendersLost": 36,
@@ -5672,8 +5672,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 150,
 					"DefendersDeployed": 60,
 					"DefendersLost": 16,
@@ -5952,8 +5952,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 170,
 					"DefendersDeployed": 50,
 					"DefendersLost": 27,
@@ -6232,8 +6232,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 167,
 					"DefendersDeployed": 50,
 					"DefendersLost": 15,
@@ -6512,8 +6512,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 167,
 					"DefendersDeployed": 46,
 					"DefendersLost": 23,
@@ -6812,8 +6812,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 167,
 					"DefendersDeployed": 45,
 					"DefendersLost": 21,
@@ -7112,8 +7112,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 167,
 					"DefendersDeployed": 39,
 					"DefendersLost": 10,
@@ -7412,8 +7412,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 167,
 					"DefendersDeployed": 86,
 					"DefendersLost": 49,
@@ -7712,8 +7712,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 191,
 					"DefendersDeployed": 85,
 					"DefendersLost": 36,
@@ -8012,8 +8012,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 191,
 					"DefendersDeployed": 67,
 					"DefendersLost": 18,
@@ -8312,8 +8312,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 191,
 					"DefendersDeployed": 72,
 					"DefendersLost": 25,
@@ -8632,8 +8632,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 149,
 					"DefendersDeployed": 50,
 					"DefendersLost": 7,
@@ -8952,8 +8952,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 149,
 					"DefendersDeployed": 63,
 					"DefendersLost": 19,
@@ -8967,7 +8967,7 @@
 			"LevelId": 4000,
 			"LevelName": "FROSTPASS",
 			"levelIcon": "stage_04_frostpass.png",
-			"TileMap":"background_yellowishGreenlawn_Mud",
+			"TileMap": "background_yellowishGreenlawn_Mud",
 			"SubLevel": [
 				{
 					"totalEneny": 129,
@@ -9300,8 +9300,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 129,
 					"DefendersDeployed": 40,
 					"DefendersLost": 12,
@@ -9645,12 +9645,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 135,
-					"DefendersDeployed": 44,
-					"DefendersLost": 22,
-					"GroundCaptured": 67,
+					"DefendersDeployed": 60,
+					"DefendersLost": 29,
+					"GroundCaptured": 2,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 4600
 				},
@@ -9990,12 +9990,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 155,
-					"DefendersDeployed": 48,
-					"DefendersLost": 13,
-					"GroundCaptured": 57,
+					"DefendersDeployed": 62,
+					"DefendersLost": 27,
+					"GroundCaptured": 1,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 4700
 				},
@@ -10350,12 +10350,12 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 155,
-					"DefendersDeployed": 56,
-					"DefendersLost": 28,
-					"GroundCaptured": 67,
+					"DefendersDeployed": 60,
+					"DefendersLost": 35,
+					"GroundCaptured": 1,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 4800
 				},
@@ -10730,8 +10730,8 @@
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 155,
 					"DefendersDeployed": 82,
 					"DefendersLost": 29,
@@ -10740,7 +10740,7 @@
 					"SectorMaxDamage": 4900
 				},
 				{
-					"totalEneny": 175,
+					"totalEneny": 176,
 					"SublevelId": 4006,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -10833,6 +10833,11 @@
 									"EnemiesId": 213,
 									"Name": "JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -10924,6 +10929,11 @@
 									"EnemiesId": 213,
 									"Name": "JetBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -11015,12 +11025,17 @@
 									"EnemiesId": 213,
 									"Name": "JetBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 56,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -11106,12 +11121,17 @@
 									"EnemiesId": 213,
 									"Name": "JetBomber.tscn",
 									"Count": 5
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 175,
 					"DefendersDeployed": 82,
 					"DefendersLost": 25,
@@ -11120,7 +11140,7 @@
 					"SectorMaxDamage": 5000
 				},
 				{
-					"totalEneny": 176,
+					"totalEneny": 177,
 					"SublevelId": 4007,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -11218,6 +11238,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 5
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -11314,6 +11339,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -11410,12 +11440,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 56,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -11506,12 +11541,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 9
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 176,
 					"DefendersDeployed": 57,
 					"DefendersLost": 28,
@@ -11520,7 +11560,7 @@
 					"SectorMaxDamage": 5100
 				},
 				{
-					"totalEneny": 175,
+					"totalEneny": 176,
 					"SublevelId": 4008,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -11618,6 +11658,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -11714,6 +11759,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -11810,12 +11860,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 56,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -11906,12 +11961,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 13
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 175,
 					"DefendersDeployed": 87,
 					"DefendersLost": 39,
@@ -11920,7 +11980,7 @@
 					"SectorMaxDamage": 5200
 				},
 				{
-					"totalEneny": 175,
+					"totalEneny": 176,
 					"SublevelId": 4009,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -12023,6 +12083,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -12124,6 +12189,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -12225,12 +12295,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 56,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -12326,12 +12401,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 10
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 175,
 					"DefendersDeployed": 84,
 					"DefendersLost": 31,
@@ -12340,7 +12420,7 @@
 					"SectorMaxDamage": 5300
 				},
 				{
-					"totalEneny": 175,
+					"totalEneny": 176,
 					"SublevelId": 4010,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -12443,6 +12523,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -12544,6 +12629,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -12645,12 +12735,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 56,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -12746,12 +12841,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 10
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 175,
 					"DefendersDeployed": 67,
 					"DefendersLost": 30,
@@ -12760,7 +12860,7 @@
 					"SectorMaxDamage": 5400
 				},
 				{
-					"totalEneny": 175,
+					"totalEneny": 176,
 					"SublevelId": 4011,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -12868,6 +12968,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -12974,6 +13079,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -13080,12 +13190,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 56,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -13186,12 +13301,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 10
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 1,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 175,
 					"DefendersDeployed": 61,
 					"DefendersLost": 46,
@@ -13200,7 +13320,7 @@
 					"SectorMaxDamage": 5500
 				},
 				{
-					"totalEneny": 155,
+					"totalEneny": 156,
 					"SublevelId": 4012,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -13308,6 +13428,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -13414,6 +13539,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -13520,12 +13650,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -13626,12 +13761,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 10
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 2,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 155,
 					"DefendersDeployed": 70,
 					"DefendersLost": 28,
@@ -13640,7 +13780,7 @@
 					"SectorMaxDamage": 5600
 				},
 				{
-					"totalEneny": 155,
+					"totalEneny": 156,
 					"SublevelId": 4013,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -13748,6 +13888,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -13854,6 +13999,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -13960,12 +14110,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -14066,12 +14221,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 8
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
-					"IsCompleted": true,
-					"Stars": 3,
+					"IsCompleted": false,
+					"Stars": 0,
 					"EnemiesDestroyed": 155,
 					"DefendersDeployed": 92,
 					"DefendersLost": 48,
@@ -14080,7 +14240,7 @@
 					"SectorMaxDamage": 5700
 				},
 				{
-					"totalEneny": 155,
+					"totalEneny": 156,
 					"SublevelId": 4014,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -14188,6 +14348,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -14294,6 +14459,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -14400,12 +14570,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -14506,21 +14681,26 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 8
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 155,
+					"DefendersDeployed": 45,
+					"DefendersLost": 18,
+					"GroundCaptured": 52,
 					"UnlockDefenderId": 121,
 					"SectorMaxDamage": 5800
 				},
 				{
-					"totalEneny": 155,
+					"totalEneny": 156,
 					"SublevelId": 4015,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -14628,6 +14808,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -14734,6 +14919,11 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -14840,12 +15030,17 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -14946,16 +15141,21 @@
 									"EnemiesId": 217,
 									"Name": "SuicideHeavyDrone.tscn",
 									"Count": 8
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 155,
+					"DefendersDeployed": 49,
+					"DefendersLost": 23,
+					"GroundCaptured": 61,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 5900
 				}
@@ -14965,10 +15165,10 @@
 			"LevelId": 5000,
 			"LevelName": "LAST STAND",
 			"levelIcon": "stage_05_last_stand.png",
-			"TileMap":"Background_green_lawn_withrocks",
+			"TileMap": "Background_green_lawn_withrocks",
 			"SubLevel": [
 				{
-					"totalEneny": 183,
+					"totalEneny": 186,
 					"SublevelId": 5001,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -15081,6 +15281,11 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -15192,12 +15397,17 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -15303,12 +15513,17 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 58,
+							"numberOfEnemy": 60,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -15414,21 +15629,26 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 183,
+					"DefendersDeployed": 48,
+					"DefendersLost": 14,
+					"GroundCaptured": 9,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 6000
 				},
 				{
-					"totalEneny": 183,
+					"totalEneny": 186,
 					"SublevelId": 5002,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -15541,6 +15761,11 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -15652,12 +15877,17 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -15763,12 +15993,17 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 58,
+							"numberOfEnemy": 60,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -15874,21 +16109,26 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 183,
+					"DefendersDeployed": 60,
+					"DefendersLost": 38,
+					"GroundCaptured": 12,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 6100
 				},
 				{
-					"totalEneny": 183,
+					"totalEneny": 186,
 					"SublevelId": 5003,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -16001,6 +16241,11 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -16112,12 +16357,17 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -16223,12 +16473,17 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 58,
+							"numberOfEnemy": 60,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -16334,21 +16589,26 @@
 									"EnemiesId": 220,
 									"Name": "A10JetBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 183,
+					"DefendersDeployed": 68,
+					"DefendersLost": 47,
+					"GroundCaptured": 6,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 6200
 				},
 				{
-					"totalEneny": 183,
+					"totalEneny": 186,
 					"SublevelId": 5004,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -16471,6 +16731,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -16592,12 +16857,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -16713,12 +16983,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 58,
+							"numberOfEnemy": 60,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -16834,21 +17109,26 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 183,
+					"DefendersDeployed": 47,
+					"DefendersLost": 36,
+					"GroundCaptured": 19,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 6300
 				},
 				{
-					"totalEneny": 182,
+					"totalEneny": 185,
 					"SublevelId": 5005,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -16971,6 +17251,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -17092,12 +17377,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -17213,12 +17503,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 57,
+							"numberOfEnemy": 59,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -17334,21 +17629,26 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 182,
+					"DefendersDeployed": 53,
+					"DefendersLost": 27,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 6400
 				},
 				{
-					"totalEneny": 180,
+					"totalEneny": 183,
 					"SublevelId": 5006,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -17471,6 +17771,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -17592,12 +17897,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 1
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -17713,12 +18023,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 57,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -17834,21 +18149,26 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 180,
+					"DefendersDeployed": 67,
+					"DefendersLost": 35,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 6500
 				},
 				{
-					"totalEneny": 179,
+					"totalEneny": 182,
 					"SublevelId": 5007,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -17971,6 +18291,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -18092,12 +18417,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -18213,12 +18543,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 57,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -18334,21 +18669,26 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 179,
+					"DefendersDeployed": 72,
+					"DefendersLost": 33,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 6600
 				},
 				{
-					"totalEneny": 179,
+					"totalEneny": 182,
 					"SublevelId": 5008,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -18471,6 +18811,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -18592,12 +18937,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -18713,12 +19063,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 57,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -18834,6 +19189,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
@@ -18848,7 +19208,7 @@
 					"SectorMaxDamage": 6700
 				},
 				{
-					"totalEneny": 180,
+					"totalEneny": 183,
 					"SublevelId": 5009,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -18971,6 +19331,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 1
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -19092,12 +19457,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 1
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -19213,12 +19583,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 57,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -19334,6 +19709,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 2
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
@@ -19348,7 +19728,7 @@
 					"SectorMaxDamage": 6700
 				},
 				{
-					"totalEneny": 180,
+					"totalEneny": 183,
 					"SublevelId": 5010,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -19471,6 +19851,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -19592,12 +19977,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 50,
+							"numberOfEnemy": 51,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -19713,12 +20103,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 57,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -19834,6 +20229,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
@@ -19848,7 +20248,7 @@
 					"SectorMaxDamage": 6800
 				},
 				{
-					"totalEneny": 200,
+					"totalEneny": 203,
 					"SublevelId": 5011,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -19971,6 +20371,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -20092,12 +20497,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 3
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 55,
+							"numberOfEnemy": 56,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -20213,12 +20623,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 60,
+							"numberOfEnemy": 62,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -20334,6 +20749,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
@@ -20348,7 +20768,7 @@
 					"SectorMaxDamage": 6900
 				},
 				{
-					"totalEneny": 220,
+					"totalEneny": 223,
 					"SublevelId": 5012,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -20471,6 +20891,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -20592,12 +21017,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 60,
+							"numberOfEnemy": 61,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -20713,12 +21143,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 65,
+							"numberOfEnemy": 67,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -20834,6 +21269,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
@@ -20848,7 +21288,7 @@
 					"SectorMaxDamage": 7000
 				},
 				{
-					"totalEneny": 220,
+					"totalEneny": 223,
 					"SublevelId": 5013,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -20971,6 +21411,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -21092,12 +21537,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 60,
+							"numberOfEnemy": 61,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -21213,12 +21663,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 65,
+							"numberOfEnemy": 67,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -21334,6 +21789,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 5
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
@@ -21348,7 +21808,7 @@
 					"SectorMaxDamage": 7000
 				},
 				{
-					"totalEneny": 240,
+					"totalEneny": 243,
 					"SublevelId": 5014,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -21471,6 +21931,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -21592,12 +22057,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 65,
+							"numberOfEnemy": 66,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -21713,12 +22183,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 70,
+							"numberOfEnemy": 72,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -21834,6 +22309,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 5
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
@@ -21848,7 +22328,7 @@
 					"SectorMaxDamage": 7000
 				},
 				{
-					"totalEneny": 250,
+					"totalEneny": 253,
 					"SublevelId": 5015,
 					"bonus": 0,
 					"StartingBudget": 3500,
@@ -21971,6 +22451,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
@@ -22092,12 +22577,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 0
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 0
 								}
 							]
 						},
 						{
 							"WaveName": "Late Wave",
-							"numberOfEnemy": 65,
+							"numberOfEnemy": 66,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -22213,12 +22703,17 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 4
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 1
 								}
 							]
 						},
 						{
 							"WaveName": "BOSS Wave",
-							"numberOfEnemy": 80,
+							"numberOfEnemy": 82,
 							"Enemy": [
 								{
 									"EnemiesId": 200,
@@ -22334,6 +22829,11 @@
 									"EnemiesId": 222,
 									"Name": "StealthBomber.tscn",
 									"Count": 5
+								},
+								{
+									"EnemiesId": 223,
+									"Name": "FlameTank.tscn",
+									"Count": 2
 								}
 							]
 						}
@@ -22391,7 +22891,7 @@
 				"• Bullet speed: 900 px/s, spread ±2.5°"
 			],
 			"creationTime": 8,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
 			"Health": 220,
 			"Rank": 1,
@@ -22415,7 +22915,7 @@
 				"• Single use; enemies cannot see or target it"
 			],
 			"creationTime": 2,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
 			"Health": 50,
 			"Rank": 1,
@@ -22439,13 +22939,13 @@
 				"• Turn speed: 180° per second",
 				"• Beam stops at the first enemy in its path"
 			],
-			"creationTime": 12,
-			"isEnabled": true,
+			"creationTime": 8,
+			"isEnabled": false,
 			"isSelected": false,
-			"Health": 250,
+			"Health": 220,
 			"Rank": 1,
-			"CreationHealth": 460,
-			"firingDamage": 55,
+			"CreationHealth": 350,
+			"firingDamage": 40,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 370,
 			"target": "ground"
@@ -22466,7 +22966,7 @@
 				"• Does not block soldiers; enemies cannot target it"
 			],
 			"creationTime": 3,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
 			"Health": 50,
 			"Rank": 1,
@@ -22492,7 +22992,7 @@
 				"• Caught drones fall to the ground over 1.2 s"
 			],
 			"creationTime": 4,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
 			"Health": 300,
 			"Rank": 2,
@@ -22516,13 +23016,13 @@
 				"• Turn speed: 130° per second",
 				"• Bullet speed: 900 px/s, spread ±1°"
 			],
-			"creationTime": 16,
-			"isEnabled": true,
+			"creationTime": 10,
+			"isEnabled": false,
 			"isSelected": false,
-			"Health": 450,
+			"Health": 380,
 			"Rank": 2,
-			"CreationHealth": 900,
-			"firingDamage": 25,
+			"CreationHealth": 550,
+			"firingDamage": 12,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 480,
 			"target": "ground"
@@ -22541,13 +23041,13 @@
 				"• Turn speed: 220° per second, aims ahead of moving targets",
 				"• Bullet speed: 900 px/s, spread ±2.5°"
 			],
-			"creationTime": 16,
-			"isEnabled": true,
+			"creationTime": 10,
+			"isEnabled": false,
 			"isSelected": false,
-			"Health": 450,
+			"Health": 380,
 			"Rank": 2,
-			"CreationHealth": 900,
-			"firingDamage": 30,
+			"CreationHealth": 550,
+			"firingDamage": 14,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 360,
 			"target": "ground"
@@ -22568,7 +23068,7 @@
 				"• Cannot hit enemies closer than its minimum range"
 			],
 			"creationTime": 10,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
 			"Health": 320,
 			"Rank": 2,
@@ -22593,8 +23093,8 @@
 				"• Bullet speed: 900 px/s"
 			],
 			"creationTime": 7,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 350,
 			"Rank": 2,
 			"CreationHealth": 360,
@@ -22618,9 +23118,9 @@
 				"• Bullet speed: 900 px/s, spread ±2.5°"
 			],
 			"creationTime": 12,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
-			"Health": 380,
+			"Health": 420,
 			"Rank": 3,
 			"CreationHealth": 600,
 			"firingDamage": 125,
@@ -22643,12 +23143,12 @@
 				"• Hits ground units and drones, gunship helicopters and suicide drones"
 			],
 			"creationTime": 11,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 400,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 450,
 			"Rank": 3,
-			"CreationHealth": 460,
-			"firingDamage": 75,
+			"CreationHealth": 550,
+			"firingDamage": 110,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 340,
 			"target": "both"
@@ -22669,12 +23169,12 @@
 				"• Launch delay after aiming: 0.4 s"
 			],
 			"creationTime": 14,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 400,
 			"Rank": 3,
 			"CreationHealth": 500,
-			"firingDamage": 110,
+			"firingDamage": 150,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 600,
 			"target": "air"
@@ -22694,12 +23194,12 @@
 				"• A shot is cancelled if the target is lost while charging"
 			],
 			"creationTime": 14,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
-			"Health": 410,
+			"Health": 450,
 			"Rank": 3,
 			"CreationHealth": 500,
-			"firingDamage": 150,
+			"firingDamage": 190,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 480,
 			"target": "ground"
@@ -22718,8 +23218,8 @@
 				"• Soldiers step around it and do not attack it"
 			],
 			"creationTime": 6,
-			"isEnabled": true,
-			"isSelected": true,
+			"isEnabled": false,
+			"isSelected": false,
 			"Health": 1000,
 			"Rank": 3,
 			"CreationHealth": 600,
@@ -22744,12 +23244,12 @@
 				"• Targets heavy vehicles first, then light vehicles and soldiers"
 			],
 			"creationTime": 16,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 480,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 550,
 			"Rank": 4,
-			"CreationHealth": 600,
-			"firingDamage": 90,
+			"CreationHealth": 700,
+			"firingDamage": 110,
 			"minimum-firing-range": 200,
 			"maximum-firing-range": 650,
 			"target": "ground"
@@ -22769,12 +23269,12 @@
 				"• Placed anywhere, even on the road; takes no tile"
 			],
 			"creationTime": 20,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
 			"Health": 0,
 			"Rank": 4,
-			"CreationHealth": 400,
-			"firingDamage": 300,
+			"CreationHealth": 500,
+			"firingDamage": 450,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 0,
 			"target": "ground"
@@ -22795,12 +23295,12 @@
 				"• Targets vehicles only, never soldiers"
 			],
 			"creationTime": 15,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
 			"Health": 530,
 			"Rank": 4,
-			"CreationHealth": 400,
-			"firingDamage": 150,
+			"CreationHealth": 550,
+			"firingDamage": 180,
 			"minimum-firing-range": 200,
 			"maximum-firing-range": 600,
 			"target": "ground"
@@ -22821,9 +23321,9 @@
 				"• Turn speed: 180° per second"
 			],
 			"creationTime": 14,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 460,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 550,
 			"Rank": 4,
 			"CreationHealth": 700,
 			"firingDamage": 50,
@@ -22847,12 +23347,12 @@
 				"• Shoots down enemy missiles first, then aircraft"
 			],
 			"creationTime": 15,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 500,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 650,
 			"Rank": 5,
-			"CreationHealth": 640,
-			"firingDamage": 80,
+			"CreationHealth": 850,
+			"firingDamage": 160,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 500,
 			"target": "air"
@@ -22874,7 +23374,7 @@
 				"• Targets: jets, bombers, transport aircraft and ballistic missiles"
 			],
 			"creationTime": 18,
-			"isEnabled": true,
+			"isEnabled": false,
 			"isSelected": false,
 			"Health": 900,
 			"Rank": 5,
@@ -22924,13 +23424,13 @@
 				"• Shell speed: 1100 px/s, splash 60 px for 25 damage",
 				"• Targets vehicles, Air Drop Flight and Helicopter-Missile"
 			],
-			"creationTime": 14,
-			"isEnabled": true,
-			"isSelected": true,
-			"Health": 500,
+			"creationTime": 18,
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 700,
 			"Rank": 5,
-			"CreationHealth": 500,
-			"firingDamage": 250,
+			"CreationHealth": 800,
+			"firingDamage": 300,
 			"minimum-firing-range": 400,
 			"maximum-firing-range": 800,
 			"target": "both"
@@ -23129,7 +23629,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 240,
+			"Health": 300,
 			"Rank": 2,
 			"CreationHealth": 0,
 			"firingDamage": 10,
@@ -23204,7 +23704,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 120,
+			"Health": 140,
 			"Bounty": 200,
 			"Rank": 3,
 			"CreationHealth": 0,
@@ -23255,7 +23755,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 380,
+			"Health": 480,
 			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 50,
@@ -23280,7 +23780,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 450,
+			"Health": 500,
 			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 50,
@@ -23305,10 +23805,10 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 600,
+			"Health": 750,
 			"Rank": 4,
 			"CreationHealth": 0,
-			"firingDamage": 70,
+			"firingDamage": 90,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 380,
 			"target": "ground"
@@ -23329,7 +23829,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 420,
+			"Health": 500,
 			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 0,
@@ -23354,7 +23854,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 300,
+			"Health": 420,
 			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 12,
@@ -23379,7 +23879,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 220,
+			"Health": 250,
 			"Bounty": 300,
 			"Rank": 4,
 			"CreationHealth": 0,
@@ -23405,10 +23905,10 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 550,
+			"Health": 700,
 			"Rank": 4,
 			"CreationHealth": 0,
-			"firingDamage": 80,
+			"firingDamage": 100,
 			"minimum-firing-range": 150,
 			"maximum-firing-range": 500,
 			"target": "ground"
@@ -23454,7 +23954,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 600,
+			"Health": 800,
 			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 50,
@@ -23478,7 +23978,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 420,
+			"Health": 650,
 			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 0,
@@ -23503,12 +24003,38 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 320,
+			"Health": 500,
 			"Rank": 5,
 			"CreationHealth": 0,
-			"firingDamage": 50,
+			"firingDamage": 70,
 			"minimum-firing-range": 0,
 			"maximum-firing-range": 120,
+			"target": "ground"
+		},
+		{
+			"EnemiesId": 223,
+			"SceneName": "FlameTank.tscn",
+			"WeaponName": "Flame Tank",
+			"type": "Ground",
+			"imageName": "flame_tank_icon.png",
+			"Description": "Slow, heavily armoured tank that stops close to defenders and sprays fire, leaving burning ground that can't be built on.",
+			"perks": [
+				"• Range: up to 160 px (2.5 tiles)",
+				"• Base speed: 24 px/s",
+				"• Stops to fire: yes",
+				"• Flame: 25 damage per second for 2 s, then 3 s cooldown",
+				"• Hits every defender in a 30° cone",
+				"• Burning ground: 8 damage per second for 6 s, blocks building"
+			],
+			"isEnabled": false,
+			"isSelected": false,
+			"Health": 850,
+			"Bounty": 700,
+			"Rank": 4,
+			"CreationHealth": 0,
+			"firingDamage": 25,
+			"minimum-firing-range": 0,
+			"maximum-firing-range": 160,
 			"target": "ground"
 		}
 	]
