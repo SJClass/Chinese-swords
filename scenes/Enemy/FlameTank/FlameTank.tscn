@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b8l34qec6fp2a"]
 
-[ext_resource type="Script" path="res://Scripts/Enemy/FlameTank/flame_tank.gd" id="1_l6ba1"]
-[ext_resource type="Texture2D" path="res://assets/Enemy/FlameTank/flame_tank_body_sheet.png" id="1_lsmsw"]
-[ext_resource type="Texture2D" path="res://assets/Enemy/FlameTank/flame_tank_turret.png" id="2_l6ba1"]
-[ext_resource type="Texture2D" path="res://assets/Enemy/FlameTank/flame_tank_flame_sheet.png" id="3_flame"]
+[ext_resource type="Script" uid="uid://3xi4pfox5dgy" path="res://Scripts/Enemy/FlameTank/flame_tank.gd" id="1_l6ba1"]
+[ext_resource type="Texture2D" uid="uid://dstdp6g70o3ka" path="res://assets/Enemy/FlameTank/flame_tank_body_sheet.png" id="1_lsmsw"]
+[ext_resource type="Texture2D" uid="uid://bvg46hhqxonsn" path="res://assets/Enemy/FlameTank/flame_tank_turret.png" id="2_l6ba1"]
+[ext_resource type="Texture2D" uid="uid://vxcavveig1k4" path="res://assets/Enemy/FlameTank/flame_tank_flame_sheet.png" id="3_flame"]
 [ext_resource type="Resource" path="res://audio/effects/rocket_flight.tres" id="fx_heavy_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="AudioStream" uid="uid://cxo8qy6lr175u" path="res://audio/vehicles/heavy_tank_engine_loop.wav" id="snd_heavy_engine"]
@@ -67,10 +67,6 @@ fill_to = Vector2(0.5, 0)
 _data = [Vector2(0, 0.5), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="Gradient" id="Gradient_gun_smoke"]
-offsets = PackedFloat32Array(0, 0.12, 1)
-colors = PackedColorArray(0.85, 0.83, 0.78, 0, 0.7, 0.68, 0.64, 0.7, 0.5, 0.48, 0.45, 0)
-
 [sub_resource type="Gradient" id="Gradient_flame_smoke"]
 offsets = PackedFloat32Array(0, 0.15, 1)
 colors = PackedColorArray(0.12, 0.1, 0.09, 0, 0.12, 0.1, 0.09, 0.55, 0.2, 0.18, 0.16, 0)
@@ -120,10 +116,11 @@ colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
 
 [node name="FlameTank" type="CharacterBody2D" unique_id=754328745]
 rotation = 1.5707964
-scale = Vector2(1.2, 1.2)
+scale = Vector2(0.85, 0.85)
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_l6ba1")
+flame_cone_angle = 20.0
 fire_cooldown = 3.0
 aim_lock_time = 0.3
 movement_speed = 24.0
@@ -140,11 +137,10 @@ aim_tolerance = 6.0
 spread_degrees = 0.0
 max_health = 850.0
 fire_sound_effect = ExtResource("fx_heavy_fire")
-fire_volume_db = 0.0
 destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
 engine_sound = ExtResource("snd_heavy_engine")
-recoil_enabled = false
 muzzle_flash_enabled = false
+recoil_enabled = false
 hit_flash_color = Color(1, 0.7, 0.6, 1)
 explosion_light_energy = 1.6
 explosion_duration = 2.8
