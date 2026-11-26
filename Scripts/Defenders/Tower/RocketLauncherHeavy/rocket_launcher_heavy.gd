@@ -52,6 +52,7 @@ const ROCKET_FLIGHT_TEXTURE := preload("res://assets/Defenders/Tower/Rocket Laun
 	"RailBotHeavyGun.tscn",
 	"RocketLaunchTruck.tscn",
 	"TankHeavyVehicle.tscn",
+	"FlameTank.tscn",
 	"HowitzerGunTanker.tscn",
 	"WheeledHowitzer.tscn",
 ]

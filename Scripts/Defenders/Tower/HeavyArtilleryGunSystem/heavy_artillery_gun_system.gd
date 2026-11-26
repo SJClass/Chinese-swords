@@ -12,6 +12,7 @@ func _init() -> void:
 		"TankInfantryFightingVehicle.tscn",
 		"ParaTank.tscn",
 		"TankHeavyVehicle.tscn",
+		"FlameTank.tscn",
 		"HowitzerGunTanker.tscn",
 		"WheeledHowitzer.tscn",
 		"RocketLaunchTruck.tscn",

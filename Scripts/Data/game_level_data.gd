@@ -90,6 +90,7 @@ const ENEMY_SCENE_PATHS := {
 	"TankInfantryFightingVehicle.tscn": "res://scenes/Enemy/Tank-InfantryFightingVehicle/TankInfantryFightingVehicle.tscn",
 	"ParaTank.tscn": "res://scenes/Enemy/Para Tank/ParaTank.tscn",
 	"TankHeavyVehicle.tscn": "res://scenes/Enemy/Tank-Heavy/TankHeavyVehicle.tscn",
+	"FlameTank.tscn": "res://scenes/Enemy/FlameTank/FlameTank.tscn",
 	"HelicopterGunship.tscn": "res://scenes/Enemy/Helicopter Gunship/HelicopterGunship.tscn",
 	"HelicopterMissileLauncher.tscn": "res://scenes/Enemy/Helicopter Missile launcher/HelicopterMissileLauncher.tscn",
 	"JetFighter.tscn": "res://scenes/Enemy/JetFighter/JetFighter.tscn",

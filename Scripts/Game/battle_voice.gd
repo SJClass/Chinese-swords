@@ -63,7 +63,7 @@ const PRIORITY := {
 	&"paratroopers": 3, &"flank": 3, &"early_send": 4, &"hq_hit": 4, &"last_wave": 5,
 	&"hq_critical": 6, &"victory": 9, &"defeat": 9,
 }
-const ARMOUR_SCENES := ["TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "RailBotHeavyGun.tscn"]
+const ARMOUR_SCENES := ["TankHeavyVehicle.tscn", "FlameTank.tscn", "HowitzerGunTanker.tscn", "RailBotHeavyGun.tscn"]
 const PARATROOPER_SCENES := ["AirDropFlight.tscn", "ParaTank.tscn", "HeavyLiftTiltrotor.tscn"]
 
 ## Seconds of quiet after a line ends before an equal or less important one plays.

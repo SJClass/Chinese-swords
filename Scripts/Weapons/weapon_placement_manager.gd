@@ -150,6 +150,7 @@ func _ready() -> void:
 		_rule_not_occupied,
 		_rule_not_blocked,
 		_rule_not_captured,
+		_rule_not_burning,
 	]
 	var has_grid := _resolve_scene_references()
 	_connect_budget()
@@ -848,12 +849,12 @@ func _rule_not_occupied(data: WeaponData, tiles: Array[Vector2i]) -> String:
 
 ## Defenders that may be placed anywhere, captured ground included (and that take no
 ## ground).
-const CAPTURED_GROUND_DEFENDERS := ["Mine.tscn", "GroundMissile.tscn", "GroundMissileHeavy.tscn"]
+const CAPTURED_GROUND_DEFENDERS := ["Mine.tscn", "TankTrap.tscn", "GroundMissile.tscn", "GroundMissileHeavy.tscn"]
 
 
 ## An air-dropped soldier died: every defender whose clearing area (footprint + Rank
 ## reach) touches a tile it captured clears its whole clearing area again. The
-## captured-ground weapons (Mine, GroundMissile, GroundMissileHeavy) never clear.
+## captured-ground weapons (Mine, TankTrap, GroundMissile, GroundMissileHeavy) never clear.
 func _on_dropped_soldier_died(tiles: Array[Vector2i]) -> void:
 	if tiles.is_empty() or not is_instance_valid(_captured_area):
 		return
@@ -885,7 +886,7 @@ static func _area_touches(footprint: Array[Vector2i], reach: int, tiles: Diction
 	return false
 
 
-## Mine, GroundMissile and GroundMissileHeavy work on captured ground (by scene file).
+## Mine, TankTrap, GroundMissile and GroundMissileHeavy work on captured ground (by scene file).
 func _works_on_captured_ground(data: WeaponData) -> bool:
 	return data != null and data.weapon_scene != null \
 		and String(data.weapon_scene.resource_path).get_file() in CAPTURED_GROUND_DEFENDERS
@@ -903,6 +904,14 @@ func _rule_not_captured(data: WeaponData, tiles: Array[Vector2i]) -> String:
 	return ""
 
 
+## Burning ground left by the FlameTank (burn_patch.gd, group "burning_ground") can't be
+## built on until the fire goes out.
+func _rule_not_burning(data: WeaponData, tiles: Array[Vector2i]) -> String:
+	var rect := _footprint_rect(data, tiles[0])
+	for patch in get_tree().get_nodes_in_group(&"burning_ground"):
+		if is_instance_valid(patch) and patch.has_method("blocks_rect") and patch.blocks_rect(rect):
+			return "ground on fire"
+	return ""
 
 
 func _rule_not_blocked(data: WeaponData, tiles: Array[Vector2i]) -> String:

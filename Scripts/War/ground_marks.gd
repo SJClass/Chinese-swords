@@ -24,6 +24,7 @@ const STYLE_BY_SCENE := {
 	"TankInfantryFightingVehicle.tscn": Style.TRACKS,
 	"ParaTank.tscn": Style.TRACKS,
 	"TankHeavyVehicle.tscn": Style.TRACKS,
+	"FlameTank.tscn": Style.TRACKS,
 	"HowitzerGunTanker.tscn": Style.TRACKS,
 	"WheeledHowitzer.tscn": Style.TYRES,
 	"RailBotGun.tscn": Style.TRACKS,

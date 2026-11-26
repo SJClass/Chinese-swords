@@ -59,6 +59,7 @@ const FIELDS := {
 	"ArmoredPersonnelCarrier.tscn": {"damage": "damage", "max": "firing_range"},
 	"ParaTank.tscn": {"damage": "damage", "max": "firing_range"},
 	"TankHeavyVehicle.tscn": {"damage": "damage", "max": "firing_range"},
+	"FlameTank.tscn": {"damage": "damage", "max": "firing_range"},
 	"RailBotGun.tscn": {"damage": "damage", "max": "firing_range"},
 	"RailBotHeavyGun.tscn": {"damage": "damage", "max": "firing_range"},
 	"HowitzerGunTanker.tscn": {"damage": "damage", "min": "gun_min_range", "max": "firing_range"},
