@@ -45,6 +45,15 @@ signal captured_ratio_changed(ratio: float)
 signal held_ratio_changed(ratio: float)
 ## A card was pressed while the defender budget can't pay for it (cost = its creation cost).
 signal weapon_unaffordable(data: WeaponData, cost: float)
+## The shovel (RemoveButton) was picked up: a tap or release on a defender removes it.
+signal removal_started
+## The shovel was put down without removing anything.
+signal removal_cancelled
+## The player removed a defender; `refund` (its cost x the share of health it had left)
+## went back to the budget. weapon_removed follows when it leaves the battlefield.
+signal defender_removed(weapon: Node2D, refund: float)
+## Whether any player-placed defender could be removed now (the shovel greys out when not).
+signal removable_changed(any: bool)
 
 ## GameLevels.json -> Defenders entry keys.
 const KEY_WEAPON_NAME := "WeaponName"
@@ -140,6 +149,18 @@ var _claimed_id: StringName
 var _viewport_chain: Array[SubViewportContainer] = []
 ## Validation rules, run in order; each returns "" (pass) or a reason (fail).
 var _placement_rules: Array[Callable] = []
+
+## Removing defenders (the shovel): see "Removing defenders" below.
+var _removing := false
+## Defenders the player placed: weapon -> its WeaponData / its tiles. Only these can be
+## removed (a defender built into the level by hand cost nothing).
+var _placed_data := {}
+var _placed_tiles := {}
+## Instance ids of defenders the player is removing (BattleVoice: not "defender lost").
+var _player_removed := {}
+var _remove_target: Node2D
+var _remove_cursor: Sprite2D
+var _remove_label: Label
 
 
 func _ready() -> void:
@@ -336,6 +357,7 @@ func add_placement_rule(rule: Callable) -> void:
 
 ## Called when a menu card reports it was picked (cards only report when ready).
 func _select_weapon(data: WeaponData) -> void:
+	cancel_removal()
 	if _placing:
 		_cancel_placement("another weapon selected")
 	var item: WeaponMenuItem = _items.get(data.weapon_id)
@@ -400,6 +422,9 @@ func _remove_placement_preview() -> void:
 # --- Pointer input ---------------------------------------------------------
 
 func _input(event: InputEvent) -> void:
+	if _removing:
+		_removal_input(event)
+		return
 	if not _placing:
 		if _is_pointer_release(event):
 			_show_range_of_tapped(event.position)
@@ -1017,6 +1042,9 @@ func _place_weapon(data: WeaponData, tile: Vector2i) -> Node2D:
 	container.add_child(weapon)
 	if data.get_rules().occupies_tiles:
 		_register_occupied_tile(_footprint_tiles(data, tile), weapon)
+		_placed_data[weapon] = data
+		_placed_tiles[weapon] = _footprint_tiles(data, tile)
+		removable_changed.emit.call_deferred(has_removable_defender())
 	# Takes the ground around it (Rank reach: red and neutral turn blue); the
 	# captured-ground weapons don't.
 	if is_instance_valid(_captured_area) and not _works_on_captured_ground(data):
@@ -1036,7 +1064,15 @@ func _on_weapon_removed(weapon: Node2D, tiles: Array[Vector2i]) -> void:
 	for tile in tiles:
 		if _occupied.get(tile) == weapon:
 			_occupied.erase(tile)
+	var was_placed := _placed_data.has(weapon)
+	_placed_data.erase(weapon)
+	_placed_tiles.erase(weapon)
+	if weapon == _remove_target:
+		_remove_target = null
 	weapon_removed.emit(weapon, tiles)
+	_player_removed.erase(weapon.get_instance_id())
+	if was_placed and is_inside_tree():
+		removable_changed.emit(has_removable_defender())
 
 
 ## Weapons run their own detection/attack logic from _ready; this just makes sure a
@@ -1074,3 +1110,276 @@ func _register_existing_weapons() -> void:
 			if not _occupied.has(tile):
 				var tiles: Array[Vector2i] = [tile]
 				_register_occupied_tile(tiles, node)
+
+
+# --- Removing defenders (the shovel) --------------------------------------------
+
+## The shovel (RemoveButton) calls start_removal(); then the defender under a release
+## (dragging the shovel) or under the next tap (tapping the shovel first) is dug out:
+## remove_defender() gives refund_for() back to the budget (its creation cost x the
+## share of health it has left), sinks and fades it, and frees its tiles. The ground
+## it turned blue stays blue. A release or tap on empty battlefield ground, a
+## right-click or Esc puts the shovel down; a release off the battlefield (on the
+## shovel button itself) keeps it in hand. Only defenders the player placed can be
+## removed, and not while they are being destroyed.
+
+const SHOVEL_TEXTURE := preload("res://assets/UI/HUD/shovel.svg")
+const REMOVE_FONT := preload("res://Fonts/BlackOpsOne-Regular.ttf")
+@export_group("Removing (shovel)")
+## Outline of the defender the shovel is over (red when it can't be removed).
+@export var remove_color := Color(1.0, 0.62, 0.15)
+## The "+N" refund shown above the shovel.
+@export var refund_text_color := Color(0.5, 0.86, 0.35)
+@export_range(8, 64, 1) var refund_font_size := 26
+## Seconds a removed defender takes to sink and fade out.
+@export_range(0.05, 2.0, 0.05) var remove_fade_time := 0.35
+## The shovel cursor's size (shovel.svg is 96 px).
+@export_range(0.2, 2.0, 0.05) var shovel_scale := 0.75
+## The shovel's blade tip in shovel.svg (pixels): this point sits on the pointer.
+@export var shovel_tip := Vector2(16.0, 90.0)
+
+
+func is_removing() -> bool:
+	return _removing
+
+
+## True while at least one player-placed defender can be removed.
+func has_removable_defender() -> bool:
+	for weapon in _placed_data:
+		if _can_remove(weapon):
+			return true
+	return false
+
+
+## True when `weapon` is leaving because the player removed it (not destroyed).
+func is_player_removal(weapon: Node) -> bool:
+	return is_instance_valid(weapon) and _player_removed.has(weapon.get_instance_id())
+
+
+func start_removal() -> void:
+	if _removing or grid_layer == null or _drag_layer == null:
+		return
+	if _placing:
+		_cancel_placement("shovel picked up")
+	_removing = true
+	_remove_target = null
+	_create_remove_cursor()
+	removal_started.emit()
+	_update_removal(get_viewport().get_mouse_position())
+
+
+func cancel_removal() -> void:
+	if not _removing:
+		return
+	_end_removal()
+	removal_cancelled.emit()
+
+
+## What removing `weapon` now gives back: its creation cost x health left / max health
+## (rounded). A defender without health (the Mine) counts as whole. 0 when it isn't
+## a player-placed defender.
+func refund_for(weapon: Node) -> float:
+	var data: WeaponData = _placed_data.get(weapon) if is_instance_valid(weapon) else null
+	if data == null:
+		return 0.0
+	return float(roundi(_creation_cost(data) * _health_share(weapon)))
+
+
+## Removes a player-placed defender and refunds it. Returns the refund, or -1 when it
+## can't be removed (nothing changes then).
+func remove_defender(weapon: Node2D) -> float:
+	if not _can_remove(weapon):
+		return -1.0
+	var data: WeaponData = _placed_data[weapon]
+	var refund := refund_for(weapon)
+	_player_removed[weapon.get_instance_id()] = true
+	if _budget and refund > 0.0:
+		_budget.refund_defender(data.weapon_id, refund)
+	_give_back_use(data)
+	defender_removed.emit(weapon, refund)
+	_dig_out(weapon)
+	removable_changed.emit(has_removable_defender())
+	return refund
+
+
+func _can_remove(weapon: Variant) -> bool:
+	if not is_instance_valid(weapon) or not _placed_data.has(weapon):
+		return false
+	var node := weapon as Node
+	if _player_removed.has(node.get_instance_id()) or not node.is_in_group(&"defender"):
+		return false  # already going, or being destroyed (it left the group)
+	return not ("health" in node) or float(node.get("health")) > 0.0
+
+
+static func _health_share(weapon: Node) -> float:
+	if "health" in weapon and "max_health" in weapon and float(weapon.get("max_health")) > 0.0:
+		return clampf(float(weapon.get("health")) / float(weapon.get("max_health")), 0.0, 1.0)
+	return 1.0
+
+
+## A card with a limited count gets the use back (all defenders are unlimited today).
+func _give_back_use(data: WeaponData) -> void:
+	var remaining: int = _remaining.get(data.weapon_id, -1)
+	if remaining < 0:
+		return
+	_remaining[data.weapon_id] = remaining + 1
+	if _items.has(data.weapon_id) and is_instance_valid(_items[data.weapon_id]):
+		_items[data.weapon_id].set_remaining(remaining + 1)
+
+
+func _removal_input(event: InputEvent) -> void:
+	if _is_pointer_motion(event):
+		_update_removal(event.position)
+	elif _is_pointer_release(event):
+		_update_removal(event.position)
+		if not _is_on_game_area(event.position):
+			return  # off the game area (the shovel button, the HUD strips): keep the shovel
+		var weapon := _remove_target
+		if _can_remove(weapon):
+			_end_removal()
+			remove_defender(weapon)
+		else:
+			cancel_removal()
+	elif _is_cancel(event):
+		cancel_removal()
+		get_viewport().set_input_as_handled()
+
+
+## Moves the shovel to the pointer and outlines the defender under it: orange with
+## "+N" when it can be removed, red with "CAN'T REMOVE" when not.
+func _update_removal(screen_position: Vector2) -> void:
+	if is_instance_valid(_remove_cursor):
+		_remove_cursor.position = screen_position
+	var world: Variant = _screen_to_world(screen_position)
+	var tile := _get_tile_under_pointer(world) if world != null else Vector2i.ZERO
+	var weapon: Variant = _occupied.get(tile) if world != null else null
+	_remove_target = weapon as Node2D if is_instance_valid(weapon) and weapon is Node2D else null
+	if _remove_target == null:
+		_clear_tile_highlight()
+		if is_instance_valid(_remove_label):
+			_remove_label.visible = false
+		return
+	var ok := _can_remove(_remove_target)
+	var tiles: Array = _placed_tiles.get(_remove_target, [tile])
+	_highlight.show_rect(_highlight.get_global_transform().affine_inverse() * _tiles_rect(tiles),
+		remove_color if ok else invalid_color)
+	if is_instance_valid(_remove_label):
+		_remove_label.visible = true
+		_remove_label.text = ("+%d" % roundi(refund_for(_remove_target))) if ok else "CAN'T REMOVE"
+		_remove_label.label_settings.font_color = refund_text_color if ok else invalid_color
+		_remove_label.reset_size()
+		# Above the shovel; below the pointer near the top bar so it stays on the field.
+		var above := screen_position.y - 96.0 > 150.0
+		_remove_label.position = screen_position + Vector2(-_remove_label.size.x * 0.5, -96.0 if above else 34.0)
+
+
+## Over a tile of the game area (not the walls, the HQ strip or the HUD around it).
+func _is_on_game_area(screen_position: Vector2) -> bool:
+	var world: Variant = _screen_to_world(screen_position)
+	return world != null and _is_battlefield_tile(_get_tile_under_pointer(world))
+
+
+## World rectangle covering `tiles`.
+func _tiles_rect(tiles: Array) -> Rect2:
+	var size := _tile_size()
+	var rect := Rect2()
+	for i in tiles.size():
+		var cell := Rect2(grid_layer.to_global(grid_layer.map_to_local(tiles[i])) - size * 0.5, size)
+		rect = cell if i == 0 else rect.merge(cell)
+	return rect
+
+
+func _create_remove_cursor() -> void:
+	_remove_cursor = Sprite2D.new()
+	_remove_cursor.name = "ShovelCursor"
+	_remove_cursor.texture = SHOVEL_TEXTURE
+	_remove_cursor.centered = false
+	_remove_cursor.offset = -shovel_tip
+	_remove_cursor.scale = Vector2.ONE * shovel_scale
+	_drag_layer.add_child(_remove_cursor)
+	_remove_label = Label.new()
+	_remove_label.name = "RefundLabel"
+	_remove_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var settings := LabelSettings.new()
+	settings.font = REMOVE_FONT
+	settings.font_size = refund_font_size
+	settings.outline_size = 6
+	settings.outline_color = Color(0.08, 0.07, 0.03, 0.95)
+	_remove_label.label_settings = settings
+	_remove_label.visible = false
+	_drag_layer.add_child(_remove_label)
+
+
+func _end_removal() -> void:
+	_removing = false
+	_remove_target = null
+	_clear_tile_highlight()
+	for node in [_remove_cursor, _remove_label]:
+		if is_instance_valid(node):
+			node.queue_free()
+	_remove_cursor = null
+	_remove_label = null
+
+
+## The defender stops at once (no more shots, nothing aims at or hits it), puffs
+## dust, sinks a little and fades; freeing it frees its tiles (_on_weapon_removed).
+func _dig_out(weapon: Node2D) -> void:
+	weapon.remove_from_group(&"defender")
+	weapon.remove_from_group(&"ground_obstacle")
+	weapon.process_mode = Node.PROCESS_MODE_DISABLED
+	var bodies := weapon.find_children("*", "CollisionObject2D", true, false)
+	if weapon is CollisionObject2D:
+		bodies.append(weapon)
+	for body in bodies:
+		body.set_deferred("collision_layer", 0)
+		body.set_deferred("collision_mask", 0)
+	_spawn_dust(weapon.global_position)
+	var tween := create_tween().set_parallel()
+	tween.tween_property(weapon, "modulate:a", 0.0, remove_fade_time)
+	tween.tween_property(weapon, "position:y", weapon.position.y + _tile_size().y * 0.25, remove_fade_time) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(weapon, "scale", weapon.scale * 0.85, remove_fade_time)
+	tween.chain().tween_callback(weapon.queue_free)
+
+
+func _spawn_dust(at: Vector2) -> void:
+	var container := _defender_container()
+	if container == null:
+		return
+	var puff := GradientTexture2D.new()
+	puff.width = 24
+	puff.height = 24
+	puff.fill = GradientTexture2D.FILL_RADIAL
+	puff.fill_from = Vector2(0.5, 0.5)
+	puff.fill_to = Vector2(1.0, 0.5)
+	puff.gradient = Gradient.new()
+	puff.gradient.set_color(0, Color(1, 1, 1, 1))
+	puff.gradient.set_color(1, Color(1, 1, 1, 0))
+	var fade := Gradient.new()
+	fade.set_color(0, Color(0.62, 0.52, 0.38, 0.85))
+	fade.set_color(1, Color(0.55, 0.47, 0.36, 0.0))
+	var dust := CPUParticles2D.new()
+	dust.name = "DigDust"
+	dust.texture = puff
+	dust.one_shot = true
+	dust.emitting = false
+	dust.amount = 16
+	dust.lifetime = 0.7
+	dust.explosiveness = 0.9
+	dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	dust.emission_sphere_radius = _tile_size().x * 0.3
+	dust.direction = Vector2.UP
+	dust.spread = 85.0
+	dust.initial_velocity_min = 25.0
+	dust.initial_velocity_max = 70.0
+	dust.gravity = Vector2(0, 50)
+	dust.damping_min = 30.0
+	dust.damping_max = 60.0
+	dust.scale_amount_min = 0.8
+	dust.scale_amount_max = 1.6
+	dust.color_ramp = fade
+	dust.z_index = 54
+	container.add_child(dust)
+	dust.global_position = at
+	dust.emitting = true
+	get_tree().create_timer(dust.lifetime + 0.5).timeout.connect(dust.queue_free)

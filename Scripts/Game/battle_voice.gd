@@ -160,7 +160,10 @@ func watch(war_scene: Node, placement_manager: Node = null) -> void:
 			placement_manager.connect("weapon_unaffordable", func(_data, _cost) -> void: say(&"no_supply"))
 		if placement_manager.has_signal("weapon_removed"):
 			placement_manager.connect("weapon_removed", func(weapon: Node2D, _tiles) -> void:
-				# Removed because it was destroyed (not because the battle is closing).
+				# Removed because it was destroyed (not because the battle is closing, and
+				# not dug out with the shovel by the player).
+				if placement_manager.has_method("is_player_removal") and placement_manager.call("is_player_removal", weapon):
+					return
 				if not _finished and is_inside_tree() and not get_tree().paused and _war_scene_alive():
 					say(&"defender_lost"))
 

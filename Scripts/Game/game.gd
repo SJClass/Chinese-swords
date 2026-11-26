@@ -859,6 +859,7 @@ func _setup_battle_hud() -> void:
 		if int(director.get("current_wave")) >= 0:
 			_announce_wave.call_deferred(int(director.get("current_wave")))
 	_setup_next_wave_button(director)
+	_setup_remove_button()
 	# Radio callouts (BattleVoice): waves, aircraft, HQ hits, kills, victory / defeat.
 	var voice := BattleVoice.new()
 	voice.name = "BattleVoice"
@@ -948,6 +949,29 @@ func _place_next_wave_button() -> void:
 	next_wave_button.offset_right = _next_wave_offsets.z + _hud_left
 	next_wave_button.offset_top = _next_wave_offsets.y + shift_y
 	next_wave_button.offset_bottom = _next_wave_offsets.w + shift_y
+
+
+## The shovel (Screen/RemoveButton in game.tscn, a RemoveButton.tscn instance), bottom
+## right above the speed button: removes one of the player's defenders and gives its
+## health left back to the supply. Move or resize it in the scene; it keeps to the HUD
+## frame with the speed button (_keep_hud_in_frame).
+@onready var remove_button: TextureButton = get_node_or_null("Screen/RemoveButton") as TextureButton
+
+
+func _setup_remove_button() -> void:
+	var manager := _placement_manager()
+	if remove_button == null:
+		return
+	if manager == null or not manager.has_method("start_removal"):
+		remove_button.hide()
+		return
+	remove_button.call("watch", manager)
+	# "+N" where the defender was dug out, like an enemy's reward.
+	manager.connect("defender_removed", func(weapon: Node2D, refund: float) -> void:
+		if refund > 0.0 and is_instance_valid(weapon):
+			RewardPop.spawn(war_scene, weapon.global_position, refund))
+	if war_scene and war_scene.has_signal("game_finished"):
+		war_scene.connect("game_finished", func(_won: bool) -> void: manager.call("cancel_removal"))
 
 
 ## Deployment phase before the first wave: announced in the wave banner's box.
@@ -1220,7 +1244,7 @@ var _hud_offsets: Array[Vector2] = []  # each item's designed offset_left / offs
 
 
 func _keep_hud_in_frame() -> void:
-	for path in [^"Screen/VBoxContainer", ^"Screen/CapturedPanel", ^"Screen/SpeedButton"]:
+	for path in [^"Screen/VBoxContainer", ^"Screen/CapturedPanel", ^"Screen/SpeedButton", ^"Screen/RemoveButton"]:
 		var item := get_node_or_null(path) as Control
 		if item:
 			_hud_items.append(item)

@@ -14,7 +14,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ZGame/SpeedButton.tscn" id="11_speed"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/HqBar.tscn" id="12_hq"]
 [ext_resource type="PackedScene" path="res://scenes/ZGame/WaveBanner.tscn" id="13_banner"]
-[ext_resource type="Script" path="res://Scripts/Game/hq_danger_edge.gd" id="hq_danger_script"]
+[ext_resource type="PackedScene" path="res://scenes/ZGame/RemoveButton.tscn" id="16_remove"]
+[ext_resource type="Script" uid="uid://dnwcr73pmaqdh" path="res://Scripts/Game/hq_danger_edge.gd" id="hq_danger_script"]
 
 [sub_resource type="StyleBoxFlat" id="Budget_alert"]
 content_margin_left = 14.0
@@ -85,6 +86,18 @@ border_color = Color(1, 0.5412, 0.4784, 1)
 corner_radius_top_left = 6
 corner_radius_bottom_right = 6
 corner_detail = 1
+
+[sub_resource type="Gradient" id="HqDangerGradient"]
+offsets = PackedFloat32Array(0, 0.72, 1)
+colors = PackedColorArray(0.9, 0.12, 0.08, 0, 0.9, 0.12, 0.08, 0, 0.9, 0.12, 0.08, 0.6)
+
+[sub_resource type="GradientTexture2D" id="HqDangerTexture"]
+gradient = SubResource("HqDangerGradient")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.05, 0.5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikxcy"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -210,18 +223,6 @@ border_color = Color(0.9098039, 0.6039216, 0.03529412, 1)
 corner_radius_top_left = 50
 corner_radius_bottom_right = 50
 corner_detail = 1
-
-[sub_resource type="Gradient" id="HqDangerGradient"]
-offsets = PackedFloat32Array(0, 0.72, 1)
-colors = PackedColorArray(0.9, 0.12, 0.08, 0, 0.9, 0.12, 0.08, 0, 0.9, 0.12, 0.08, 0.6)
-
-[sub_resource type="GradientTexture2D" id="HqDangerTexture"]
-gradient = SubResource("HqDangerGradient")
-width = 256
-height = 256
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1.05, 0.5)
 
 [node name="Game" type="Node2D" unique_id=1699199360 node_paths=PackedStringArray("war_scene", "result_panel", "result_screen")]
 script = ExtResource("1_4c1ke")
@@ -536,6 +537,12 @@ offset_right = 300.0
 offset_bottom = 0.0
 
 [node name="SpeedButton" parent="Screen" unique_id=1283428651 instance=ExtResource("11_speed")]
+
+[node name="RemoveButton" parent="Screen" unique_id=1283428777 instance=ExtResource("16_remove")]
+offset_left = -160.0
+offset_top = -216.0
+offset_right = -92.0
+offset_bottom = -148.0
 
 [node name="HqBar" parent="Screen" unique_id=83762052 instance=ExtResource("12_hq")]
 
