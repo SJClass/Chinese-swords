@@ -9,11 +9,11 @@
 [ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="6_destroyed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
-size = Vector2(450, 200)
+size = Vector2(535.7143, 260.7143)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 2285.0
+radius = 2285.7144
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -60,18 +60,33 @@ _data = {
 
 [node name="MLRStruck" type="Area2D" unique_id=1616406558 node_paths=PackedStringArray("truck_animation_player", "health_bar")]
 rotation = 1.5707964
-scale = Vector2(0.28, 0.28)
+scale = Vector2(0.35, 0.35)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_moo43")
+allowed_target_scenes = PackedStringArray("A10JetBomber.tscn", "AirDropFlight.tscn", "BallisticMissiles.tscn", "HeavyLiftTiltrotor.tscn", "JetBomber.tscn", "JetFighter.tscn", "StealthBomber.tscn")
 truck_animation_player = NodePath("AnimationPlayer_truck")
+allow_multiple_missiles_per_target = true
+missile_launch_interval = 0.3
 missile_scene = ExtResource("4_missile")
+missile_speed = 140.0
+missile_acceleration = 420.0
+missile_turn_speed = 110.0
+missile_damage = 45.0
+missile_launch_spread = 30.0
+missile_max_distance = 1400.0
+missile_lifetime = 5.0
+detection_range = 640.0
+aiming_speed = 120.0
+attack_range = 600.0
+target_domains = 3
 fire_sound_effect = ExtResource("5_fire")
 fire_volume_db = -4.0
 destroyed_sound_effect = ExtResource("6_destroyed")
 recoil_amount = 1.0
 recoil_kick_degrees = 0.0
+max_health = 900.0
 health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=1895776572]
@@ -156,16 +171,16 @@ rotation = 1.5707964
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("3_xaty0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-4, -10)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=464161603]
+position = Vector2(3.5714183, -1.7857122)
 shape = SubResource("RectangleShape2D_hurtbox")
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=235745066]
 collision_layer = 0
 collision_mask = 5
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1957583001]
 shape = SubResource("CircleShape2D_detect")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=883402440]

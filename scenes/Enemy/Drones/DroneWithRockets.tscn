@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dfgcibpofpawh"]
 
 [ext_resource type="Script" uid="uid://bqupl7eo8ksyy" path="res://Scripts/Enemy/Drones/drone_with_rockets.gd" id="1_i5y3e"]
-[ext_resource type="Texture2D" path="res://assets/Enemy/Drones/rocket_drone_sheet.png" id="2_i5y3e"]
-[ext_resource type="Texture2D" path="res://assets/Enemy/Drones/drone_rocket_loaded.png" id="3_vl0ro"]
+[ext_resource type="Texture2D" uid="uid://b0hlybauohcdc" path="res://assets/Enemy/Drones/rocket_drone_sheet.png" id="2_i5y3e"]
+[ext_resource type="Texture2D" uid="uid://dkwpu0skihq0f" path="res://assets/Enemy/Drones/drone_rocket_loaded.png" id="3_vl0ro"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
 [ext_resource type="AudioStream" uid="uid://b4wngcfe7y3th" path="res://audio/vehicles/drone_with_gun_flight_loop.wav" id="5_rotor"]
 
@@ -93,7 +93,7 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 [node name="DroneWithRockets" type="Node2D" unique_id=1297007670 node_paths=PackedStringArray("health_bar")]
 z_index = 35
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.25, 0.25)
 script = ExtResource("1_i5y3e")
 rocket_speed = 180.0
 rocket_damage = 35.0

@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/HeavyArtilleryGunSystem/heavy_artillery_shell.tscn" id="heavy_shell"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(283.3333, 260)
+size = Vector2(340, 306.6667)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
@@ -146,7 +146,7 @@ collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("heavy_script")
-target_scenes = PackedStringArray("TankInfantryFightingVehicle.tscn", "ParaTank.tscn", "TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn", "RocketLaunchTruck.tscn", "RailBotGun.tscn", "RailBotHeavyGun.tscn", "BallisticMissiles.tscn", "ArmoredPersonnelCarrier.tscn", "AirDropFlight.tscn", "HelicopterMissileLauncher.tscn")
+target_scenes = PackedStringArray("TankInfantryFightingVehicle.tscn", "ParaTank.tscn", "TankHeavyVehicle.tscn", "FlameTank.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn", "RocketLaunchTruck.tscn", "RailBotGun.tscn", "RailBotHeavyGun.tscn", "BallisticMissiles.tscn", "ArmoredPersonnelCarrier.tscn", "AirDropFlight.tscn", "HelicopterMissileLauncher.tscn")
 max_traverse_degrees = 20.0
 firing_animation_player = NodePath("AnimationPlayer_gun")
 fire_frame = 15
@@ -194,7 +194,7 @@ vframes = 5
 position = Vector2(0, -524)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524888870]
-position = Vector2(1.6666617, 3.3333364)
+position = Vector2(6.35783e-06, -6.357828e-06)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=553924515]

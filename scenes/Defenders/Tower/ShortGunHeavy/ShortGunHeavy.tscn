@@ -115,7 +115,7 @@ _data = {
 }
 
 [node name="ShortGunHeavy" type="Area2D" unique_id=1897523520 node_paths=PackedStringArray("barrel_one_firing_point", "barrel_two_firing_point", "firing_animation_player", "firing_point", "fire_sound_player", "health_bar", "blast_particles", "spark_particles", "debris_particles", "smoke_particles", "blast_light", "muzzle_flash", "muzzle_light", "shell_ejector")]
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.25, 0.25)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -130,8 +130,10 @@ bullet_damage = 16.0
 spread_degrees = 1.0
 firing_point = NodePath("SG_Base/SG/FiringPoint1")
 fire_sound_effect = ExtResource("fx_sg_fire")
+fire_volume_db = -9.5
 destroyed_sound_effect = ExtResource("fx_turret_destroyed")
 fire_sound_player = NodePath("FireSound")
+fire_sound_pitch_variation = 0.06
 recoil_amount = 0.0
 recoil_kick_degrees = 0.0
 max_health = 220.0

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b652p2v7my6hn" path="res://assets/Enemy/Ballistic missiles/ballistic_v2_missile.png" id="2_dt0l3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hull"]
-size = Vector2(85, 305)
+size = Vector2(109.99998, 504.44446)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eu00"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -90,7 +90,7 @@ _data = {
 
 [node name="BallisticMissiles" type="CharacterBody2D" unique_id=124703074]
 rotation = 1.5707964
-scale = Vector2(0.5, 0.45)
+scale = Vector2(0.55, 0.45)
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_dt0l3")
@@ -121,14 +121,14 @@ scale = Vector2(0.4, 0.6)
 texture = ExtResource("2_dt0l3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1418820577]
-position = Vector2(0, -30)
+position = Vector2(-0.9999984, -7.777774)
 shape = SubResource("RectangleShape2D_hull")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=994113405]
-offset_left = -44.44445
-offset_top = -80.0
-offset_right = 61.993744
-offset_bottom = -60.697327
+offset_left = -87.27272
+offset_top = -59.999992
+offset_right = -73.96386
+offset_bottom = 59.173714
 theme_override_styles/background = SubResource("StyleBoxFlat_8eu00")
 theme_override_styles/fill = SubResource("StyleBoxFlat_dt0l3")
 show_percentage = false

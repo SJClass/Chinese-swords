@@ -71,11 +71,11 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(160.00006, 145.00003)
+size = Vector2(251.42871, 237.143)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 1500.0
+radius = 1714.2858
 
 [sub_resource type="Gradient" id="Gradient_shockwave"]
 offsets = PackedFloat32Array(0, 0.72, 0.86, 1)
@@ -146,7 +146,7 @@ collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_8hf4m")
-target_scenes = PackedStringArray("TankInfantryFightingVehicle.tscn", "ParaTank.tscn", "TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn", "RocketLaunchTruck.tscn", "RailBotGun.tscn", "RailBotHeavyGun.tscn", "BallisticMissiles.tscn", "ArmoredPersonnelCarrier.tscn")
+target_scenes = PackedStringArray("TankInfantryFightingVehicle.tscn", "ParaTank.tscn", "TankHeavyVehicle.tscn", "FlameTank.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn", "RocketLaunchTruck.tscn", "RailBotGun.tscn", "RailBotHeavyGun.tscn", "BallisticMissiles.tscn", "ArmoredPersonnelCarrier.tscn")
 firing_animation_player = NodePath("Sprite2D_base/AnimationPlayer_base")
 muzzle = NodePath("Sprite2D_base/Sprite2D_gun/FiringPoint")
 minimum_firing_range = 200.0
@@ -195,8 +195,8 @@ position = Vector2(0, -267)
 libraries/ = SubResource("AnimationLibrary_v8h0n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524888870]
-position = Vector2(5.6936487e-06, 9.999992)
-scale = Vector2(0.9999995, 0.9999995)
+position = Vector2(5.7142816, -1.4285831)
+scale = Vector2(0.9999992, 0.9999992)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=553924515]

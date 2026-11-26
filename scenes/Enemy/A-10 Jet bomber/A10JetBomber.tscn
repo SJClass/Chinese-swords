@@ -66,7 +66,7 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 [node name="A10JetBomber" type="Node2D" unique_id=357696396 node_paths=PackedStringArray("health_bar")]
 z_index = 35
 rotation = 1.5707964
-scale = Vector2(0.22, 0.22)
+scale = Vector2(0.2, 0.16)
 script = ExtResource("1_4678w")
 drop_interval_min = 0.8
 drop_interval_max = 0.12

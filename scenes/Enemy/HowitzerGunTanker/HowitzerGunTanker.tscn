@@ -176,7 +176,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(64, 88)
+size = Vector2(77.99999, 101)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -312,7 +312,7 @@ libraries/ = SubResource("AnimationLibrary_gun")
 autoplay = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1844266012]
-position = Vector2(-2, 0)
+position = Vector2(-1.8854929e-06, 0.50000024)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=2010857736]

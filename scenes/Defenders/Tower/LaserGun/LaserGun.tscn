@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bohegwq0v4dld" path="res://scenes/Defenders/Tower/LaserGun/Laser.tscn" id="4_laser"]
 [ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
 [ext_resource type="Resource" path="res://audio/effects/laser_fire.tres" id="u10_laser_fire"]
-[ext_resource type="AudioStream" path="res://audio/weapons/laser/laser_hum.wav" id="u10_laser_hum"]
+[ext_resource type="AudioStream" uid="uid://btogw515iaq2n" path="res://audio/weapons/laser/laser_hum.wav" id="u10_laser_hum"]
 
 [sub_resource type="Animation" id="Animation_q2tmc"]
 resource_name = "ActiveBase"
@@ -114,11 +114,11 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
-size = Vector2(140.00003, 135)
+size = Vector2(225.00008, 225.00005)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 600.0
+radius = 937.5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
 bg_color = Color(0.10980392, 0.09019608, 0.039215688, 1)
@@ -133,13 +133,14 @@ border_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 
 [node name="LaserGun" type="Area2D" unique_id=2059752420 node_paths=PackedStringArray("laser_beam", "base_animation_player", "gun_animation_player", "firing_point", "health_bar")]
 rotation = -1.5707964
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.27, 0.27)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("3_script")
 laser_beam = NodePath("Laser")
 damage_per_second = 30.0
+beam_hum_sound = ExtResource("u10_laser_hum")
 base_animation_player = NodePath("AnimationPlayer")
 gun_animation_player = NodePath("AnimationPlayer_Gun")
 detection_radius = 300.0
@@ -150,8 +151,9 @@ spread_degrees = 0.0
 effective_range = 2.5
 firing_point = NodePath("Sprite2D_Base/Sprite2D_Gun/FiringPoint")
 fire_sound_effect = ExtResource("u10_laser_fire")
-beam_hum_sound = ExtResource("u10_laser_hum")
+fire_volume_db = -5.5
 destroyed_sound_effect = ExtResource("5_destroyed")
+fire_sound_pitch_variation = 0.06
 recoil_amount = 0.0
 recoil_kick_degrees = 0.0
 recoil_recovery_speed = 1.5
@@ -161,7 +163,6 @@ wreck_fade_time = 1.6
 remove_bullets_on_destroy = true
 
 [node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=226037524]
-position = Vector2(13, 0)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("1_ixxsw")
 hframes = 3
@@ -181,8 +182,7 @@ libraries/ = SubResource("AnimationLibrary_d63kd")
 libraries/ = SubResource("AnimationLibrary_d63kd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1133760403]
-position = Vector2(14.999996, 4.1882363e-06)
-scale = Vector2(0.9999997, 0.9999997)
+scale = Vector2(0.9999995, 0.9999995)
 shape = SubResource("RectangleShape2D_hurtbox")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1133760404]

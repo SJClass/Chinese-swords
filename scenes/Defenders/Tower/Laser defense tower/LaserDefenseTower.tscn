@@ -86,23 +86,6 @@ tracks/1/keys = {
 "values": [0]
 }
 
-[sub_resource type="Animation" id="Animation_pgn0t"]
-resource_name = "idle_gun"
-length = 0.1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D_Base/Sprite2D_Gun:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
 [sub_resource type="Animation" id="Animation_aim_gun"]
 resource_name = "aim_gun"
 length = 0.45
@@ -119,6 +102,23 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_pgn0t"]
+resource_name = "idle_gun"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D_Base/Sprite2D_Gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
 }
 
 [sub_resource type="Animation" id="Animation_rail_fire"]
@@ -150,7 +150,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
-size = Vector2(150, 150)
+size = Vector2(177.50002, 179.99998)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
@@ -169,7 +169,7 @@ border_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 
 [node name="LaserDefenseTower" type="Area2D" unique_id=1334298487 node_paths=PackedStringArray("laser_beam", "base_animation_player", "gun_animation_player", "firing_point", "health_bar")]
 rotation = -1.5707964
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.45, 0.45)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -218,6 +218,8 @@ libraries/ = SubResource("AnimationLibrary_d63kd")
 libraries/ = SubResource("AnimationLibrary_d63kd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1233145083]
+position = Vector2(1.2499914, 6.6111484e-06)
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_hurtbox")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=463221083]

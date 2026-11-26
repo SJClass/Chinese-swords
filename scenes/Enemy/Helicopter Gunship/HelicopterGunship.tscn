@@ -95,7 +95,7 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 [node name="HelicopterGunship" type="Node2D" unique_id=644162719 node_paths=PackedStringArray("health_bar")]
 z_index = 35
 rotation = 1.5707964
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.75, 0.75)
 script = ExtResource("5_heli")
 flying_speed = 140.0
 attack_flying_speed = 25.0

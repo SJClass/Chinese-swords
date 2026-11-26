@@ -140,8 +140,8 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8nddg"]
-radius = 17.0
-height = 34.0
+radius = 24.0
+height = 50.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -195,6 +195,7 @@ health_bar = NodePath("ProgressBar")
 keep_health_bar_upright = false
 hit_blood = NodePath("HitBlood")
 fire_sound_effect = ExtResource("fx_rpg_launch")
+fire_volume_db = -9.5
 death_sound_effect = ExtResource("fx_soldier_death")
 death_blood = NodePath("DeathBlood")
 blood_pool = NodePath("BloodPool")

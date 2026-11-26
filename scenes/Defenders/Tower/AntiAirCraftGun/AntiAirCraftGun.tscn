@@ -29,7 +29,7 @@ bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
-size = Vector2(177.14291, 177.14294)
+size = Vector2(288.57166, 288.57166)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
@@ -104,8 +104,8 @@ fill_mode = 3
 show_percentage = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1993519901]
-position = Vector2(-1.0649358e-05, -5.449567e-06)
-scale = Vector2(0.9999994, 0.9999994)
+position = Vector2(1.4285513, -1.4285544)
+scale = Vector2(0.99999905, 0.99999905)
 shape = SubResource("RectangleShape2D_hurtbox")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1993519902]

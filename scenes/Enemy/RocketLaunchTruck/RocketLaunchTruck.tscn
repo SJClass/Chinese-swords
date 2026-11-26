@@ -104,11 +104,11 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(186.66664, 300)
+size = Vector2(236.66664, 343.3333)
 
 [node name="RocketLaunchTruck" type="CharacterBody2D" unique_id=578549485]
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.25, 0.25)
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("3_script")
@@ -137,5 +137,5 @@ show_percentage = false
 libraries/ = SubResource("AnimationLibrary_sp060")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1362460128]
-position = Vector2(2.1854376e-06, -43.333336)
+position = Vector2(-1.6666702, -44.999992)
 shape = SubResource("RectangleShape2D_8nddg")

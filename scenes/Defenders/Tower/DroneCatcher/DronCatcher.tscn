@@ -52,15 +52,15 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
-size = Vector2(268.18182, 281.81818)
+size = Vector2(331.81818, 327.27274)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 999.99994
+radius = 1363.6364
 
 [node name="DronCatcher" type="Area2D" unique_id=1925582080 node_paths=PackedStringArray("health_bar")]
 rotation = -1.5707964
-scale = Vector2(0.22, 0.22)
+scale = Vector2(0.2, 0.2)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -108,7 +108,7 @@ show_percentage = false
 libraries/ = SubResource("AnimationLibrary_7bitd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1925582102]
-position = Vector2(6.818185, 4.5454617)
+position = Vector2(-2.2727358, 7.3512356e-06)
 shape = SubResource("RectangleShape2D_hurtbox")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1925582103]

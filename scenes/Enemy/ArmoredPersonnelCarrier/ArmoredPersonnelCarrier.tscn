@@ -57,7 +57,7 @@ bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(176.00003, 236)
+size = Vector2(260, 300)
 
 [sub_resource type="Animation" id="Animation_oh6ms"]
 resource_name = "Idle"
@@ -111,7 +111,7 @@ size = Vector2(190, 4)
 
 [node name="ArmoredPersonnelCarrier" type="CharacterBody2D" unique_id=1357821099]
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.27, 0.27)
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_cf6ve")
@@ -155,7 +155,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
 show_percentage = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1463972755]
-position = Vector2(-5.9999933, -25)
+position = Vector2(-7.086352e-06, -16.666672)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="AnimationPlayer_vehicle" type="AnimationPlayer" parent="." unique_id=1695583374]

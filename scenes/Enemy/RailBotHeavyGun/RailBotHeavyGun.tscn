@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d3wajxjmgxgtb"]
 
 [ext_resource type="Texture2D" uid="uid://ih1piu0u53db" path="res://assets/Enemy/RailBotHeavyGun/rail_bot_heavy_gun_anima.png" id="1_frs0j"]
 [ext_resource type="Texture2D" uid="uid://cg50rh3u4twb8" path="res://assets/Enemy/RailBotHeavyGun/rail_bot_heavy_gun_turret_sheet.png" id="2_k35ep"]
@@ -103,7 +103,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(132, 246)
+size = Vector2(220, 305.7143)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -165,7 +165,8 @@ libraries/ = SubResource("AnimationLibrary_6pjg8")
 autoplay = &"forwardMovement"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2013482801]
-position = Vector2(-7.0000067, -6.9999995)
+position = Vector2(-1.4285603, 1.428557)
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=436626013]

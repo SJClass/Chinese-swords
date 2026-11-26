@@ -181,7 +181,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
-size = Vector2(210.00002, 210.00003)
+size = Vector2(323.33334, 320)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
@@ -272,7 +272,7 @@ libraries/ = SubResource("AnimationLibrary_ttu5o")
 libraries/ = SubResource("AnimationLibrary_ttu5o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1600943203]
-position = Vector2(15, -5.000005)
+position = Vector2(15.000003, 3.834585e-06)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_hurtbox")
 

@@ -8,7 +8,7 @@
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(135, 133)
+size = Vector2(204, 175.99998)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -86,7 +86,7 @@ colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.62, 0.15, 1, 0.85, 0.3, 0.05, 0.
 
 [node name="RocketLauncher" type="Area2D" unique_id=1394150430 node_paths=PackedStringArray("rocket_one", "rocket_two", "launch_smoke", "fire_particles", "shockwave", "health_bar", "blast_particles", "spark_particles", "debris_particles", "smoke_particles", "blast_light")]
 rotation = -1.5707964
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.4, 0.4)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -135,7 +135,7 @@ position = Vector2(25, -74)
 texture = ExtResource("3_pjksh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524888870]
-position = Vector2(-1.5, 3.5)
+position = Vector2(-3.9895426e-06, 3.9999962)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1991523886]

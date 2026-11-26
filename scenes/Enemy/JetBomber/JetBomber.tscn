@@ -65,7 +65,7 @@ colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.35, 1, 0.95, 0.45, 0.1, 0.85
 [node name="JetBomber" type="Node2D" unique_id=318560592 node_paths=PackedStringArray("health_bar")]
 z_index = 35
 rotation = 1.5707964
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_4678w")
 bomb_attack_radius = 300.0
 target_priority = 1

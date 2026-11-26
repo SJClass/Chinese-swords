@@ -13,7 +13,7 @@ bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(150.00003, 212.50012)
+size = Vector2(235.00024, 232.50023)
 
 [sub_resource type="Animation" id="Animation_u0bfy"]
 resource_name = "Active"
@@ -122,13 +122,14 @@ max_health = 350.0
 health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_base_Lower" type="Sprite2D" parent="." unique_id=135515600]
-position = Vector2(-7.8680506e-07, 18)
-scale = Vector2(0.7, 0.7)
+position = Vector2(-9.536743e-07, 17.5)
+scale = Vector2(0.75349873, 0.75349873)
 texture = ExtResource("2_diao5")
 hframes = 6
 vframes = 6
 
 [node name="Sprite2D_base_Lower" type="Sprite2D" parent="Sprite2D_base_Lower" unique_id=589757248]
+visible = false
 position = Vector2(0, 128)
 scale = Vector2(0.6, 0.714)
 texture = ExtResource("2_diao5")
@@ -136,15 +137,16 @@ hframes = 6
 vframes = 6
 
 [node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=1047458569]
-position = Vector2(-3.934025e-07, 9)
-scale = Vector2(0.6, 0.6)
+position = Vector2(-1.4305115e-06, 17.5)
+scale = Vector2(0.5145606, 0.5145606)
 texture = ExtResource("2_diao5")
 flip_v = true
 hframes = 6
 vframes = 6
 
 [node name="Sprite2D_gun" type="Sprite2D" parent="." unique_id=74231777]
-position = Vector2(-3.9340256e-07, 9)
+position = Vector2(-2.5000005, 17.499998)
+scale = Vector2(0.65949214, 0.6594922)
 texture = ExtResource("3_8gyw6")
 offset = Vector2(0, -100)
 hframes = 13
@@ -165,8 +167,8 @@ fill_mode = 2
 show_percentage = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1461457867]
-position = Vector2(3.6828094e-06, 48.75)
-scale = Vector2(0.9999994, 0.9999994)
+position = Vector2(1.0082838e-06, 21.249996)
+scale = Vector2(0.99999887, 0.99999887)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="AnimationPlayer-Base" type="AnimationPlayer" parent="." unique_id=912058569]
@@ -177,6 +179,7 @@ autoplay = &"Active"
 libraries/ = SubResource("AnimationLibrary_j257u")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1952842560]
+visible = false
 collision_layer = 0
 monitorable = false
 

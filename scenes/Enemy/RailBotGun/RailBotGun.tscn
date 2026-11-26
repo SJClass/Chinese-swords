@@ -103,7 +103,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(132, 246)
+size = Vector2(217.14285, 317.14288)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -120,7 +120,7 @@ size = Vector2(140, 4)
 
 [node name="RailBotGun" type="CharacterBody2D" unique_id=601471597]
 rotation = 1.5707964
-scale = Vector2(0.35, 0.35)
+scale = Vector2(0.27, 0.27)
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("3_script")
@@ -165,7 +165,8 @@ libraries/ = SubResource("AnimationLibrary_6pjg8")
 autoplay = &"forwardMovement"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2013482801]
-position = Vector2(-7.0000067, -6.9999995)
+position = Vector2(-2.8571312, 4.2856903)
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=436626013]

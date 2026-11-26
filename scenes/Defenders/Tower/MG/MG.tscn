@@ -67,11 +67,11 @@ offsets = PackedFloat32Array(0, 0.6, 1)
 colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(155, 150.00003)
+size = Vector2(235.1352, 237.8379)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 640.0
+radius = 864.86487
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10980392, 0.09019608, 0.039215688, 1)
@@ -85,7 +85,7 @@ border_width_bottom = 1
 border_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
 
 [node name="Mg" type="Area2D" unique_id=1330572943 node_paths=PackedStringArray("firing_point", "health_bar", "blast_particles", "spark_particles", "debris_particles", "smoke_particles", "blast_light", "muzzle_flash", "muzzle_light", "muzzle_smoke", "shell_ejector")]
-scale = Vector2(0.37, 0.37)
+scale = Vector2(0.3, 0.3)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -263,7 +263,7 @@ texture = SubResource("GradientTexture2D_soft")
 texture_scale = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=47253893]
-position = Vector2(-2.4999938, -1.1920927e-06)
+position = Vector2(1.3513488, -5.4054003)
 scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_8nddg")
 

@@ -39,9 +39,8 @@ fill = 1
 fill_from = Vector2(0.5, 0.65)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8nddg"]
-radius = 31.0
-height = 68.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0melm"]
+size = Vector2(72, 74)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -186,8 +185,8 @@ scale = Vector2(1.6, 1.6)
 texture = SubResource("GradientTexture2D_flash")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1743130509]
-position = Vector2(0, 2)
-shape = SubResource("CapsuleShape2D_8nddg")
+position = Vector2(8.742278e-08, 2)
+shape = SubResource("RectangleShape2D_0melm")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=832327636]
 offset_left = 41.0

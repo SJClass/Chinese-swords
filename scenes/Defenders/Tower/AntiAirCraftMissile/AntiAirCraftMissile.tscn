@@ -89,15 +89,15 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
-size = Vector2(178.78787, 193.9394)
+size = Vector2(214.28574, 217.85713)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 1666.6666
+radius = 2321.4285
 
 [node name="AntiAirCraftMissile" type="Area2D" unique_id=1733973030 node_paths=PackedStringArray("launch_pad_animation_player", "health_bar")]
 rotation = -1.5707964
-scale = Vector2(0.28, 0.28)
+scale = Vector2(0.25, 0.25)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -119,12 +119,12 @@ health_bar = NodePath("ProgressBar")
 
 [node name="Sprite2D_base" type="Sprite2D" parent="." unique_id=396180589]
 position = Vector2(0, 11)
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_hj58a")
 hframes = 2
 
 [node name="Sprite2D_LaunchPad" type="Sprite2D" parent="Sprite2D_base" unique_id=1003376646]
-scale = Vector2(1.2, 1.2)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("3_25mqf")
 hframes = 4
 
@@ -156,7 +156,7 @@ autoplay = &"LauncherActive"
 libraries/ = SubResource("AnimationLibrary_ly7da")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1733973101]
-position = Vector2(-1.5151414, 12.121216)
+position = Vector2(-3.902802e-07, 8.928571)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_hurtbox")
 

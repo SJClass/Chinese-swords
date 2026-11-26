@@ -55,7 +55,7 @@ offsets = PackedFloat32Array(0, 0.6, 1)
 colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(250, 250)
+size = Vector2(323.33347, 303.33344)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
@@ -288,7 +288,7 @@ texture = SubResource("GradientTexture2D_soft")
 texture_scale = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=47253893]
-position = Vector2(-2.4999938, -1.1920927e-06)
+position = Vector2(-1.666665, -1.6666659)
 scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_8nddg")
 
