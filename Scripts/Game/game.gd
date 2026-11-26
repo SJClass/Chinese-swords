@@ -865,7 +865,8 @@ func _setup_battle_hud() -> void:
 	voice.name = "BattleVoice"
 	add_child(voice)
 	voice.watch(war_scene, _placement_manager())
-	# Training in missions 1-1 and 1-2 (TutorialDirector); frees itself elsewhere.
+	# Training (TutorialDirector): missions 1-1 and 1-2, and a few field tips in later
+	# missions; frees itself when it has nothing left to show.
 	var training := TutorialDirector.new()
 	training.name = "TutorialDirector"
 	var screen_layer := get_node_or_null(^"Screen") as CanvasLayer

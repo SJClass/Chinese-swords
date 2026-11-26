@@ -614,7 +614,7 @@ title = "HELP"
 layout_mode = 2
 kind = 2
 title = "Training"
-description = "A sergeant shows the basics in missions 1-1 and 1-2."
+description = "A sergeant teaches missions 1-1 and 1-2 and gives tips later."
 setting_key = "gameplay/tutorial"
 
 [node name="Row_Language" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
