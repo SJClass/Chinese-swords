@@ -21,7 +21,8 @@ extends Node
 ## Run from the editor, res://GameLevels.json is the only file: it is read as it is
 ## (so edits to it, IsCompleted included, always show) and completions are written
 ## back into it. Exported builds (Web, desktop) can't write res:// (it is packed into
-## the .pck): there the configuration comes from res:// and every IsCompleted that is
+## the .pck): there the configuration comes from res:// with its progress cleared
+## (_clear_bundled_progress: editor wins never ship) and every IsCompleted that is
 ## true in the user:// copy is applied on top (matched by LevelId + SublevelId), so
 ## updated waves still take effect and progress is never lost. Only IsCompleted and
 ## the Defenders' isEnabled (unlocks) are ever changed; every other property is kept
@@ -111,6 +112,7 @@ func reload_level_data() -> bool:
 	if not source.value is Dictionary:
 		push_error("GameManager: %s should contain a JSON object." % SOURCE_PATH)
 	if not uses_project_file:
+		_clear_bundled_progress()
 		_apply_saved_progress()
 	_saved_selection = _selection()
 	_index_units()
@@ -366,6 +368,30 @@ func _read_json(path: String, required: bool) -> Dictionary:
 		push_error(invalid)
 		return {"ok": false, "error": invalid}
 	return {"ok": true, "value": _whole_numbers_as_int(json.data)}
+
+
+## Exported builds only: drops the progress packed into res://GameLevels.json, which
+## editor playtests write there (wins, stars, debrief numbers, earned unlocks), so a
+## fresh install starts from zero and only the player's own user:// save adds it back.
+## Every sub-level goes back to not completed with 0 Stars and stats; every defender
+## that some sub-level's UnlockDefenderId names is disabled. Starter defenders (named
+## by no UnlockDefenderId) and isSelected keep the file's values.
+func _clear_bundled_progress() -> void:
+	var earned := {}
+	for level in _list(document, GameLevelData.KEY_LEVELS):
+		for sub in _list(level, GameLevelData.KEY_SUB_LEVELS):
+			if not sub is Dictionary:
+				continue
+			sub[GameLevelData.KEY_COMPLETED] = false
+			sub[GameLevelData.KEY_STARS] = 0
+			for key in GameLevelData.VICTORY_STAT_KEYS:
+				sub[key] = 0
+			var unlock_id: Variant = sub.get(KEY_UNLOCK_DEFENDER_ID)
+			if unlock_id is int:
+				earned[unlock_id] = true
+	for defender in _list(document, KEY_DEFENDERS):
+		if defender is Dictionary and earned.has(defender.get(KEY_DEFENDER_ID)):
+			defender[KEY_DEFENDER_ENABLED] = false
 
 
 ## Applies every IsCompleted = true (with that mission's saved Stars and victory debrief
