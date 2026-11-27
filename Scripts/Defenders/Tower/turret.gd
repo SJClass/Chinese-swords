@@ -48,6 +48,12 @@ const SKY_LEVEL_PREFIX := "SkyLevel_"
 ## On: target_layers is also the priority order (earlier layers first, closest first
 ## within a layer, and a higher-priority enemy takes over). Off: closest first.
 @export var prioritize_target_layers := false
+## Enemy priority by scene file name ("Soldier.tscn"), highest tier first: a closer
+## enemy of a lower tier never wins over one of a higher tier, and a higher-tier
+## enemy takes over when it shows up. "*" in a tier = every enemy not listed in
+## another tier; with no "*" tier, unlisted enemies come last. It only orders the
+## targets (it never excludes one). Empty = closest first.
+@export var target_priority_tiers: Array[PackedStringArray] = []
 ## Which way the barrel points in the gun texture: 0 = right, -90 = up.
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var barrel_direction_degrees := 0.0
 
@@ -316,19 +322,37 @@ static func target_layer_of(body: Node) -> String:
 	return "Sky"
 
 
-## Lower = more important (target_layers order); 0 for everything when the layer
-## order isn't a priority.
+## Lower = more important: the layer rank (target_layers order, when
+## prioritize_target_layers is on) first, then the target_priority_tiers rank.
+## 0 for everything when neither is used.
 func _target_rank(body: Node) -> int:
+	return _layer_rank(body) * 100 + _tier_rank(body)
+
+
+func _layer_rank(body: Node) -> int:
 	if not prioritize_target_layers or target_layers.is_empty():
 		return 0
 	var index := target_layers.find(target_layer_of(body))
 	return index if index >= 0 else target_layers.size()
 
 
-## True when a valid detected enemy on a higher-priority layer than `current` exists.
+func _tier_rank(body: Node) -> int:
+	if target_priority_tiers.is_empty():
+		return 0
+	var scene := String(body.scene_file_path).get_file()
+	var wildcard := -1
+	for i in target_priority_tiers.size():
+		var tier: PackedStringArray = target_priority_tiers[i]
+		if scene in tier:
+			return i
+		if wildcard < 0 and "*" in tier:
+			wildcard = i
+	return wildcard if wildcard >= 0 else target_priority_tiers.size()
+
+
+## True when a valid detected enemy of higher priority (layer or tier) than `current`
+## exists.
 func _outranked(current: Node) -> bool:
-	if not prioritize_target_layers or target_layers.is_empty():
-		return false
 	var rank := _target_rank(current)
 	if rank == 0:
 		return false

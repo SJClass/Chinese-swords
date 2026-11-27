@@ -52,6 +52,17 @@ var _origin_local := Vector2.ZERO
 var _forward_local := Vector2.RIGHT
 
 
+## Infantry and light vehicles first; then every other ground enemy.
+const LIGHT_TARGETS: PackedStringArray = [
+	"Soldier.tscn", "SoldierWithRocket.tscn", "TankInfantryFightingVehicle.tscn",
+	"ArmoredPersonnelCarrier.tscn", "ParaTank.tscn",
+]
+
+
+func _init() -> void:
+	target_priority_tiers = [LIGHT_TARGETS, PackedStringArray(["*"])]
+
+
 func _bind_nodes() -> void:
 	gun = $SG
 	base = $SG_Base
@@ -161,13 +172,17 @@ func _find_targets() -> Array[Node2D]:
 	return found
 
 
-## Best target in the arc according to target_priority (lowest score wins).
+## Best target in the arc: the highest-priority tier first (target_priority_tiers),
+## then target_priority within it (lowest score wins).
 func _find_target() -> Node2D:
 	var best: Node2D = null
+	var best_rank := 1 << 30
 	var best_score := INF
 	for body in _find_targets():
+		var rank := _target_rank(body)
 		var score := _target_score(body)
-		if score < best_score:
+		if rank < best_rank or (rank == best_rank and score < best_score):
+			best_rank = rank
 			best_score = score
 			best = body
 	return best

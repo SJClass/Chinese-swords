@@ -10,7 +10,10 @@ extends "res://Scripts/Defenders/Tower/Rocket Launcher/rocket_launcher.gd"
 ##     target the animation loops, and a shell leaves the barrel on fire_frame (the
 ##     frame with the muzzle flash), so the shot interval is the animation's length;
 ##     once started, a cycle plays to its end (recoil and smoke included);
-##   - lobs ArtilleryShell projectiles that draw their trajectory as they fly.
+##   - lobs ArtilleryShell projectiles that draw their trajectory as they fly, aimed at
+##     where the target is when it fires (no leading): a moving target dodges, a
+##     stopped or slow one is hit;
+##   - target_priority_tiers: heavy guns and missile launchers before other vehicles.
 
 const DEFAULT_SHELL := preload("res://scenes/Defenders/Tower/ArtilleryGunSystem/artillery_shell.tscn")
 
@@ -52,6 +55,19 @@ func _bind_nodes() -> void:
 
 ## No mounted rockets to reload: only the launcher's cooldown timer is used (unused
 ## here too: the animation sets the pace).
+## Heavy guns and missile launchers first, then the other vehicles. No leading: a shell
+## lands where the target was when it fired, so it only hits a target that has
+## stopped or is moving slowly.
+func _init() -> void:
+	target_priority_tiers = [
+		PackedStringArray(["TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn",
+			"BallisticMissiles.tscn"]),
+		PackedStringArray(["ParaTank.tscn", "FlameTank.tscn", "RocketLaunchTruck.tscn", "RailBotGun.tscn",
+			"RailBotHeavyGun.tscn", "ArmoredPersonnelCarrier.tscn", "TankInfantryFightingVehicle.tscn"]),
+	]
+	lead_target = false
+
+
 func _initialize_launcher() -> void:
 	_cooldown_timer = Timer.new()
 	_cooldown_timer.one_shot = true

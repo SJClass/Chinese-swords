@@ -80,6 +80,17 @@ func _validate_property(property: Dictionary) -> void:
 
 ## Replaces RocketLauncher's: no mounted rockets or per-rocket reload timers; the tubes
 ## come from the scene.
+## ArmoredPersonnelCarrier, RocketLaunchTruck, FlameTank first; then the other heavy
+## units; infantry and light vehicles last.
+func _init() -> void:
+	target_priority_tiers = [
+		PackedStringArray(["ArmoredPersonnelCarrier.tscn", "RocketLaunchTruck.tscn", "FlameTank.tscn"]),
+		PackedStringArray(["BallisticMissiles.tscn", "RailBotGun.tscn", "RailBotHeavyGun.tscn",
+			"TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn"]),
+		LIGHT_TARGETS,
+	]
+
+
 func _initialize_launcher() -> void:
 	_build_tubes()
 	# Lead targets for the salvo rockets' speed (rocket_launcher.gd leads with rocket_speed).

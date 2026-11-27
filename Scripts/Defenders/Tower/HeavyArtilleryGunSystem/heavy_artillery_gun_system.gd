@@ -23,9 +23,18 @@ func _init() -> void:
 		"HelicopterMissileLauncher.tscn",
 	]
 	fire_frame = 15
-	# The listed ground vehicles first; HelicopterMissileLauncher (SkyLevel_2) last.
+	# Ground or SkyLevel_2 only; the Artillery's two tiers, then HelicopterMissileLauncher
+	# last. Shells land where the target was when fired (no leading), like the Artillery.
 	target_layers = ["Ground", "SkyLevel_2"]
-	prioritize_target_layers = true
+	prioritize_target_layers = false
+	target_priority_tiers = [
+		PackedStringArray(["TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn",
+			"BallisticMissiles.tscn"]),
+		PackedStringArray(["ParaTank.tscn", "FlameTank.tscn", "RocketLaunchTruck.tscn", "RailBotGun.tscn",
+			"RailBotHeavyGun.tscn", "ArmoredPersonnelCarrier.tscn", "TankInfantryFightingVehicle.tscn"]),
+		PackedStringArray(["HelicopterMissileLauncher.tscn"]),
+	]
+	lead_target = false
 
 
 func _ready() -> void:

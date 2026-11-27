@@ -11,9 +11,10 @@ extends "res://Scripts/Defenders/Tower/turret.gd"
 ## reloads, and only one salvo / one reload ever runs at a time.
 ##
 ## Targets by priority: enemies from priority_one_scenes (heavy armour, missile and
-## rail units) always come first; enemies from priority_two_scenes (IFVs and infantry)
-## are only engaged while no priority-one enemy is in range. A priority-one enemy that
-## appears mid-salvo takes over at once; rockets already in the air keep their target.
+## rail units) always come first; then priority_middle_scenes (the APC); enemies from
+## priority_two_scenes (IFVs and infantry) are only engaged while neither is in range.
+## A higher-priority enemy that appears mid-salvo takes over at once; rockets already
+## in the air keep their target.
 ##
 ## Health, destruction and cleanup come from Turret (shared with the MG and SG); this
 ## script adds a big explosion and only accepts enemy damage, like the RocketLauncher.
@@ -29,7 +30,7 @@ signal target_priority_changed(target: Node2D, priority: int)
 
 enum LauncherState { ACTIVE, FIRING, RELOADING, DESTROYING, DESTROYED }
 enum RocketState { READY, FIRED }
-enum TargetPriority { NONE, PRIORITY_ONE, PRIORITY_TWO }
+enum TargetPriority { NONE, PRIORITY_ONE, PRIORITY_TWO, PRIORITY_MIDDLE }
 
 ## Enemies (soldiers, vehicles) join this group.
 const ENEMY_GROUP := &"player"
@@ -46,7 +47,6 @@ const ROCKET_FLIGHT_TEXTURE := preload("res://assets/Defenders/Tower/Rocket Laun
 		_configure_detection()
 ## Engaged first, whenever one is in range (scene file names).
 @export var priority_one_scenes: PackedStringArray = [
-	"ArmoredPersonnelCarrier.tscn",
 	"BallisticMissiles.tscn",
 	"RailBotGun.tscn",
 	"RailBotHeavyGun.tscn",
@@ -56,7 +56,11 @@ const ROCKET_FLIGHT_TEXTURE := preload("res://assets/Defenders/Tower/Rocket Laun
 	"HowitzerGunTanker.tscn",
 	"WheeledHowitzer.tscn",
 ]
-## Engaged only while no priority-one enemy is in range (scene file names).
+## Engaged while no priority-one enemy is in range (scene file names).
+@export var priority_middle_scenes: PackedStringArray = [
+	"ArmoredPersonnelCarrier.tscn",
+]
+## Engaged only while no priority-one or middle enemy is in range (scene file names).
 @export var priority_two_scenes: PackedStringArray = [
 	"TankInfantryFightingVehicle.tscn",
 	"ParaTank.tscn",
@@ -198,7 +202,7 @@ func _update_target() -> void:
 	var lost := target != null and not (_is_valid_target(target) and target in _bodies_in_range)
 	if lost:
 		_release_target()
-	if target and target_priority == TargetPriority.PRIORITY_ONE:
+	if target and _target_rank(target) == 0:
 		# Already on a top-priority enemy: stay on it until it's invalid.
 		return
 	var now := Time.get_ticks_msec()
@@ -210,17 +214,30 @@ func _update_target() -> void:
 		_lock_target(found)
 
 
-## The closest priority-one enemy in the firing window; if there is none, the closest
-## priority-two enemy. A current priority-two target is kept unless a priority-one
-## enemy is available (no hopping between equal targets).
+## The closest enemy of the highest priority in the firing window (one, then middle,
+## then two). The current target is kept unless a higher-priority enemy is available
+## (no hopping between equal targets).
 func _find_target() -> Node2D:
 	var enemies := _get_valid_enemies()
-	var best := _closest_of_priority(enemies, TargetPriority.PRIORITY_ONE)
-	if best:
-		return best
-	if target and target_priority == TargetPriority.PRIORITY_TWO and _is_valid_target(target):
-		return target
-	return _closest_of_priority(enemies, TargetPriority.PRIORITY_TWO)
+	for priority in [TargetPriority.PRIORITY_ONE, TargetPriority.PRIORITY_MIDDLE, TargetPriority.PRIORITY_TWO]:
+		if target and target_priority == priority and _is_valid_target(target):
+			return target
+		var best := _closest_of_priority(enemies, priority)
+		if best:
+			return best
+	return null
+
+
+## Rank used by the shared targeting code: one 0, middle 1, two 2, other 3.
+func _target_rank(body: Node) -> int:
+	match get_target_priority(body):
+		TargetPriority.PRIORITY_ONE:
+			return 0
+		TargetPriority.PRIORITY_MIDDLE:
+			return 1
+		TargetPriority.PRIORITY_TWO:
+			return 2
+	return 3
 
 
 func _closest_of_priority(enemies: Array[Node2D], priority: TargetPriority) -> Node2D:
@@ -254,6 +271,8 @@ func get_target_priority(body: Node) -> TargetPriority:
 	var scene_file := String(body.scene_file_path).get_file()
 	if scene_file in priority_one_scenes:
 		return TargetPriority.PRIORITY_ONE
+	if scene_file in priority_middle_scenes:
+		return TargetPriority.PRIORITY_MIDDLE
 	if scene_file in priority_two_scenes:
 		return TargetPriority.PRIORITY_TWO
 	return TargetPriority.NONE

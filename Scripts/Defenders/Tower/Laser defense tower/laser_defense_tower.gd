@@ -90,6 +90,7 @@ func _init() -> void:
 	# only used when target_layers is empty).
 	target_layers = ["Ground", "SkyLevel_2", "SkyLevel_1"]
 	prioritize_target_layers = true
+	target_priority_tiers = []
 
 
 ## LaserGun's continuous-damage settings don't apply to the rail shot.

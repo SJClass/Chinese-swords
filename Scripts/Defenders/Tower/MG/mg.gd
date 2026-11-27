@@ -20,6 +20,17 @@ extends "res://Scripts/Defenders/Tower/turret.gd"
 @export var lead_target := true
 
 
+## Infantry and light vehicles last: every other ground enemy first.
+const LIGHT_TARGETS: PackedStringArray = [
+	"Soldier.tscn", "SoldierWithRocket.tscn", "TankInfantryFightingVehicle.tscn",
+	"ArmoredPersonnelCarrier.tscn", "ParaTank.tscn",
+]
+
+
+func _init() -> void:
+	target_priority_tiers = [PackedStringArray(["*"]), LIGHT_TARGETS]
+
+
 func _bind_nodes() -> void:
 	gun = $MG
 	base = $MG_base

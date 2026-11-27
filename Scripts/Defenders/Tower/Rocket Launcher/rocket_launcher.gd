@@ -91,6 +91,21 @@ var _measured_last := Vector2.ZERO
 
 # --- Setup (Turret hooks) --------------------------------------------------
 
+## Target priority: heavy armour, missile and rail units first; then anything not
+## listed (ArmoredPersonnelCarrier); infantry and light vehicles last.
+const HEAVY_TARGETS: PackedStringArray = [
+	"BallisticMissiles.tscn", "RailBotGun.tscn", "RailBotHeavyGun.tscn", "RocketLaunchTruck.tscn",
+	"TankHeavyVehicle.tscn", "FlameTank.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn",
+]
+const LIGHT_TARGETS: PackedStringArray = [
+	"TankInfantryFightingVehicle.tscn", "ParaTank.tscn", "Soldier.tscn", "SoldierWithRocket.tscn",
+]
+
+
+func _init() -> void:
+	target_priority_tiers = [HEAVY_TARGETS, PackedStringArray(["*"]), LIGHT_TARGETS]
+
+
 func _bind_nodes() -> void:
 	gun = $Sprite2D_Launcher
 	base = $Sprite2D_Base

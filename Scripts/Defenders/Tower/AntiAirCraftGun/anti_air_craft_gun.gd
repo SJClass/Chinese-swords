@@ -75,6 +75,7 @@ func _init() -> void:
 	# The two low sky layers, closest first.
 	target_layers = ["SkyLevel_1", "SkyLevel_2"]
 	prioritize_target_layers = false
+	target_priority_tiers = []  # no MG ground priority for aircraft
 	# Defaults go to MG's properties too (scene values arrive through the setters).
 	detection_radius = detection_range
 	rotation_speed_degrees = aiming_speed

@@ -78,6 +78,8 @@ var _hum_player: AudioStreamPlayer2D
 
 
 func _init() -> void:
+	# Infantry and light vehicles first, then every other ground enemy.
+	target_priority_tiers = [LIGHT_TARGETS, PackedStringArray(["*"])]
 	# Defaults go to MG's aiming too (scene values arrive through the setters).
 	rotation_speed_degrees = aiming_speed
 	max_aim_error_degrees = firing_angle_threshold
