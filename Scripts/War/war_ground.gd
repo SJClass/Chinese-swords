@@ -230,13 +230,12 @@ func spawn_wave_enemy(scene: PackedScene) -> Node2D:
 var _air_scenes := {}
 ## Which child of war_sky each aircraft scene (file name without .tscn) is placed in.
 const AIR_SKY_LEVELS := {
-	"DroneWithGun": "SkyLevel_1", "HelicopterGunship": "SkyLevel_1",
-	"DroneWithRockets": "SkyLevel_2", "HelicopterMissileLauncher": "SkyLevel_2",
-	"JetFighter": "SkyLevel_3", "JetBomber": "SkyLevel_3", "StealthBomber": "SkyLevel_3",
-	"A10JetBomber": "SkyLevel_3", "AirDropFlight": "SkyLevel_3",
-	"HeavyLiftTiltrotor": "SkyLevel_3",
-	"SuicideHeavyDrone": "SkyLevel_3",
-	"SuicideLightDrone": "SkyLevel_3",
+	"DroneWithGun": "SkyLevel_1", "DroneWithRockets": "SkyLevel_1",
+	"HelicopterGunship": "SkyLevel_2", "HelicopterMissileLauncher": "SkyLevel_2",
+	"SuicideHeavyDrone": "SkyLevel_2", "SuicideLightDrone": "SkyLevel_2",
+	"JetFighter": "SkyLevel_3", "JetBomber": "SkyLevel_3", "AirDropFlight": "SkyLevel_3",
+	"StealthBomber": "SkyLevel_4", "A10JetBomber": "SkyLevel_4",
+	"HeavyLiftTiltrotor": "SkyLevel_4",
 }
 var _warned_sky_levels := {}
 ## Largest distance an enemy has been placed left of the battlefield (see _note_entry_depth).

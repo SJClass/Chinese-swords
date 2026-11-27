@@ -28,6 +28,8 @@ const DEFAULT_BULLET := preload("res://scenes/Defenders/Tower/MG/mg_bullet.tscn"
 const TARGET_GROUND := 1
 const TARGET_AIR := 2
 const AIR_ENEMY_GROUP := &"air_enemy"
+const LAYER_GROUND := "Ground"
+const SKY_LEVEL_PREFIX := "SkyLevel_"
 
 ## Switch the gun off (it stays targetable and can still be destroyed).
 @export var enabled := true
@@ -39,6 +41,13 @@ const AIR_ENEMY_GROUP := &"air_enemy"
 ## "air_enemy", hurtbox on physics layer 3) need Air here AND layer 3 in the
 ## DetectionArea's mask.
 @export_flags("Ground", "Air") var target_domains := TARGET_GROUND
+## Which battlefield layers this weapon may attack, as LAYER_GROUND ("Ground") and the
+## WarSky layer names ("SkyLevel_1".."SkyLevel_4"); an aircraft's layer is the WarSky
+## child it was spawned in (WarGround's AIR_SKY_LEVELS). Empty = no layer rule.
+@export var target_layers: PackedStringArray = []
+## On: target_layers is also the priority order (earlier layers first, closest first
+## within a layer, and a higher-priority enemy takes over). Off: closest first.
+@export var prioritize_target_layers := false
 ## Which way the barrel points in the gun texture: 0 = right, -90 = up.
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var barrel_direction_degrees := 0.0
 
@@ -247,11 +256,11 @@ func _on_body_exited(body: Node2D) -> void:
 		target_lost.emit()
 
 
-## Keeps the current target while it's detected and valid; otherwise switches to the
-## closest one. A body stops being valid when it leaves [member target_group]
+## Keeps the current target while it's detected, valid and not outranked (see
+## prioritize_target_layers); otherwise switches to the best one. A body stops being valid when it leaves [member target_group]
 ## (e.g. a soldier that has started dying) or is freed.
 func _update_target() -> void:
-	if _is_valid_target(target) and target in _bodies_in_range:
+	if _is_valid_target(target) and target in _bodies_in_range and not _outranked(target):
 		return
 	var had_target := target != null
 	var new_target := _find_target()
@@ -270,11 +279,14 @@ func _find_target() -> Node2D:
 	var reference := _target_reference_point()
 	var best: Node2D = null
 	var best_dist := INF
+	var best_rank := 1 << 30
 	for body in _bodies_in_range:
 		if not _is_valid_target(body):
 			continue
+		var rank := _target_rank(body)
 		var dist := reference.distance_squared_to(body.global_position)
-		if dist < best_dist:
+		if rank < best_rank or (rank == best_rank and dist < best_dist):
+			best_rank = rank
 			best_dist = dist
 			best = body
 	return best
@@ -286,7 +298,44 @@ func _is_valid_target(body: Variant) -> bool:
 	var domain := TARGET_AIR if body.is_in_group(AIR_ENEMY_GROUP) else TARGET_GROUND
 	if not (target_domains & domain):
 		return false
+	if not target_layers.is_empty() and not target_layer_of(body) in target_layers:
+		return false
 	return not body.has_method("is_alive") or body.is_alive()
+
+
+## The layer an enemy is on: "Ground", the WarSky child it flies in ("SkyLevel_2"),
+## or "Sky" for an aircraft placed straight in WarSky.
+static func target_layer_of(body: Node) -> String:
+	if not body.is_in_group(AIR_ENEMY_GROUP):
+		return LAYER_GROUND
+	var node := body.get_parent()
+	while node:
+		if String(node.name).begins_with(SKY_LEVEL_PREFIX):
+			return String(node.name)
+		node = node.get_parent()
+	return "Sky"
+
+
+## Lower = more important (target_layers order); 0 for everything when the layer
+## order isn't a priority.
+func _target_rank(body: Node) -> int:
+	if not prioritize_target_layers or target_layers.is_empty():
+		return 0
+	var index := target_layers.find(target_layer_of(body))
+	return index if index >= 0 else target_layers.size()
+
+
+## True when a valid detected enemy on a higher-priority layer than `current` exists.
+func _outranked(current: Node) -> bool:
+	if not prioritize_target_layers or target_layers.is_empty():
+		return false
+	var rank := _target_rank(current)
+	if rank == 0:
+		return false
+	for body in _bodies_in_range:
+		if is_instance_valid(body) and body != current and _target_rank(body) < rank and _is_valid_target(body):
+			return true
+	return false
 
 
 func _set_target(new_target: Node2D) -> void:

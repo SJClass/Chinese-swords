@@ -1952,3 +1952,5 @@ texture = SubResource("HqSoftDisc")
 [node name="SkyLevel_2" type="TileMapLayer" parent="WarSky" unique_id=765400525]
 
 [node name="SkyLevel_3" type="TileMapLayer" parent="WarSky" unique_id=1147643442]
+
+[node name="SkyLevel_4" type="TileMapLayer" parent="WarSky" unique_id=1486825999]

@@ -67,6 +67,9 @@ func _init() -> void:
 	fire_rate = 0.8
 	recoil_amount = 3.0
 	recoil_kick_degrees = 0.0
+	# Only drones flying in the lowest sky layer.
+	target_layers = ["SkyLevel_1"]
+	prioritize_target_layers = false
 
 
 ## Bullet, barrel and muzzle-flash settings of the AA gun / MG mean nothing here.

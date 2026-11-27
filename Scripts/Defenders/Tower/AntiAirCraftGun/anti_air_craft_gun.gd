@@ -72,6 +72,9 @@ var _next_barrel := 0
 
 func _init() -> void:
 	target_domains = TARGET_AIR
+	# The two low sky layers, closest first.
+	target_layers = ["SkyLevel_1", "SkyLevel_2"]
+	prioritize_target_layers = false
 	# Defaults go to MG's properties too (scene values arrive through the setters).
 	detection_radius = detection_range
 	rotation_speed_degrees = aiming_speed

@@ -78,6 +78,9 @@ func _init() -> void:
 	attack_range = 440.0
 	aiming_speed = 140.0
 	max_aim_error_degrees = aim_radius
+	# SkyLevel_2 first, then SkyLevel_3.
+	target_layers = ["SkyLevel_2", "SkyLevel_3"]
+	prioritize_target_layers = true
 
 
 ## Gun settings of the AA gun this script builds on that a missile launcher doesn't

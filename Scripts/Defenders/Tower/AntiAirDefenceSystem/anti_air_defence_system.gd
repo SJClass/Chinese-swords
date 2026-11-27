@@ -73,6 +73,10 @@ var _in_flight: Array = []
 func _init() -> void:
 	super()  # the AA missile launcher's defaults (Air only, Inspector names -> turret)
 	missile_scene = INTERCEPTOR_SCENE
+	# Aircraft in SkyLevel_3 first, then SkyLevel_2 (enemy missiles in flight are
+	# threats, not aircraft: no layer rule for them).
+	target_layers = ["SkyLevel_3", "SkyLevel_2"]
+	prioritize_target_layers = true
 	detection_range = 560.0
 	attack_range = 500.0
 	aiming_speed = 160.0
@@ -176,14 +180,20 @@ func _priority_targets() -> Array[Node2D]:
 		else:
 			aircraft.append(body)
 	threats.sort_custom(func(a: Node2D, b: Node2D) -> bool: return _threat_distance(a) < _threat_distance(b))
-	aircraft.sort_custom(func(a: Node2D, b: Node2D) -> bool: return _distance(a) < _distance(b))
+	aircraft.sort_custom(func(a: Node2D, b: Node2D) -> bool:
+		var ra := _target_rank(a)
+		var rb := _target_rank(b)
+		return ra < rb if ra != rb else _distance(a) < _distance(b))
 	var ordered: Array[Node2D] = []
 	if prioritize_enemy_missiles:
 		ordered.append_array(threats)
 		ordered.append_array(aircraft)
 	else:
 		ordered.append_array(threats + aircraft)
-		ordered.sort_custom(func(a: Node2D, b: Node2D) -> bool: return _distance(a) < _distance(b))
+		ordered.sort_custom(func(a: Node2D, b: Node2D) -> bool:
+			var ra := _target_rank(a)
+			var rb := _target_rank(b)
+			return ra < rb if ra != rb else _distance(a) < _distance(b))
 	return ordered
 
 

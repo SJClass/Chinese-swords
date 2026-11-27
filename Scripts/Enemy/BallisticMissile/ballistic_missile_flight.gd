@@ -22,8 +22,14 @@ extends Node2D
 ## trail has faded.
 
 signal exploded(position: Vector2, hits: Array[Node])
+## Destroyed in the air by a defender (no blast on the ground).
+signal shot_down(position: Vector2)
 
 const MISSILE_Z := 45
+## An enemy's missile in flight (launch(), fired by the BallisticMissiles vehicle) joins
+## this group so air defences (MLRStruck) can find and shoot it down. GroundMissile
+## strikes (launch_from() directly) never do.
+const INTERCEPTABLE_GROUP := &"ballistic_missile_flight"
 
 ## Damage at the centre of the blast (defenders and the sector alike).
 var damage := 260.0
@@ -43,6 +49,10 @@ var exclude_group: StringName = &""
 var shooter_group: StringName = &"player"
 var explosion_sound_effect: SoundEffect
 var screen_shake := 12.0
+## Damage that destroys an interceptable missile in the air.
+var health := 40.0
+## Size of the burst when it is shot down.
+var shot_down_radius := 60.0
 
 var target: Node2D
 
@@ -62,6 +72,50 @@ var _exploded := false
 ## place it takes) toward `target_node` (aimed at `aim_point`).
 func launch(source: Sprite2D, target_node: Node2D, aim_point: Vector2) -> void:
 	launch_from(source.texture, source.global_scale.abs(), source.global_position, target_node, aim_point)
+	add_to_group(INTERCEPTABLE_GROUP)
+
+
+## Still flying (not exploded or shot down).
+func is_alive() -> bool:
+	return not _exploded and is_inside_tree() and not is_queued_for_deletion()
+
+
+## Hits from the other side wear it down; at 0 it is shot down in the air.
+func take_damage(amount: float, source: Node = null) -> void:
+	if not is_alive() or not is_in_group(INTERCEPTABLE_GROUP) or amount <= 0.0:
+		return
+	if source and "shooter_group" in source and source.get("shooter_group") == shooter_group:
+		return
+	health -= amount
+	if health <= 0.0:
+		_shoot_down()
+
+
+## Where interceptors aim: where the missile is drawn.
+func get_aim_point_for(_from: Vector2) -> Vector2:
+	return global_position
+
+
+## Destroyed mid-flight: a small burst where it is, no damage on the ground.
+func _shoot_down() -> void:
+	if _exploded:
+		return
+	_exploded = true
+	remove_from_group(INTERCEPTABLE_GROUP)
+	set_physics_process(false)
+	_sprite.hide()
+	_shadow.hide()
+	var linger := 0.0
+	for emitter in _trail:
+		emitter.emitting = false
+		linger = maxf(linger, emitter.lifetime)
+	var at := global_position
+	BattleAudio.play(explosion_sound_effect, self, at, -4.0)
+	BallisticEffects.play_explosion(get_parent(), at, shot_down_radius, 3.0)
+	shot_down.emit(at)
+	var cleanup := create_tween()
+	cleanup.tween_interval(linger)
+	cleanup.tween_callback(queue_free)
 
 
 ## Starts the flight of a missile looking like `texture` at `size` (global scale) from
@@ -155,6 +209,7 @@ func _explode() -> void:
 	if _exploded:
 		return
 	_exploded = true
+	remove_from_group(INTERCEPTABLE_GROUP)
 	set_physics_process(false)
 	global_position = _impact_point
 	_sprite.hide()

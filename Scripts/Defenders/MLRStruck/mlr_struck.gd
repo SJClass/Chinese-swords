@@ -9,10 +9,9 @@ extends "res://Scripts/Defenders/Tower/AntiAirDefenceSystem/anti_air_defence_sys
 ## fade, removal) and the guided missiles' flight and damage.
 ##
 ## What is MLRS-specific:
-##   Targets   only the scenes in allowed_target_scenes: A10JetBomber, AirDropFlight,
-##             HeavyLiftTiltrotor, JetBomber, JetFighter, StealthBomber (aircraft, air
-##             layer 3) and BallisticMissiles (a ground vehicle, layer 1) -
-##             target_domains = Ground + Air; enemy missiles in flight are never targeted.
+##   Targets   enemy ballistic missiles in flight first (never the BallisticMissiles
+##             vehicle itself), then aircraft in SkyLevel_4, then SkyLevel_3
+##             (target_layers). Helicopter missiles in flight are never targeted.
 ##   Set-up    once placed, AnimationPlayer_truck plays InitialSetUp (stabiliser legs
 ##             out) at setup_speed_scale; nothing is detected, aimed or fired before it
 ##             has finished.
@@ -38,9 +37,12 @@ const ROCKET_NAMES := [
 ## Ground enemies' bodies (layer 1) and aircraft hurtboxes (layer 3).
 const GROUND_LAYER := 1 << 0
 const AIR_LAYER_MASK := 1 << 2
+## Enemy ballistic missiles in flight (ballistic_missile_flight.gd). They have no
+## hurtbox, so they are found by distance (within detection_range) every frame.
+const BALLISTIC_FLIGHT_GROUP := &"ballistic_missile_flight"
 
 @export_category("MLRS")
-## Enemy scenes (file names) this launcher attacks; nothing else.
+## Enemy scenes (file names) this launcher attacks; used only while target_layers is empty.
 @export var allowed_target_scenes: PackedStringArray = [
 	"A10JetBomber.tscn",
 	"AirDropFlight.tscn",
@@ -76,6 +78,10 @@ var _next_side := 1.0
 func _init() -> void:
 	super()  # the defence system's defaults
 	target_domains = TARGET_GROUND | TARGET_AIR
+	# Aircraft in SkyLevel_4 first, then SkyLevel_3 (allowed_target_scenes is only
+	# used when target_layers is empty).
+	target_layers = ["SkyLevel_4", "SkyLevel_3"]
+	prioritize_target_layers = true
 	missile_scene = MLRS_MISSILE_SCENE
 	max_locked_targets = 4
 	allow_multiple_missiles_per_target = true
@@ -151,7 +157,23 @@ func _on_truck_animation_finished(animation: StringName) -> void:
 func _physics_process(delta: float) -> void:
 	if not Engine.is_editor_hint() and not setup_done:
 		return
+	if not Engine.is_editor_hint():
+		_track_ballistic_flights()
 	super(delta)
+
+
+## Adds enemy ballistic missiles in flight within detection_range to the detected
+## bodies and drops those that left it.
+func _track_ballistic_flights() -> void:
+	var center := gun.global_position if gun else global_position
+	for flight in get_tree().get_nodes_in_group(BALLISTIC_FLIGHT_GROUP):
+		if not flight is Node2D:
+			continue
+		var inside := (flight as Node2D).global_position.distance_to(center) <= detection_range
+		if inside and flight not in _bodies_in_range:
+			_bodies_in_range.append(flight)
+		elif not inside and flight in _bodies_in_range:
+			_on_body_exited(flight)
 
 
 # --- Targets -----------------------------------------------------------------------------
@@ -160,9 +182,21 @@ func _physics_process(delta: float) -> void:
 func _is_valid_target(body: Variant) -> bool:
 	if not is_instance_valid(body) or body.is_in_group(AIR_THREAT_GROUP):
 		return false
+	# Ballistic missiles in flight (never the launcher vehicle on the ground).
+	if body.is_in_group(BALLISTIC_FLIGHT_GROUP):
+		return body.has_method("is_alive") and body.is_alive()
 	if not super(body):
 		return false
+	if not target_layers.is_empty():
+		return true
 	return (body as Node).scene_file_path.get_file() in allowed_target_scenes
+
+
+## Ballistic missiles in flight come before every aircraft.
+func _target_rank(body: Node) -> int:
+	if body.is_in_group(BALLISTIC_FLIGHT_GROUP):
+		return -1
+	return super(body)
 
 
 # --- Idle sweep --------------------------------------------------------------------------

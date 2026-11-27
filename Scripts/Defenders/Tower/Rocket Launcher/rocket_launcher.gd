@@ -152,25 +152,36 @@ func _target_reference_point() -> Vector2:
 func _update_target() -> void:
 	if target and not (_is_valid_target(target) and target in _bodies_in_range):
 		_release_target()
-	if target:
+	if target and _target_rank(target) == 0:
 		return
 	var now := Time.get_ticks_msec()
 	if now < _next_search_msec:
 		return
 	_next_search_msec = now + int(target_search_interval * 1000.0)
+	if target:
+		# Locked on a lower-priority layer (prioritize_target_layers): hand over to a
+		# higher-priority enemy as soon as one is in the firing window.
+		if _outranked(target):
+			_release_target()
+		else:
+			return
 	var found := _find_target()
 	if found:
 		_lock_target(found)
 
 
-## Closest enemy inside the firing window; enemies too close or too far are skipped
+## Closest enemy inside the firing window (highest-priority layer first, see
+## prioritize_target_layers); enemies too close or too far are skipped
 ## (so a nearer but too-close enemy never blocks a valid one).
 func _find_target() -> Node2D:
 	var best: Node2D = null
 	var best_dist := INF
+	var best_rank := 1 << 30
 	for enemy in _get_valid_enemies():
+		var rank := _target_rank(enemy)
 		var dist := _get_target_distance(enemy)
-		if dist < best_dist:
+		if rank < best_rank or (rank == best_rank and dist < best_dist):
+			best_rank = rank
 			best_dist = dist
 			best = enemy
 	return best

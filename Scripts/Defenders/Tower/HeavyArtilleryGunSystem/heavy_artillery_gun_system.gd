@@ -2,7 +2,7 @@
 extends "res://Scripts/Defenders/Tower/ArtilleryGunSystem/artillery_gun_system.gd"
 ## Heavy artillery gun (HeavyArtilleryGunSystem.tscn): the ArtilleryGunSystem in every
 ## way (range window, damage, 60° arc, animation-paced shots, health, destruction),
-## but it also engages the low-flying AirDropFlight and HelicopterMissileLauncher
+## but it also engages the low-flying HelicopterMissileLauncher, as its lowest priority
 ## (the scene sets target_domains to Ground + Air and its detection to see air units),
 ## and fires HeavyArtilleryShell: a bigger round, trail and burst.
 
@@ -20,10 +20,12 @@ func _init() -> void:
 		"RailBotHeavyGun.tscn",
 		"BallisticMissiles.tscn",
 		"ArmoredPersonnelCarrier.tscn",
-		"AirDropFlight.tscn",
 		"HelicopterMissileLauncher.tscn",
 	]
 	fire_frame = 15
+	# The listed ground vehicles first; HelicopterMissileLauncher (SkyLevel_2) last.
+	target_layers = ["Ground", "SkyLevel_2"]
+	prioritize_target_layers = true
 
 
 func _ready() -> void:

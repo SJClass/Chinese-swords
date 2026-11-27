@@ -42,7 +42,8 @@ const GROUND_LAYER := 1 << 0
 const AIR_LAYER := 1 << 2
 
 @export_group("Air Targets")
-## Air enemies this tower may shoot (scene file names, as in GameLevels.json).
+## Air enemies this tower may shoot (scene file names, as in GameLevels.json); used
+## only while target_layers is empty.
 ## Ground enemies are always valid targets.
 @export var allowed_target_scenes: PackedStringArray = [
 	"DroneWithGun.tscn",
@@ -85,6 +86,10 @@ var _state_time := 0.0
 func _init() -> void:
 	super()
 	target_domains = TARGET_GROUND | TARGET_AIR
+	# Ground enemies first, then SkyLevel_2, then SkyLevel_1 (allowed_target_scenes is
+	# only used when target_layers is empty).
+	target_layers = ["Ground", "SkyLevel_2", "SkyLevel_1"]
+	prioritize_target_layers = true
 
 
 ## LaserGun's continuous-damage settings don't apply to the rail shot.
@@ -137,7 +142,7 @@ func _aircraft_of(area: Area2D) -> Node2D:
 func _is_valid_target(body: Variant) -> bool:
 	if not super(body):
 		return false
-	if not (body as Node).is_in_group(AIR_ENEMY_GROUP):
+	if not (body as Node).is_in_group(AIR_ENEMY_GROUP) or not target_layers.is_empty():
 		return true
 	return (body as Node).scene_file_path.get_file() in allowed_target_scenes
 
