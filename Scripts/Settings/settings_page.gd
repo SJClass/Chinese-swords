@@ -52,6 +52,9 @@ func _ready() -> void:
 	for button in [button_back, button_reset, button_apply]:
 		MenuButtonFX.attach(button)
 	_setup_data_tab()
+	var replay := pages.get_node_or_null(^"Page_Gameplay/Row_ReplayTraining")
+	if replay:
+		replay.connect("action_pressed", _on_replay_training)
 	var settings := get_node_or_null(^"/root/Settings")
 	if settings:
 		settings.connect("changed", _update_locks.unbind(2))
@@ -170,6 +173,17 @@ func _on_reset_progress(row: Control) -> void:
 	var done: bool = GameManager.reset_progress()
 	row.call("set_action_text", "PROGRESS RESET" if done else "RESET FAILED")
 	_setup_data_tab()
+
+
+## Replay training: the training switched on and every order unseen, so missions 1-1
+## and 1-2 teach again (saved with the page, on Back or Apply).
+func _on_replay_training(row: Control) -> void:
+	_settings_call("set_value", ["gameplay/tutorial", true])
+	_settings_call("set_value", ["gameplay/tutorial_seen", 0])
+	var training := pages.get_node_or_null(^"Page_Gameplay/Row_Hints")
+	if training:
+		training.call("refresh")
+	row.call("set_action_text", "READY: PLAY 1-1")
 
 
 func _set_info(page: Node, row_name: String, text: String) -> void:

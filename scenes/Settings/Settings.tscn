@@ -617,6 +617,13 @@ title = "Training"
 description = "A sergeant teaches missions 1-1 and 1-2 and gives tips later."
 setting_key = "gameplay/tutorial"
 
+[node name="Row_ReplayTraining" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
+layout_mode = 2
+kind = 6
+title = "Replay training"
+description = "Show the sergeant's training again in missions 1-1 and 1-2."
+text_value = "REPLAY"
+
 [node name="Row_Language" parent="Root/Window/HBox/Main/Scroll/Pages/Page_Gameplay" instance=ExtResource("2_row")]
 layout_mode = 2
 kind = 3
