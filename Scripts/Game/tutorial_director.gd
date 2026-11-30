@@ -14,7 +14,7 @@ extends CanvasLayer
 ##   SUPPLY (first kill)   LOADING (a preparing card is pressed)
 ##   NEXT_WAVE     the first countdown between two waves
 ## Mission 1-2, "Ground and stars":
-##   tour (TOURS[1])  ground held, the star rule, speed, pause; then the countdown runs
+##   tour (TOURS[1])  ground held, the star rule, speed, the shovel, pause; then the countdown runs
 ##   ENEMY_GROUND  the first ground the enemy takes within a gun's reach of the blue:
 ##                 the battle stops for one tap
 ##   TAKE_BACK     a gun beside the lost ground, then RETAKEN when one wins it back
@@ -83,7 +83,7 @@ const ORDERS := {
 }
 ## The screen tour at the start of 1-1 and of 1-2: [what it points at, the line].
 ## Targets: sector, hq, supply, cards, waves, blue, red, captured, stars, next, pause,
-## speed (_tour_rect).
+## speed, remove (_tour_rect).
 const TOURS := [
 	[
 		["sector", "Our sector. Hold it at all costs."],
@@ -98,6 +98,7 @@ const TOURS := [
 		["captured", "Ground held. More blue, more stars."],
 		["stars", "Over 70 percent blue: three stars."],
 		["speed", "Speed up the battle here."],
+		["remove", "Shovel removes a gun. Health refunds Supply."],
 		["pause", "Pause here for options and settings."],
 	],
 ]
@@ -348,6 +349,7 @@ func _tour_rect(key: String) -> Rect2:
 		"next": control = game.get("next_wave_button")
 		"pause": control = game.get("close_button")
 		"speed": control = game.get("speed_button")
+		"remove": control = game.get("remove_button")
 	if control == null or not control.is_visible_in_tree():
 		return Rect2()
 	return _screen_rect(control)
