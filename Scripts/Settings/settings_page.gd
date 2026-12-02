@@ -55,6 +55,7 @@ func _ready() -> void:
 	var replay := pages.get_node_or_null(^"Page_Gameplay/Row_ReplayTraining")
 	if replay:
 		replay.connect("action_pressed", _on_replay_training)
+		_style_amber(replay)
 	var settings := get_node_or_null(^"/root/Settings")
 	if settings:
 		settings.connect("changed", _update_locks.unbind(2))
@@ -184,6 +185,24 @@ func _on_replay_training(row: Control) -> void:
 	if training:
 		training.call("refresh")
 	row.call("set_action_text", "READY: PLAY 1-1")
+
+
+## The row's ACTION button in amber (like an ON switch or APPLY) instead of the red
+## used for Reset mission progress: replaying the training loses nothing.
+func _style_amber(row: Control) -> void:
+	var button := row.get_node_or_null(^"HBox/Action") as Button
+	var on := row.get("style_segment_on") as StyleBoxFlat
+	if button == null or on == null:
+		return
+	var hover := on.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(0.9529, 0.698, 0.2275, 1)
+	for state in ["normal", "pressed", "focus", "disabled"]:
+		button.add_theme_stylebox_override(state, on)
+	button.add_theme_stylebox_override("hover", hover)
+	var dark: Color = row.get("segment_on_color")
+	for colour in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(colour, dark)
+	button.custom_minimum_size.y = 44
 
 
 func _set_info(page: Node, row_name: String, text: String) -> void:
