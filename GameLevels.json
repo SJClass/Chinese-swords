@@ -124,9 +124,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 50,
-					"DefendersDeployed": 10,
-					"DefendersLost": 0,
-					"GroundCaptured": 3,
+					"DefendersDeployed": 13,
+					"DefendersLost": 4,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 200
 				},
@@ -199,8 +199,8 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 80,
-					"DefendersDeployed": 32,
-					"DefendersLost": 9,
+					"DefendersDeployed": 26,
+					"DefendersLost": 5,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": 102,
 					"SectorMaxDamage": 300
@@ -279,9 +279,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 100,
-					"DefendersDeployed": 31,
-					"DefendersLost": 17,
-					"GroundCaptured": 2,
+					"DefendersDeployed": 32,
+					"DefendersLost": 19,
+					"GroundCaptured": 13,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 400
 				},
@@ -374,9 +374,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 60,
-					"DefendersDeployed": 26,
-					"DefendersLost": 15,
-					"GroundCaptured": 11,
+					"DefendersDeployed": 35,
+					"DefendersLost": 18,
+					"GroundCaptured": 25,
 					"UnlockDefenderId": 103,
 					"SectorMaxDamage": 500
 				},
@@ -474,9 +474,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 70,
-					"DefendersDeployed": 28,
-					"DefendersLost": 18,
-					"GroundCaptured": 13,
+					"DefendersDeployed": 38,
+					"DefendersLost": 17,
+					"GroundCaptured": 31,
 					"UnlockDefenderId": 104,
 					"SectorMaxDamage": 600
 				},
@@ -594,9 +594,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 71,
-					"DefendersDeployed": 60,
-					"DefendersLost": 13,
-					"GroundCaptured": 0,
+					"DefendersDeployed": 40,
+					"DefendersLost": 7,
+					"GroundCaptured": 40,
 					"UnlockDefenderId": 106,
 					"SectorMaxDamage": 700
 				},
@@ -714,9 +714,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 70,
-					"DefendersDeployed": 20,
-					"DefendersLost": 5,
-					"GroundCaptured": 5,
+					"DefendersDeployed": 27,
+					"DefendersLost": 0,
+					"GroundCaptured": 30,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 800
 				},
@@ -834,9 +834,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 125,
-					"DefendersDeployed": 50,
-					"DefendersLost": 25,
-					"GroundCaptured": 10,
+					"DefendersDeployed": 15,
+					"DefendersLost": 8,
+					"GroundCaptured": 60,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 900
 				},
@@ -954,9 +954,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 125,
-					"DefendersDeployed": 77,
-					"DefendersLost": 53,
-					"GroundCaptured": 17,
+					"DefendersDeployed": 21,
+					"DefendersLost": 9,
+					"GroundCaptured": 65,
 					"UnlockDefenderId": 105,
 					"SectorMaxDamage": 1000
 				},
@@ -1094,9 +1094,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 110,
-					"DefendersDeployed": 86,
-					"DefendersLost": 56,
-					"GroundCaptured": 13,
+					"DefendersDeployed": 38,
+					"DefendersLost": 15,
+					"GroundCaptured": 61,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1100
 				},
@@ -1234,9 +1234,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 125,
-					"DefendersDeployed": 91,
-					"DefendersLost": 80,
-					"GroundCaptured": 58,
+					"DefendersDeployed": 25,
+					"DefendersLost": 10,
+					"GroundCaptured": 76,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1200
 				},
@@ -1374,9 +1374,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 125,
-					"DefendersDeployed": 71,
-					"DefendersLost": 64,
-					"GroundCaptured": 32,
+					"DefendersDeployed": 29,
+					"DefendersLost": 11,
+					"GroundCaptured": 78,
 					"UnlockDefenderId": 107,
 					"SectorMaxDamage": 1300
 				},
@@ -1514,9 +1514,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 150,
-					"DefendersDeployed": 105,
-					"DefendersLost": 86,
-					"GroundCaptured": 40,
+					"DefendersDeployed": 29,
+					"DefendersLost": 15,
+					"GroundCaptured": 80,
 					"UnlockDefenderId": null,
 					"SectorMaxDamage": 1400
 				},
@@ -1654,9 +1654,9 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 200,
-					"DefendersDeployed": 74,
-					"DefendersLost": 32,
-					"GroundCaptured": 2,
+					"DefendersDeployed": 71,
+					"DefendersLost": 26,
+					"GroundCaptured": 33,
 					"UnlockDefenderId": 109,
 					"SectorMaxDamage": 1500
 				}
@@ -1822,11 +1822,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 105,
-					"DefendersDeployed": 71,
-					"DefendersLost": 40,
-					"GroundCaptured": 12,
+					"DefendersDeployed": 85,
+					"DefendersLost": 31,
+					"GroundCaptured": 17,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 1600
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 105,
@@ -1982,11 +1982,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 105,
-					"DefendersDeployed": 53,
-					"DefendersLost": 44,
-					"GroundCaptured": 19,
+					"DefendersDeployed": 77,
+					"DefendersLost": 39,
+					"GroundCaptured": 21,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 1700
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 100,
@@ -2142,11 +2142,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 100,
-					"DefendersDeployed": 78,
-					"DefendersLost": 61,
-					"GroundCaptured": 33,
+					"DefendersDeployed": 70,
+					"DefendersLost": 31,
+					"GroundCaptured": 19,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 1800
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 150,
@@ -2302,11 +2302,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 150,
-					"DefendersDeployed": 86,
-					"DefendersLost": 62,
-					"GroundCaptured": 40,
+					"DefendersDeployed": 87,
+					"DefendersLost": 50,
+					"GroundCaptured": 8,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 1900
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 145,
@@ -2467,11 +2467,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 145,
-					"DefendersDeployed": 70,
-					"DefendersLost": 26,
-					"GroundCaptured": 1,
+					"DefendersDeployed": 83,
+					"DefendersLost": 22,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 108,
-					"SectorMaxDamage": 2000
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 144,
@@ -2647,11 +2647,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 144,
-					"DefendersDeployed": 55,
-					"DefendersLost": 15,
+					"DefendersDeployed": 81,
+					"DefendersLost": 30,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 2100
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 150,
@@ -2827,11 +2827,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 150,
-					"DefendersDeployed": 65,
-					"DefendersLost": 28,
-					"GroundCaptured": 3,
+					"DefendersDeployed": 91,
+					"DefendersLost": 31,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 2200
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 150,
@@ -3027,11 +3027,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 150,
-					"DefendersDeployed": 107,
-					"DefendersLost": 66,
-					"GroundCaptured": 25,
+					"DefendersDeployed": 106,
+					"DefendersLost": 45,
+					"GroundCaptured": 11,
 					"UnlockDefenderId": 110,
-					"SectorMaxDamage": 2300
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 150,
@@ -3227,11 +3227,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 150,
-					"DefendersDeployed": 85,
-					"DefendersLost": 36,
-					"GroundCaptured": 7,
+					"DefendersDeployed": 88,
+					"DefendersLost": 28,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 2400
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 151,
@@ -3447,11 +3447,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 151,
-					"DefendersDeployed": 97,
-					"DefendersLost": 83,
-					"GroundCaptured": 41,
+					"DefendersDeployed": 105,
+					"DefendersLost": 69,
+					"GroundCaptured": 8,
 					"UnlockDefenderId": 111,
-					"SectorMaxDamage": 2500
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 170,
@@ -3667,11 +3667,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 170,
-					"DefendersDeployed": 72,
-					"DefendersLost": 49,
-					"GroundCaptured": 38,
+					"DefendersDeployed": 129,
+					"DefendersLost": 85,
+					"GroundCaptured": 1,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 2600
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 175,
@@ -3887,11 +3887,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 175,
-					"DefendersDeployed": 83,
-					"DefendersLost": 49,
-					"GroundCaptured": 7,
+					"DefendersDeployed": 87,
+					"DefendersLost": 45,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 114,
-					"SectorMaxDamage": 2700
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 175,
@@ -4107,11 +4107,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 175,
-					"DefendersDeployed": 87,
-					"DefendersLost": 49,
+					"DefendersDeployed": 69,
+					"DefendersLost": 28,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 2800
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 180,
@@ -4347,11 +4347,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 180,
-					"DefendersDeployed": 68,
-					"DefendersLost": 41,
+					"DefendersDeployed": 78,
+					"DefendersLost": 38,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 2900
+					"SectorMaxDamage": 1500
 				},
 				{
 					"totalEneny": 170,
@@ -4587,11 +4587,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 170,
-					"DefendersDeployed": 67,
-					"DefendersLost": 52,
-					"GroundCaptured": 19,
+					"DefendersDeployed": 77,
+					"DefendersLost": 42,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 112,
-					"SectorMaxDamage": 3000
+					"SectorMaxDamage": 1500
 				}
 			]
 		},
@@ -4855,11 +4855,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 130,
-					"DefendersDeployed": 41,
-					"DefendersLost": 11,
-					"GroundCaptured": 43,
+					"DefendersDeployed": 58,
+					"DefendersLost": 20,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 3100
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 130,
@@ -5115,11 +5115,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 130,
-					"DefendersDeployed": 48,
-					"DefendersLost": 11,
-					"GroundCaptured": 44,
+					"DefendersDeployed": 60,
+					"DefendersLost": 36,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 113,
-					"SectorMaxDamage": 3200
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 130,
@@ -5395,11 +5395,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 130,
-					"DefendersDeployed": 49,
-					"DefendersLost": 36,
-					"GroundCaptured": 64,
+					"DefendersDeployed": 68,
+					"DefendersLost": 40,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 3300
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 150,
@@ -5675,11 +5675,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 150,
-					"DefendersDeployed": 60,
-					"DefendersLost": 16,
-					"GroundCaptured": 23,
+					"DefendersDeployed": 69,
+					"DefendersLost": 39,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 3300
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 170,
@@ -5955,11 +5955,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 170,
-					"DefendersDeployed": 50,
-					"DefendersLost": 27,
-					"GroundCaptured": 48,
+					"DefendersDeployed": 78,
+					"DefendersLost": 34,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 115,
-					"SectorMaxDamage": 3400
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 167,
@@ -6235,11 +6235,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 167,
-					"DefendersDeployed": 50,
-					"DefendersLost": 15,
-					"GroundCaptured": 32,
+					"DefendersDeployed": 69,
+					"DefendersLost": 28,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 116,
-					"SectorMaxDamage": 3500
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 167,
@@ -6515,11 +6515,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 167,
-					"DefendersDeployed": 46,
-					"DefendersLost": 23,
-					"GroundCaptured": 44,
+					"DefendersDeployed": 67,
+					"DefendersLost": 40,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 3600
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 167,
@@ -6815,11 +6815,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 167,
-					"DefendersDeployed": 45,
-					"DefendersLost": 21,
-					"GroundCaptured": 47,
+					"DefendersDeployed": 77,
+					"DefendersLost": 41,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 117,
-					"SectorMaxDamage": 3700
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 167,
@@ -7115,11 +7115,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 167,
-					"DefendersDeployed": 39,
-					"DefendersLost": 10,
-					"GroundCaptured": 27,
+					"DefendersDeployed": 74,
+					"DefendersLost": 28,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 3800
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 167,
@@ -7415,11 +7415,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 167,
-					"DefendersDeployed": 86,
-					"DefendersLost": 49,
-					"GroundCaptured": 4,
+					"DefendersDeployed": 110,
+					"DefendersLost": 83,
+					"GroundCaptured": 15,
 					"UnlockDefenderId": 118,
-					"SectorMaxDamage": 3900
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 191,
@@ -7715,11 +7715,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 191,
-					"DefendersDeployed": 85,
-					"DefendersLost": 36,
+					"DefendersDeployed": 104,
+					"DefendersLost": 56,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 4000
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 191,
@@ -8015,11 +8015,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 191,
-					"DefendersDeployed": 67,
-					"DefendersLost": 18,
-					"GroundCaptured": 10,
+					"DefendersDeployed": 88,
+					"DefendersLost": 42,
+					"GroundCaptured": 11,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 4100
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 191,
@@ -8315,11 +8315,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 191,
-					"DefendersDeployed": 72,
-					"DefendersLost": 25,
-					"GroundCaptured": 3,
+					"DefendersDeployed": 85,
+					"DefendersLost": 38,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 4200
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 149,
@@ -8635,11 +8635,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 149,
-					"DefendersDeployed": 50,
-					"DefendersLost": 7,
-					"GroundCaptured": 24,
+					"DefendersDeployed": 92,
+					"DefendersLost": 60,
+					"GroundCaptured": 21,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 4300
+					"SectorMaxDamage": 2000
 				},
 				{
 					"totalEneny": 149,
@@ -8955,11 +8955,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 149,
-					"DefendersDeployed": 63,
-					"DefendersLost": 19,
-					"GroundCaptured": 5,
+					"DefendersDeployed": 84,
+					"DefendersLost": 45,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 119,
-					"SectorMaxDamage": 4400
+					"SectorMaxDamage": 2000
 				}
 			]
 		},
@@ -9303,11 +9303,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 129,
-					"DefendersDeployed": 40,
-					"DefendersLost": 12,
-					"GroundCaptured": 37,
+					"DefendersDeployed": 58,
+					"DefendersLost": 14,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 4500
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 135,
@@ -9648,11 +9648,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 135,
-					"DefendersDeployed": 60,
-					"DefendersLost": 29,
-					"GroundCaptured": 2,
+					"DefendersDeployed": 74,
+					"DefendersLost": 42,
+					"GroundCaptured": 6,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 4600
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 155,
@@ -9993,11 +9993,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 155,
-					"DefendersDeployed": 62,
-					"DefendersLost": 27,
-					"GroundCaptured": 1,
+					"DefendersDeployed": 88,
+					"DefendersLost": 49,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 4700
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 155,
@@ -10353,11 +10353,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 155,
-					"DefendersDeployed": 60,
-					"DefendersLost": 35,
-					"GroundCaptured": 1,
+					"DefendersDeployed": 99,
+					"DefendersLost": 61,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 4800
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 155,
@@ -10733,11 +10733,11 @@
 					"IsCompleted": false,
 					"Stars": 0,
 					"EnemiesDestroyed": 155,
-					"DefendersDeployed": 82,
-					"DefendersLost": 29,
-					"GroundCaptured": 8,
+					"DefendersDeployed": 88,
+					"DefendersLost": 54,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": 122,
-					"SectorMaxDamage": 4900
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 176,
@@ -11132,12 +11132,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 175,
-					"DefendersDeployed": 82,
-					"DefendersLost": 25,
-					"GroundCaptured": 2,
+					"EnemiesDestroyed": 176,
+					"DefendersDeployed": 107,
+					"DefendersLost": 74,
+					"GroundCaptured": 8,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 5000
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 177,
@@ -11552,17 +11552,17 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 176,
-					"DefendersDeployed": 57,
-					"DefendersLost": 28,
-					"GroundCaptured": 28,
+					"EnemiesDestroyed": 177,
+					"DefendersDeployed": 125,
+					"DefendersLost": 93,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 5100
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 176,
 					"SublevelId": 4008,
-					"bonus": 0,
+					"bonus": 1000,
 					"StartingBudget": 3500,
 					"Waves": [
 						{
@@ -11972,12 +11972,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 175,
-					"DefendersDeployed": 87,
-					"DefendersLost": 39,
-					"GroundCaptured": 14,
+					"EnemiesDestroyed": 176,
+					"DefendersDeployed": 89,
+					"DefendersLost": 47,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 5200
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 176,
@@ -12412,12 +12412,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 175,
-					"DefendersDeployed": 84,
-					"DefendersLost": 31,
-					"GroundCaptured": 18,
+					"EnemiesDestroyed": 176,
+					"DefendersDeployed": 82,
+					"DefendersLost": 48,
+					"GroundCaptured": 2,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 5300
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 176,
@@ -12852,12 +12852,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 175,
-					"DefendersDeployed": 67,
-					"DefendersLost": 30,
+					"EnemiesDestroyed": 176,
+					"DefendersDeployed": 78,
+					"DefendersLost": 39,
 					"GroundCaptured": 7,
 					"UnlockDefenderId": 120,
-					"SectorMaxDamage": 5400
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 176,
@@ -13312,12 +13312,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 175,
-					"DefendersDeployed": 61,
-					"DefendersLost": 46,
-					"GroundCaptured": 48,
+					"EnemiesDestroyed": 176,
+					"DefendersDeployed": 84,
+					"DefendersLost": 55,
+					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 5500
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 156,
@@ -13772,12 +13772,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 155,
-					"DefendersDeployed": 70,
-					"DefendersLost": 28,
-					"GroundCaptured": 23,
+					"EnemiesDestroyed": 156,
+					"DefendersDeployed": 75,
+					"DefendersLost": 48,
+					"GroundCaptured": 8,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 5600
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 156,
@@ -14232,12 +14232,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 155,
-					"DefendersDeployed": 92,
-					"DefendersLost": 48,
-					"GroundCaptured": 15,
+					"EnemiesDestroyed": 156,
+					"DefendersDeployed": 69,
+					"DefendersLost": 33,
+					"GroundCaptured": 3,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 5700
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 156,
@@ -14697,7 +14697,7 @@
 					"DefendersLost": 18,
 					"GroundCaptured": 52,
 					"UnlockDefenderId": 121,
-					"SectorMaxDamage": 5800
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 156,
@@ -15157,7 +15157,7 @@
 					"DefendersLost": 23,
 					"GroundCaptured": 61,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 5900
+					"SectorMaxDamage": 2500
 				}
 			]
 		},
@@ -15645,7 +15645,7 @@
 					"DefendersLost": 14,
 					"GroundCaptured": 9,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6000
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 186,
@@ -16125,7 +16125,7 @@
 					"DefendersLost": 38,
 					"GroundCaptured": 12,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6100
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 186,
@@ -16605,7 +16605,7 @@
 					"DefendersLost": 47,
 					"GroundCaptured": 6,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6200
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 186,
@@ -17120,12 +17120,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 183,
-					"DefendersDeployed": 47,
-					"DefendersLost": 36,
-					"GroundCaptured": 19,
+					"EnemiesDestroyed": 186,
+					"DefendersDeployed": 63,
+					"DefendersLost": 23,
+					"GroundCaptured": 4,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6300
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 185,
@@ -17640,12 +17640,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 182,
-					"DefendersDeployed": 53,
-					"DefendersLost": 27,
+					"EnemiesDestroyed": 185,
+					"DefendersDeployed": 82,
+					"DefendersLost": 33,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6400
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 183,
@@ -18160,12 +18160,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 180,
-					"DefendersDeployed": 67,
-					"DefendersLost": 35,
+					"EnemiesDestroyed": 183,
+					"DefendersDeployed": 81,
+					"DefendersLost": 50,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6500
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 182,
@@ -18680,12 +18680,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 179,
-					"DefendersDeployed": 72,
-					"DefendersLost": 33,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 182,
+					"DefendersDeployed": 69,
+					"DefendersLost": 45,
+					"GroundCaptured": 4,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6600
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 182,
@@ -19200,17 +19200,17 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 182,
+					"DefendersDeployed": 82,
+					"DefendersLost": 63,
+					"GroundCaptured": 21,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6700
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 183,
 					"SublevelId": 5009,
-					"bonus": 0,
+					"bonus": 2000,
 					"StartingBudget": 3500,
 					"Waves": [
 						{
@@ -19720,12 +19720,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 183,
+					"DefendersDeployed": 101,
+					"DefendersLost": 57,
+					"GroundCaptured": 3,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6700
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 183,
@@ -20240,12 +20240,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 183,
+					"DefendersDeployed": 87,
+					"DefendersLost": 37,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6800
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 203,
@@ -20760,12 +20760,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 203,
+					"DefendersDeployed": 85,
+					"DefendersLost": 48,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 6900
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 223,
@@ -21280,12 +21280,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 223,
+					"DefendersDeployed": 91,
+					"DefendersLost": 59,
+					"GroundCaptured": 6,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 7000
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 223,
@@ -21800,12 +21800,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 223,
+					"DefendersDeployed": 113,
+					"DefendersLost": 78,
+					"GroundCaptured": 1,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 7000
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 243,
@@ -22320,12 +22320,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
-					"GroundCaptured": 0,
+					"EnemiesDestroyed": 243,
+					"DefendersDeployed": 97,
+					"DefendersLost": 54,
+					"GroundCaptured": 7,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 7000
+					"SectorMaxDamage": 2500
 				},
 				{
 					"totalEneny": 253,
@@ -22840,12 +22840,12 @@
 					],
 					"IsCompleted": false,
 					"Stars": 0,
-					"EnemiesDestroyed": 0,
-					"DefendersDeployed": 0,
-					"DefendersLost": 0,
+					"EnemiesDestroyed": 253,
+					"DefendersDeployed": 118,
+					"DefendersLost": 75,
 					"GroundCaptured": 0,
 					"UnlockDefenderId": null,
-					"SectorMaxDamage": 7000
+					"SectorMaxDamage": 2500
 				}
 			]
 		}
@@ -23346,7 +23346,7 @@
 				"• Missile speed: 150 px/s at launch, up to 440 px/s",
 				"• Shoots down enemy missiles first, then aircraft"
 			],
-			"creationTime": 15,
+			"creationTime": 18,
 			"isEnabled": false,
 			"isSelected": false,
 			"Health": 650,
@@ -23373,7 +23373,7 @@
 				"• Missile speed: 140 px/s at launch, up to 520 px/s",
 				"• Targets: jets, bombers, transport aircraft and ballistic missiles"
 			],
-			"creationTime": 18,
+			"creationTime": 20,
 			"isEnabled": false,
 			"isSelected": false,
 			"Health": 900,
@@ -23755,7 +23755,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 480,
+			"Health": 1480,
 			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 50,
@@ -23780,7 +23780,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 500,
+			"Health": 1500,
 			"Rank": 4,
 			"CreationHealth": 0,
 			"firingDamage": 50,
@@ -23954,7 +23954,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 800,
+			"Health": 1800,
 			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 50,
@@ -23978,7 +23978,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 650,
+			"Health": 1650,
 			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 0,
@@ -24003,7 +24003,7 @@
 			],
 			"isEnabled": false,
 			"isSelected": false,
-			"Health": 500,
+			"Health": 1500,
 			"Rank": 5,
 			"CreationHealth": 0,
 			"firingDamage": 70,
