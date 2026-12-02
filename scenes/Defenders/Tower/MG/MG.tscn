@@ -67,11 +67,11 @@ offsets = PackedFloat32Array(0, 0.6, 1)
 colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.6, 0.15, 1, 0.9, 0.3, 0.05, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(235.1352, 237.8379)
+size = Vector2(235.1352, 233.3334)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 864.86487
+radius = 1066.6666
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10980392, 0.09019608, 0.039215688, 1)
@@ -109,7 +109,6 @@ muzzle_smoke = NodePath("MG/FiringPoint/MuzzleSmoke")
 shell_ejector = NodePath("MG/ShellEjector")
 
 [node name="MG_base" type="Sprite2D" parent="." unique_id=488775645]
-position = Vector2(0, -3)
 rotation = -1.5707964
 texture = ExtResource("2_h3va2")
 
@@ -263,7 +262,6 @@ texture = SubResource("GradientTexture2D_soft")
 texture_scale = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=47253893]
-position = Vector2(1.3513488, -5.4054003)
 scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_8nddg")
 
