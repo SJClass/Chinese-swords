@@ -8,11 +8,11 @@
 [ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/HeavyArtilleryGunSystem/heavy_artillery_shell.tscn" id="heavy_shell"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
-size = Vector2(340, 306.6667)
+size = Vector2(330, 296.66666)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
 resource_local_to_scene = true
-radius = 3333.3333
+radius = 2666.6665
 
 [sub_resource type="Gradient" id="Gradient_shockwave"]
 offsets = PackedFloat32Array(0, 0.72, 0.86, 1)
@@ -152,8 +152,9 @@ firing_animation_player = NodePath("AnimationPlayer_gun")
 fire_frame = 15
 muzzle = NodePath("Sprite2D_base/Sprite2D_gun/FiringPoint")
 minimum_firing_range = 400.0
-maximum_firing_range = 1000.0
+maximum_firing_range = 800.0
 rotation_speed_degrees = 60.0
+lead_target = false
 rocket_scene = ExtResource("heavy_shell")
 rocket_speed = 1100.0
 rocket_damage = 200.0
@@ -161,6 +162,8 @@ rocket_reload_time = 2.0
 fire_particles = NodePath("Destruction/Fire")
 shockwave = NodePath("Destruction/Shockwave")
 target_domains = 3
+target_layers = PackedStringArray("Ground", "SkyLevel_2")
+target_priority_tiers = Array[PackedStringArray]([PackedStringArray("TankHeavyVehicle.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn", "BallisticMissiles.tscn"), PackedStringArray("ParaTank.tscn", "FlameTank.tscn", "RocketLaunchTruck.tscn", "RailBotGun.tscn", "RailBotHeavyGun.tscn", "ArmoredPersonnelCarrier.tscn", "TankInfantryFightingVehicle.tscn"), PackedStringArray("HelicopterMissileLauncher.tscn")])
 barrel_direction_degrees = -90.0
 spread_degrees = 0.0
 fire_sound_effect = ExtResource("fx_launcher_launch")
@@ -194,7 +197,7 @@ vframes = 5
 position = Vector2(0, -524)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524888870]
-position = Vector2(6.35783e-06, -6.357828e-06)
+position = Vector2(-1.6666658, 1.666665)
 shape = SubResource("RectangleShape2D_8nddg")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=553924515]
@@ -322,10 +325,10 @@ scale_amount_curve = SubResource("Curve_fire_scale")
 color_ramp = SubResource("Gradient_fire")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1870339160]
-offset_left = -177.0
-offset_top = -50.240677
-offset_right = -158.11618
-offset_bottom = 53.01294
+offset_left = -200.0
+offset_top = -50.000004
+offset_right = -181.11618
+offset_bottom = 53.253613
 theme_override_styles/background = SubResource("StyleBoxFlat_8nddg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_qo26i")
 value = 100.0
