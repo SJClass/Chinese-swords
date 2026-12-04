@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dlahod0licweq" path="res://assets/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer_vehicle_sheet.png" id="1_lsmsw"]
 [ext_resource type="Texture2D" uid="uid://bpeabboq0rdhh" path="res://assets/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer_gun_sheet.png" id="2_l6ba1"]
 [ext_resource type="Texture2D" uid="uid://cbwe3xfxa2s7y" path="res://assets/Enemy/Wheeled Howitzer Gun tanker/wheeled_howitzer_rws.png" id="3_oyq2u"]
-[ext_resource type="PackedScene" path="res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn" id="5_rocket"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/HowitzerGunTanker/stone_ball.tscn" id="5_rocket"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/HowitzerGunTanker/stone_ball.png" id="6_stone"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/ArmoredPersonnelCarrier/crossbow_bolt.tscn" id="7_bolt"]
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_heavy_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="AudioStream" uid="uid://cxo8qy6lr175u" path="res://audio/vehicles/heavy_tank_engine_loop.wav" id="snd_heavy_engine"]
@@ -61,7 +63,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Anim_b_run"]
 resource_name = "run"
-length = 0.3
+length = 0.8
 loop_mode = 1
 step = 0.025
 tracks/0/type = "value"
@@ -71,7 +73,7 @@ tracks/0/path = NodePath("Sprite2D_Base:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.075, 0.15, 0.225),
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [1, 2, 3, 4]
@@ -249,6 +251,9 @@ muzzle_flash_enabled = false
 recoil_duration = 0.6
 hit_flash_color = Color(1, 0.7, 0.6, 1)
 explosion_light_energy = 1.4
+rocket_texture = ExtResource("6_stone")
+rocket_sprite_scale = Vector2(0.26, 0.26)
+rws_bullet_scene = ExtResource("7_bolt")
 explosion_duration = 2.6
 wreck_fade_time = 0.8
 
@@ -276,6 +281,7 @@ texture = ExtResource("3_oyq2u")
 position = Vector2(0, -84)
 
 [node name="RWSMuzzleFlash" type="Sprite2D" parent="Sprite2D_Gun/Sprite2D_RWS/RWSFiringPoint" unique_id=1775822899]
+self_modulate = Color(1, 1, 1, 0)
 visible = false
 material = SubResource("CanvasItemMaterial_rws_flash")
 position = Vector2(0, -24)
