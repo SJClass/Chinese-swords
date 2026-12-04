@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://audio/effects/bullet_impact.tres" id="fx_bullet_impact"]
+[ext_resource type="Script" path="res://Scripts/Defenders/Tower/MG/mg_bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Para Tank/rider_arrow.png" id="2_arrow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_arrow"]
+radius = 2.5
+
+[node name="RiderArrow" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_bullet")
+impact_sound_effect = ExtResource("fx_bullet_impact")
+speed = 700.0
+damage = 5.0
+tracer_length = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_arrow")
+
+[node name="Tracer" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 0.0
+default_color = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Tracer"]
+position = Vector2(-13.65, 0)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("2_arrow")
