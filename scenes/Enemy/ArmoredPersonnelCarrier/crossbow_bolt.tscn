@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://audio/effects/bullet_impact.tres" id="fx_bolt_hit"]
+[ext_resource type="Script" path="res://Scripts/Defenders/Tower/MG/mg_bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/ArmoredPersonnelCarrier/crossbow_bolt.png" id="2_bolt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bolt"]
+radius = 3.0
+
+[node name="CrossbowBolt" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_bullet")
+impact_sound_effect = ExtResource("fx_bolt_hit")
+speed = 400.0
+lifetime = 2.0
+tracer_length = 0.0
+impact_effect_duration = 0.08
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bolt")
+
+[node name="Tracer" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 0.0
+default_color = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Tracer"]
+position = Vector2(-14, 0)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_bolt")

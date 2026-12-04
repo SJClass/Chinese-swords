@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://blehovr5eaaek" path="res://assets/Enemy/ArmoredPersonnelCarrier/carrier_drive_sheet.png" id="1_f21i8"]
 [ext_resource type="Texture2D" uid="uid://bbasaqwshbln3" path="res://assets/Enemy/ArmoredPersonnelCarrier/carrier_turret_fire_sheet.png" id="2_cf6ve"]
 [ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="3_fire"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/ArmoredPersonnelCarrier/crossbow_bolt.tscn" id="6_bolt"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="4_explosion"]
 [ext_resource type="AudioStream" uid="uid://dulpsi2xfs86a" path="res://audio/vehicles/ballistic_launcher_engine_loop.wav" id="5_engine"]
 
@@ -122,6 +123,7 @@ movement_speed = 45.0
 firing_range = 260.0
 firing_rate = 2.0
 damage = 8.0
+projectile_scene = ExtResource("6_bolt")
 fire_sound_effect = ExtResource("3_fire")
 destroyed_sound_effect = ExtResource("4_explosion")
 engine_sound = ExtResource("5_engine")
