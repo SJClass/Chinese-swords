@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Defenders/Tower/Rocket Launcher/rocket.gd" id="1_rocket"]
+[ext_resource type="Resource" path="res://audio/effects/bullet_impact.tres" id="fx_axe_hit"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/SoldierWithRocket/throwing_axe.png" id="2_axe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_axe"]
+radius = 6.0
+
+[sub_resource type="Animation" id="Animation_spin"]
+resource_name = "spin"
+length = 0.45
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_axe"]
+_data = {
+&"spin": SubResource("Animation_spin")
+}
+
+[node name="ThrowingAxe" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_rocket")
+damage = 30.0
+shooter_group = &"player"
+target_group = &"defender"
+lifetime = 3.0
+trail_enabled = false
+explosion_sound_effect = ExtResource("fx_axe_hit")
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+visible = false
+emitting = false
+amount = 1
+lifetime = 0.05
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1, 1)
+texture = ExtResource("2_axe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_axe")
+
+[node name="Spin" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_axe")
+autoplay = &"spin"

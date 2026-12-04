@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bn2nmyhrwj26l" path="res://assets/Enemy/SoldierWithRocket/rpg_soldier_sheet.png" id="1_iy2rq"]
 [ext_resource type="Script" uid="uid://dagn14yjt44cl" path="res://Scripts/Enemy/SoldierWithRocket/soldier_with_rocket.gd" id="1_pqjfu"]
 [ext_resource type="Resource" path="res://audio/effects/rpg_launch.tres" id="fx_rpg_launch"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/SoldierWithRocket/throwing_axe.tscn" id="7_axe"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/SoldierWithRocket/throwing_axe.png" id="8_axe_tex"]
 [ext_resource type="Resource" uid="uid://nd6upmdohbmd" path="res://audio/effects/soldier_death.tres" id="fx_soldier_death"]
 
 [sub_resource type="Gradient" id="Gradient_blood_pool"]
@@ -180,9 +182,13 @@ radius = 251.00797
 [node name="SoldierWithRocket" type="CharacterBody2D" unique_id=1531756607 node_paths=PackedStringArray("launch_smoke", "firing_point", "muzzle_flash", "health_bar", "hit_blood", "death_blood", "blood_pool")]
 rotation = 1.5707964
 script = ExtResource("1_pqjfu")
-rocket_sprite_scale = Vector2(0.1, 0.1)
+rocket_scene = ExtResource("7_axe")
+rocket_texture = ExtResource("8_axe_tex")
+rocket_sprite_scale = Vector2(1, 1)
 rocket_damage = 35.0
 rocket_range_margin = 400.0
+rocket_launch_effect_enabled = false
+rocket_trail_enabled = false
 launch_smoke = NodePath("LaunchSmoke")
 walk_speed = 25.0
 stride_ground_speed = 30.0
