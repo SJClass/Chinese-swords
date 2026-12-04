@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://rpkyihcjuuh8" path="res://assets/Enemy/Tank-InfantryFightingVehicle/apc_body_sheet.png" id="1_suu4d"]
 [ext_resource type="Texture2D" uid="uid://csg41g4cgxapu" path="res://assets/Enemy/Tank-InfantryFightingVehicle/apc_turret.png" id="2_b34dh"]
 [ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="fx_cannon_fire"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/Tank-InfantryFightingVehicle/ballista_bolt.tscn" id="9_bolt"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="AudioStream" uid="uid://btmsqk6a26hpq" path="res://audio/vehicles/ifv_engine_loop.wav" id="snd_ifv_engine"]
 
@@ -138,11 +139,13 @@ movement_speed = 35.0
 firing_range = 260.0
 firing_rate = 2.0
 damage = 8.0
+projectile_scene = ExtResource("9_bolt")
 max_health = 150.0
 fire_sound_effect = ExtResource("fx_cannon_fire")
 destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
 engine_sound = ExtResource("snd_ifv_engine")
 engine_volume_db = -24.0
+muzzle_flash_enabled = false
 
 [node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=1970517364]
 scale = Vector2(0.4, 0.4)
