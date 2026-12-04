@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://y2evvmaq014s" path="res://Scripts/Enemy/Soldier/Soldier.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://cjte7uqfuy3u7" path="res://assets/Enemy/Soldier/Soldier_infantry_sheet.png" id="4_mp5xj"]
 [ext_resource type="Resource" uid="uid://critarct6l5j" path="res://audio/effects/rifle_fire.tres" id="fx_rifle_fire"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/Soldier/arrow.tscn" id="5_arrow"]
 [ext_resource type="Resource" uid="uid://nd6upmdohbmd" path="res://audio/effects/soldier_death.tres" id="fx_soldier_death"]
 
 [sub_resource type="Gradient" id="Gradient_blood_pool"]
@@ -143,14 +144,14 @@ colors = PackedColorArray(0.55, 0.06, 0.05, 1, 0.45, 0.04, 0.04, 1, 0.4, 0.03, 0
 resource_local_to_scene = true
 radius = 251.00797
 
-[node name="Player" type="CharacterBody2D" unique_id=1891651089 node_paths=PackedStringArray("firing_point", "muzzle_flash", "health_bar", "hit_blood", "death_blood", "blood_pool")]
+[node name="Player" type="CharacterBody2D" unique_id=1891651089 node_paths=PackedStringArray("firing_point", "health_bar", "hit_blood", "death_blood", "blood_pool")]
 script = ExtResource("1_g2els")
 walk_speed = 20.0
 stride_ground_speed = 25.0
 fire_range = 225.0
 bullet_damage = 4.0
+projectile_scene = ExtResource("5_arrow")
 firing_point = NodePath("Sprite2D/FiringPoint")
-muzzle_flash = NodePath("Sprite2D/FiringPoint/MuzzleFlash")
 max_health = 50.0
 health_bar = NodePath("ProgressBar")
 hit_blood = NodePath("HitBlood")
