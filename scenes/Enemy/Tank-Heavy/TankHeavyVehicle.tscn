@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b8w2n4864soyb" path="res://Scripts/Enemy/Tank-Heavy/tank_heavy_vehicle.gd" id="1_l6ba1"]
 [ext_resource type="Texture2D" uid="uid://bibi1f6sp812i" path="res://assets/Enemy/Tank-Heavy/howitzer_body_sheet.png" id="1_lsmsw"]
-[ext_resource type="Texture2D" uid="uid://buuvt8y4fifkp" path="res://assets/Enemy/Tank-Heavy/laser_tower.png" id="2_l6ba1"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Tank-Heavy/elephant_tower.png" id="2_l6ba1"]
 [ext_resource type="Texture2D" uid="uid://d1fighh11dt8i" path="res://assets/Enemy/Tank-Heavy/howitzer_gun.png" id="3_oyq2u"]
 [ext_resource type="Texture2D" uid="uid://doi7bpayab1th" path="res://assets/Enemy/Tank-Heavy/howitzer_muzzle_flash.png" id="4_flash"]
-[ext_resource type="PackedScene" path="res://scenes/Enemy/SoldierWithRocket/rpg_rocket.tscn" id="5_rocket"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/Tank-Heavy/heavy_spear.tscn" id="5_rocket"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Tank-Heavy/heavy_spear.png" id="6_spear"]
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_heavy_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="AudioStream" uid="uid://cxo8qy6lr175u" path="res://audio/vehicles/heavy_tank_engine_loop.wav" id="snd_heavy_engine"]
@@ -33,7 +34,7 @@ step = 0.1
 
 [sub_resource type="Animation" id="Animation_uhmwf"]
 resource_name = "run"
-length = 0.4
+length = 1.2
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -43,7 +44,7 @@ tracks/0/path = NodePath("Sprite2D_Base:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3]
@@ -142,12 +143,15 @@ fire_volume_db = 2.0
 destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
 engine_sound = ExtResource("snd_heavy_engine")
 recoil_distance = 14.0
+muzzle_flash_enabled = false
 recoil_duration = 0.6
 muzzle_flash_duration = 0.22
 hit_flash_color = Color(1, 0.7, 0.6, 1)
 explosion_light_energy = 1.4
 explosion_duration = 2.6
 wreck_fade_time = 0.8
+rocket_texture = ExtResource("6_spear")
+rocket_sprite_scale = Vector2(0.36, 0.36)
 
 [node name="Sprite2D_Base" type="Sprite2D" parent="." unique_id=1153051416]
 scale = Vector2(0.4, 0.4)
