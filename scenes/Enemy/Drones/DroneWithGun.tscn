@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/Enemy/Drones/drone_gun.png" id="3_7o354"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_kphyi"]
 [ext_resource type="AudioStream" uid="uid://b4wngcfe7y3th" path="res://audio/vehicles/drone_with_gun_flight_loop.wav" id="5_rotor"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/Drones/fire_ball.tscn" id="6_fireball"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
 blend_mode = 1
@@ -23,7 +24,7 @@ fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Animation" id="Animation_flying"]
 resource_name = "Flying"
-length = 0.2
+length = 0.6
 loop_mode = 1
 step = 0.05
 tracks/0/type = "value"
@@ -33,7 +34,7 @@ tracks/0/path = NodePath("Sprite2D_base:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3]
@@ -95,6 +96,7 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.18, 0.18)
 script = ExtResource("1_l76c8")
+projectile_scene = ExtResource("6_fireball")
 firing_damage = 6.0
 max_health = 80.0
 health_bar = NodePath("ProgressBar")
@@ -122,6 +124,7 @@ position = Vector2(86, 8)
 
 [node name="MuzzleFlash" type="Sprite2D" parent="Sprite2D_base/Sprite2D_gun/Muzzle" unique_id=1107628303]
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 material = SubResource("CanvasItemMaterial_additive")
 position = Vector2(20, 0)
 rotation = 1.5707964

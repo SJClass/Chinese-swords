@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://audio/effects/bullet_impact.tres" id="fx_hit"]
+[ext_resource type="Script" path="res://Scripts/Enemy/Drones/fire_ball.gd" id="1_ball"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Drones/fire_ball.png" id="2_ball"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Drones/fire_blast.png" id="3_blast"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
+radius = 4.0
+
+[node name="FireBall" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_ball")
+blast_texture = ExtResource("3_blast")
+impact_sound_effect = ExtResource("fx_hit")
+speed = 400.0
+lifetime = 2.0
+tracer_length = 0.0
+impact_effect_duration = 0.05
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ball")
+
+[node name="Tracer" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 0.0
+default_color = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Tracer"]
+position = Vector2(-4, 0)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_ball")
