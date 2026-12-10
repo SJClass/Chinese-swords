@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwlmohq6v8ilx" path="res://Scripts/Enemy/JetBomber/jet_bomber.gd" id="1_4678w"]
 [ext_resource type="Texture2D" uid="uid://dv6ny31i1giaj" path="res://assets/Enemy/JetBomber/jet_bomber_sheet.png" id="2_pctc5"]
-[ext_resource type="Texture2D" uid="uid://bd137wlqirtpy" path="res://assets/Enemy/JetBomber/jet_bomb.png" id="3_4yun7"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/JetBomber/fire_pot.png" id="3_4yun7"]
 [ext_resource type="Texture2D" uid="uid://55fprcxpytlv" path="res://assets/Enemy/JetBomber/jet_bomber_shadow.png" id="4_shadow"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="5_hurtbox"]
 
@@ -14,7 +14,7 @@ bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 
 [sub_resource type="Animation" id="Animation_flying"]
 resource_name = "flying"
-length = 0.3
+length = 0.6
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -24,7 +24,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
+"times": PackedFloat32Array(0, 0.2, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 1, 2]
@@ -89,22 +89,22 @@ texture = ExtResource("2_pctc5")
 hframes = 3
 
 [node name="Sprite2D_Bomb_1" type="Sprite2D" parent="Sprite2D" unique_id=735114007]
-position = Vector2(-79, -17)
+position = Vector2(-13, 40)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_4yun7")
 
 [node name="Sprite2D_Bomb_2" type="Sprite2D" parent="Sprite2D" unique_id=202795865]
-position = Vector2(-57, -16)
+position = Vector2(13, 40)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_4yun7")
 
 [node name="Sprite2D_Bomb_3" type="Sprite2D" parent="Sprite2D" unique_id=1419108738]
-position = Vector2(56, -16.000002)
+position = Vector2(-13, 74)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_4yun7")
 
 [node name="Sprite2D_Bomb_4" type="Sprite2D" parent="Sprite2D" unique_id=1024072587]
-position = Vector2(77, -16)
+position = Vector2(13, 74)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_4yun7")
 
