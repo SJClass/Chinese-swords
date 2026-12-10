@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://d2qgfp3hr38g6" path="res://Scripts/Enemy/Helicopter Gunship/progress_bar.gd" id="4_y1fad"]
 [ext_resource type="Script" uid="uid://b612pbn022smc" path="res://Scripts/Enemy/Helicopter Gunship/helicopter_gunship.gd" id="5_heli"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="6_hurtbox"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy/Helicopter Gunship/dragon_flame.tscn" id="8_fireball"]
 [ext_resource type="AudioStream" uid="uid://d14g2v1xg8rpg" path="res://audio/vehicles/heli_gunship_rotor_loop.wav" id="7_rotor"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
@@ -25,7 +26,7 @@ fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Animation" id="Animation_kqwx7"]
 resource_name = "Flying"
-length = 0.2
+length = 0.6
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -35,7 +36,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3]
@@ -99,8 +100,12 @@ scale = Vector2(0.75, 0.75)
 script = ExtResource("5_heli")
 flying_speed = 140.0
 attack_flying_speed = 25.0
-firing_range = 380.0
+detection_range = 190.0
+firing_range = 120.0
 bullet_damage = 3.0
+projectile_scene = ExtResource("8_fireball")
+projectile_speed = 430.0
+muzzle_flash_duration = 0.18
 max_health = 160.0
 health_bar = NodePath("ProgressBar")
 rotor_sound = ExtResource("7_rotor")
@@ -124,30 +129,33 @@ texture = ExtResource("3_uopjr")
 
 [node name="MuzzleFlash" type="Sprite2D" parent="Sprite2D/Sprite2D_Gun_1" unique_id=644162731]
 visible = false
+self_modulate = Color(1, 0.75, 0.45, 1)
 material = SubResource("CanvasItemMaterial_additive")
 position = Vector2(0, -44)
 scale = Vector2(0.7, 0.7)
 texture = SubResource("GradientTexture2D_flash")
 
 [node name="Sprite2D_Gun_2" type="Sprite2D" parent="Sprite2D" unique_id=256238953]
-position = Vector2(-64, -18)
+position = Vector2(-2, -96)
 scale = Vector2(0.53125, 0.53125)
 texture = ExtResource("3_uopjr")
 
 [node name="MuzzleFlash" type="Sprite2D" parent="Sprite2D/Sprite2D_Gun_2" unique_id=644162732]
 visible = false
+self_modulate = Color(1, 0.75, 0.45, 1)
 material = SubResource("CanvasItemMaterial_additive")
 position = Vector2(0, -44)
 scale = Vector2(0.7, 0.7)
 texture = SubResource("GradientTexture2D_flash")
 
 [node name="Sprite2D2_Gun_3" type="Sprite2D" parent="Sprite2D" unique_id=1277203355]
-position = Vector2(64, -17)
+position = Vector2(2, -96)
 scale = Vector2(0.53125, 0.53125)
 texture = ExtResource("3_uopjr")
 
 [node name="MuzzleFlash" type="Sprite2D" parent="Sprite2D/Sprite2D2_Gun_3" unique_id=644162733]
 visible = false
+self_modulate = Color(1, 0.75, 0.45, 1)
 material = SubResource("CanvasItemMaterial_additive")
 position = Vector2(0, -44)
 scale = Vector2(0.7, 0.7)
