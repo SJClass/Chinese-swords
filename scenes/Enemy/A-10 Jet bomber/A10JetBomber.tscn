@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b2pb0h6t2fle2" path="res://Scripts/Enemy/A10JetBomber/a_10_jet_bomber.gd" id="1_4678w"]
 [ext_resource type="Texture2D" uid="uid://dhp5icxw1705s" path="res://assets/Enemy/A-10 Jet bomber/a10_clean.png" id="2_pctc5"]
-[ext_resource type="Texture2D" uid="uid://bd137wlqirtpy" path="res://assets/Enemy/JetBomber/jet_bomb.png" id="3_4yun7"]
 [ext_resource type="Texture2D" uid="uid://df3jq1a2f13jn" path="res://assets/Enemy/A-10 Jet bomber/a10_shadow.png" id="4_shadow"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/A-10 Jet bomber/powder_packet.png" id="7_packet"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="5_hurtbox"]
 [ext_resource type="AudioStream" uid="uid://d1hewbypbfep7" path="res://audio/vehicles/a10_flight_loop.wav" id="6_engine"]
 
@@ -15,20 +15,20 @@ bg_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
 
 [sub_resource type="Animation" id="Animation_flying"]
 resource_name = "flying"
-length = 0.3
+length = 0.9
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("Sprite2D/Sprite2D_Body:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [0]
+"values": [0, 1, 2]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bomber"]
@@ -97,36 +97,37 @@ offset = Vector2(150, 150)
 [node name="Sprite2D_Body" type="Sprite2D" parent="Sprite2D" unique_id=646539977]
 rotation = -1.5707964
 texture = ExtResource("2_pctc5")
+hframes = 3
 
 [node name="Sprite2D_Bomb_1" type="Sprite2D" parent="Sprite2D" unique_id=1062381479]
-position = Vector2(-162.9, -28.8)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("3_4yun7")
+position = Vector2(-26, -72)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_packet")
 
 [node name="Sprite2D_Bomb_2" type="Sprite2D" parent="Sprite2D" unique_id=1720128936]
-position = Vector2(-216.8, -16.6)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("3_4yun7")
+position = Vector2(0, -72)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_packet")
 
 [node name="Sprite2D_Bomb_3" type="Sprite2D" parent="Sprite2D" unique_id=611628640]
-position = Vector2(-278.7, -4.4)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("3_4yun7")
+position = Vector2(26, -72)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_packet")
 
 [node name="Sprite2D_Bomb_4" type="Sprite2D" parent="Sprite2D" unique_id=2058851502]
-position = Vector2(162.1, -35.8)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("3_4yun7")
+position = Vector2(-26, -28)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_packet")
 
 [node name="Sprite2D_Bomb_5" type="Sprite2D" parent="Sprite2D" unique_id=1165177407]
-position = Vector2(227.2, -24.6)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("3_4yun7")
+position = Vector2(0, -28)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_packet")
 
 [node name="Sprite2D_Bomb_6" type="Sprite2D" parent="Sprite2D" unique_id=1811491907]
-position = Vector2(284.3, -18.4)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("3_4yun7")
+position = Vector2(26, -28)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_packet")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=167724932]
 offset_left = -372.0
