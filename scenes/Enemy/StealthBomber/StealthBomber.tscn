@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://btx4hkkbr3s6x" path="res://Scripts/Enemy/StealthBomber/stealth_bomber.gd" id="1_4678w"]
 [ext_resource type="Texture2D" uid="uid://2u62d43f4gvj" path="res://assets/Enemy/StealthBomber/stealth_bomber_fly_sheet.png" id="2_pctc5"]
-[ext_resource type="Texture2D" uid="uid://bd137wlqirtpy" path="res://assets/Enemy/JetBomber/jet_bomb.png" id="3_4yun7"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/StealthBomber/fire_pot.png" id="3_4yun7"]
 [ext_resource type="Texture2D" uid="uid://dyflsvdxy8lqy" path="res://assets/Enemy/StealthBomber/stealth_bomber_shadow.png" id="4_shadow"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="5_hurtbox"]
 
@@ -83,32 +83,30 @@ modulate = Color(1, 1, 1, 0.45)
 position = Vector2(70, 95)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("4_shadow")
-offset = Vector2(0, 86)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=616019786]
 texture = ExtResource("2_pctc5")
-offset = Vector2(0, 86)
 hframes = 10
 vframes = 6
 
 [node name="Sprite2D_Bomb_1" type="Sprite2D" parent="Sprite2D" unique_id=1065691265]
-position = Vector2(-95, 30)
-scale = Vector2(0.3, 0.3)
+position = Vector2(-95, -56)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_4yun7")
 
 [node name="Sprite2D_Bomb_2" type="Sprite2D" parent="Sprite2D" unique_id=1134998043]
-position = Vector2(-62, 30)
-scale = Vector2(0.3, 0.3)
+position = Vector2(-62, -56)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_4yun7")
 
 [node name="Sprite2D_Bomb_3" type="Sprite2D" parent="Sprite2D" unique_id=1391002616]
-position = Vector2(62, 30)
-scale = Vector2(0.3, 0.3)
+position = Vector2(62, -56)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_4yun7")
 
 [node name="Sprite2D_Bomb_4" type="Sprite2D" parent="Sprite2D" unique_id=699905829]
-position = Vector2(95, 30)
-scale = Vector2(0.3, 0.3)
+position = Vector2(95, -56)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_4yun7")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1906177570]
