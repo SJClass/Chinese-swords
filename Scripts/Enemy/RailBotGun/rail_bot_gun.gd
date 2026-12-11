@@ -25,6 +25,12 @@ extends "res://Scripts/Enemy/Tank-Heavy/tank_heavy_vehicle.gd"
 @export_range(1.0, 60.0, 0.5, "suffix:px") var laser_width := 9.0
 @export_range(0.02, 1.0, 0.01, "suffix:s") var laser_duration := 0.18
 @export_range(4.0, 300.0, 1.0, "suffix:px") var slug_tracer_length := 90.0
+## Energy gathering at the firing point while the shot charges. Off for the hammer giant:
+## his hammer is over his head then, not at the point where it lands.
+@export var charge_effect_enabled := false
+## Arm swing of Sprite2D_gun while he walks (AnimationPlayer_gun), kept in step with the
+## legs (AnimationPlayer_vehicle).
+@export var gun_walk_animation: StringName = &"walk"
 
 var gun_animation_player: AnimationPlayer
 var _shot_done := false
@@ -74,7 +80,8 @@ func _ready() -> void:
 		animation_player.get_animation(idle_animation).loop_mode = Animation.LOOP_LINEAR
 	if health_bar and health_bar.size.y > health_bar.size.x:
 		health_bar.fill_mode = ProgressBar.FILL_BOTTOM_TO_TOP  # vertical on the hull = left-to-right on screen
-	_charge = RailgunEffects.make_charge_effect(firing_point, energy_color)
+	if charge_effect_enabled:
+		_charge = RailgunEffects.make_charge_effect(firing_point, energy_color)
 	_rest_gun_animation()
 	super._ready()
 
@@ -100,6 +107,28 @@ func _apply_firing_range() -> void:
 		circle = CircleShape2D.new()
 		shape_node.shape = circle
 	circle.radius = firing_range / maxf(absf(scale.x), 0.001)
+
+
+# --- Walking: the arms (and the hammer in the right hand) swing in step with the legs ---
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	if life_state == LifeState.ALIVE:
+		_update_walk_swing()
+
+
+func _update_walk_swing() -> void:
+	if gun_animation_player == null or heavy_state == HeavyState.FIRING \
+			or not gun_animation_player.has_animation(gun_walk_animation):
+		return
+	if heavy_state == HeavyState.MOVING and move_state == MoveState.MOVING:
+		if gun_animation_player.current_animation != gun_walk_animation:
+			gun_animation_player.speed_scale = 1.0
+			gun_animation_player.play(gun_walk_animation)
+		var stride := gun_animation_player.get_animation(gun_walk_animation).length
+		gun_animation_player.seek(fmod(animation_player.current_animation_position, stride), true)
+	elif gun_animation_player.current_animation == gun_walk_animation:
+		_rest_gun_animation()
 
 
 # --- Firing cycle: one shot per firing animation -----------------------------------
