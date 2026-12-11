@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://audio/effects/bullet_impact.tres" id="fx_hit"]
+[ext_resource type="Script" path="res://Scripts/Enemy/Helicopter Gunship/dragon_flame.gd" id="1_flame"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Helicopter Missile launcher/blue_flame.png" id="2_flame"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Helicopter Missile launcher/blue_blast.png" id="3_blast"]
+[ext_resource type="Texture2D" path="res://assets/Enemy/Helicopter Missile launcher/blue_smoke.png" id="4_smoke"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_flame"]
+radius = 5.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fire"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_smoke"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_grow"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 0.8, 1)
+colors = PackedColorArray(0.7, 0.85, 1, 0.7, 0.45, 0.7, 1, 0.6, 0.3, 0.5, 1, 0.45, 0.2, 0.3, 1, 0.25, 0.1, 0.15, 0.8, 0)
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(0.2, 0.18, 0.16, 0, 0.25, 0.23, 0.21, 0.18, 0.35, 0.33, 0.31, 0.1, 0.45, 0.43, 0.41, 0)
+
+[node name="BlueFlame" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_flame")
+blast_texture = ExtResource("3_blast")
+blast_scale = Vector2(0.4, 0.4)
+start_scale = 0.2
+end_scale = 0.75
+grow_time = 0.5
+hot_color = Color(0.85, 0.95, 1, 1)
+cool_color = Color(0.45, 0.6, 1, 0.5)
+impact_sound_effect = ExtResource("fx_hit")
+speed = 650.0
+lifetime = 1.0
+tracer_length = 0.0
+impact_effect_duration = 0.05
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_flame")
+
+[node name="Smoke" type="CPUParticles2D" parent="."]
+z_index = -1
+material = SubResource("CanvasItemMaterial_smoke")
+emitting = false
+amount = 5
+lifetime = 0.6
+local_coords = false
+texture = ExtResource("4_smoke")
+direction = Vector2(1, 0)
+spread = 30.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 60.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.25
+scale_amount_max = 0.45
+scale_amount_curve = SubResource("Curve_grow")
+color_ramp = SubResource("Gradient_smoke")
+anim_offset_max = 1.0
+
+[node name="Fire" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_fire")
+emitting = false
+amount = 7
+lifetime = 0.3
+local_coords = false
+texture = ExtResource("2_flame")
+direction = Vector2(1, 0)
+spread = 10.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.16
+scale_amount_max = 0.36
+scale_amount_curve = SubResource("Curve_grow")
+color_ramp = SubResource("Gradient_fire")
+anim_offset_max = 1.0
+
+[node name="Tracer" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 0.0
+default_color = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Tracer"]
+material = SubResource("CanvasItemMaterial_add")
+texture = ExtResource("2_flame")
+hframes = 4
