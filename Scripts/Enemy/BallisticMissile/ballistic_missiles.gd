@@ -106,6 +106,12 @@ const TARGET_SCRIPTS: Array[String] = [
 @export var destroyed_tint := Color(0.3, 0.27, 0.24)
 @export_range(0.0, 10.0, 0.1, "suffix:s") var explosion_duration := 1.8
 @export_range(0.0, 3.0, 0.05, "suffix:s") var wreck_fade_time := 0.5
+## The rocket launch blast at the launcher (flash, burst of fire, exhaust cloud, small
+## screen shake). Off for the trebuchet: nothing burns on the wagon when it throws.
+@export var launch_blast_enabled := false
+## The rocket's jet flame and thick exhaust behind the shot in flight. Off: the fire
+## ball keeps its own painted flames and trails only a thin dark smoke.
+@export var rocket_trail_enabled := false
 
 var move_state := MoveState.MOVING
 var attack_state := AttackState.MOVING
@@ -457,10 +463,30 @@ func _launch_next_missile() -> void:
 	var missile := _missiles_ready[0]
 	missile.visible = true
 	BattleAudio.play(launch_sound_effect, self, missile.global_position, 3.0)
-	BallisticEffects.play_launch(get_parent(), missile.global_position, 1.2)
+	if launch_blast_enabled:
+		BallisticEffects.play_launch(get_parent(), missile.global_position, 1.2)
 	_ignition_tween = create_tween()
 	_ignition_tween.tween_interval(ignition_time)
 	_ignition_tween.tween_callback(_lift_off.bind(missile))
+
+
+## Turns the flight's rocket trail ([smoke, jet flame], made by the shared flight script)
+## into a fire ball's: no jet flame, and a thin dark smoke instead of the exhaust.
+func _soften_trail(flight: Node) -> void:
+	var trail: Array = flight.get("_trail")
+	if trail == null or trail.size() < 2:
+		return
+	var smoke := trail[0] as CPUParticles2D
+	var jet := trail[1] as CPUParticles2D
+	if jet:
+		jet.emitting = false
+	if smoke:
+		smoke.amount = 70
+		smoke.lifetime = 1.4
+		smoke.scale_amount_min *= 0.45
+		smoke.scale_amount_max *= 0.45
+		smoke.color_ramp = BallisticEffects.ramp([0.0, 0.15, 1.0],
+			[Color(1.0, 0.6, 0.2, 0.7), Color(0.25, 0.22, 0.2, 0.45), Color(0.2, 0.2, 0.2, 0.0)])
 
 
 ## The missile leaves the rail as its own flight; the launcher retracts meanwhile.
@@ -486,6 +512,8 @@ func _lift_off(missile: Sprite2D) -> void:
 	flight.screen_shake = impact_screen_shake
 	get_parent().add_child(flight)
 	flight.launch(missile, target, _aim_point(target))
+	if not rocket_trail_enabled:
+		_soften_trail(flight)
 	missile.visible = false
 	missile_launched.emit(flight, target)
 	if _missiles_ready.is_empty():
