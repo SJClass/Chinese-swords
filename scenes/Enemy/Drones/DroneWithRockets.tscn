@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dkwpu0skihq0f" path="res://assets/Enemy/Drones/drone_rocket_loaded.png" id="3_vl0ro"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
 [ext_resource type="AudioStream" uid="uid://b4wngcfe7y3th" path="res://audio/vehicles/drone_with_gun_flight_loop.wav" id="5_rotor"]
+[ext_resource type="Resource" path="res://audio/effects/anc_bird_death.tres" id="anc_bird_death"]
+[ext_resource type="Resource" path="res://audio/effects/anc_rocket_arrow_launch.tres" id="anc_rocket_arrow_launch"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wings_small_loop.wav" id="anc_wings_small_loop"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.2901961, 0.31764707, 0.20392157, 1)
@@ -95,11 +98,13 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.25, 0.25)
 script = ExtResource("1_i5y3e")
+death_sound_effect = ExtResource("anc_bird_death")
+fire_sound_effect = ExtResource("anc_rocket_arrow_launch")
 rocket_speed = 180.0
 rocket_damage = 35.0
 max_health = 110.0
 health_bar = NodePath("ProgressBar")
-rotor_sound = ExtResource("5_rotor")
+rotor_sound = ExtResource("anc_wings_small_loop")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=1297007701]
 modulate = Color(0, 0, 0, 0.213)

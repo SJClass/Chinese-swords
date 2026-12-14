@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Scripts/Defenders/Tower/Rocket Launcher/rocket.gd" id="1_rocket"]
 [ext_resource type="Resource" path="res://audio/effects/heavy_impact.tres" id="fx_stone_hit"]
 [ext_resource type="Texture2D" path="res://assets/Enemy/HowitzerGunTanker/stone_ball.png" id="2_stone"]
+[ext_resource type="Resource" path="res://audio/effects/anc_stone_hit.tres" id="anc_stone_hit"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_stone"]
 radius = 7.0
@@ -17,7 +18,7 @@ shooter_group = &"player"
 target_group = &"defender"
 lifetime = 3.0
 trail_enabled = false
-explosion_sound_effect = ExtResource("fx_stone_hit")
+explosion_sound_effect = ExtResource("anc_stone_hit")
 
 [node name="Trail" type="CPUParticles2D" parent="."]
 visible = false

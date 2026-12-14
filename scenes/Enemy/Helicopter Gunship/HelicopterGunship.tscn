@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="6_hurtbox"]
 [ext_resource type="PackedScene" path="res://scenes/Enemy/Helicopter Gunship/dragon_flame.tscn" id="8_fireball"]
 [ext_resource type="AudioStream" uid="uid://d14g2v1xg8rpg" path="res://audio/vehicles/heli_gunship_rotor_loop.wav" id="7_rotor"]
+[ext_resource type="Resource" path="res://audio/effects/anc_dragon_death.tres" id="anc_dragon_death"]
+[ext_resource type="Resource" path="res://audio/effects/anc_flame_gout.tres" id="anc_flame_gout"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wings_large_loop.wav" id="anc_wings_large_loop"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
 blend_mode = 1
@@ -98,6 +101,8 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.75, 0.75)
 script = ExtResource("5_heli")
+death_sound_effect = ExtResource("anc_dragon_death")
+fire_sound_effect = ExtResource("anc_flame_gout")
 flying_speed = 140.0
 attack_flying_speed = 25.0
 detection_range = 190.0
@@ -108,7 +113,7 @@ projectile_speed = 430.0
 muzzle_flash_duration = 0.18
 max_health = 160.0
 health_bar = NodePath("ProgressBar")
-rotor_sound = ExtResource("7_rotor")
+rotor_sound = ExtResource("anc_wings_large_loop")
 rotor_volume_db = -6.0
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=1334259043]

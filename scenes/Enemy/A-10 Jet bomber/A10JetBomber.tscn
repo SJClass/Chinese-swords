@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/Enemy/A-10 Jet bomber/powder_packet.png" id="7_packet"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="5_hurtbox"]
 [ext_resource type="AudioStream" uid="uid://d1hewbypbfep7" path="res://audio/vehicles/a10_flight_loop.wav" id="6_engine"]
+[ext_resource type="Resource" path="res://audio/effects/anc_dragon_death.tres" id="anc_dragon_death"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wings_large_loop.wav" id="anc_wings_large_loop"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -68,6 +70,7 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.2, 0.16)
 script = ExtResource("1_4678w")
+death_sound_effect = ExtResource("anc_dragon_death")
 drop_interval_min = 0.8
 drop_interval_max = 0.12
 bomb_reload_time = 8.0
@@ -77,7 +80,7 @@ flying_speed = 150.0
 speed_change_rate = 75.0
 max_health = 480.0
 health_bar = NodePath("ProgressBar")
-rotor_sound = ExtResource("6_engine")
+rotor_sound = ExtResource("anc_wings_large_loop")
 rotor_volume_db = -7.0
 rotor_sound_max_distance = 2400.0
 

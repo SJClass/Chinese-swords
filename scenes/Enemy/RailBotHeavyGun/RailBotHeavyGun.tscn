@@ -6,6 +6,9 @@
 [ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="4_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="5_explosion"]
 [ext_resource type="AudioStream" uid="uid://bwotgf4p4ldjq" path="res://audio/vehicles/rail_bot_drive_loop.wav" id="6_engine"]
+[ext_resource type="Resource" path="res://audio/effects/anc_giant_death.tres" id="anc_giant_death"]
+[ext_resource type="AudioStream" path="res://audio/ancient/giant_steps_loop.wav" id="anc_giant_steps_loop"]
+[ext_resource type="Resource" path="res://audio/effects/anc_hammer_slam.tres" id="anc_hammer_slam"]
 
 [sub_resource type="Animation" id="Animation_6pjg8"]
 length = 0.001
@@ -152,10 +155,10 @@ aim_speed = 60.0
 aim_tolerance = 3.0
 spread_degrees = 0.5
 max_health = 600.0
-fire_sound_effect = ExtResource("4_fire")
+fire_sound_effect = ExtResource("anc_hammer_slam")
 fire_volume_db = 2.0
-destroyed_sound_effect = ExtResource("5_explosion")
-engine_sound = ExtResource("6_engine")
+destroyed_sound_effect = ExtResource("anc_giant_death")
+engine_sound = ExtResource("anc_giant_steps_loop")
 engine_volume_db = 2.5
 recoil_distance = 6.0
 energy_color = Color(1, 0.74, 0.38, 1)

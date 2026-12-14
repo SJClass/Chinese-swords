@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bhxx3y26hv85f" path="res://Scripts/Enemy/SuicideHeavyDrone/suicide_heavy_drone.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://drly2essy0i0s" path="res://assets/Enemy/suicide-Heavy-drone/drone_shadow.png" id="2_wfjt2"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="Resource" path="res://audio/effects/anc_bird_death.tres" id="anc_bird_death"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wings_bat_loop.wav" id="anc_wings_bat_loop"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -85,6 +87,8 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.35, 0.35)
 script = ExtResource("1_script")
+death_sound_effect = ExtResource("anc_bird_death")
+flight_sound = ExtResource("anc_wings_bat_loop")
 flight_volume_db = -10.5
 health_bar = NodePath("ProgressBar")
 

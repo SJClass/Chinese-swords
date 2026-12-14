@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://audio/effects/rocket_flight.tres" id="fx_heavy_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="AudioStream" uid="uid://cxo8qy6lr175u" path="res://audio/vehicles/heavy_tank_engine_loop.wav" id="snd_heavy_engine"]
+[ext_resource type="Resource" path="res://audio/effects/anc_beast_death.tres" id="anc_beast_death"]
+[ext_resource type="Resource" path="res://audio/effects/anc_fire_breath.tres" id="anc_fire_breath"]
+[ext_resource type="AudioStream" path="res://audio/ancient/ox_loop.wav" id="anc_ox_loop"]
 
 [sub_resource type="Animation" id="Animation_3tkvp"]
 length = 0.001
@@ -136,9 +139,9 @@ aim_speed = 60.0
 aim_tolerance = 6.0
 spread_degrees = 0.0
 max_health = 850.0
-fire_sound_effect = ExtResource("fx_heavy_fire")
-destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
-engine_sound = ExtResource("snd_heavy_engine")
+fire_sound_effect = ExtResource("anc_fire_breath")
+destroyed_sound_effect = ExtResource("anc_beast_death")
+engine_sound = ExtResource("anc_ox_loop")
 muzzle_flash_enabled = false
 recoil_enabled = false
 hit_flash_color = Color(1, 0.7, 0.6, 1)

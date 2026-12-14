@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://assets/Enemy/JetBomber/fire_pot.png" id="3_4yun7"]
 [ext_resource type="Texture2D" uid="uid://55fprcxpytlv" path="res://assets/Enemy/JetBomber/jet_bomber_shadow.png" id="4_shadow"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="Resource" path="res://audio/effects/anc_dragon_death.tres" id="anc_dragon_death"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wings_large_loop.wav" id="anc_wings_large_loop"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -67,6 +69,8 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_4678w")
+death_sound_effect = ExtResource("anc_dragon_death")
+flight_sound = ExtResource("anc_wings_large_loop")
 bomb_attack_radius = 300.0
 target_priority = 1
 bomb_drop_interval = 0.41

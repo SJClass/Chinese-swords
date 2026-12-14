@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/Enemy/Helicopter Missile launcher/blue_flame.png" id="2_flame"]
 [ext_resource type="Texture2D" path="res://assets/Enemy/Helicopter Missile launcher/blue_blast.png" id="3_blast"]
 [ext_resource type="Texture2D" path="res://assets/Enemy/Helicopter Missile launcher/blue_smoke.png" id="4_smoke"]
+[ext_resource type="Resource" path="res://audio/effects/anc_flame_hit.tres" id="anc_flame_hit"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_flame"]
 radius = 5.0
@@ -49,7 +50,7 @@ end_scale = 0.75
 grow_time = 0.5
 hot_color = Color(0.85, 0.95, 1, 1)
 cool_color = Color(0.45, 0.6, 1, 0.5)
-impact_sound_effect = ExtResource("fx_hit")
+impact_sound_effect = ExtResource("anc_flame_hit")
 speed = 650.0
 lifetime = 1.0
 tracer_length = 0.0

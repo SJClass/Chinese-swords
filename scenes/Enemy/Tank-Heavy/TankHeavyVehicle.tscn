@@ -10,6 +10,9 @@
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_heavy_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="AudioStream" uid="uid://cxo8qy6lr175u" path="res://audio/vehicles/heavy_tank_engine_loop.wav" id="snd_heavy_engine"]
+[ext_resource type="Resource" path="res://audio/effects/anc_beast_death.tres" id="anc_beast_death"]
+[ext_resource type="AudioStream" path="res://audio/ancient/elephant_loop.wav" id="anc_elephant_loop"]
+[ext_resource type="Resource" path="res://audio/effects/anc_spear_throw.tres" id="anc_spear_throw"]
 
 [sub_resource type="Animation" id="Animation_3tkvp"]
 length = 0.001
@@ -138,10 +141,10 @@ aim_speed = 25.0
 aim_tolerance = 3.0
 spread_degrees = 0.5
 max_health = 800.0
-fire_sound_effect = ExtResource("fx_heavy_fire")
+fire_sound_effect = ExtResource("anc_spear_throw")
 fire_volume_db = 2.0
-destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
-engine_sound = ExtResource("snd_heavy_engine")
+destroyed_sound_effect = ExtResource("anc_beast_death")
+engine_sound = ExtResource("anc_elephant_loop")
 recoil_distance = 14.0
 muzzle_flash_enabled = false
 recoil_duration = 0.6

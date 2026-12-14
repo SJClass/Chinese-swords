@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_kphyi"]
 [ext_resource type="AudioStream" uid="uid://b4wngcfe7y3th" path="res://audio/vehicles/drone_with_gun_flight_loop.wav" id="5_rotor"]
 [ext_resource type="PackedScene" path="res://scenes/Enemy/Drones/fire_ball.tscn" id="6_fireball"]
+[ext_resource type="Resource" path="res://audio/effects/anc_bird_death.tres" id="anc_bird_death"]
+[ext_resource type="Resource" path="res://audio/effects/anc_fire_ball_shot.tres" id="anc_fire_ball_shot"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wings_small_loop.wav" id="anc_wings_small_loop"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
 blend_mode = 1
@@ -96,11 +99,13 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.18, 0.18)
 script = ExtResource("1_l76c8")
+death_sound_effect = ExtResource("anc_bird_death")
+fire_sound_effect = ExtResource("anc_fire_ball_shot")
 projectile_scene = ExtResource("6_fireball")
 firing_damage = 6.0
 max_health = 80.0
 health_bar = NodePath("ProgressBar")
-rotor_sound = ExtResource("5_rotor")
+rotor_sound = ExtResource("anc_wings_small_loop")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=1107628301]
 modulate = Color(0, 0, 0, 0.21300001)

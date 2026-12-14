@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://scenes/Enemy/Tank-InfantryFightingVehicle/ballista_bolt.tscn" id="9_bolt"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="AudioStream" uid="uid://btmsqk6a26hpq" path="res://audio/vehicles/ifv_engine_loop.wav" id="snd_ifv_engine"]
+[ext_resource type="Resource" path="res://audio/effects/anc_ballista_shot.tres" id="anc_ballista_shot"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wagon_heavy_loop.wav" id="anc_wagon_heavy_loop"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_wood_crash"]
 
 [sub_resource type="Gradient" id="Gradient_soft"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -141,9 +144,9 @@ firing_rate = 2.0
 damage = 8.0
 projectile_scene = ExtResource("9_bolt")
 max_health = 150.0
-fire_sound_effect = ExtResource("fx_cannon_fire")
-destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
-engine_sound = ExtResource("snd_ifv_engine")
+fire_sound_effect = ExtResource("anc_ballista_shot")
+destroyed_sound_effect = ExtResource("anc_wood_crash")
+engine_sound = ExtResource("anc_wagon_heavy_loop")
 engine_volume_db = -24.0
 muzzle_flash_enabled = false
 

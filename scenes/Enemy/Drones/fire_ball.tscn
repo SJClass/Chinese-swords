@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://Scripts/Enemy/Drones/fire_ball.gd" id="1_ball"]
 [ext_resource type="Texture2D" path="res://assets/Enemy/Drones/fire_ball.png" id="2_ball"]
 [ext_resource type="Texture2D" path="res://assets/Enemy/Drones/fire_blast.png" id="3_blast"]
+[ext_resource type="Resource" path="res://audio/effects/anc_flame_hit.tres" id="anc_flame_hit"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
 radius = 4.0
@@ -14,7 +15,7 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("1_ball")
 blast_texture = ExtResource("3_blast")
-impact_sound_effect = ExtResource("fx_hit")
+impact_sound_effect = ExtResource("anc_flame_hit")
 speed = 400.0
 lifetime = 2.0
 tracer_length = 0.0

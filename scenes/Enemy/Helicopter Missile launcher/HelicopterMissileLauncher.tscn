@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
 [ext_resource type="PackedScene" path="res://scenes/Enemy/Helicopter Missile launcher/blue_flame.tscn" id="5_blueflame"]
 [ext_resource type="AudioStream" path="res://audio/vehicles/heli_missile_rotor_loop.wav" id="6_flight"]
+[ext_resource type="Resource" path="res://audio/effects/anc_dragon_death.tres" id="anc_dragon_death"]
+[ext_resource type="Resource" path="res://audio/effects/anc_flame_gout.tres" id="anc_flame_gout"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wings_large_loop.wav" id="anc_wings_large_loop"]
 
 [sub_resource type="Gradient" id="Gradient_mouth"]
 offsets = PackedFloat32Array(0, 0.35, 1)
@@ -84,6 +87,7 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_hpn00")
+death_sound_effect = ExtResource("anc_dragon_death")
 flying_speed = 150.0
 attack_flying_speed = 90.0
 turn_speed = 10.0
@@ -95,8 +99,8 @@ projectile_scene = ExtResource("5_blueflame")
 projectile_speed = 650.0
 spread_degrees = 4.0
 muzzle_flash_duration = 0.16
-fire_sound_effect = null
-rotor_sound = ExtResource("6_flight")
+fire_sound_effect = ExtResource("anc_flame_gout")
+rotor_sound = ExtResource("anc_wings_large_loop")
 forward_detection_angle = 90.0
 max_health = 480.0
 health_bar = NodePath("ProgressBar")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Scripts/Defenders/Tower/Rocket Launcher/rocket.gd" id="1_rocket"]
 [ext_resource type="Resource" path="res://audio/effects/bullet_impact.tres" id="fx_axe_hit"]
 [ext_resource type="Texture2D" path="res://assets/Enemy/SoldierWithRocket/throwing_axe.png" id="2_axe"]
+[ext_resource type="Resource" path="res://audio/effects/anc_arrow_hit.tres" id="anc_arrow_hit"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_axe"]
 radius = 6.0
@@ -39,7 +40,7 @@ shooter_group = &"player"
 target_group = &"defender"
 lifetime = 3.0
 trail_enabled = false
-explosion_sound_effect = ExtResource("fx_axe_hit")
+explosion_sound_effect = ExtResource("anc_arrow_hit")
 
 [node name="Trail" type="CPUParticles2D" parent="."]
 visible = false

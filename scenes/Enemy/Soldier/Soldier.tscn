@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://critarct6l5j" path="res://audio/effects/rifle_fire.tres" id="fx_rifle_fire"]
 [ext_resource type="PackedScene" path="res://scenes/Enemy/Soldier/arrow.tscn" id="5_arrow"]
 [ext_resource type="Resource" uid="uid://nd6upmdohbmd" path="res://audio/effects/soldier_death.tres" id="fx_soldier_death"]
+[ext_resource type="Resource" path="res://audio/effects/anc_bow_shot.tres" id="anc_bow_shot"]
 
 [sub_resource type="Gradient" id="Gradient_blood_pool"]
 offsets = PackedFloat32Array(0, 0.6, 0.85, 1)
@@ -155,7 +156,7 @@ firing_point = NodePath("Sprite2D/FiringPoint")
 max_health = 50.0
 health_bar = NodePath("ProgressBar")
 hit_blood = NodePath("HitBlood")
-fire_sound_effect = ExtResource("fx_rifle_fire")
+fire_sound_effect = ExtResource("anc_bow_shot")
 death_sound_effect = ExtResource("fx_soldier_death")
 footstep_volume_db = -3.0
 death_blood = NodePath("DeathBlood")

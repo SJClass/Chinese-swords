@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://scenes/Enemy/ArmoredPersonnelCarrier/crossbow_bolt.tscn" id="6_bolt"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="4_explosion"]
 [ext_resource type="AudioStream" uid="uid://dulpsi2xfs86a" path="res://audio/vehicles/ballistic_launcher_engine_loop.wav" id="5_engine"]
+[ext_resource type="Resource" path="res://audio/effects/anc_crossbow_shot.tres" id="anc_crossbow_shot"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wagon_horses_loop.wav" id="anc_wagon_horses_loop"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_wood_crash"]
 
 [sub_resource type="Animation" id="Animation_f21i8"]
 length = 0.001
@@ -124,9 +127,9 @@ firing_range = 260.0
 firing_rate = 2.0
 damage = 8.0
 projectile_scene = ExtResource("6_bolt")
-fire_sound_effect = ExtResource("3_fire")
-destroyed_sound_effect = ExtResource("4_explosion")
-engine_sound = ExtResource("5_engine")
+fire_sound_effect = ExtResource("anc_crossbow_shot")
+destroyed_sound_effect = ExtResource("anc_wood_crash")
+engine_sound = ExtResource("anc_wagon_horses_loop")
 engine_volume_db = -6.0
 
 [node name="Sprite2D_vehicle" type="Sprite2D" parent="." unique_id=1163915852]

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://c3podyql0lrld" path="res://assets/Enemy/Heavy lift tiltrotor/tiltrotor.png" id="2_wrxvk"]
 [ext_resource type="Script" uid="uid://c3i3jt6m6uqe3" path="res://Scripts/War/hurtbox.gd" id="4_hurtbox"]
 [ext_resource type="AudioStream" uid="uid://crnb1886gbfi4" path="res://audio/vehicles/tiltrotor_rotor_loop.wav" id="5_rotor"]
+[ext_resource type="Resource" path="res://audio/effects/anc_balloon_burst.tres" id="anc_balloon_burst"]
+[ext_resource type="AudioStream" path="res://audio/ancient/balloon_loop.wav" id="anc_balloon_loop"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nddg"]
 bg_color = Color(0.10790309, 0.090762906, 0.039332632, 1)
@@ -104,10 +106,11 @@ z_index = 35
 rotation = 1.5707964
 scale = Vector2(0.3, 0.3)
 script = ExtResource("1_wrxvk")
+death_sound_effect = ExtResource("anc_balloon_burst")
 flying_speed = 250.0
 max_health = 480.0
 health_bar = NodePath("ProgressBar")
-rotor_sound = ExtResource("5_rotor")
+rotor_sound = ExtResource("anc_balloon_loop")
 
 [node name="Sprite2D_Shadow" type="Sprite2D" parent="." unique_id=2040586020]
 modulate = Color(0, 0, 0, 0.120000005)

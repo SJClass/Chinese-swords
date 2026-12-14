@@ -10,6 +10,10 @@
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_heavy_fire"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="AudioStream" uid="uid://cxo8qy6lr175u" path="res://audio/vehicles/heavy_tank_engine_loop.wav" id="snd_heavy_engine"]
+[ext_resource type="Resource" path="res://audio/effects/anc_bombard_boom.tres" id="anc_bombard_boom"]
+[ext_resource type="Resource" path="res://audio/effects/anc_crossbow_shot.tres" id="anc_crossbow_shot"]
+[ext_resource type="AudioStream" path="res://audio/ancient/wagon_heavy_loop.wav" id="anc_wagon_heavy_loop"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_wood_crash"]
 
 [sub_resource type="Animation" id="Anim_b_reset"]
 length = 0.001
@@ -228,6 +232,7 @@ rotation = 1.5707964
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_l6ba1")
+rws_fire_sound = ExtResource("anc_crossbow_shot")
 fire_cooldown = 4.0
 movement_speed = 20.0
 obstacle_detection_distance = 40.0
@@ -243,10 +248,10 @@ aim_speed = 25.0
 aim_tolerance = 3.0
 spread_degrees = 0.5
 max_health = 800.0
-fire_sound_effect = ExtResource("fx_heavy_fire")
+fire_sound_effect = ExtResource("anc_bombard_boom")
 fire_volume_db = 2.0
-destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
-engine_sound = ExtResource("snd_heavy_engine")
+destroyed_sound_effect = ExtResource("anc_wood_crash")
+engine_sound = ExtResource("anc_wagon_heavy_loop")
 muzzle_flash_enabled = false
 recoil_duration = 0.6
 hit_flash_color = Color(1, 0.7, 0.6, 1)
