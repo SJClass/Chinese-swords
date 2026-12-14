@@ -22956,14 +22956,14 @@
 			"WeaponName": "Tank Trap",
 			"type": "ground",
 			"imageName": "TankTrap.png",
-			"Description": "Czech hedgehog obstacle that nearly stops tanks driving over it and burns them while they are stuck.",
+			"Description": "Czech hedgehog obstacle that nearly stops wagons, riders and war elephants crossing it and burns them while they are stuck.",
 			"perks": [
 				"• Effect radius: 36 px",
-				"• Light tanks slowed to 5% speed, heavy tanks to 60%",
-				"• Damage: 5 per second to light tanks, 15 per second to heavy tanks",
-				"• Wears down 2 per second per tank (×0.3 light, ×1.6 heavy)",
-				"• Affects: IFV, Para Tank, Heavy Tank, Howitzer, Wheeled Howitzer",
-				"• Does not block soldiers; enemies cannot target it"
+				"• Light units slowed to 5% speed, heavy units to 60%",
+				"• Damage: 5 per second to light units, 15 per second to heavy units",
+				"• Wears down 2 per second per unit crossing (×0.3 light, ×1.6 heavy)",
+				"• Affects: Ballista Wagon, Horse Archer, War Elephant, Bronze Bombard, Long Gun",
+				"• Does not block foot troops; enemies cannot target it"
 			],
 			"creationTime": 3,
 			"isEnabled": false,
@@ -22982,14 +22982,14 @@
 			"WeaponName": "Drone Catcher",
 			"type": "Air",
 			"imageName": "DronCatcher.png",
-			"Description": "Net launcher that fires homing nets at small drones, catching them and pulling them to the ground.",
+			"Description": "Net launcher that fires homing nets at small war birds, catching them and pulling them to the ground.",
 			"perks": [
 				"• Range: up to 300 px (4.7 tiles)",
 				"• Fire rate: 1 net every 2.5 s",
-				"• Net speed: 350 px/s, aims ahead of the drone",
+				"• Net speed: 350 px/s, aims ahead of the bird",
 				"• Turn speed: 220° per second",
-				"• Catches only Drone with Gun and Drone with Rockets",
-				"• Caught drones fall to the ground over 1.2 s"
+				"• Catches only War Falcon and War Eagle",
+				"• Caught birds fall to the ground over 1.2 s"
 			],
 			"creationTime": 4,
 			"isEnabled": false,
@@ -23084,12 +23084,12 @@
 			"WeaponName": "Flak Gun",
 			"type": "Air",
 			"imageName": "AntiAirCraftGun.png",
-			"Description": "Twin-barrel flak gun that tracks aircraft, aims ahead of them and fires alternating bursts.",
+			"Description": "Twin-barrel flak gun that tracks flying enemies, aims ahead of them and fires alternating bursts.",
 			"perks": [
 				"• Range: up to 450 px (7 tiles)",
 				"• Fire rate: 4 shots per second (2 barrels alternating)",
 				"• Detection range: 500 px",
-				"• Turn speed: 220° per second, aims ahead of moving aircraft",
+				"• Turn speed: 220° per second, aims ahead of moving targets",
 				"• Bullet speed: 900 px/s"
 			],
 			"creationTime": 7,
@@ -23140,7 +23140,7 @@
 				"• Shot cycle: 0.6 s lock, 0.4 s charge, 0.4 s cooldown (about 1 shot per 1.4 s)",
 				"• Rail damage: 75 per shot, instant hit",
 				"• Turn speed: 180° per second",
-				"• Hits ground units and drones, gunship helicopters and suicide drones"
+				"• Hits ground units, War Falcon, War Eagle, Ash Dragon, Powder Bat and Keg Bats"
 			],
 			"creationTime": 11,
 			"isEnabled": false,
@@ -23159,7 +23159,7 @@
 			"WeaponName": "Scud Missile",
 			"type": "Air",
 			"imageName": "AntiAirCraftMissile.png",
-			"Description": "Guided-missile launcher that fires two homing missiles at once, at up to two aircraft.",
+			"Description": "Guided-missile launcher that fires two homing missiles at once, at up to two flying enemies.",
 			"perks": [
 				"• Range: up to 600 px (9.4 tiles)",
 				"• Missiles per volley: 2, at up to 2 targets",
@@ -23210,12 +23210,12 @@
 			"WeaponName": "Sand Bag Wall",
 			"type": "Ground",
 			"imageName": "SandBagWall.png",
-			"Description": "Two-tile sandbag barricade placed on the road that stops vehicles until it is destroyed.",
+			"Description": "Two-tile sandbag barricade placed on the road that stops large ground units until it is destroyed.",
 			"perks": [
 				"• Size: 1 × 2 tiles, placed on the enemy path",
-				"• Blocks all vehicles until destroyed",
-				"• Each stuck vehicle wears it down by 6 per second",
-				"• Soldiers step around it and do not attack it"
+				"• Blocks all large ground units until destroyed",
+				"• Each stuck unit wears it down by 6 per second",
+				"• Foot troops step around it and do not attack it"
 			],
 			"creationTime": 6,
 			"isEnabled": false,
@@ -23234,14 +23234,14 @@
 			"WeaponName": "SSM Rocket heavy",
 			"type": "Ground",
 			"imageName": "RocketLauncherHeavy.png",
-			"Description": "Heavy five-rail rocket launcher that fires quick salvos and picks heavy vehicles first.",
+			"Description": "Heavy five-rail rocket launcher that fires quick salvos and picks heavy ground units first.",
 			"perks": [
 				"• Range: 200–650 px (3.1–10.2 tiles)",
 				"• Rockets per salvo: 5, 0.3 s apart",
 				"• Reload: 6 s after the salvo",
 				"• Rocket speed: 300 px/s, aims ahead of moving targets",
 				"• Turn speed: 150° per second",
-				"• Targets heavy vehicles first, then light vehicles and soldiers"
+				"• Targets heavy ground units first, then light ones and foot troops"
 			],
 			"creationTime": 16,
 			"isEnabled": false,
@@ -23285,14 +23285,14 @@
 			"WeaponName": "Artillery Gun System",
 			"type": "Ground",
 			"imageName": "ArtilleryGunSystem.png",
-			"Description": "Field howitzer that turns within a 120° arc and lobs shells at enemy vehicles.",
+			"Description": "Field howitzer that turns within a 120° arc and lobs shells at large enemy ground units.",
 			"perks": [
 				"• Range: 200–600 px (3.1–9.4 tiles)",
 				"• Fire rate: 1 shell every 4 s",
 				"• Firing arc: 120° (60° each side)",
 				"• Turn speed: 60° per second",
 				"• Shell speed: 1100 px/s, splash 60 px for 25 damage",
-				"• Targets vehicles only, never soldiers"
+				"• Targets large ground units only, never foot troops"
 			],
 			"creationTime": 15,
 			"isEnabled": false,
@@ -23337,14 +23337,14 @@
 			"WeaponName": "SAM System",
 			"type": "Air",
 			"imageName": "AntiAirDefenceSystem.png",
-			"Description": "Strongest air defence: locks up to four aircraft or incoming missiles and launches interceptors at each.",
+			"Description": "Strongest air defence: locks up to four flying enemies or incoming fire balls and launches interceptors at each.",
 			"perks": [
 				"• Range: up to 500 px (7.8 tiles)",
 				"• Missiles: 4, launched 0.2 s apart",
 				"• Locks: up to 4 targets, one missile each",
 				"• Reload: 3.5 s",
 				"• Missile speed: 150 px/s at launch, up to 440 px/s",
-				"• Shoots down enemy missiles first, then aircraft"
+				"• Shoots down enemy fire balls first, then flying enemies"
 			],
 			"creationTime": 18,
 			"isEnabled": false,
@@ -23363,7 +23363,7 @@
 			"WeaponName": "MLRS Truck",
 			"type": "Air",
 			"imageName": "MLRStruck.png",
-			"Description": "Two-tile rocket truck that sets up, then ripple-fires twelve guided missiles at large aircraft and ballistic missiles.",
+			"Description": "Two-tile rocket truck that sets up, then ripple-fires twelve guided missiles at large dragons, the War Balloon and trebuchet fire balls.",
 			"perks": [
 				"• Range: up to 600 px (9.4 tiles)",
 				"• Size: 1 × 2 tiles; setup time 1.6 s",
@@ -23371,7 +23371,7 @@
 				"• Locks: up to 4 targets",
 				"• Reload: 6 s",
 				"• Missile speed: 140 px/s at launch, up to 520 px/s",
-				"• Targets: jets, bombers, transport aircraft and ballistic missiles"
+				"• Targets: Arrow Dragon, Twin Dragons, Powder Dragon, Storm Emperor, Carrier Dragon, War Balloon and trebuchet fire balls"
 			],
 			"creationTime": 20,
 			"isEnabled": false,
@@ -23415,14 +23415,14 @@
 			"WeaponName": "Heavy Artillery Gun System",
 			"type": "Ground",
 			"imageName": "HeavyArtilleryGunSystem.png",
-			"Description": "Long-range heavy howitzer with a narrow arc that shells enemy vehicles and low transport aircraft.",
+			"Description": "Long-range heavy howitzer with a narrow arc that shells large enemy ground units and low-flying carriers.",
 			"perks": [
 				"• Range: 400–800 px (6.2–12.5 tiles)",
 				"• Fire rate: 1 shell every 5 s",
 				"• Firing arc: 40° (20° each side)",
 				"• Turn speed: 60° per second",
 				"• Shell speed: 1100 px/s, splash 60 px for 25 damage",
-				"• Targets vehicles, Air Drop Flight and Helicopter-Missile"
+				"• Targets large ground units, Carrier Dragon and Warlord Dragon"
 			],
 			"creationTime": 18,
 			"isEnabled": false,
