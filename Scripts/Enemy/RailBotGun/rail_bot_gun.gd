@@ -28,9 +28,17 @@ extends "res://Scripts/Enemy/Tank-Heavy/tank_heavy_vehicle.gd"
 ## Energy gathering at the firing point while the shot charges. Off for the hammer giant:
 ## his hammer is over his head then, not at the point where it lands.
 @export var charge_effect_enabled := false
+## The strike seen on the ground: cracks and dust where the hammer lands and a wave of
+## broken earth running to the target (hammer_shock.gd). Off: the rail gun's laser
+## flash, muzzle burst and bright slug.
+@export var ground_shock := true
 ## Arm swing of Sprite2D_gun while he walks (AnimationPlayer_gun), kept in step with the
 ## legs (AnimationPlayer_vehicle).
 @export var gun_walk_animation: StringName = &"walk"
+
+const HAMMER_SHOCK := preload("res://Scripts/Enemy/RailBotGun/hammer_shock.gd")
+## Scene scale of the light giant: the ground effects are sized from it.
+const SHOCK_BASE_SCALE := 0.27
 
 var gun_animation_player: AnimationPlayer
 var _shot_done := false
@@ -175,6 +183,9 @@ func _discharge() -> void:
 		_charge.emitting = false
 	_fire()
 	var muzzle := firing_point.global_position
+	if ground_shock:
+		HAMMER_SHOCK.strike(get_parent(), muzzle, _shock_size())
+		return
 	var direction := Vector2.from_angle(gun.global_rotation - PI * 0.5)
 	var end := muzzle + direction * firing_range
 	var to_target := _target_point(target) - muzzle
@@ -182,6 +193,10 @@ func _discharge() -> void:
 		end = muzzle + direction * minf(to_target.length(), firing_range)
 	RailgunEffects.play_laser(get_parent(), muzzle, end, energy_color, laser_width, laser_duration)
 	RailgunEffects.play_discharge_burst(get_parent(), muzzle, direction, energy_color)
+
+
+func _shock_size() -> float:
+	return absf(global_scale.x) / SHOCK_BASE_SCALE
 
 
 func _cancel_shot() -> void:
@@ -222,7 +237,10 @@ func _spawn_projectile() -> Vector2:
 	if slug.has_method("set_range_limit"):
 		# A little past firing_range so slugs reach the far side of a target's hit box.
 		slug.set_range_limit(gun.global_position, firing_range + 40.0)
-	RailgunEffects.style_slug(slug, energy_color, slug_tracer_length)
+	if ground_shock:
+		HAMMER_SHOCK.follow(get_parent(), slug, _shock_size())
+	else:
+		RailgunEffects.style_slug(slug, energy_color, slug_tracer_length)
 	_active_projectiles.append(slug)
 	slug.tree_exiting.connect(_forget_projectile.bind(slug))
 	return Vector2.from_angle(angle)
