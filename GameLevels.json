@@ -23440,17 +23440,17 @@
 		{
 			"EnemiesId": 200,
 			"SceneName": "Soldier.tscn",
-			"WeaponName": "Soldier",
+			"WeaponName": "Guard Archer",
 			"type": "Ground",
 			"imageName": "Soldier.png",
-			"Description": "Basic infantryman who walks forward and stops to fire his rifle at the nearest defender.",
+			"Description": "Imperial guard archer who walks forward and stops to shoot arrows at the nearest defender.",
 			"perks": [
 				"• Range: up to 225 px (3.5 tiles)",
 				"• Base walk speed: 20 px/s",
-				"• Stops to fire: yes",
-				"• Fire rate: 2 shots per second",
-				"• Bullet speed: 700 px/s",
-				"• Steps aside for vehicles and walks around walls"
+				"• Stops to shoot: yes",
+				"• Shooting rate: 2 arrows per second",
+				"• Arrow speed: 700 px/s",
+				"• Steps aside for larger units and walks around walls"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23465,17 +23465,17 @@
 		{
 			"EnemiesId": 201,
 			"SceneName": "SoldierWithRocket.tscn",
-			"WeaponName": "Soldier with Rocket",
+			"WeaponName": "Axe Thrower",
 			"type": "Ground",
 			"imageName": "SoldierWithRocket.png",
-			"Description": "Rocket trooper who stops, aims and fires one rocket, then refills before moving on.",
+			"Description": "Black-coat axe thrower who stops, aims and hurls one spinning axe, then readies the next before moving on.",
 			"perks": [
 				"• Range: up to 300 px (4.7 tiles)",
 				"• Base walk speed: 25 px/s",
-				"• Stops to fire: yes",
-				"• Fire rate: 1 rocket, then 2 s refill",
-				"• Rocket speed: 300 px/s",
-				"• Steps aside for vehicles and walks around walls"
+				"• Stops to throw: yes",
+				"• Throw rate: 1 axe, then 2 s to ready the next",
+				"• Axe speed: 300 px/s",
+				"• Steps aside for larger units and walks around walls"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23490,17 +23490,17 @@
 		{
 			"EnemiesId": 202,
 			"SceneName": "TankInfantryFightingVehicle.tscn",
-			"WeaponName": "Infantry Fighting Vehicle",
+			"WeaponName": "Ballista Wagon",
 			"type": "Ground",
 			"imageName": "TankInfantryFightingVehicle.png",
-			"Description": "Armoured fighting vehicle that keeps driving while its turret fires shells at defenders ahead.",
+			"Description": "War wagon that keeps rolling while its ballista shoots heavy bolts at defenders ahead.",
 			"perks": [
 				"• Range: up to 260 px (4.1 tiles)",
 				"• Base speed: 35 px/s",
-				"• Fires on the move: yes",
-				"• Fire rate: 2 shells per second",
-				"• Turret arc: 120°, turns 90° per second",
-				"• Shell speed: 400 px/s"
+				"• Shoots on the move: yes",
+				"• Shooting rate: 2 bolts per second",
+				"• Ballista arc: 120°, turns 90° per second",
+				"• Bolt speed: 400 px/s"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23515,17 +23515,17 @@
 		{
 			"EnemiesId": 203,
 			"SceneName": "ArmoredPersonnelCarrier.tscn",
-			"WeaponName": "Armored Personnel Carrier",
+			"WeaponName": "Troop Wagon",
 			"type": "Ground",
 			"imageName": "carrier_icon.png",
-			"Description": "Armoured troop carrier that fires on the move and drops out soldiers once it is badly damaged.",
+			"Description": "Horse-drawn troop wagon whose crossbowman shoots on the move and that lets out guard archers once it is badly damaged.",
 			"perks": [
 				"• Range: up to 260 px (4.1 tiles)",
 				"• Base speed: 45 px/s",
-				"• Fires on the move: 2 shells per second",
-				"• Turret arc: 120°, turns 90° per second",
-				"• Deploys 3–6 soldiers when health falls below 40% (once)",
-				"• Shell speed: 400 px/s"
+				"• Shoots on the move: 2 bolts per second",
+				"• Crossbow arc: 120°, turns 90° per second",
+				"• Lets out 3–6 guard archers when health falls below 40% (once)",
+				"• Bolt speed: 400 px/s"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23540,14 +23540,14 @@
 		{
 			"EnemiesId": 204,
 			"SceneName": "DroneWithGun.tscn",
-			"WeaponName": "Drone with Gun",
+			"WeaponName": "War Falcon",
 			"type": "Air",
 			"imageName": "DroneWithGun.png",
-			"Description": "Small quadcopter with a fixed gun that turns its whole body to aim and strafes defenders.",
+			"Description": "Grey falcon that turns its whole body to aim and shoots fire balls at defenders.",
 			"perks": [
 				"• Range: 170–300 px (2.7–4.7 tiles)",
 				"• Flight speed: 70 px/s, slows to 25 px/s when attacking",
-				"• Fire rate: 2 shots per second",
+				"• Shooting rate: 2 fire balls per second",
 				"• Detection range: 420 px",
 				"• Breaks away when closer than 170 px",
 				"• Can be caught by the Drone Catcher"
@@ -23565,15 +23565,15 @@
 		{
 			"EnemiesId": 205,
 			"SceneName": "DroneWithRockets.tscn",
-			"WeaponName": "Drone with Rockets",
+			"WeaponName": "War Eagle",
 			"type": "Air",
 			"imageName": "DroneWithRockets.png",
-			"Description": "Quadcopter carrying two homing rockets that it fires one at a time at defenders.",
+			"Description": "War eagle carrying two homing rocket arrows that it looses one at a time at defenders.",
 			"perks": [
 				"• Range: 170–300 px (2.7–4.7 tiles)",
 				"• Flight speed: 70 px/s, slows to 25 px/s when attacking",
-				"• Rockets: 2, one every 2 s; each reloads in 2 s",
-				"• Rocket speed: 180 px/s, homing",
+				"• Rocket arrows: 2, one every 2 s; each reloads in 2 s",
+				"• Rocket arrow speed: 180 px/s, homing",
 				"• Splash: 60 px for 15 damage",
 				"• Can be caught by the Drone Catcher"
 			],
@@ -23590,15 +23590,15 @@
 		{
 			"EnemiesId": 206,
 			"SceneName": "HelicopterGunship.tscn",
-			"WeaponName": "Helicopter-Gunship",
+			"WeaponName": "Ash Dragon",
 			"type": "Air",
 			"imageName": "HelicopterGunship.png",
-			"Description": "Attack helicopter that slows over defenders and strafes them with three turning guns.",
+			"Description": "Ash-grey dragon that slows over defenders and breathes jets of fire on them.",
 			"perks": [
 				"• Range: up to 380 px (5.9 tiles)",
 				"• Flight speed: 140 px/s, slows to 25 px/s when attacking",
-				"• Guns: 3, firing in turn (about 6.7 shots per second)",
-				"• Gun traverse: 55° each side",
+				"• Fire breath: about 6.7 gouts of flame per second",
+				"• Head turn: 55° each side",
 				"• Detection range: 420 px",
 				"• Never stops; keeps flying across the field"
 			],
@@ -23615,16 +23615,16 @@
 		{
 			"EnemiesId": 207,
 			"SceneName": "ParaTank.tscn",
-			"WeaponName": "Para Tank",
+			"WeaponName": "Horse Archer",
 			"type": "Ground",
 			"imageName": "ParaTank.png",
-			"Description": "Light tank delivered by the Heavy Lift Tiltrotor that drives forward and fires on the move.",
+			"Description": "Light horse archer set down by the War Balloon who rides forward and shoots on the move.",
 			"perks": [
 				"• Range: up to 260 px (4.1 tiles)",
 				"• Base speed: 50 px/s",
-				"• Fires on the move: 2 shells per second",
-				"• Turret arc: 120°, turns 90° per second",
-				"• Shell speed: 400 px/s",
+				"• Shoots on the move: 2 arrows per second, each splitting into three",
+				"• Aiming arc: 120°, turns 90° per second",
+				"• Arrow speed: 400 px/s",
 				"• Arrives by air, landing anywhere on the field"
 			],
 			"isEnabled": false,
@@ -23640,17 +23640,17 @@
 		{
 			"EnemiesId": 208,
 			"SceneName": "TankHeavyVehicle.tscn",
-			"WeaponName": "Heavy Tank",
+			"WeaponName": "War Elephant",
 			"type": "Ground",
 			"imageName": "TankHeavyVehicle.png",
-			"Description": "Slow heavy tank that stops, turns its full-circle turret and fires a homing round.",
+			"Description": "Slow war elephant that stops, turns its full-circle howdah and throws a heavy homing spear.",
 			"perks": [
 				"• Range: up to 450 px (7 tiles)",
 				"• Base speed: 25 px/s",
-				"• Stops to fire: yes",
-				"• Fire rate: 1 round every 4 s",
-				"• Turret arc: 360°, turns 25° per second",
-				"• Round speed: 260 px/s, homing"
+				"• Stops to throw: yes",
+				"• Throw rate: 1 spear every 4 s",
+				"• Howdah arc: 360°, turns 25° per second",
+				"• Spear speed: 260 px/s, homing"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23665,16 +23665,16 @@
 		{
 			"EnemiesId": 209,
 			"SceneName": "HelicopterMissileLauncher.tscn",
-			"WeaponName": "Helicopter-Missile",
+			"WeaponName": "Warlord Dragon",
 			"type": "Air",
 			"imageName": "HelicopterMissileLauncher.png",
-			"Description": "Missile helicopter that locks up to four defenders and fires a guided missile at each.",
+			"Description": "Armoured dragon that slows over defenders and scorches them with bursts of blue fire.",
 			"perks": [
 				"• Range: up to 550 px (8.6 tiles)",
 				"• Flight speed: 150 px/s, 90 px/s when attacking",
-				"• Locks: up to 4 defenders, one missile each",
-				"• Salvo: 4 missiles, 0.18 s apart; reload 4 s",
-				"• Missile speed: 140 px/s at launch, up to 380 px/s",
+				"• Fire breath: 1.6 s of blue fire, then a 1.2 s pause",
+				"• One full breath: 120 damage",
+				"• Flame speed: 650 px/s",
 				"• Detection range: 600 px"
 			],
 			"isEnabled": false,
@@ -23690,10 +23690,10 @@
 		{
 			"EnemiesId": 210,
 			"SceneName": "SuicideLightDrone.tscn",
-			"WeaponName": "Suicide Light Drone",
+			"WeaponName": "Powder Bat",
 			"type": "Air",
 			"imageName": "SuicideLightDrone.png",
-			"Description": "Kamikaze drone that locks onto a defender, dives at it and explodes.",
+			"Description": "Bat carrying gunpowder packs that locks onto a defender, dives at it and explodes.",
 			"perks": [
 				"• Range: up to 340 px (5.3 tiles)",
 				"• Cruise speed: 150 px/s; dive speed up to 600 px/s",
@@ -23716,17 +23716,17 @@
 		{
 			"EnemiesId": 211,
 			"SceneName": "HowitzerGunTanker.tscn",
-			"WeaponName": "Howitzer",
+			"WeaponName": "Bronze Bombard",
 			"type": "Ground",
 			"imageName": "HowitzerGunTanker.png",
-			"Description": "Tracked self-propelled howitzer that stops to fire homing rounds and has a machine gun for close defenders.",
+			"Description": "Heavy bronze bombard on a wagon that stops to fire homing stone balls and has a crossbowman for close defenders.",
 			"perks": [
 				"• Range: 200–550 px (3.1–8.6 tiles)",
 				"• Base speed: 20 px/s",
-				"• Main gun: 1 homing round every 4 s, stops to fire",
-				"• Turret arc: 360°, turns 25° per second",
-				"• Close gun: 4 shots per second, 2 damage, 110 px reach",
-				"• Close gun fires while moving"
+				"• Bombard: 1 homing stone ball every 4 s, stops to fire",
+				"• Bombard arc: 360°, turns 25° per second",
+				"• Crossbowman: 4 bolts per second, 2 damage, 110 px reach",
+				"• Crossbowman shoots while moving"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23741,15 +23741,15 @@
 		{
 			"EnemiesId": 212,
 			"SceneName": "JetFighter.tscn",
-			"WeaponName": "Jet Fighter",
+			"WeaponName": "Arrow Dragon",
 			"type": "Air",
 			"imageName": "JetFighter.png",
-			"Description": "Fast strike jet that fires guided missiles at anti-air defences and the sector without slowing.",
+			"Description": "Fast steel-blue dragon whose rider shoots guided fire arrows at anti-air defences and the sector without slowing.",
 			"perks": [
 				"• Range: 200–600 px (3.1–9.4 tiles)",
 				"• Flight speed: 120 px/s, never slows",
-				"• Missiles: 4 per load, 0.12 s apart; reload 8 s",
-				"• Missile speed: 200 px/s at launch, up to 500 px/s",
+				"• Fire arrows: 4 per load, 0.12 s apart; reload 8 s",
+				"• Fire arrow speed: 200 px/s at launch, up to 500 px/s",
 				"• Detection range: 600 px",
 				"• Targets anti-air defenders first, then the sector"
 			],
@@ -23766,17 +23766,17 @@
 		{
 			"EnemiesId": 213,
 			"SceneName": "JetBomber.tscn",
-			"WeaponName": "Jet Bomber",
+			"WeaponName": "Twin Dragons",
 			"type": "Air",
 			"imageName": "JetBomber.png",
-			"Description": "Heavy bomber that flies straight and drops bombs on the defenders under its path.",
+			"Description": "Pair of violet dragons that fly straight and drop fire pots from their net on the defenders under their path.",
 			"perks": [
-				"• Bombs land within 120 px (1.9 tiles) of a defender under its path",
+				"• Fire pots land within 120 px (1.9 tiles) of a defender under their path",
 				"• Flight speed: 105 px/s",
-				"• Bombs: 4 per load, 0.41 s apart; reload 8 s",
-				"• Bomb blast radius: 90 px",
+				"• Fire pots: 4 per load, 0.41 s apart; reload 8 s",
+				"• Fire pot blast radius: 90 px",
 				"• Targets the closest defender, including the sector",
-				"• Never stops; keeps flying across the field"
+				"• Never stop; keep flying across the field"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23791,17 +23791,17 @@
 		{
 			"EnemiesId": 214,
 			"SceneName": "RailBotGun.tscn",
-			"WeaponName": "Rail Bot Gun",
+			"WeaponName": "Hammer Giant",
 			"type": "Ground",
 			"imageName": "rail_bot_icon.png",
-			"Description": "Robotic rail-gun vehicle that stops, charges its full-circle turret and fires a high-speed slug.",
+			"Description": "Giant berserker who stops, raises his war hammer and slams the ground, sending a shockwave at a defender.",
 			"perks": [
 				"• Range: up to 380 px (5.9 tiles)",
 				"• Base speed: 30 px/s",
-				"• Stops to fire: yes",
-				"• Fire rate: 1 shot about every 4.3 s (1.5 s charge)",
-				"• Turret arc: 360°, turns 60° per second",
-				"• Slug speed: 1400 px/s"
+				"• Stops to strike: yes",
+				"• Strike rate: 1 slam about every 4.3 s (1.5 s wind-up)",
+				"• Strikes all round: 360°, turns 60° per second",
+				"• Shockwave speed: 1400 px/s"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23816,16 +23816,16 @@
 		{
 			"EnemiesId": 215,
 			"SceneName": "AirDropFlight.tscn",
-			"WeaponName": "Air Drop Flight",
+			"WeaponName": "Carrier Dragon",
 			"type": "Air",
 			"imageName": "airdrop_plane_icon_512.png",
-			"Description": "Unarmed transport plane that drops groups of paratroopers near your strongest defenders.",
+			"Description": "Unarmed bronze dragon with a troop deck that drops groups of parasol troops near your strongest defenders.",
 			"perks": [
 				"• Flight speed: 90 px/s",
 				"• Weapons: none",
-				"• Paratroopers: 3–6 per group, up to 6 groups",
+				"• Parasol troops: 3–6 per group, up to 6 groups",
 				"• Drop interval: one group every 10 s",
-				"• Troopers already in the air still land if it is shot down"
+				"• Troops already in the air still land if it is shot down"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23840,17 +23840,17 @@
 		{
 			"EnemiesId": 216,
 			"SceneName": "RocketLaunchTruck.tscn",
-			"WeaponName": "Rocket Launch Truck",
+			"WeaponName": "Rocket Cart",
 			"type": "Ground",
 			"imageName": "rocket_truck_icon.png",
-			"Description": "Rocket truck that never stops to fight and fires 20-rocket salvos forward while driving.",
+			"Description": "Horse-drawn rocket cart that never stops to fight and looses volleys of 20 rocket arrows forward while rolling.",
 			"perks": [
 				"• Range: up to 340 px (5.3 tiles)",
 				"• Base speed: 50 px/s",
-				"• Fires on the move: yes",
-				"• Rockets per salvo: 20; reload 2 s",
-				"• Rocket speed: 420 px/s, splash 30 px for 4 damage",
-				"• Firing cone: 40° ahead; changes rows to pass vehicles"
+				"• Shoots on the move: yes",
+				"• Rocket arrows per volley: 20; reload 2 s",
+				"• Rocket arrow speed: 420 px/s, splash 30 px for 4 damage",
+				"• Firing cone: 40° ahead; changes rows to pass other units"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23865,10 +23865,10 @@
 		{
 			"EnemiesId": 217,
 			"SceneName": "SuicideHeavyDrone.tscn",
-			"WeaponName": "Suicide Heavy Drone",
+			"WeaponName": "Keg Bats",
 			"type": "Air",
 			"imageName": "drone_fly_sheet.png",
-			"Description": "Heavy kamikaze drone that hunts your strongest defences, dives onto one and explodes.",
+			"Description": "Two bats carrying a powder keg that hunt your strongest defences, dive onto one and explode.",
 			"perks": [
 				"• Range: up to 380 px (5.9 tiles)",
 				"• Cruise speed: 120 px/s; dive speed up to 520 px/s",
@@ -23891,17 +23891,17 @@
 		{
 			"EnemiesId": 218,
 			"SceneName": "WheeledHowitzer.tscn",
-			"WeaponName": "Wheeled Howitzer",
+			"WeaponName": "Long Gun",
 			"type": "Ground",
 			"imageName": "WheeledHowitzer.png",
-			"Description": "8x8 armoured howitzer truck that stops to fire homing rounds and has a machine gun for close defenders.",
+			"Description": "Horse-drawn long gun that stops to fire homing stone balls and has a crossbowman for close defenders.",
 			"perks": [
 				"• Range: 150–500 px (2.3–7.8 tiles)",
 				"• Base speed: 35 px/s",
-				"• Main gun: 1 homing round every 4 s, stops to fire",
-				"• Turret arc: 360°, turns 25° per second",
-				"• Close gun: 4 shots per second, 2 damage, 110 px reach",
-				"• Close gun fires while moving"
+				"• Long gun: 1 homing stone ball every 4 s, stops to fire",
+				"• Gun arc: 360°, turns 25° per second",
+				"• Crossbowman: 4 bolts per second, 2 damage, 110 px reach",
+				"• Crossbowman shoots while moving"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23916,15 +23916,15 @@
 		{
 			"EnemiesId": 219,
 			"SceneName": "BallisticMissiles.tscn",
-			"WeaponName": "Ballist Missile",
+			"WeaponName": "Trebuchet Wagon",
 			"type": "Ground",
 			"imageName": "BallisticMissile.png",
-			"Description": "Slow missile launcher that stops to fire two long-range ballistic missiles at your air defence or sector.",
+			"Description": "Slow ox-drawn trebuchet that stops to hurl two long-range fire balls at your air defence or sector.",
 			"perks": [
 				"• Range: up to 950 px (14.8 tiles)",
 				"• Base speed: 20 px/s",
-				"• Missiles per cycle: 2; reload 9 s while driving",
-				"• Missile speed: 330 px/s",
+				"• Fire balls per cycle: 2; reload 9 s while moving",
+				"• Fire ball speed: 330 px/s",
 				"• Blast radius: 150 px; 20 damage to the sector",
 				"• Targets: SAM System and the sector only"
 			],
@@ -23941,14 +23941,14 @@
 		{
 			"EnemiesId": 220,
 			"SceneName": "A10JetBomber.tscn",
-			"WeaponName": "A10 JetBomber",
+			"WeaponName": "Powder Dragon",
 			"type": "Air",
 			"imageName": "a10_jet_icon_512.png",
-			"Description": "Ground-attack jet that carpet-bombs its own flight path without picking a target.",
+			"Description": "Forest-green dragon whose rider drops powder packets all along its own flight path without picking a target.",
 			"perks": [
 				"• Flight speed: 150 px/s",
-				"• Bombs: 6 per run, 0.8 s apart; reload 8 s",
-				"• Bomb blast radius: 90 px",
+				"• Powder packets: 6 per run, 0.8 s apart; reload 8 s",
+				"• Packet blast radius: 90 px",
 				"• Hits any defender under its path",
 				"• Never stops; keeps flying across the field"
 			],
@@ -23965,14 +23965,14 @@
 		{
 			"EnemiesId": 221,
 			"SceneName": "HeavyLiftTiltrotor.tscn",
-			"WeaponName": "Heavy Lift Tiltrotor",
+			"WeaponName": "War Balloon",
 			"type": "Air",
 			"imageName": "tiltrotor_icon_512.png",
-			"Description": "Unarmed transport that hovers in, lowers one ground vehicle onto the field, then flies away.",
+			"Description": "Unarmed war balloon that drifts in, lowers one ground unit onto the field, then floats away.",
 			"perks": [
 				"• Flight speed: 250 px/s",
 				"• Weapons: none",
-				"• Carries: 1 random vehicle (IFV, Para Tank, Heavy Tank, Rocket Truck, Rail Bot, APC)",
+				"• Carries: 1 random ground unit (Ballista Wagon, Horse Archer, War Elephant, Rocket Cart, Hammer Giant, Troop Wagon)",
 				"• Lowering time: 2.6 s",
 				"• Leaves the field after its drop"
 			],
@@ -23989,15 +23989,15 @@
 		{
 			"EnemiesId": 222,
 			"SceneName": "StealthBomber.tscn",
-			"WeaponName": "Stealth Bomber",
+			"WeaponName": "Storm Emperor",
 			"type": "Air",
 			"imageName": "stealth_bomber_icon_512.png",
-			"Description": "Flying-wing bomber that crosses the field fast and drops bombs on the defenders under its path.",
+			"Description": "Three-headed, four-winged dragon that crosses the field fast and drops fire pots on the defenders under its path.",
 			"perks": [
-				"• Bombs land within 120 px (1.9 tiles) of a defender under its path",
+				"• Fire pots land within 120 px (1.9 tiles) of a defender under its path",
 				"• Flight speed: 200 px/s",
-				"• Bombs: 4 per load, 0.41 s apart; reload 8 s",
-				"• Bomb blast radius: 90 px",
+				"• Fire pots: 4 per load, 0.41 s apart; reload 8 s",
+				"• Fire pot blast radius: 90 px",
 				"• Targets the closest defender, including the sector",
 				"• Never stops; keeps flying across the field"
 			],
@@ -24014,14 +24014,14 @@
 		{
 			"EnemiesId": 223,
 			"SceneName": "FlameTank.tscn",
-			"WeaponName": "Flame Tank",
+			"WeaponName": "Fire Ox",
 			"type": "Ground",
 			"imageName": "flame_tank_icon.png",
-			"Description": "Slow, heavily armoured tank that stops close to defenders and sprays fire, leaving burning ground that can't be built on.",
+			"Description": "Slow, heavily armoured ox with a fire-lance rider that stops close to defenders and sprays fire, leaving burning ground that can't be built on.",
 			"perks": [
 				"• Range: up to 160 px (2.5 tiles)",
 				"• Base speed: 24 px/s",
-				"• Stops to fire: yes",
+				"• Stops to spray fire: yes",
 				"• Flame: 25 damage per second for 2 s, then 3 s cooldown",
 				"• Hits every defender in a 30° cone",
 				"• Burning ground: 8 damage per second for 6 s, blocks building"
