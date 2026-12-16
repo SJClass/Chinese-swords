@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://28k7gxl2xvr3" path="res://Scripts/Defenders/Tower/AntiAirCraftGun/anti_air_craft_gun.gd" id="1_g4uih"]
 [ext_resource type="Texture2D" uid="uid://byors8timk6wf" path="res://assets/Defenders/Tower/AntiAirCraftGun/flak_turret.png" id="2_g4uih"]
 [ext_resource type="Texture2D" uid="uid://dvssufw7qxd8l" path="res://assets/Defenders/Tower/AntiAirCraftGun/flak_barrel.png" id="3_jg4jf"]
-[ext_resource type="Resource" path="res://audio/effects/mg_fire.tres" id="4_fire"]
-[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
 [ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/AntiAirCraftGun/sky_bolt.tscn" id="anc_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_crossbow_shot.tres" id="anc_snd_crossbow_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_snd_wood_crash"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_additive"]
 blend_mode = 1
@@ -51,8 +51,8 @@ barrel_direction_degrees = -90.0
 fire_rate = 4.0
 bullet_scene = ExtResource("anc_shot")
 firing_point = NodePath("Sprite2D_base/Sprite2D_Gun/Sprite2D_recoil/FiringPoint")
-fire_sound_effect = ExtResource("4_fire")
-destroyed_sound_effect = ExtResource("5_destroyed")
+fire_sound_effect = ExtResource("anc_snd_crossbow_shot")
+destroyed_sound_effect = ExtResource("anc_snd_wood_crash")
 recoil_amount = 2.0
 recoil_kick_degrees = 0.5
 max_health = 180.0

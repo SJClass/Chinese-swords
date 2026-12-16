@@ -23055,15 +23055,15 @@
 		{
 			"DefenderId": 108,
 			"SceneName": "RocketLauncher.tscn",
-			"WeaponName": "SSM Rocket",
+			"WeaponName": "Fire-Arrow Rack",
 			"type": "Ground",
 			"imageName": "RocketLauncher.png",
-			"Description": "Twin-rail rocket launcher that turns all the way round and fires unguided rockets at ground enemies.",
+			"Description": "Twin-rail rack that turns all the way round and launches rocket arrows at ground enemies.",
 			"perks": [
 				"• Range: 200–600 px (3.1–9.4 tiles)",
-				"• Rockets: 2 rails, fired one after the other",
+				"• Rocket arrows: 2 rails, fired one after the other",
 				"• Fire rate: 1 rocket every 2 s; each rail reloads in 3 s",
-				"• Rocket speed: 300 px/s, aims ahead of moving targets",
+				"• Arrow speed: 300 px/s, aims ahead of moving targets",
 				"• Turn speed: 180° per second",
 				"• Cannot hit enemies closer than its minimum range"
 			],
@@ -23081,16 +23081,16 @@
 		{
 			"DefenderId": 109,
 			"SceneName": "AntiAirCraftGun.tscn",
-			"WeaponName": "Flak Gun",
+			"WeaponName": "Sky Crossbow",
 			"type": "Air",
 			"imageName": "AntiAirCraftGun.png",
-			"Description": "Twin-barrel flak gun that tracks flying enemies, aims ahead of them and fires alternating bursts.",
+			"Description": "Twin-bolt crossbow that tracks flying enemies, aims ahead of them and looses its bolts one after the other.",
 			"perks": [
 				"• Range: up to 450 px (7 tiles)",
-				"• Fire rate: 4 shots per second (2 barrels alternating)",
+				"• Fire rate: 4 shots per second (2 bolts alternating)",
 				"• Detection range: 500 px",
 				"• Turn speed: 220° per second, aims ahead of moving targets",
-				"• Bullet speed: 900 px/s"
+				"• Bolt speed: 900 px/s"
 			],
 			"creationTime": 7,
 			"isEnabled": false,
@@ -23106,16 +23106,16 @@
 		{
 			"DefenderId": 110,
 			"SceneName": "MG-heavy-artillery.tscn",
-			"WeaponName": "MG Nest heavy artillery",
+			"WeaponName": "Twin Cannon",
 			"type": "Ground",
 			"imageName": "MG-heavy-artillery.png",
-			"Description": "Fortified twin heavy machine gun that turns all the way round and fires heavy rounds from alternating barrels.",
+			"Description": "Two bronze cannon behind earth baskets that turn all the way round and fire heavy shot from alternating barrels.",
 			"perks": [
 				"• Range: up to 360 px (5.6 tiles)",
 				"• Fire rate: 2 shots every 2.8 s (left and right barrel)",
 				"• Firing arc: 360°",
 				"• Turn speed: 220° per second, aims ahead of moving targets",
-				"• Bullet speed: 900 px/s, spread ±2.5°"
+				"• Shot speed: 900 px/s, spread ±2.5°"
 			],
 			"creationTime": 12,
 			"isEnabled": false,
@@ -23131,14 +23131,14 @@
 		{
 			"DefenderId": 111,
 			"SceneName": "LaserDefenseTower.tscn",
-			"WeaponName": "Laser Defense Tower",
+			"WeaponName": "Great Sun Mirror",
 			"type": "Ground",
 			"imageName": "LaserDefenseTower.png",
-			"Description": "Targeting tower that locks a red laser on one enemy, then fires an instant rail shot at it.",
+			"Description": "Mirror tower that fixes a beam of sunlight on one enemy, then burns it with a sudden flash.",
 			"perks": [
 				"• Range: up to 340 px (5.3 tiles)",
 				"• Shot cycle: 0.6 s lock, 0.4 s charge, 0.4 s cooldown (about 1 shot per 1.4 s)",
-				"• Rail damage: 75 per shot, instant hit",
+				"• Flash damage: 75 per shot, instant hit",
 				"• Turn speed: 180° per second",
 				"• Hits ground units, War Falcon, War Eagle, Ash Dragon, Powder Bat and Keg Bats"
 			],

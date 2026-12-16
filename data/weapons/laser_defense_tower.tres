@@ -10,6 +10,6 @@ script = ExtResource("1_rules")
 [resource]
 script = ExtResource("2_data")
 weapon_id = &"laser_defense_tower"
-weapon_name = "Laser Defense Tower"
+weapon_name = "Great Sun Mirror"
 weapon_scene = ExtResource("3_laser_tower")
 placement_rules = SubResource("Resource_laser_tower_rules")

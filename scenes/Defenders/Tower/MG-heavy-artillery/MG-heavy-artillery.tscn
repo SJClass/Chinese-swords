@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://b1ychdpppe7x5" path="res://assets/Defenders/Tower/MG-heavy-artillery/artillery_base.png" id="1_a3hwt"]
 [ext_resource type="Script" uid="uid://ci2fn83k8idow" path="res://Scripts/Defenders/Tower/MgHeavyArtillery/mg_heavy_artillery.gd" id="1_kng66"]
 [ext_resource type="Texture2D" uid="uid://dfx8neky76tnq" path="res://assets/Defenders/Tower/MG-heavy-artillery/artillery_gun_fire_sheet.png" id="2_kng66"]
-[ext_resource type="Resource" path="res://audio/effects/mg_fire.tres" id="fx_mg_fire"]
-[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="fx_turret_destroyed"]
 [ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG-heavy-artillery/mgh_shot.tscn" id="anc_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_cannon_shot.tres" id="anc_snd_cannon_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_snd_wood_crash"]
 
 [sub_resource type="Gradient" id="Gradient_shell"]
 offsets = PackedFloat32Array(0, 0.75, 1)
@@ -122,8 +122,8 @@ bullet_damage = 125.0
 firing_point = NodePath("Sprite2D_base/Sprite2D_gun/FiringPointLeft")
 fire_animation_player = NodePath("AnimationPlayer_gun")
 fire_animation = &"firing"
-fire_sound_effect = ExtResource("fx_mg_fire")
-destroyed_sound_effect = ExtResource("fx_turret_destroyed")
+fire_sound_effect = ExtResource("anc_snd_cannon_shot")
+destroyed_sound_effect = ExtResource("anc_snd_wood_crash")
 recoil_amount = 0.0
 recoil_kick_degrees = 0.0
 max_health = 220.0

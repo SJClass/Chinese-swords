@@ -10,6 +10,6 @@ script = ExtResource("1_rules")
 [resource]
 script = ExtResource("2_data")
 weapon_id = &"anti_aircraft_gun"
-weapon_name = "Anti-Aircraft Gun"
+weapon_name = "Sky Crossbow"
 weapon_scene = ExtResource("3_aa")
 placement_rules = SubResource("Resource_aa_rules")

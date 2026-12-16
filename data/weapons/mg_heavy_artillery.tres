@@ -10,6 +10,6 @@ script = ExtResource("1_rules")
 [resource]
 script = ExtResource("2_data")
 weapon_id = &"mg_heavy_artillery"
-weapon_name = "MG Nest heavy artillery"
+weapon_name = "Twin Cannon"
 weapon_scene = ExtResource("3_scene")
 placement_rules = SubResource("Resource_mg_heavy_artillery_rules")

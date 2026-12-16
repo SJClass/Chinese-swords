@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://bjyo7w2npt3qn" path="res://Scripts/Defenders/Tower/Rocket Launcher/rocket_launcher.gd" id="1_r8mg0"]
 [ext_resource type="Texture2D" uid="uid://cdhfm8ty3ygmf" path="res://assets/Defenders/Tower/Rocket Launcher/rocket_launcher_arm_empty.png" id="2_r8mg0"]
 [ext_resource type="Texture2D" uid="uid://d2nfw21f8euqn" path="res://assets/Defenders/Tower/Rocket Launcher/rocket.png" id="3_pjksh"]
-[ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_launcher_launch"]
-[ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
 [ext_resource type="Texture2D" path="res://assets/Defenders/Tower/Rocket Launcher/fire_arrow_flight.png" id="anc_flight"]
+[ext_resource type="Resource" path="res://audio/effects/anc_rocket_arrow_launch.tres" id="anc_snd_rocket_arrow_launch"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_snd_wood_crash"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
 size = Vector2(204, 175.99998)
@@ -105,8 +105,8 @@ barrel_direction_degrees = -90.0
 projectile_speed = 10.0
 spread_degrees = 0.0
 effective_range = 2.5
-fire_sound_effect = ExtResource("fx_launcher_launch")
-destroyed_sound_effect = ExtResource("fx_vehicle_explosion")
+fire_sound_effect = ExtResource("anc_snd_rocket_arrow_launch")
+destroyed_sound_effect = ExtResource("anc_snd_wood_crash")
 recoil_amount = 3.0
 recoil_kick_degrees = 0.0
 recoil_recovery_speed = 10.0

@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://cpcc07fxlsifs" path="res://assets/Defenders/Tower/Laser defense tower/laser_tower_gun_sheet.png" id="2_n5les"]
 [ext_resource type="Script" uid="uid://b6hcty86t8pkm" path="res://Scripts/Defenders/Tower/Laser defense tower/laser_defense_tower.gd" id="3_script"]
 [ext_resource type="PackedScene" uid="uid://bohegwq0v4dld" path="res://scenes/Defenders/Tower/LaserGun/Laser.tscn" id="4_laser"]
-[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
-[ext_resource type="Resource" path="res://audio/effects/cannon_fire.tres" id="6_rail_fire"]
+[ext_resource type="Resource" path="res://audio/effects/anc_mirror_flare.tres" id="anc_snd_mirror_flare"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_snd_wood_crash"]
 
 [sub_resource type="Animation" id="Animation_q2tmc"]
 resource_name = "ActiveBase"
@@ -189,9 +189,9 @@ projectile_speed = 10.0
 spread_degrees = 0.0
 effective_range = 2.5
 firing_point = NodePath("Sprite2D_Base/Sprite2D_Gun/FiringPoint")
-fire_sound_effect = ExtResource("6_rail_fire")
+fire_sound_effect = ExtResource("anc_snd_mirror_flare")
 fire_volume_db = 3.0
-destroyed_sound_effect = ExtResource("5_destroyed")
+destroyed_sound_effect = ExtResource("anc_snd_wood_crash")
 recoil_amount = 0.0
 recoil_kick_degrees = 0.0
 recoil_recovery_speed = 1.5

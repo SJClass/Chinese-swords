@@ -10,6 +10,6 @@ script = ExtResource("1_0hvvt")
 [resource]
 script = ExtResource("2_ne4pe")
 weapon_id = &"rocket_launcher"
-weapon_name = "Rocket Launcher"
+weapon_name = "Fire-Arrow Rack"
 weapon_scene = ExtResource("3_c0eag")
 placement_rules = SubResource("Resource_ypmwt")
