@@ -10,6 +10,6 @@ script = ExtResource("1_acstc")
 [resource]
 script = ExtResource("2_8p665")
 weapon_id = &"mg"
-weapon_name = "Machine Gun"
+weapon_name = "Archer's Nest"
 weapon_scene = ExtResource("3_kqdil")
 placement_rules = SubResource("Resource_vc1ev")

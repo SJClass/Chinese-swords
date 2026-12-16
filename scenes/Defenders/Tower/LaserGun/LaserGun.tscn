@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://tltdj8k7ltql" path="res://assets/Defenders/Tower/LaserGun/laser_gun_sheet.png" id="2_n5les"]
 [ext_resource type="Script" uid="uid://4eaeqtvtvdjv" path="res://Scripts/Defenders/Tower/LaserGun/laser_gun.gd" id="3_script"]
 [ext_resource type="PackedScene" uid="uid://bohegwq0v4dld" path="res://scenes/Defenders/Tower/LaserGun/Laser.tscn" id="4_laser"]
-[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="5_destroyed"]
-[ext_resource type="Resource" path="res://audio/effects/laser_fire.tres" id="u10_laser_fire"]
-[ext_resource type="AudioStream" uid="uid://btogw515iaq2n" path="res://audio/weapons/laser/laser_hum.wav" id="u10_laser_hum"]
+[ext_resource type="AudioStream" path="res://audio/ancient/mirror_burn_loop.wav" id="anc_snd_mirror_burn_loop"]
+[ext_resource type="Resource" path="res://audio/effects/anc_mirror_lock.tres" id="anc_snd_mirror_lock"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_snd_wood_crash"]
 
 [sub_resource type="Animation" id="Animation_q2tmc"]
 resource_name = "ActiveBase"
@@ -140,7 +140,7 @@ monitoring = false
 script = ExtResource("3_script")
 laser_beam = NodePath("Laser")
 damage_per_second = 30.0
-beam_hum_sound = ExtResource("u10_laser_hum")
+beam_hum_sound = ExtResource("anc_snd_mirror_burn_loop")
 base_animation_player = NodePath("AnimationPlayer")
 gun_animation_player = NodePath("AnimationPlayer_Gun")
 detection_radius = 300.0
@@ -150,9 +150,9 @@ projectile_speed = 10.0
 spread_degrees = 0.0
 effective_range = 2.5
 firing_point = NodePath("Sprite2D_Base/Sprite2D_Gun/FiringPoint")
-fire_sound_effect = ExtResource("u10_laser_fire")
+fire_sound_effect = ExtResource("anc_snd_mirror_lock")
 fire_volume_db = -5.5
-destroyed_sound_effect = ExtResource("5_destroyed")
+destroyed_sound_effect = ExtResource("anc_snd_wood_crash")
 fire_sound_pitch_variation = 0.06
 recoil_amount = 0.0
 recoil_kick_degrees = 0.0

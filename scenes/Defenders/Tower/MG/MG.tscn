@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://cm2kcmv4fnofo" path="res://Scripts/Defenders/Tower/MG/mg.gd" id="1_cbjcv"]
 [ext_resource type="Texture2D" uid="uid://klc0gmxrwe21" path="res://assets/Defenders/Tower/MG/mg_nest_base.png" id="2_h3va2"]
 [ext_resource type="Texture2D" uid="uid://c16gm0mof4rar" path="res://assets/Defenders/Tower/MG/mg_nest_gun.png" id="3_xgjiw"]
-[ext_resource type="Resource" path="res://audio/effects/mg_fire.tres" id="fx_mg_fire"]
-[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="fx_turret_destroyed"]
 [ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG/mg_arrow.tscn" id="anc_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_bow_shot.tres" id="anc_snd_bow_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_snd_wood_crash"]
 
 [sub_resource type="Gradient" id="Gradient_shell"]
 offsets = PackedFloat32Array(0, 0.75, 1)
@@ -97,8 +97,8 @@ bullet_damage = 5.0
 bullet_scene = ExtResource("anc_shot")
 firing_point = NodePath("MG/FiringPoint")
 muzzle_light_energy = 0.0
-fire_sound_effect = ExtResource("fx_mg_fire")
-destroyed_sound_effect = ExtResource("fx_turret_destroyed")
+fire_sound_effect = ExtResource("anc_snd_bow_shot")
+destroyed_sound_effect = ExtResource("anc_snd_wood_crash")
 max_health = 220.0
 health_bar = NodePath("ProgressBar")
 blast_particles = NodePath("Destruction/Blast")

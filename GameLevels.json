@@ -22854,16 +22854,16 @@
 		{
 			"DefenderId": 100,
 			"SceneName": "SGun.tscn",
-			"WeaponName": "Sentry Gun",
+			"WeaponName": "Repeating Crossbow",
 			"type": "Ground",
 			"imageName": "SGun.png",
-			"Description": "Fixed sentry gun that sweeps a 120° arc and fires single shots at the nearest ground enemy.",
+			"Description": "Fixed crossbow that sweeps a 120° arc and shoots single bolts at the nearest ground enemy.",
 			"perks": [
 				"• Range: up to 340 px (5.3 tiles)",
 				"• Fire rate: 3 shots per second",
 				"• Firing arc: 120° (60° each side)",
 				"• Turn speed: 150° per second",
-				"• Bullet speed: 900 px/s, spread ±1°"
+				"• Bolt speed: 900 px/s, spread ±1°"
 			],
 			"creationTime": 4,
 			"isEnabled": true,
@@ -22879,16 +22879,16 @@
 		{
 			"DefenderId": 101,
 			"SceneName": "MG.tscn",
-			"WeaponName": "MG Nest",
+			"WeaponName": "Archer's Nest",
 			"type": "Ground",
 			"imageName": "MG.png",
-			"Description": "Machine-gun nest that turns all the way round, leads moving targets and fires a steady stream.",
+			"Description": "Archer behind earth baskets who turns all the way round, leads moving targets and looses a steady stream of arrows.",
 			"perks": [
 				"• Range: up to 360 px (5.6 tiles)",
 				"• Fire rate: 5 shots per second",
 				"• Firing arc: 360°",
 				"• Turn speed: 220° per second, aims ahead of moving targets",
-				"• Bullet speed: 900 px/s, spread ±2.5°"
+				"• Arrow speed: 900 px/s, spread ±2.5°"
 			],
 			"creationTime": 8,
 			"isEnabled": false,
@@ -22904,10 +22904,10 @@
 		{
 			"DefenderId": 102,
 			"SceneName": "Mine.tscn",
-			"WeaponName": "AT Mine",
+			"WeaponName": "Powder Pot",
 			"type": "Ground",
 			"imageName": "Mine.png",
-			"Description": "Hidden anti-tank mine that explodes once when a ground enemy comes close, damaging everything nearby.",
+			"Description": "Buried pot of black powder that explodes once when a ground enemy comes close, damaging everything nearby.",
 			"perks": [
 				"• Trigger radius: 64 px (1 tile)",
 				"• Blast radius: 102 px (1.6 tiles)",
@@ -22928,10 +22928,10 @@
 		{
 			"DefenderId": 103,
 			"SceneName": "LaserGun.tscn",
-			"WeaponName": "Laser Gun",
+			"WeaponName": "Sun Mirror",
 			"type": "Ground",
 			"imageName": "LaserGun.png",
-			"Description": "Laser turret that holds a continuous beam on one ground enemy, burning it every moment it stays locked.",
+			"Description": "Bronze mirror that holds a burning beam of sunlight on one ground enemy, scorching it every moment it stays locked.",
 			"perks": [
 				"• Range: up to 370 px (5.8 tiles)",
 				"• Beam damage: 55 per second, applied every 0.1 s",
@@ -22953,10 +22953,10 @@
 		{
 			"DefenderId": 104,
 			"SceneName": "TankTrap.tscn",
-			"WeaponName": "Tank Trap",
+			"WeaponName": "Stake Barrier",
 			"type": "ground",
 			"imageName": "TankTrap.png",
-			"Description": "Czech hedgehog obstacle that nearly stops wagons, riders and war elephants crossing it and burns them while they are stuck.",
+			"Description": "Barrier of sharpened stakes that nearly stops wagons, riders and war elephants crossing it and wounds them while they are stuck.",
 			"perks": [
 				"• Effect radius: 36 px",
 				"• Light units slowed to 5% speed, heavy units to 60%",
@@ -22979,10 +22979,10 @@
 		{
 			"DefenderId": 105,
 			"SceneName": "DronCatcher.tscn",
-			"WeaponName": "Drone Catcher",
+			"WeaponName": "Net Thrower",
 			"type": "Air",
 			"imageName": "DronCatcher.png",
-			"Description": "Net launcher that fires homing nets at small war birds, catching them and pulling them to the ground.",
+			"Description": "Net thrower that casts weighted nets at small war birds, catching them and pulling them to the ground.",
 			"perks": [
 				"• Range: up to 300 px (4.7 tiles)",
 				"• Fire rate: 1 net every 2.5 s",
@@ -23005,16 +23005,16 @@
 		{
 			"DefenderId": 106,
 			"SceneName": "ShortGunHeavy.tscn",
-			"WeaponName": "Sentry heavy Gun",
+			"WeaponName": "Double Crossbow",
 			"type": "Ground",
 			"imageName": "SGunHeavy.png",
-			"Description": "Twin-barrel sentry gun that covers a 120° arc, its barrels firing one after the other.",
+			"Description": "Twin-bolt crossbow that covers a 120° arc, its two bolts loosed one after the other.",
 			"perks": [
 				"• Range: up to 480 px (7.5 tiles)",
-				"• Fire rate: 6 shots per second (2 barrels alternating)",
+				"• Fire rate: 6 shots per second (2 bolts alternating)",
 				"• Firing arc: 120° (60° each side)",
 				"• Turn speed: 130° per second",
-				"• Bullet speed: 900 px/s, spread ±1°"
+				"• Bolt speed: 900 px/s, spread ±1°"
 			],
 			"creationTime": 10,
 			"isEnabled": false,
@@ -23030,16 +23030,16 @@
 		{
 			"DefenderId": 107,
 			"SceneName": "MG-Power.tscn",
-			"WeaponName": "MG Nest power",
+			"WeaponName": "Swivel Gun",
 			"type": "Ground",
 			"imageName": "MG-Power.png",
-			"Description": "Upgraded single heavy machine gun that turns all the way round and leads moving targets.",
+			"Description": "Small bronze cannon on a swivel that turns all the way round and leads moving targets.",
 			"perks": [
 				"• Range: up to 360 px (5.6 tiles)",
 				"• Fire rate: 5 shots per second",
 				"• Firing arc: 360°",
 				"• Turn speed: 220° per second, aims ahead of moving targets",
-				"• Bullet speed: 900 px/s, spread ±2.5°"
+				"• Shot speed: 900 px/s, spread ±2.5°"
 			],
 			"creationTime": 10,
 			"isEnabled": false,
@@ -23550,7 +23550,7 @@
 				"• Shooting rate: 2 fire balls per second",
 				"• Detection range: 420 px",
 				"• Breaks away when closer than 170 px",
-				"• Can be caught by the Drone Catcher"
+				"• Can be caught by the Net Thrower"
 			],
 			"isEnabled": false,
 			"isSelected": false,
@@ -23575,7 +23575,7 @@
 				"• Rocket arrows: 2, one every 2 s; each reloads in 2 s",
 				"• Rocket arrow speed: 180 px/s, homing",
 				"• Splash: 60 px for 15 damage",
-				"• Can be caught by the Drone Catcher"
+				"• Can be caught by the Net Thrower"
 			],
 			"isEnabled": false,
 			"isSelected": false,

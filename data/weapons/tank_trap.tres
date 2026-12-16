@@ -11,6 +11,6 @@ allow_on_path = true
 [resource]
 script = ExtResource("2_data")
 weapon_id = &"tank_trap"
-weapon_name = "Tank Trap"
+weapon_name = "Stake Barrier"
 weapon_scene = ExtResource("3_trap")
 placement_rules = SubResource("Resource_trap_rules")

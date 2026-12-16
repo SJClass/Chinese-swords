@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://c46owch6t7we" path="res://assets/Defenders/Tower/ShortGunHeavy/sentry_mk2_base.png" id="1_4bscw"]
 [ext_resource type="Script" uid="uid://iqhxs4vw8537" path="res://Scripts/Defenders/Tower/ShortGunHeavy/short_gun_heavy.gd" id="1_ydh80"]
 [ext_resource type="Texture2D" uid="uid://rjjhf0x4p52s" path="res://assets/Defenders/Tower/ShortGunHeavy/sentry_mk2_gun_sheet.png" id="2_ydh80"]
-[ext_resource type="Resource" path="res://audio/effects/sg_fire.tres" id="fx_sg_fire"]
-[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="fx_turret_destroyed"]
 [ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/ShortGunHeavy/sgh_bolt.tscn" id="anc_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_crossbow_shot.tres" id="anc_snd_crossbow_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_snd_wood_crash"]
 
 [sub_resource type="Gradient" id="Gradient_shell"]
 offsets = PackedFloat32Array(0, 0.75, 1)
@@ -132,9 +132,9 @@ spread_degrees = 1.0
 bullet_scene = ExtResource("anc_shot")
 firing_point = NodePath("SG_Base/SG/FiringPoint1")
 muzzle_light_energy = 0.0
-fire_sound_effect = ExtResource("fx_sg_fire")
+fire_sound_effect = ExtResource("anc_snd_crossbow_shot")
 fire_volume_db = -9.5
-destroyed_sound_effect = ExtResource("fx_turret_destroyed")
+destroyed_sound_effect = ExtResource("anc_snd_wood_crash")
 fire_sound_player = NodePath("FireSound")
 fire_sound_pitch_variation = 0.06
 recoil_amount = 0.0

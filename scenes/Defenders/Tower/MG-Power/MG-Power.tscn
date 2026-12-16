@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://yejfsvqbclaa" path="res://assets/Defenders/Tower/MG-Power/artillery_base.png" id="1_hp8q0"]
 [ext_resource type="Script" uid="uid://46g12l4pisr3" path="res://Scripts/Defenders/Tower/MG/mg_power.gd" id="1_power"]
 [ext_resource type="Texture2D" uid="uid://bvviwv5afcyhn" path="res://assets/Defenders/Tower/MG-Power/artillery_gun_fire_sheet.png" id="2_egac6"]
-[ext_resource type="Resource" path="res://audio/effects/mg_fire.tres" id="fx_mg_fire"]
-[ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="fx_turret_destroyed"]
 [ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG-Power/mgp_shot.tscn" id="anc_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_swivel_shot.tres" id="anc_snd_swivel_shot"]
+[ext_resource type="Resource" path="res://audio/effects/anc_wood_crash.tres" id="anc_snd_wood_crash"]
 
 [sub_resource type="Gradient" id="Gradient_shell"]
 offsets = PackedFloat32Array(0, 0.75, 1)
@@ -123,8 +123,8 @@ bullet_scene = ExtResource("anc_shot")
 firing_point = NodePath("Sprite2D_base/Sprite2D_gun/FiringPoint")
 fire_animation_player = NodePath("AnimationPlayer_gun")
 fire_animation = &"firing"
-fire_sound_effect = ExtResource("fx_mg_fire")
-destroyed_sound_effect = ExtResource("fx_turret_destroyed")
+fire_sound_effect = ExtResource("anc_snd_swivel_shot")
+destroyed_sound_effect = ExtResource("anc_snd_wood_crash")
 recoil_amount = 0.0
 recoil_kick_degrees = 0.0
 max_health = 220.0

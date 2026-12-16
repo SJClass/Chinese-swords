@@ -11,6 +11,6 @@ allow_on_path = true
 [resource]
 script = ExtResource("2_data")
 weapon_id = &"mine"
-weapon_name = "Mine"
+weapon_name = "Powder Pot"
 weapon_scene = ExtResource("3_mine")
 placement_rules = SubResource("Resource_mine_rules")
