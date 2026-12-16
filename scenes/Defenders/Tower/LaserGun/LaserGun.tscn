@@ -203,3 +203,5 @@ value = 100.0
 show_percentage = false
 
 [node name="Laser" parent="." unique_id=1133760407 instance=ExtResource("4_laser")]
+beam_color = Color(1, 0.72, 0.2, 0.8)
+core_color = Color(1, 0.97, 0.84, 1)

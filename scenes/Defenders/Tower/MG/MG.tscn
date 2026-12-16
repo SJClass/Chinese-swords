@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c16gm0mof4rar" path="res://assets/Defenders/Tower/MG/mg_nest_gun.png" id="3_xgjiw"]
 [ext_resource type="Resource" path="res://audio/effects/mg_fire.tres" id="fx_mg_fire"]
 [ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="fx_turret_destroyed"]
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG/mg_arrow.tscn" id="anc_shot"]
 
 [sub_resource type="Gradient" id="Gradient_shell"]
 offsets = PackedFloat32Array(0, 0.75, 1)
@@ -93,7 +94,9 @@ script = ExtResource("1_cbjcv")
 barrel_direction_degrees = -90.0
 fire_rate = 5.0
 bullet_damage = 5.0
+bullet_scene = ExtResource("anc_shot")
 firing_point = NodePath("MG/FiringPoint")
+muzzle_light_energy = 0.0
 fire_sound_effect = ExtResource("fx_mg_fire")
 destroyed_sound_effect = ExtResource("fx_turret_destroyed")
 max_health = 220.0
@@ -117,6 +120,7 @@ rotation = -1.5707964
 texture = ExtResource("3_xgjiw")
 
 [node name="ShellEjector" type="CPUParticles2D" parent="MG" unique_id=1688061233]
+visible = false
 show_behind_parent = true
 position = Vector2(20, -6)
 emitting = false
@@ -141,6 +145,7 @@ color_ramp = SubResource("Gradient_shell")
 position = Vector2(0, -124)
 
 [node name="MuzzleSmoke" type="CPUParticles2D" parent="MG/FiringPoint" unique_id=972133893]
+visible = false
 emitting = false
 amount = 24
 texture = SubResource("GradientTexture2D_soft")
@@ -167,6 +172,7 @@ texture = SubResource("GradientTexture2D_soft")
 texture_scale = 5.0
 
 [node name="MuzzleFlash" type="Sprite2D" parent="MG/FiringPoint" unique_id=12850480]
+self_modulate = Color(1, 1, 1, 0)
 visible = false
 material = SubResource("CanvasItemMaterial_additive")
 position = Vector2(0, -30)

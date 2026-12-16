@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Defenders/Tower/MG/mg_bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" path="res://assets/Defenders/Tower/MG/mg_arrow.png" id="2_tex"]
+[ext_resource type="Resource" path="res://audio/effects/anc_arrow_hit.tres" id="anc_arrow_hit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
+radius = 3.0
+
+[node name="MgArrow" type="Area2D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_bullet")
+impact_sound_effect = ExtResource("anc_arrow_hit")
+tracer_length = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bullet")
+
+[node name="Tracer" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 0.0
+default_color = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Tracer"]
+position = Vector2(-16, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_tex")
