@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dfx8neky76tnq" path="res://assets/Defenders/Tower/MG-heavy-artillery/artillery_gun_fire_sheet.png" id="2_kng66"]
 [ext_resource type="Resource" path="res://audio/effects/mg_fire.tres" id="fx_mg_fire"]
 [ext_resource type="Resource" path="res://audio/effects/turret_destroyed.tres" id="fx_turret_destroyed"]
+[ext_resource type="PackedScene" path="res://scenes/Defenders/Tower/MG-heavy-artillery/mgh_shot.tscn" id="anc_shot"]
 
 [sub_resource type="Gradient" id="Gradient_shell"]
 offsets = PackedFloat32Array(0, 0.75, 1)
@@ -116,6 +117,7 @@ script = ExtResource("1_kng66")
 right_firing_point = NodePath("Sprite2D_base/Sprite2D_gun/FiringPointRight")
 barrel_direction_degrees = -90.0
 fire_rate = 10.0
+bullet_scene = ExtResource("anc_shot")
 bullet_damage = 125.0
 firing_point = NodePath("Sprite2D_base/Sprite2D_gun/FiringPointLeft")
 fire_animation_player = NodePath("AnimationPlayer_gun")
@@ -145,6 +147,7 @@ hframes = 14
 vframes = 2
 
 [node name="ShellEjector" type="CPUParticles2D" parent="Sprite2D_base/Sprite2D_gun" unique_id=1688061233]
+visible = false
 show_behind_parent = true
 position = Vector2(20, -6)
 emitting = false
