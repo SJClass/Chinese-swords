@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dqxht5i7e3fmv" path="res://assets/Defenders/Tower/RocketLauncherHeavy/rocket_heavy.png" id="3_b5qu3"]
 [ext_resource type="Resource" path="res://audio/effects/launcher_launch.tres" id="fx_launcher_launch"]
 [ext_resource type="Resource" path="res://audio/effects/vehicle_explosion.tres" id="fx_vehicle_explosion"]
+[ext_resource type="Texture2D" path="res://assets/Defenders/Tower/RocketLauncherHeavy/heavy_arrow_flight.png" id="anc_flight"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8nddg"]
 size = Vector2(415, 354.99997)
@@ -94,6 +95,7 @@ script = ExtResource("1_fj3hb")
 priority_one_scenes = PackedStringArray("BallisticMissiles.tscn", "RailBotGun.tscn", "RailBotHeavyGun.tscn", "RocketLaunchTruck.tscn", "TankHeavyVehicle.tscn", "FlameTank.tscn", "HowitzerGunTanker.tscn", "WheeledHowitzer.tscn")
 priority_two_scenes = PackedStringArray("TankInfantryFightingVehicle.tscn", "ParaTank.tscn", "Soldier.tscn", "SoldierWithRocket.tscn")
 salvo_interval = 0.3
+rocket_flight_texture = ExtResource("anc_flight")
 rocket_one = NodePath("Sprite2D_base/Sprite2D_launcher/Sprite2D_Rocket_One")
 rocket_two = NodePath("Sprite2D_base/Sprite2D_launcher/Sprite2D_Rocket_two")
 rocket_three = NodePath("Sprite2D_base/Sprite2D_launcher/Sprite2D_Rocket_Three")
